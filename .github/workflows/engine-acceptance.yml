@@ -16,13 +16,15 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/engine-fixtures.mjs
-      - name: Install free Blender for one-time headless acceptance
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned Blender Foundation Python distribution for headless acceptance
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender
-          blender --version
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 bpy==4.5.17
+          python -c "import bpy; print(bpy.app.version_string)"
       - name: Real Blender and glTF imports
-        run: blender -b --python-exit-code 1 --python scripts/blender-acceptance.py
+        run: python scripts/blender-acceptance.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,20 +1,16 @@
 import fs from 'node:fs/promises';
 import {highResMaterial,zipBlobs} from '../public/highres.mjs';
-import {structuredMaterial,structuredMaps} from '../public/recipes.mjs';
-import {engineMaps} from '../public/presets.mjs';
-import {encodePNG} from './preview-png.mjs';
 import {inspectExportPNG,inspectExportZIP} from './export-integrity.mjs';
 import {crc32} from '../public/codecs.mjs';
 const root='engine-evidence';await fs.mkdir(root,{recursive:true});
 for(const category of ['brick','metal']){
  const width=256,height=256,variant=category==='brick'?0:1,seed=42,folder=root+'/'+category;await fs.mkdir(folder,{recursive:true});
- const r=await highResMaterial({category,variant,width,height,seed});
+ const r=await highResMaterial({category,variant,width,height,seed,target:'gltf'});
  const checks=[];
  for(const [k,b] of Object.entries(r.maps)){checks.push(await inspectExportPNG(b,{width,height,key:k}));await fs.writeFile(folder+'/'+k+'.png',Buffer.from(await b.arrayBuffer()))}
  const entries=[...Object.entries(r.maps).map(([k,v])=>[k+'.png',v]),['manifest.json',new Blob([JSON.stringify(r.manifest)])]],zip=await zipBlobs(entries);
  await inspectExportZIP(zip,entries);await fs.writeFile(folder+'/material.zip',Buffer.from(await zip.arrayBuffer()));
- const m=structuredMaps(structuredMaterial(category,width,height,seed,variant)),target=engineMaps(m,'gltf');
- const orm=encodePNG(target.maps.orm);await fs.writeFile(folder+'/orm.png',orm);
+ const orm=new Uint8Array(await r.maps.orm.arrayBuffer());
  // Minimal standard glTF 2.0 mesh, UV, normal, tangent and material with external images.
  const chunks=[new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),new Float32Array([0,0,1,0,0,1,0,0,1,0,0,1]),new Float32Array([0,0,1,0,1,1,0,1]),new Float32Array([1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1]),new Uint16Array([0,1,2,0,2,3])];
  let off=0,views=[],buffers=[];for(const [i,c] of chunks.entries()){const b=Buffer.from(c.buffer);views.push({buffer:0,byteOffset:off,byteLength:b.length,target:i===4?34963:34962});buffers.push(b);off+=b.length}
