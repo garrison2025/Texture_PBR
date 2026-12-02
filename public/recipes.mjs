@@ -1,13 +1,14 @@
 // Independent periodic material structures. Original procedural approximations.
 // Each wood/brick recipe changes geometric or surface structure, not just its seed.
 import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
+import {additionalMaterial} from './recipes-extra.mjs';
 const fract=x=>mod(x,1),pi=Math.PI;
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[188,151,105],[214,183,137],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
 function plank(u,v,n,m,style){let x=u*n,y=v*m,row=Math.floor(y),xx=fract(x+(style===1?row%2*.5:0)),yy=fract(y);return {x:xx,y:yy,edge:Math.min(xx,1-xx,yy,1-yy),index:Math.floor(x+(style===1?row%2*.5:0))+row*n}}
 function weave(u,v,n){let i=Math.floor(u*n),j=Math.floor(v*n),x=fract(u*n),y=fract(v*n),rot=(i+j)%2;return {x:rot?y:x,y:rot?x:y,edge:Math.min(x,1-x,y,1-y),index:i+j*n,rot}}
 export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,options={}){
- if(!['wood','brick'].includes(category))return null;
+ if(!['wood','brick'].includes(category))return additionalMaterial(category,w,h,seed,variant,scale,options);
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>4194304)throw Error('Structured recipe preview limited to 4 MP');
  const out=rgb(w,h),height=new Float32Array(w*h),rough=new Float32Array(w*h),ao=new Float32Array(w*h);
  let coverage=clamp(options.coverage||1000,100,10000),unit=clamp(options.unit|| (category==='wood'?180:215),20,1000),joint=clamp(options.joint??(category==='wood'?2:10),.1,30);
@@ -46,4 +47,4 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
  }
  return {...out,heightField:height,roughnessField:rough,aoField:ao,coverageMm:coverage,actualUnitMm:coverage/count};
 }
-export function structuredMaps(im,strength=3){const {width:w,height:h,heightField:a}=im;return {base:im,height:{...scalar(a,w,h),heightField:a},normal:normalMap(a,w,h,strength),roughness:scalar(im.roughnessField,w,h),metallic:scalar(new Float32Array(w*h),w,h),ao:scalar(im.aoField,w,h)}}
+export function structuredMaps(im,strength=3){const {width:w,height:h,heightField:a}=im;return {base:im,height:{...scalar(a,w,h),heightField:a},normal:normalMap(a,w,h,strength),roughness:scalar(im.roughnessField,w,h),metallic:scalar(im.metallicField||new Float32Array(w*h),w,h),ao:scalar(im.aoField,w,h)}}

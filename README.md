@@ -32,3 +32,7 @@ Added independent base/height/normal/roughness/metallic/AO slot import, locking,
 ## Structured wood and masonry previews
 
 20 wood/brick recipe variants have dedicated structural branches, including planks, end grain, knots, parquet, chevron-style, staggered floors and brick bond variants. Nominal size and joint controls are quantized to a repeat cell; output is a procedural approximation. Distinct pixel/seed tests are not proof of realistic wood, correct professional bond geometry, or perceptual quality. The other 64 recipe contracts are still open. Imported unlocked PBR maps now survive generic regeneration unless explicitly recalculated.
+
+## Remaining recipe structures
+
+All 84 named recipes now have explicit structural branches and six derived map outputs; the 64 new variants include mineral veins, oxide masks, fabric interlacing, leaf and pile patterns, tile joints, aggregate and molded surfaces. Pixel diversity and deterministic tests are not visual or professional geometry acceptance. The physical controls are approximations; exact periodic geometry, perceptual checks and high resolution performance are still open.
