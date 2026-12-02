@@ -232,3 +232,22 @@ test('corrected default recipes preserve direct and strip channel equivalence',a
   for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width,height,key,reference:m[key]});
  }
 });
+
+import {warpedCell,shrinkageCrack,treadField,bladeField as naturalBladeField} from '../public/material-shapes.mjs';
+test('organic structure fields wrap in both axes and retain finite bounded relief',()=>{
+ for(const [u,v] of [[.124,.37],[.61,.86],[.999,.002]]){
+  const a=warpedCell(u,v,137,17),b=warpedCell(u+1,v-1,137,17);
+  assert.ok(Math.abs(a.edge-b.edge)<1e-9);assert.equal(a.tone,b.tone);
+  for(const fn of [(x,y)=>shrinkageCrack(x,y,42,12),(x,y)=>treadField(x,y,42,10),(x,y)=>naturalBladeField(x,y,42,30,5).blade]){
+   const z=fn(u,v);assert.ok(z>=0&&z<=1);assert.ok(Math.abs(z-fn(u+1,v-1))<1e-9);
+  }
+ }
+});
+test('organic material variants preserve exact strip sampling with aligned maps',async()=>{
+ for(const [category,variant] of [['stone',0],['stone',1],['stone',5],['metal',7],['concrete',5],['grass',2],['grass',3],['leather',5],['asphalt',1]]){
+  const width=67,height=65,seed=137,scale=1.3;
+  const direct=structuredMaps(structuredMaterial(category,width,height,seed,variant,scale));
+  const result=await highResMaterial({category,variant,width,height,seed,scale});
+  for(const [key,blob] of Object.entries(result.maps))await inspectExportPNG(blob,{width,height,key,reference:direct[key]});
+ }
+});

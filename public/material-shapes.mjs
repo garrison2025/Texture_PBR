@@ -23,8 +23,37 @@ export function bladeField(u,v,seed,cells=36,variant=0){
  const x=u*cells,y=v*cells,i=Math.floor(x),j=Math.floor(y);let best=0,tone=0;
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
  const ix=i+dx,iy=j+dy,a=mod(ix,cells),b=mod(iy,cells),cx=ix+.12+.76*hash(a,b,seed),cy=iy+.12+.76*hash(a,b,seed+11),theta=hash(a,b,seed+27)*Math.PI*2,co=Math.cos(theta),si=Math.sin(theta),X=(x-cx)*co+(y-cy)*si,Y=-(x-cx)*si+(y-cy)*co;
- const length=.42+.6*hash(a,b,seed+37),halfWidth=(variant===5?.055:.12)*(.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
- if(t<0||t>1)continue;const bend=.22*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),z=Math.max(0,1-Math.abs(X-bend)/width)*Math.sin(Math.PI*t)**.35;
+ const length=(variant===0?.48:variant===1||variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(variant===5?.085:variant===0?.19:.15)*(.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
+ if(t<0||t>1)continue;const bend=(variant===5?.68:.36)*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),z=Math.max(0,1-Math.abs(X-bend)/width)*Math.sin(Math.PI*t)**.35;
  if(z>best){best=z;tone=hash(a,b,seed+67)}
  }return {blade:best,tone};
+}
+
+// Periodic jittered cells with a stable material identity, distance to the center,
+// and an approximate cell boundary. Suitable for irregular aggregate and pores.
+export function materialCell(u,v,seed,cells){
+ const x=u*cells,y=v*cells,ix=Math.floor(x),iy=Math.floor(y);let best=Infinity,second=Infinity,tone=0,dx=0,dy=0;
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+  const a=mod(ix+i,cells),b=mod(iy+j,cells),X=x-(ix+i+.12+.76*hash(a,b,seed)),Y=y-(iy+j+.12+.76*hash(a,b,seed+9)),d=X*X+Y*Y;
+  if(d<best){second=best;best=d;tone=hash(a,b,seed+31);dx=X;dy=Y}else if(d<second)second=d;
+ }
+ return {distance:Math.sqrt(best),edge:Math.sqrt(second)-Math.sqrt(best),tone,dx,dy};
+}
+export function warpedCell(u,v,seed,cells,amount=.23){
+ return materialCell(u+(noise(u,v,seed+77,Math.max(2,Math.round(cells/3)))-.5)*amount/cells,v+(noise(u,v,seed+89,Math.max(2,Math.round(cells/3)))-.5)*amount/cells,seed,cells);
+}
+export function shrinkageCrack(u,v,seed,cells){
+ const c=warpedCell(u,v,seed,cells,.9),detail=noise(u,v,seed+111,cells*5);
+ const width=.012+.035*detail;
+ return Math.max(0,1-c.edge/width)*(.35+.65*noise(u,v,seed+45,cells*2));
+}
+// Seeded staggered raised oblong tread; alternating diagonal orientation, not intersecting sinusoids.
+export function treadField(u,v,seed,cells){
+ const n=Math.max(2,Math.round(cells/2)*2),x=u*n,y=v*n,ix=Math.floor(x),iy=Math.floor(y);let z=0;
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+  const a=ix+i,b=iy+j,dx=x-a-.5,dy=y-b-.5,sign=mod(a+b,2)?1:-1;
+  const along=(dx+sign*dy)*Math.SQRT1_2,across=(dy-sign*dx)*Math.SQRT1_2;
+  const d=Math.hypot(Math.max(0,Math.abs(along)-.26),across),h=Math.max(0,1-d/.13);
+  z=Math.max(z,h*h*(3-2*h));
+ }return z;
 }
