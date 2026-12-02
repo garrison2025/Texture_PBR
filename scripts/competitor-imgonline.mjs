@@ -46,7 +46,7 @@ try{
     const matches=links.filter(a=>/download/i.test(a.text)&&/image|texture|result|processed/i.test(a.text)&&!/tile|example/i.test(a.text));const link=matches[0]||links.find(a=>/download/i.test(a.text));if(!link)throw Error('Result download link not found; inspect evidence');
     const response=await p.request.get(link.url,{timeout:60000});assert.ok(response.ok());const bytes=await response.body();assert.deepEqual([...bytes.subarray(0,8)],[137,80,78,71,13,10,26,10]);const dest=root+'/reference-'+repeat+'.png';await fs.writeFile(dest,bytes);outputs.push({candidate:'reference-default',file:dest,bytes});
    }
-   const observations=[];for(const o of outputs){const dec=await decode(p,o.bytes),stats={width:dec.width,height:dec.height,seam:seamScore(dec)};
+   const observations=[];for(const o of outputs){const dec=await decode(p,o.bytes);dec.data=new Uint8ClampedArray(dec.data);const stats={width:dec.width,height:dec.height,seam:seamScore(dec)};
     if(isTile){const expected=tile(im,3,3);stats.exactDimensions=dec.width===expected.width&&dec.height===expected.height;if(stats.exactDimensions){let max=0,mismatch=0;for(let i=0;i<dec.data.length;i++){const d=Math.abs(dec.data[i]-expected.data[i]);max=Math.max(max,d);if(d>1)mismatch++}stats.maxPixelError=max;stats.mismatchedComponents=mismatch}}
     else{await fs.writeFile(root+'/'+kind+'-'+repeat+'-'+o.candidate+'-3x3.png',encodePNG(tile(dec,3,3)));stats.sameDimensions=dec.width===w&&dec.height===h;}
     observations.push({candidate:o.candidate,sha256:hash(o.bytes),...stats});}
