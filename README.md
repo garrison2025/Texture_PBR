@@ -48,3 +48,7 @@ TGA import: uncompressed/RLE true-color 24/32-bit and 8-bit gray, explicit origi
 ## Material gallery and atlas improvements
 
 Build generates 168 original 192px procedural flat and approximate shaded-color previews from 84 recipes. Category galleries expose recipe selection and sample download without adding routes. Atlas export now supports alpha trimming, exact duplicate detection, bounded multipage MaxRects, extrusion and ZIP frame metadata. Rotation and engine-specific format import remain pending. Sprite grid adds a basic FPS play/pause preview; no frame reordering yet. Preview images and distinct hashes are not visual-quality certification.
+
+## Shared-route advanced functions
+
+Added Sobel/Scharr/clamp or periodic gradients, bounded smoothing and de-lighting, normal normalization/Z reconstruction/detail blending/curvature/edge mask, approximate normal integration with residual, scalar remapping, roughness/smoothness, metallic presets, multiscale AO, colored emission, local lighting suppression, multi-layer and masked blend, color correction, periodic simplex/gradient Perlin and fractal modes, transformed tiling and channel splitting/ORM/RMA. This expands existing routes only. Physical calibration, perceptual quality, complete color management, engine import, and all feature contracts remain subject to release gates.
