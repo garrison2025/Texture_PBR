@@ -1,0 +1,24 @@
+name: One-time monthly audit acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/release-audit]
+    paths: ['scripts/monthly-light.mjs','.github/workflows/monthly-audit-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  material512:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/monthly-light.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monthly-audit-acceptance
+          path: monthly-results/
+          retention-days: 14

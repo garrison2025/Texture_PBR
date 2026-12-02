@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "8633b7cd98c7b75f801889da86c2f98c75368973",
+  "validatedProductCommit": "2d9b3d1655b8f23906d2003ae52684b1297a1635",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -20,7 +20,7 @@
     "unityHDRP": "NOT_RUN",
     "unreal": "NOT_RUN",
     "webkit": "PASS",
-    "phaser": "NOT_RUN"
+    "phaser": "PASS"
   },
   "evidence": {
     "numerical": 46835698873,
@@ -60,16 +60,18 @@
     "normalCompetitorRetry": 46837533252,
     "phaserAttempt": 46837638498,
     "phaser": {
-      "run": 46837638498,
+      "run": 46841997577,
       "version": "3.90.0",
       "sourcePages": 2,
       "frames": 4,
-      "rotationTested": false
+      "asymmetricRotatedSource": true,
+      "phaserUprightRepack": true,
+      "nativeRotatedFrameSupported": false
     },
     "gpuContextRecovery": {
       "run": 46839879032,
       "result": "PASS",
-      "environment": "Chromium software GPU, forced WEBGL_lose_context; physical GPU not tested"
+      "environment": "Chromium software GPU forced context loss/restoration"
     },
     "phaserRotation": {
       "run": 46839879165,

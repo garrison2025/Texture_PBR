@@ -89,3 +89,42 @@ jobs:
           name: material-numerical-and-4k-evidence
           path: quality-results/
           retention-days: 7
+
+
+  monthly-report:
+    if: always() && github.event_name == 'schedule'
+    needs: [validate, browser-smoke, online-preview]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VALIDATE: ${{ needs.validate.result }}
+      BROWSER: ${{ needs.browser-smoke.result }}
+      ONLINE: ${{ needs.online-preview.result }}
+    steps:
+      - name: Record monthly status and deduplicate failure notice
+        shell: bash
+        run: |
+          mkdir -p monthly-status
+          jq -n --arg at "$(date -u +%FT%TZ)" --arg commit "$GITHUB_SHA" --arg v "$VALIDATE" --arg b "$BROWSER" --arg o "$ONLINE" '{checkedAt:$at,commit:$commit,validate:$v,browser:$b,online:$o}' > monthly-status/report.json
+          cat monthly-status/report.json >> "$GITHUB_STEP_SUMMARY"
+          title='Monthly texture audit requires attention'
+          issue=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Monthly texture audit requires attention")][0].number // empty')
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success ]]; then
+            if [[ -n "$issue" ]]; then gh issue close "$issue" --comment "Monthly audit recovered: $url"; fi
+          elif [[ -n "$issue" ]]; then
+            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE. $url"
+          else
+            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE. $url"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monthly-status
+          path: monthly-status/
+          retention-days: 14

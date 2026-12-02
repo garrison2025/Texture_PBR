@@ -30,3 +30,6 @@ See reports/release-evidence.json and docs/release-gates.md. No missing evidence
 
 - Forced WebGL context loss and restoration passed in run 46839879032, with the original 2D output unchanged. Software GPU, not a physical device.
 - Phaser rotated native import failed pixel comparison in run 46839879165. Phaser 3.90 Frame source marks rotation unsupported. Retain generic rotated pages and emit separate upright Phaser pages when necessary; this is a compatibility workaround, not native rotated frame support.
+
+- Phaser compatibility repack passed actual WebGL rendering in run 46841997577, including asymmetric four-color sprite originating in a rotated generic atlas. Generic rotation remains; Phaser pages are separately upright. Native rotated Phaser frames are not claimed.
+- 40 route-level SEO decision records, social metadata, fail-closed ad-free production sitemap builder, and monthly 84×512 numerical audit added. Production index/HTTPS and account prerequisites remain pending. Monthly failure reports deduplicate GitHub Issues, subject to repository permissions; no extra cron.
