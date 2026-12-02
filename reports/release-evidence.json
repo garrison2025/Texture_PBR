@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -189,13 +189,12 @@
       "run": 46851951553
     },
     "materialRevision": {
-      "state": "PASS_NUMERICAL_VISUAL_OPEN",
+      "state": "UNDER_VALIDATION",
       "changes": [
-        "wood-03 tapered edge growth rings and radial splits",
-        "wood-04 knot internal fibre variation",
-        "stone-06 multiscale variable-density mineral veins",
-        "carpet-04 multi-scale overlapping long pile"
-      ]
+        "stone-06 domain warped multiscale mineral bands with broad halo + narrow core; locally prototyped for two seeds",
+        "carpet-04 overlapping wide curved fibre tufts with compact support instead of single bright lines"
+      ],
+      "scope": "Actual product outputs and full audit required before pass; local concept prototype not final engine render"
     },
     "engineFixturePayload": {
       "run": 46852375747,

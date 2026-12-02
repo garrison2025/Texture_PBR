@@ -1,5 +1,5 @@
 import {rgb,mod,hash,noise,fbm,voronoi,clamp,anisotropicNoise} from './engine.mjs';
-import {herringboneCell,bladeField,warpedCell,shrinkageCrack,treadField,dryStoneCell,knitField,pileField,marbleVeins,cloverField} from './material-shapes.mjs';
+import {herringboneCell,bladeField,warpedCell,shrinkageCrack,treadField,dryStoneCell,knitField,pileField,marbleVeins,cloverField,shagTuftField} from './material-shapes.mjs';
 import {normalizedPattern,normalizedPatternSample} from './geometry.mjs';
 const f=x=>mod(x,1),T=2*Math.PI;
 const wave=x=>.5+.5*Math.sin(T*x);
@@ -34,7 +34,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  }else if(k===3){const pore=Math.pow(1-fine,5);z=.58-.28*pore+.17*n;shade=.8+.31*n-.16*pore;r=.78}
  else if(k===5){
   const field=marbleVeins(u,v,seed,freq),mask=field.vein;
-  z=.56+.021*(grain-.5)-.017*mask;c=base.map((b,j)=>b*(1-.22*mask)+[62,69,77][j]*.22*mask);shade=.93+.10*field.cloud-.12*mask;r=.25+.09*mask;
+  z=.56+.009*(grain-.5)-.010*mask;c=base.map((b,j)=>b*(1-.70*mask)+[97,105,111][j]*.70*mask);shade=.91+.18*field.cloud+.022*(grain-.5);r=.22+.10*mask;
  }
  o=Math.min(o,.64+.36*z);break}
  case 'metal': {
@@ -77,7 +77,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===0){const p=pileField(u,v,seed,Math.max(12,Math.round(density*.7)));z=.23+.55*p.height+.09*fine;shade=.8+.24*p.tone+.13*p.height}
  if(k===1)z=.35+.40*fine+.13*grain;
  if(k===2)z=.32+.30*wave(u*density+v*density)+.17*loop;
- if(k===3){const p=pileField(u,v,seed,Math.max(9,Math.round(density*.22)),true),q=pileField(u,v,seed+131,Math.max(12,Math.round(density*.54)),true),cluster=noise(u,v,seed+137,9);z=.20+.35*p.height+.23*q.height+.11*fine+.10*cluster;shade=.76+.14*p.tone+.12*q.tone+.14*p.height+.10*cluster}
+ if(k===3){const p=shagTuftField(u,v,seed,Math.max(10,Math.round(density*.33))),cluster=noise(u,v,seed+137,9),nap=anisotropicNoise(u,v,seed+151,density*2,density);z=.22+.47*p.height+.10*p.fiber+.10*nap+.06*cluster;shade=.68+.25*p.height+.12*p.tone+.09*p.fiber+.10*cluster+.07*nap}
  if(k===4)z=.25+.50*rib+.13*fine;
  if(k===5){const X=f(u*freq),Y=f(v*freq),band=Math.min(Math.abs(X-Y),1-Math.abs(X-Y)),motif=1-smooth(.13,.22,band),pile=anisotropicNoise(u,v,seed+51,density,density*2),tuft=clamp(.28*grain+.32*pile+.40*pileField(u,v,seed+37,Math.max(12,Math.round(density*.6)),true).height);z=.25+.20*motif+.31*tuft+.06*fine;c=base.map((v,j)=>v*(.82+.19*motif+.18*tuft));o=.66+.34*z;}
  r=.88;o=.5+.5*z;break}

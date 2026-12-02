@@ -115,15 +115,31 @@ export function pileField(u,v,seed,n,shag=false){
 // A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
- const broad=anisotropicNoise(u,v,seed+12,3,5),cloud=noise(u,v,seed+17,5),fine=noise(u,v,seed+23,31);
- const twist=.30*(noise(u,v,seed+41,3)-.5)+.13*(noise(u,v,seed+43,7)-.5);
- const flow=u+v+1.13*(broad-.5)+twist+.20*Math.sin(2*Math.PI*v)+.13*(fine-.5);
- const phase=mod(flow,1),dist=Math.min(phase,1-phase),width=.006+.022*noise(u,v,seed+39,7);
- const density=Math.max(0,Math.min(1,(noise(u,v,seed+69,3)-.23)*1.9));
- const main=Math.max(0,1-dist/width)*density,halo=Math.max(0,1-dist/(width*6))*.24*density;
- const other=mod(u-v+.94*(noise(u,v,seed+47,5)-.5)+.23*Math.sin(2*Math.PI*(u+v)),1),b=Math.min(other,1-other);
- const fork=Math.max(0,1-b/(.006+.018*fine))*Math.max(0,(noise(u,v,seed+51,4)-.38)*1.8)*.63;
- return {vein:Math.min(1,main+halo+fork),cloud:.58*cloud+.42*broad};
+ // Integer-period shear + independent two-axis domain warps. No regular
+ // phase sweep: mineral concentration is an irregular multi-scale field.
+ const q=Math.max(1,Math.round(freq/6)),w1=noise(u,v,seed+12,3*q),w2=noise(u,v,seed+23,4*q);
+ const x=u+.36/q*(w1-.5)+.13/q*(noise(u,v,seed+33,7*q)-.5),y=v+.32/q*(w2-.5)+.09/q*(noise(u,v,seed+39,9*q)-.5);
+ const a=anisotropicNoise(x+y,y,seed+47,4*q,3*q),b=anisotropicNoise(x+y,y,seed+53,8*q,5*q),c=anisotropicNoise(x,y,seed+61,19*q,17*q);
+ const field=.73*a+.22*b+.05*c,level=.46+.11*(noise(u,v,seed+71,4*q)-.5),d=Math.abs(field-level),wide=.035+.045*noise(u,v,seed+73,5*q);
+ const broad=Math.exp(-((d/wide)**2))*(.25+.75*noise(u,v,seed+79,3*q));
+ const core=Math.exp(-((d/(.006+.015*noise(u,v,seed+83,11*q)))**2));
+ const detail=Math.exp(-((Math.abs(.63*b+.29*a+.08*c-.53)/.014)**2))*Math.max(0,Math.min(1,(broad-.15)*1.2));
+ return {vein:Math.min(1,.55*broad+.36*core+.18*detail),cloud:.52*noise(u,v,seed+101,4*q)+.30*noise(x,y,seed+103,9*q)+.18*c};
+}
+// Dense, overlapping compact-support long-pile tufts. Each clump has
+// directional, curved combed fibres; no bright single-pixel scribbles.
+export function shagTuftField(u,v,seed,n){
+ const x=u*n,y=v*n,ix=Math.floor(x),iy=Math.floor(y);let weight=0,height=0,tone=0,fiber=0;
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+  const a=mod(ix+i,n),b=mod(iy+j,n),dx=x-ix-i-.23-.54*hash(a,b,seed),dy=y-iy-j-.23-.54*hash(a,b,seed+9);
+  const angle=hash(a,b,seed+23)*Math.PI*2,co=Math.cos(angle),si=Math.sin(angle),X=dx*co+dy*si,Y=-dx*si+dy*co;
+  const long=.70+.25*hash(a,b,seed+31),wide=.27+.21*hash(a,b,seed+39),curve=Y-.16*Math.sin(2.8*X+angle),d=(X/long)**2+(curve/wide)**2;
+  if(d>=1)continue;
+  const envelope=(1-d)**1.5,fringe=.5+.5*Math.cos(2*Math.PI*(curve*(8+4*hash(a,b,seed+47))+.10*Math.sin(X*5)));
+  const strength=.65+.35*hash(a,b,seed+59);
+  height=Math.max(height,envelope*strength*(.77+.23*fringe));tone+=envelope*hash(a,b,seed+51);fiber+=envelope*fringe;weight+=envelope;
+ }
+ return {height,tone:weight?tone/weight:.5,fiber:weight?fiber/weight:.5};
 }
 // Leaflets have a midrib and a shallow heart-shaped outer notch.
 export function cloverField(u,v,seed,n){
