@@ -14,3 +14,24 @@ export class MaterialProject{
  manifest(){return {version:2,approximate:true,slots:Object.fromEntries(Object.entries(this.slots).map(([k,v])=>[k,{source:v.source,revision:v.revision,inputs:v.inputs,locked:v.locked,stale:v.stale,width:v.image.width,height:v.image.height}]))}}
  assertComplete(){if(SLOTS.some(k=>!this.slots[k]||this.slots[k].stale))throw Error('Project has missing or stale maps. Recalculate or unlock stale maps before exporting a complete bundle')}
 }
+
+// Snapshots retain immutable map buffers, copy mutable metadata and evict oldest states
+// by unique retained bytes, so full-size project history cannot grow without bound.
+export class ProjectHistory{
+ constructor({maxStates=12,maxBytes=128*1024*1024}={}){this.maxStates=maxStates;this.maxBytes=maxBytes;this.states=[];this.index=-1}
+ get canUndo(){return this.index>0}
+ get canRedo(){return this.index>=0&&this.index<this.states.length-1}
+ reset(){this.states=[];this.index=-1}
+ capture(project,strength=3,active='normal'){
+  if(!project.slots.base)return;
+  this.states=this.states.slice(0,this.index+1);
+  this.states.push({slots:project.snapshot(),revision:project.revision,strength,active});
+  const bytes=()=>{const seen=new Set();let n=0;for(const s of this.states)for(const v of Object.values(s.slots))for(const a of [v.image.data,v.image.heightField])if(a&&!seen.has(a.buffer)){seen.add(a.buffer);n+=a.buffer.byteLength}return n};
+  while(this.states.length>1&&(this.states.length>this.maxStates||bytes()>this.maxBytes))this.states.shift();
+  this.index=this.states.length-1;
+ }
+ move(project,delta){
+  if(delta===-1&&!this.canUndo||delta===1&&!this.canRedo||![-1,1].includes(delta))return null;
+  const s=this.states[this.index+=delta];project.slots=Object.fromEntries(Object.entries(s.slots).map(([k,v])=>[k,{...v,inputs:{...v.inputs}}]));project.revision=Math.max(project.revision,s.revision);project.refresh();return {strength:s.strength,active:s.active};
+ }
+}

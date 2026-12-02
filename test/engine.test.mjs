@@ -182,3 +182,18 @@ test('CPU GGX diagnostic uses normal, roughness, metallic and AO without editing
  assert.notDeepEqual(before.data,shadePBRSphere({...m,roughness:dark},64,64).data);
  assert.deepEqual(Object.fromEntries(Object.entries(m).map(([k,v])=>[k,crc32(v.data)])),original);
 });
+
+import {ProjectHistory} from '../public/project.mjs';
+test('project history restores actual map revisions, lock states and dependency freshness',()=>{
+ const p=new MaterialProject(),h=new ProjectHistory();p.newBase(material('brick',16,16));p.recalculate();h.capture(p,3);
+ const original=p.slots.normal.image;p.lock('normal',true);h.capture(p,3);p.replace('height',rgb(16,16));h.capture(p,3,'height');
+ assert.equal(p.slots.normal.stale,true);assert.equal(h.move(p,-1).active,'normal');assert.equal(p.slots.normal.stale,false);assert.equal(p.slots.normal.locked,true);assert.equal(p.slots.normal.image,original);
+ h.move(p,-1);assert.equal(p.slots.normal.locked,false);h.move(p,1);assert.equal(p.slots.normal.locked,true);p.lock('normal',false);h.capture(p,4);assert.equal(h.canRedo,false);
+ assert.equal(h.move(p,-1).strength,3);assert.equal(p.slots.normal.locked,true);
+});
+test('project history evicts large snapshots and never retains unbounded maps',()=>{
+ const p=new MaterialProject(),h=new ProjectHistory({maxStates:3,maxBytes:5000});p.newBase(material('brick',8,8));p.recalculate();h.capture(p);
+ for(let i=0;i<10;i++){p.recalculate(2+i/10);h.capture(p)}
+ assert.ok(h.states.length<=3);assert.ok(h.index===h.states.length-1);
+ const small=new ProjectHistory({maxBytes:1});small.capture(p);p.recalculate();small.capture(p);assert.equal(small.canUndo,false);assert.equal(small.states.length,1);
+});
