@@ -11,7 +11,9 @@ This repository is a preview release, not a claim of commercial certification.
 | Local origin separation and CSP | isolation-browser.mjs | local HTTP only |
 | Actual HTTPS domain / workspace and CMP | production browser / DNS / consent checks | BLOCKED: domains and ad configuration absent |
 | 8K | device capability, memory, actual outputs | Disabled |
-| Actual external engine import | Blender and glTF: run 46833697628; Godot run 46834362280 | Representative tests passed; Unity and Unreal NOT_RUN |
+| P0 Engine export contract | engine-target-fixtures.mjs; actual decoded PNG, independent channel reference, OpenGL/DirectX, color space metadata, height bit depth, CRC and ZIP | Required: 8 representative bundles must pass against current code in CI and before production |
+| P1 Actual Unity/Unreal import/render | engine-tests/; optional one-time licensed editor environment | NOT_RUN, non-blocking; do not imply real editor verification |
+| Existing representative engine evidence | Blender and glTF: run 46833697628; Godot run 46834362280 | Representative imports passed; not universal compatibility |
 | US 108 keyword SERP | data/serp-review.json | Historical evidence inventoried; actual US SERP NOT_RUN/HOLD |
 | Formal domain, contact, indexing and rollback | Cloudflare deployment history | BLOCKED: domain not provided |
 
@@ -22,3 +24,7 @@ The existing Pages project builds main using `npm run build` and `dist`. It rema
 The existing GitHub monthly schedule is unchanged. Full category testing is one-time or manually dispatched; do not add paid monitoring or repeated heavy schedules.
 
 Run `node scripts/release-gate.mjs` to validate the evidence inventory; `node scripts/release-gate.mjs --production` fails closed until all required signoffs exist. This is an evidence validator, not a Cloudflare deployment or publication action.
+
+## User-approved engine gate amendment (2026-12-02)
+
+Only the four actual editor targets (Unity Standard, URP, HDRP, Unreal) are advisory P1; their actual results remain NOT_RUN until evidence exists. All other V2.3 gates remain unchanged. Export format correctness is P0 and fail-closed. No periodic editor tests, licensed dependency or paid services. A reported actual import failure must be accurately disclosed; a format or channel defect must still fail P0. Do not market untested editor versions as verified. The old V2.3 specification remains historical; this amendment supersedes only the listed engine-import gate.

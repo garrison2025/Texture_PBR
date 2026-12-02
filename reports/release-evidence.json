@@ -20,7 +20,8 @@
     "unityHDRP": "NOT_RUN",
     "unreal": "NOT_RUN",
     "webkit": "PASS",
-    "phaser": "PASS"
+    "phaser": "PASS",
+    "engineExportContract": "PASS"
   },
   "evidence": {
     "numerical": 46851951380,
@@ -270,8 +271,19 @@
       "state": "NOT_RUN",
       "run": 46855766557,
       "scope": "Three identical grayscale PNGs; actual common-channel output comparison plus own locked six-map ZIP; specular is not roughness/metallic."
+    },
+    "engineExportGate": {
+      "state": "PASS",
+      "historicalRun": 46852375747,
+      "scope": "8 representative PNG/ZIP export bundles passed; current source independently checked in CI and before production build; actual import NOT_RUN",
+      "policy": "P0 mandatory"
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
-  "keywordFile": "data/serp-review.json"
+  "keywordFile": "data/serp-review.json",
+  "policyAmendment": {
+    "approvedOn": "2026-12-02",
+    "scope": "Only Unity Standard, URP, HDRP and Unreal real-editor import/render: P1 non-blocking, retain actual status. P0 engine export contract required and freshly validated before production build. No other acceptance threshold changed.",
+    "source": "User explicitly approved proposed change in project conversation"
+  }
 }

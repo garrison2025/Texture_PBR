@@ -15,4 +15,4 @@ $env:TEXTURE_PBR_OUTPUT = "D:\Texture_PBR\engine-results\unreal"
 & "C:\Program Files\Epic Games\UE_5.x\Engine\Binaries\Win64\UnrealEditor.exe" "D:\DisposableUE\DisposableUE.uproject"
 ```
 In editor, File > Execute Python Script, choose engine-tests/unreal/texture_pbr_acceptance.py. This imports seven texture files, sets sRGB/compression and DirectX green flip, creates native material links and a disposable level with sphere/plane and two light captures. The API is version-specific and has not yet been tested in a licensed Unreal Editor. Inspect materials and captures before declaring acceptance.
-4. Return JSON reports, screenshots, editor logs and exact engine versions. A fixture-only PASS does not close the real-engine gate. Do not publish personal license files or credentials.
+4. Return JSON reports, screenshots, editor logs and exact engine versions. A fixture-only PASS does not certify real-engine import. Per the user-approved 2026-12-02 amendment, actual editor import is P1 non-blocking; P0 export verification remains mandatory. Do not publish personal license files or credentials.

@@ -21,6 +21,8 @@ jobs:
       - run: node --check public/editor.mjs && node --check public/worker.mjs && node --check public/shell.mjs
       - run: node scripts/verify.mjs
       - run: node scripts/verify-keyword-baseline.mjs
+      - name: Mandatory current engine export contract (no editor or license required)
+        run: node scripts/engine-target-fixtures.mjs "$RUNNER_TEMP/texture-engine-export"
       - name: 84 recipe monthly 512px checks
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/monthly-light.mjs
