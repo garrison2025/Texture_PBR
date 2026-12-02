@@ -269,9 +269,11 @@
       ]
     },
     "vextrude": {
-      "state": "NOT_RUN",
-      "run": 46855766557,
-      "scope": "Three identical grayscale PNGs; actual common-channel output comparison plus own locked six-map ZIP; specular is not roughness/metallic."
+      "state": "BLOCKED",
+      "run": 46857254753,
+      "ownSixMapZip": "PASS_3_RUNS",
+      "reference": "No download event despite actual UI trigger. No comparable payload.",
+      "note": "Do not infer competitor failure or parity."
     },
     "engineExportGate": {
       "state": "PASS",
@@ -299,6 +301,11 @@
       ],
       "state": "QUALITY_GAPS",
       "observations": "Actual diagnostic sheets: marble still repetitive; long pile fine and flat; end grain reflected rings at tiled boundaries; pine knots overly dark; ash grain legible but regular."
+    },
+    "atlasComparison": {
+      "state": "UNDER_VALIDATION",
+      "reference": "MIT free-tex-packer-core 0.5.0",
+      "scope": "20 identical original PNGs, three runs; exact reconstruction, trimming, duplicate and area metrics; test-only dependency. Not original commercial TexturePacker."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
