@@ -1,0 +1,27 @@
+name: One-time real Phaser import
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/release-audit]
+    paths: ['scripts/phaser-acceptance.mjs','.github/workflows/phaser-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  phaser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.65.1 phaser@3.90.0
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/phaser-acceptance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phaser-real-import
+          path: phaser-results/
+          retention-days: 7
