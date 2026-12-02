@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-02T09:18:02.676Z",
+  "competitor": "https://cpetry.github.io/NormalMap-Online/",
+  "inputs": [
+    {
+      "name": "above",
+      "sha256": "d40df93abcdb634021de83a7ea97888e95bf23e58d0e17cf9ac81cdb7bfc2141",
+      "width": 257,
+      "height": 263,
+      "license": "Original analytic Lambertian fixture, 45 degree lights, sRGB encoded"
+    },
+    {
+      "name": "right",
+      "sha256": "345873fa78c3e1f536fdc746bcc9d5a5a373c13b297d3f07b0fcd013d891bf62",
+      "width": 257,
+      "height": 263,
+      "license": "Original analytic Lambertian fixture, 45 degree lights, sRGB encoded"
+    },
+    {
+      "name": "below",
+      "sha256": "6517a82a7e89b9d1d5f49ed53daa28e6a92e3ededf3f5242d5bdf25e89c61f65",
+      "width": 257,
+      "height": 263,
+      "license": "Original analytic Lambertian fixture, 45 degree lights, sRGB encoded"
+    },
+    {
+      "name": "left",
+      "sha256": "79dd7256d8ffc132256dd8bb9e2d94b419deace2be4a5f20b09b613605248641",
+      "width": 257,
+      "height": 263,
+      "license": "Original analytic Lambertian fixture, 45 degree lights, sRGB encoded"
+    }
+  ],
+  "truth": "Known sinusoidal X/Y, positive unit Z, equal calibrated linear-light exposure, sRGB PNG encoding",
+  "ours": [
+    {
+      "rep": 0,
+      "readyMs": 88,
+      "totalMs": 851,
+      "sha256": "0d72c6fd8c04ddcd01bef3e0a61e764a866582980c9527a0a33675eef7cb8cb9",
+      "settings": "Low-confidence pixels: 0.0% · review confidence map",
+      "p95OpenGLDeg": 0.4386198806304089,
+      "p95DirectXDeg": 31.29641171906877
+    },
+    {
+      "rep": 1,
+      "readyMs": 89,
+      "totalMs": 814,
+      "sha256": "0d72c6fd8c04ddcd01bef3e0a61e764a866582980c9527a0a33675eef7cb8cb9",
+      "settings": "Low-confidence pixels: 0.0% · review confidence map",
+      "p95OpenGLDeg": 0.4386198806304089,
+      "p95DirectXDeg": 31.29641171906877
+    },
+    {
+      "rep": 2,
+      "readyMs": 85,
+      "totalMs": 819,
+      "sha256": "0d72c6fd8c04ddcd01bef3e0a61e764a866582980c9527a0a33675eef7cb8cb9",
+      "settings": "Low-confidence pixels: 0.0% · review confidence map",
+      "p95OpenGLDeg": 0.4386198806304089,
+      "p95DirectXDeg": 31.29641171906877
+    }
+  ],
+  "reference": [
+    {
+      "rep": 0,
+      "readyMs": 11973,
+      "totalMs": 16318,
+      "sha256": "c437860417a71a4f3c1d8777b1f2c7e855bdd6151c2814fe71a81a31847a5103",
+      "settings": {
+        "strength_nmb": "2.5",
+        "level_nmb": "7.0",
+        "blur_sharp_nmb": "0",
+        "invert_r": false,
+        "invert_g": false
+      },
+      "p95OpenGLDeg": 116.21509864526641,
+      "p95DirectXDeg": 123.91922869107182
+    },
+    {
+      "rep": 1,
+      "readyMs": 10569,
+      "totalMs": 14923,
+      "sha256": "c437860417a71a4f3c1d8777b1f2c7e855bdd6151c2814fe71a81a31847a5103",
+      "settings": {
+        "strength_nmb": "2.5",
+        "level_nmb": "7.0",
+        "blur_sharp_nmb": "0",
+        "invert_r": false,
+        "invert_g": false
+      },
+      "p95OpenGLDeg": 116.21509864526641,
+      "p95DirectXDeg": 123.91922869107182
+    },
+    {
+      "rep": 2,
+      "readyMs": 10661,
+      "totalMs": 14698,
+      "sha256": "c437860417a71a4f3c1d8777b1f2c7e855bdd6151c2814fe71a81a31847a5103",
+      "settings": {
+        "strength_nmb": "2.5",
+        "level_nmb": "7.0",
+        "blur_sharp_nmb": "0",
+        "invert_r": false,
+        "invert_g": false
+      },
+      "p95OpenGLDeg": 116.21509864526641,
+      "p95DirectXDeg": 123.91922869107182
+    }
+  ],
+  "state": "OBSERVED_NOT_QUALITY_EQUIVALENT",
+  "browser": "159.0.8154.6",
+  "ownTruthGate": "PASS"
+}

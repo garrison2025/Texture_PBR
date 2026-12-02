@@ -1,0 +1,9 @@
+{
+  "source": "V2.3 §11.1–11.4",
+  "sourceSHA256": "02e9884754ac171d90eb62ec77321656d830c8935479773d1a8a7a9093a567f6",
+  "csvSHA256": "cc0a4dd89d28b9271e4ed2fd71ad0fe2d53f41e7ec07b895c3114e208549101c",
+  "rows": 364,
+  "missingKD": 1,
+  "state": "UNDER_VALIDATION",
+  "currentUSSERP": false
+}

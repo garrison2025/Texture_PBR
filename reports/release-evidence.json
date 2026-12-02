@@ -139,12 +139,21 @@
     },
     "currentVisualGate": "Requires 84 current generator fingerprint signoffs; old review retained, never promoted",
     "candidateBuild": {
-      "state": "UNDER_VALIDATION",
-      "scope": "Noindex two-origin candidate preflight only; production HTTPS NOT_RUN"
+      "run": 46849281762,
+      "commit": "e6f6c193b4de78be5d4583d1e8e09b78e46708b9",
+      "state": "PASS_OFFLINE",
+      "routes": 40,
+      "actualHttps": false
     },
     "fourLightCompetitor": {
-      "state": "NOT_RUN",
-      "scope": "Original analytic four-light photos, browser UI, independent known normal, three repetitions each"
+      "run": 46849281846,
+      "commit": "e6f6c193b4de78be5d4583d1e8e09b78e46708b9",
+      "state": "OBSERVED_NOT_QUALITY_EQUIVALENT",
+      "ownTruthGate": "PASS",
+      "report": "reports/four-light-benchmark.json",
+      "ownP95Degrees": 0.4386198806304089,
+      "ownMedianMs": 819,
+      "limitation": "Ideal calibrated synthetic light; reference defaults are not matched, not full photo/material benchmark"
     },
     "latestVisualRecheck": {
       "run": 46847565915,
@@ -162,6 +171,15 @@
         "plastic-04"
       ],
       "observations": "Wood-04 knots recognizable, wood-02/05/06 grain softer but regular; wood-03 single pith and radial splits with repetitive mirrored motif; stone-03/05 more restrained strata; stone-06 polygonal vein network still not convincing marble; grass-04 greener, clover outline weak; plastic-04 subdued flow. No final visual pass."
+    },
+    "keywordBaseline": {
+      "source": "V2.3 §11.1–11.4",
+      "sourceSHA256": "02e9884754ac171d90eb62ec77321656d830c8935479773d1a8a7a9093a567f6",
+      "csvSHA256": "cc0a4dd89d28b9271e4ed2fd71ad0fe2d53f41e7ec07b895c3114e208549101c",
+      "rows": 364,
+      "missingKD": 1,
+      "state": "UNDER_VALIDATION",
+      "currentUSSERP": false
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
