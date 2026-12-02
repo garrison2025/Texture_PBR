@@ -33,3 +33,6 @@ See reports/release-evidence.json and docs/release-gates.md. No missing evidence
 
 - Phaser compatibility repack passed actual WebGL rendering in run 46841997577, including asymmetric four-color sprite originating in a rotated generic atlas. Generic rotation remains; Phaser pages are separately upright. Native rotated Phaser frames are not claimed.
 - 40 route-level SEO decision records, social metadata, fail-closed ad-free production sitemap builder, and monthly 84×512 numerical audit added. Production index/HTTPS and account prerequisites remain pending. Monthly failure reports deduplicate GitHub Issues, subject to repository permissions; no extra cron.
+
+- Monthly audit actual one-time acceptance passed 84/84 at 512px in run 46842392188. 157,920 independently sampled height-to-normal coordinate checks, max encoded normal component error 0.0039215686274509665, max unit length error 0.006464570847540707. Numeric evidence is not a final six-axis visual or physical scale certification.
+- Evidence-backed HOLD decisions may remain noindex in formal release; unexamined NOT_RUN records remain blocking. CI will execute the production builder when publication has actually been approved, rather than permanently expecting the release gate to fail.

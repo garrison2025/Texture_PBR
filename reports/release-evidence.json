@@ -79,7 +79,18 @@
       "reason": "Actual Phaser 3.90 rotated sprite pixels mismatched; independent upright compatibility repack implemented; retest required"
     },
     "seoContract": "src/seo-decisions.json",
-    "monthly512": "scripts/monthly-light.mjs"
+    "monthly512": {
+      "run": 46842392188,
+      "artifact": 15585207294,
+      "commit": "a26dd75eeb03b1317f3c178c2adb4d550c71ce53",
+      "recipes": 84,
+      "size": 512,
+      "normalDirectionSamples": 157920,
+      "maxComponentError": 0.0039215686274509665,
+      "maxUnitError": 0.006464570847540707,
+      "status": "PASS",
+      "limitation": "Numeric direction and height/normal alignment only; final perceived quality and measured physical scale not certified"
+    }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",
   "keywordFile": "data/serp-review.json"
