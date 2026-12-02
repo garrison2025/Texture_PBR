@@ -224,9 +224,52 @@
       "referenceMedianMs": 2751
     },
     "woodExactLayout": {
-      "state": "UNDER_VALIDATION",
+      "state": "PASS_NUMERICAL",
       "scope": "board/parquet, herringbone, chevron, staggered and sawn wood layouts; independent dimension and strip pixel checks. Architextures terms explicitly prohibit automated use; competitor comparison BLOCKED.",
-      "terms": "https://architextures.org/terms"
+      "terms": "https://architextures.org/terms",
+      "run": 46855608507,
+      "note": "Exact herringbone, staggered, square parquet dimensions and all six decoded strip map pixel matches passed; not an Architextures comparison."
+    },
+    "imgonlineLatest": {
+      "run": 46854392934,
+      "sourceCommit": "f0f99513d512001baa1d472b71efb223effe537b",
+      "state": "OBSERVED_6_CASES_NOT_VISUALLY_CERTIFIED",
+      "report": "reports/imgonline-benchmark-f0f9951.json",
+      "limitations": "Synthetic procedural crops, not actual photographed materials. Equal size blend modes only for seam metric comparisons; visually check inner seams independently.",
+      "cases": 6,
+      "tilingExact": true,
+      "balancedSeams": [
+        {
+          "category": "stone",
+          "own": 0.009974680562915858,
+          "reference": 0.009783312724489195
+        },
+        {
+          "category": "wood",
+          "own": 0.03010363304480952,
+          "reference": 0.02067361479126185
+        },
+        {
+          "category": "fabric",
+          "own": 0.012206323971029854,
+          "reference": 0.009427074132956485
+        },
+        {
+          "category": "brick",
+          "own": 0.001931343107813696,
+          "reference": 0.003806747924394983
+        },
+        {
+          "category": "grass",
+          "own": 0.016931637519872814,
+          "reference": 0.01277453924512748
+        }
+      ]
+    },
+    "vextrude": {
+      "state": "NOT_RUN",
+      "run": 46855766557,
+      "scope": "Three identical grayscale PNGs; actual common-channel output comparison plus own locked six-map ZIP; specular is not roughness/metallic."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

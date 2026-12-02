@@ -60,3 +60,19 @@ Run 46844769954, commit 4ed65b8. Identical original height PNG inputs on both to
 | wood-01 | 7286 | 6356 |
 | wood-02 | 566 | 6005 |
 | wood-03 | 858 | 6471 |
+
+## Actual IMGonline retry: 6/6 observations
+
+Run 46854392934. Three executions each. Original synthetic crops; not photo fixtures. No visual superiority or equivalent algorithm claim. Equal-size balanced blend vs default reference first output:
+
+| Category | Balanced edge difference | Reference edge difference |
+|---|---:|---:|
+| stone | 1.00% | 0.98% |
+| wood | 3.01% | 2.07% |
+| fabric | 1.22% | 0.94% |
+| brick | 0.19% | 0.38% |
+| grass | 1.69% | 1.28% |
+
+Transparent non-square tiling: exact raw RGBA samples, zero mismatched components on all 3 runs of both tools. Earlier actual run 46853591661: own median 290 ms; reference median 2751 ms. 84-recipe visual signoff remains separate.
+
+Architextures terms (https://architextures.org/terms) prohibit automated use and competing reuse of content. Exact wood paving is independently verified, but competitor runs remain BLOCKED. TexturePacker Essential free mode is noncommercial (https://www.codeandweb.com/texturepacker/knowledgebase/is-texturepacker-free); do not use commercial CI evaluation without permission. Do not use paid license workarounds. Original fixture checks remain required.

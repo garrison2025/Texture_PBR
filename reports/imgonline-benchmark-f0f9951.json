@@ -1,0 +1,2263 @@
+{
+  "schema": 1,
+  "run": 46854392934,
+  "commit": "f0f99513d512001baa1d472b71efb223effe537b",
+  "records": [
+    {
+      "category": "tiling",
+      "url": "https://www.imgonline.com.ua/eng/check-texture-tiling.php",
+      "inputSHA256": "288a8720f2fc02d1bf501f9aa0942335a55b43cf1097e22a1d67afb2d078d226",
+      "inputOrigin": "Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo",
+      "width": 251,
+      "height": 193,
+      "repeat": 3,
+      "originalSeam": 0.09760348583877995,
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 290,
+          "outputs": [
+            {
+              "candidate": "tile",
+              "sha256": "9e8267679c5955f9ad29a24cccba695f2677384f7b69e474a85a4a8a706fca69",
+              "width": 753,
+              "height": 579,
+              "seam": 0.09760348583877995,
+              "exactDimensions": true,
+              "maxPixelError": 0,
+              "mismatchedComponents": 0,
+              "sampleMode": "raw RGBA8"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 328,
+          "outputs": [
+            {
+              "candidate": "tile",
+              "sha256": "9e8267679c5955f9ad29a24cccba695f2677384f7b69e474a85a4a8a706fca69",
+              "width": 753,
+              "height": 579,
+              "seam": 0.09760348583877995,
+              "exactDimensions": true,
+              "maxPixelError": 0,
+              "mismatchedComponents": 0,
+              "sampleMode": "raw RGBA8"
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 256,
+          "outputs": [
+            {
+              "candidate": "tile",
+              "sha256": "9e8267679c5955f9ad29a24cccba695f2677384f7b69e474a85a4a8a706fca69",
+              "width": 753,
+              "height": 579,
+              "seam": 0.09760348583877995,
+              "exactDimensions": true,
+              "maxPixelError": 0,
+              "mismatchedComponents": 0,
+              "sampleMode": "raw RGBA8"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2796,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "828eb139b66fb1babc2fb19ea4aeeeffd8da7a6bafec9e8c2805c2f007a4ba8b",
+              "width": 753,
+              "height": 579,
+              "seam": 0.09760348583877995,
+              "exactDimensions": true,
+              "maxPixelError": 0,
+              "mismatchedComponents": 0,
+              "sampleMode": "raw RGBA8"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2594,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "828eb139b66fb1babc2fb19ea4aeeeffd8da7a6bafec9e8c2805c2f007a4ba8b",
+              "width": 753,
+              "height": 579,
+              "seam": 0.09760348583877995,
+              "exactDimensions": true,
+              "maxPixelError": 0,
+              "mismatchedComponents": 0,
+              "sampleMode": "raw RGBA8"
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2468,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "828eb139b66fb1babc2fb19ea4aeeeffd8da7a6bafec9e8c2805c2f007a4ba8b",
+              "width": 753,
+              "height": 579,
+              "seam": 0.09760348583877995,
+              "exactDimensions": true,
+              "maxPixelError": 0,
+              "mismatchedComponents": 0,
+              "sampleMode": "raw RGBA8"
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "browser": "159.0.8154.6",
+      "referenceForm": {
+        "fields": [
+          {
+            "tag": "INPUT",
+            "type": "file",
+            "name": "uploadfile",
+            "value": "",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset1",
+            "value": "2",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset2",
+            "value": "2",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset5",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset6",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset3",
+            "value": "1",
+            "options": [
+              {
+                "label": "No",
+                "value": "1"
+              },
+              {
+                "label": "Yes",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset4",
+            "value": "1",
+            "options": [
+              {
+                "label": "No",
+                "value": "1"
+              },
+              {
+                "label": "Yes, using red color",
+                "value": "2"
+              },
+              {
+                "label": "Yes, using blue color",
+                "value": "3"
+              },
+              {
+                "label": "Yes, using green color",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "2",
+            "checked": true,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "jpegtype",
+            "value": "1",
+            "options": [
+              {
+                "label": "standard",
+                "value": "1"
+              },
+              {
+                "label": "progressive",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "jpegqual",
+            "value": "92",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "3",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "submit",
+            "name": "",
+            "value": "OK",
+            "checked": false,
+            "options": null
+          }
+        ],
+        "png": "3"
+      },
+      "referenceLinks": [
+        {
+          "text": "Open processed image",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-tile-k7dgbFM5LR.png"
+        },
+        {
+          "text": "Download processed image",
+          "url": "https://srv2.imgonline.com.ua/download.php?file=result_img/imgonline-com-ua-tile-k7dgbFM5LR.png"
+        }
+      ]
+    },
+    {
+      "category": "stone",
+      "url": "https://www.imgonline.com.ua/eng/make-seamless-texture.php",
+      "inputSHA256": "9d3a9a1bf795d98e6b8b569b9e6384320ad8bf036877354f29bf60bf1dca56e1",
+      "inputOrigin": "Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo",
+      "width": 251,
+      "height": 193,
+      "repeat": 3,
+      "originalSeam": 0.10826414649944062,
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 4470,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "bb62c71e707ca1f09eaaf0ae6f20ea4d587cfcc6af59d230c8e0390b84cafd9f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010416298651592769,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "61ad7603d343cc53152f5c5b1143eb3dc608f73ece97932285d57c52b7690f54",
+              "width": 213,
+              "height": 164,
+              "seam": 0.008973492137792341,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "223d3bec1dfa2eade9aaaa66df090aee0cdcefed5929737a37e15bdcff5b5bb8",
+              "width": 213,
+              "height": 164,
+              "seam": 0.008959622752726201,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "79d0c7fe9a1a9518c497b6e47d347c7690be56449457b3c6628e89126189d376",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01589236295118648,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "19c85a4156e9f31a7f332ad47748e61f5e30cff6fa910424f97357b2bff2e94a",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009974680562915858,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 4632,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "bb62c71e707ca1f09eaaf0ae6f20ea4d587cfcc6af59d230c8e0390b84cafd9f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010416298651592769,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "61ad7603d343cc53152f5c5b1143eb3dc608f73ece97932285d57c52b7690f54",
+              "width": 213,
+              "height": 164,
+              "seam": 0.008973492137792341,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "223d3bec1dfa2eade9aaaa66df090aee0cdcefed5929737a37e15bdcff5b5bb8",
+              "width": 213,
+              "height": 164,
+              "seam": 0.008959622752726201,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "79d0c7fe9a1a9518c497b6e47d347c7690be56449457b3c6628e89126189d376",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01589236295118648,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "19c85a4156e9f31a7f332ad47748e61f5e30cff6fa910424f97357b2bff2e94a",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009974680562915858,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 4642,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "bb62c71e707ca1f09eaaf0ae6f20ea4d587cfcc6af59d230c8e0390b84cafd9f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010416298651592769,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "61ad7603d343cc53152f5c5b1143eb3dc608f73ece97932285d57c52b7690f54",
+              "width": 213,
+              "height": 164,
+              "seam": 0.008973492137792341,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "223d3bec1dfa2eade9aaaa66df090aee0cdcefed5929737a37e15bdcff5b5bb8",
+              "width": 213,
+              "height": 164,
+              "seam": 0.008959622752726201,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "79d0c7fe9a1a9518c497b6e47d347c7690be56449457b3c6628e89126189d376",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01589236295118648,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "19c85a4156e9f31a7f332ad47748e61f5e30cff6fa910424f97357b2bff2e94a",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009974680562915858,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2830,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "6a770c3ff7fb36bf818199610d0396070afcf81c1c1e943643bdee76af883bfe",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009783312724489195,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3116,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "edf5c69e538c73934fe000009c0a4dad462a3c2e0fceccf6c7747ecc285d92ca",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009783312724489195,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3032,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "fedf25cbbd94cead132e6a83e1509a58e05eff40b7dc2cef897a41a4b3581a12",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009783312724489195,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "browser": "159.0.8154.6",
+      "referenceForm": {
+        "fields": [
+          {
+            "tag": "INPUT",
+            "type": "file",
+            "name": "uploadfile",
+            "value": "",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset3",
+            "value": "2",
+            "options": [
+              {
+                "label": "No.1 (smoothed collage)",
+                "value": "1"
+              },
+              {
+                "label": "No.2 (scattered edges)",
+                "value": "2"
+              },
+              {
+                "label": "No.3 (smoothed copies of all sides)",
+                "value": "6"
+              },
+              {
+                "label": "No.4 (restoring frame)",
+                "value": "3"
+              },
+              {
+                "label": "No.4-A (mainly for small stones)",
+                "value": "4"
+              },
+              {
+                "label": "No.4-B (preferably for grass)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset4",
+            "value": "1",
+            "options": [
+              {
+                "label": "2x2",
+                "value": "1"
+              },
+              {
+                "label": "2x1",
+                "value": "2"
+              },
+              {
+                "label": "1x2",
+                "value": "3"
+              },
+              {
+                "label": "do not create a checking tile",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset6",
+            "value": "4",
+            "options": [
+              {
+                "label": "by red color",
+                "value": "1"
+              },
+              {
+                "label": "by blue color",
+                "value": "2"
+              },
+              {
+                "label": "by green color",
+                "value": "3"
+              },
+              {
+                "label": "disabled (off)",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropleft",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "croptop",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropbottom",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropright",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset2",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset",
+            "value": "5",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "2",
+            "checked": true,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "jpegtype",
+            "value": "1",
+            "options": [
+              {
+                "label": "standard",
+                "value": "1"
+              },
+              {
+                "label": "progressive",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "jpegqual",
+            "value": "92",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "3",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "submit",
+            "name": "",
+            "value": "OK",
+            "checked": false,
+            "options": null
+          }
+        ],
+        "png": "3"
+      },
+      "referenceLinks": [
+        {
+          "text": "Open processed texture",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-OjVA8VMhIVD4lQJr.png"
+        },
+        {
+          "text": "Download processed texture",
+          "url": "https://srv2.imgonline.com.ua/download.php?file=result_img/imgonline-com-ua-TextureSeamless-OjVA8VMhIVD4lQJr.png"
+        },
+        {
+          "text": "Tile to check texture seamlessness",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-OjVA8VMhIVD4lQJr_TILE.png"
+        }
+      ]
+    },
+    {
+      "category": "wood",
+      "url": "https://www.imgonline.com.ua/eng/make-seamless-texture.php",
+      "inputSHA256": "45f29d035ad5a7b95e5ee0b326221fa906443adb1b4b70b237e7f7705a3d9459",
+      "inputOrigin": "Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo",
+      "width": 251,
+      "height": 193,
+      "repeat": 3,
+      "originalSeam": 0.1289200965671554,
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2778,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "5691668eba2741ee341ee0a5c2a0a5d291aa4791113527a95c94863fdc70cd10",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03043631867161279,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "33ee104439e710d828c18ef0e6c85a17099f0d3d16839420a30d60c6138963fc",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03626150725542206,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "6c35a3513426148f94ca324e4ed34e23c77553dac796a955dc72148755de35f8",
+              "width": 213,
+              "height": 164,
+              "seam": 0.036878694890865274,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "85ee88cb1e0e46b6c223119c9f763e9d3ea8177e104575a45e5d47effc6364b7",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04425307660601778,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "d38041e242ef7c7073d5196040f975401f805189ba1a985572772571a067e036",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03010363304480952,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2792,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "5691668eba2741ee341ee0a5c2a0a5d291aa4791113527a95c94863fdc70cd10",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03043631867161279,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "33ee104439e710d828c18ef0e6c85a17099f0d3d16839420a30d60c6138963fc",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03626150725542206,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "6c35a3513426148f94ca324e4ed34e23c77553dac796a955dc72148755de35f8",
+              "width": 213,
+              "height": 164,
+              "seam": 0.036878694890865274,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "85ee88cb1e0e46b6c223119c9f763e9d3ea8177e104575a45e5d47effc6364b7",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04425307660601778,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "d38041e242ef7c7073d5196040f975401f805189ba1a985572772571a067e036",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03010363304480952,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2847,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "5691668eba2741ee341ee0a5c2a0a5d291aa4791113527a95c94863fdc70cd10",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03043631867161279,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "33ee104439e710d828c18ef0e6c85a17099f0d3d16839420a30d60c6138963fc",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03626150725542206,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "6c35a3513426148f94ca324e4ed34e23c77553dac796a955dc72148755de35f8",
+              "width": 213,
+              "height": 164,
+              "seam": 0.036878694890865274,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "85ee88cb1e0e46b6c223119c9f763e9d3ea8177e104575a45e5d47effc6364b7",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04425307660601778,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "d38041e242ef7c7073d5196040f975401f805189ba1a985572772571a067e036",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03010363304480952,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2679,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "13c2bea34464b6db0095bdba5cebbe4d087ef23b16fca81eaa9b96cd7679bf1f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.02067361479126185,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2743,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "607c253f9518778ba94d663f0ce83a45c9b3cdce5d9f32a812e111eaa338812e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.02067361479126185,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2379,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "6b4dc9619162348830d15a14de05180db7de906c2bab8b49b2034b2292e4dfbe",
+              "width": 251,
+              "height": 193,
+              "seam": 0.02067361479126185,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "browser": "159.0.8154.6",
+      "referenceForm": {
+        "fields": [
+          {
+            "tag": "INPUT",
+            "type": "file",
+            "name": "uploadfile",
+            "value": "",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset3",
+            "value": "2",
+            "options": [
+              {
+                "label": "No.1 (smoothed collage)",
+                "value": "1"
+              },
+              {
+                "label": "No.2 (scattered edges)",
+                "value": "2"
+              },
+              {
+                "label": "No.3 (smoothed copies of all sides)",
+                "value": "6"
+              },
+              {
+                "label": "No.4 (restoring frame)",
+                "value": "3"
+              },
+              {
+                "label": "No.4-A (mainly for small stones)",
+                "value": "4"
+              },
+              {
+                "label": "No.4-B (preferably for grass)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset4",
+            "value": "1",
+            "options": [
+              {
+                "label": "2x2",
+                "value": "1"
+              },
+              {
+                "label": "2x1",
+                "value": "2"
+              },
+              {
+                "label": "1x2",
+                "value": "3"
+              },
+              {
+                "label": "do not create a checking tile",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset6",
+            "value": "4",
+            "options": [
+              {
+                "label": "by red color",
+                "value": "1"
+              },
+              {
+                "label": "by blue color",
+                "value": "2"
+              },
+              {
+                "label": "by green color",
+                "value": "3"
+              },
+              {
+                "label": "disabled (off)",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropleft",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "croptop",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropbottom",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropright",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset2",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset",
+            "value": "5",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "2",
+            "checked": true,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "jpegtype",
+            "value": "1",
+            "options": [
+              {
+                "label": "standard",
+                "value": "1"
+              },
+              {
+                "label": "progressive",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "jpegqual",
+            "value": "92",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "3",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "submit",
+            "name": "",
+            "value": "OK",
+            "checked": false,
+            "options": null
+          }
+        ],
+        "png": "3"
+      },
+      "referenceLinks": [
+        {
+          "text": "Open processed texture",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-1x4lPqd0ob2a1pg.png"
+        },
+        {
+          "text": "Download processed texture",
+          "url": "https://srv2.imgonline.com.ua/download.php?file=result_img/imgonline-com-ua-TextureSeamless-1x4lPqd0ob2a1pg.png"
+        },
+        {
+          "text": "Tile to check texture seamlessness",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-1x4lPqd0ob2a1pg_TILE.png"
+        }
+      ]
+    },
+    {
+      "category": "fabric",
+      "url": "https://www.imgonline.com.ua/eng/make-seamless-texture.php",
+      "inputSHA256": "e4ef445599717e7cc1e798855c3d61241c776d7336f231a20416a27c6784379d",
+      "inputOrigin": "Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo",
+      "width": 251,
+      "height": 193,
+      "repeat": 3,
+      "originalSeam": 0.08710769593122535,
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 4667,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "081a887cbb69bc59bfd0d937d5d109cb9355f73d85ee0a8bd0d7fa9b65a31097",
+              "width": 251,
+              "height": 193,
+              "seam": 0.012235765176941648,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "69086918dc5bf6d158736ec09fc49cd8d6bec4cc9a955ebb66b10d3c2b3374ea",
+              "width": 213,
+              "height": 164,
+              "seam": 0.026122986772073992,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "7048a3e69bb72dd034acad4c29b1b6b210c1537b843e522ef48554dcff930d5e",
+              "width": 213,
+              "height": 164,
+              "seam": 0.026549470362857788,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "4d8428f6781fea9d84886804fd2d9e37e7162b3955f6b7eb165caf3ca4c95000",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01826532414767709,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "ca1799da5c19074436a9f7896c9d3467e6d4ff4452009d96f7d05e0a59c41619",
+              "width": 251,
+              "height": 193,
+              "seam": 0.012206323971029854,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 4638,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "081a887cbb69bc59bfd0d937d5d109cb9355f73d85ee0a8bd0d7fa9b65a31097",
+              "width": 251,
+              "height": 193,
+              "seam": 0.012235765176941648,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "69086918dc5bf6d158736ec09fc49cd8d6bec4cc9a955ebb66b10d3c2b3374ea",
+              "width": 213,
+              "height": 164,
+              "seam": 0.026122986772073992,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "7048a3e69bb72dd034acad4c29b1b6b210c1537b843e522ef48554dcff930d5e",
+              "width": 213,
+              "height": 164,
+              "seam": 0.026549470362857788,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "4d8428f6781fea9d84886804fd2d9e37e7162b3955f6b7eb165caf3ca4c95000",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01826532414767709,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "ca1799da5c19074436a9f7896c9d3467e6d4ff4452009d96f7d05e0a59c41619",
+              "width": 251,
+              "height": 193,
+              "seam": 0.012206323971029854,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 4623,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "081a887cbb69bc59bfd0d937d5d109cb9355f73d85ee0a8bd0d7fa9b65a31097",
+              "width": 251,
+              "height": 193,
+              "seam": 0.012235765176941648,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "69086918dc5bf6d158736ec09fc49cd8d6bec4cc9a955ebb66b10d3c2b3374ea",
+              "width": 213,
+              "height": 164,
+              "seam": 0.026122986772073992,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "7048a3e69bb72dd034acad4c29b1b6b210c1537b843e522ef48554dcff930d5e",
+              "width": 213,
+              "height": 164,
+              "seam": 0.026549470362857788,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "4d8428f6781fea9d84886804fd2d9e37e7162b3955f6b7eb165caf3ca4c95000",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01826532414767709,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "ca1799da5c19074436a9f7896c9d3467e6d4ff4452009d96f7d05e0a59c41619",
+              "width": 251,
+              "height": 193,
+              "seam": 0.012206323971029854,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2803,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "5651da780b70f371f6fcf75650e7c2f4f3e5c5d156b72dd5c90c96260d58f0f1",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009427074132956485,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2868,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "5e724a9290d48cc5f4c8d21fef660b96fc1dd9e1d68c44319ca0ace4948e0b00",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009427074132956485,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2707,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "b694affeb8209864f1ef69696cfe20c309012d2792a393dc2d834f615b3cfb7f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.009427074132956485,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "browser": "159.0.8154.6",
+      "referenceForm": {
+        "fields": [
+          {
+            "tag": "INPUT",
+            "type": "file",
+            "name": "uploadfile",
+            "value": "",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset3",
+            "value": "2",
+            "options": [
+              {
+                "label": "No.1 (smoothed collage)",
+                "value": "1"
+              },
+              {
+                "label": "No.2 (scattered edges)",
+                "value": "2"
+              },
+              {
+                "label": "No.3 (smoothed copies of all sides)",
+                "value": "6"
+              },
+              {
+                "label": "No.4 (restoring frame)",
+                "value": "3"
+              },
+              {
+                "label": "No.4-A (mainly for small stones)",
+                "value": "4"
+              },
+              {
+                "label": "No.4-B (preferably for grass)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset4",
+            "value": "1",
+            "options": [
+              {
+                "label": "2x2",
+                "value": "1"
+              },
+              {
+                "label": "2x1",
+                "value": "2"
+              },
+              {
+                "label": "1x2",
+                "value": "3"
+              },
+              {
+                "label": "do not create a checking tile",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset6",
+            "value": "4",
+            "options": [
+              {
+                "label": "by red color",
+                "value": "1"
+              },
+              {
+                "label": "by blue color",
+                "value": "2"
+              },
+              {
+                "label": "by green color",
+                "value": "3"
+              },
+              {
+                "label": "disabled (off)",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropleft",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "croptop",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropbottom",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropright",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset2",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset",
+            "value": "5",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "2",
+            "checked": true,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "jpegtype",
+            "value": "1",
+            "options": [
+              {
+                "label": "standard",
+                "value": "1"
+              },
+              {
+                "label": "progressive",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "jpegqual",
+            "value": "92",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "3",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "submit",
+            "name": "",
+            "value": "OK",
+            "checked": false,
+            "options": null
+          }
+        ],
+        "png": "3"
+      },
+      "referenceLinks": [
+        {
+          "text": "Open processed texture",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-PbyhK2yY5Aet.png"
+        },
+        {
+          "text": "Download processed texture",
+          "url": "https://srv2.imgonline.com.ua/download.php?file=result_img/imgonline-com-ua-TextureSeamless-PbyhK2yY5Aet.png"
+        },
+        {
+          "text": "Tile to check texture seamlessness",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-PbyhK2yY5Aet_TILE.png"
+        }
+      ]
+    },
+    {
+      "category": "brick",
+      "url": "https://www.imgonline.com.ua/eng/make-seamless-texture.php",
+      "inputSHA256": "51b22b4e823aadab061bd121d309cb9756cd20b4cec25114fbcab9ec97acc16b",
+      "inputOrigin": "Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo",
+      "width": 251,
+      "height": 193,
+      "repeat": 3,
+      "originalSeam": 0.09760348583877995,
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3544,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "50e8d127c81637d6808e0a32bfa79cc9548b96d163888bb96526c0436b38b476",
+              "width": 251,
+              "height": 193,
+              "seam": 0.00181063416357534,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "adef65814373d4993851adfa7ca1e6ad16ffd935efa3701b1b325fd5ad2a68b9",
+              "width": 213,
+              "height": 164,
+              "seam": 0.0018099547511312218,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "5f30816f6d2950698f0ad63a8b4005cdd923958001845240ddd067f86bcaf31b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.001803020058598152,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "08e3616be73b0d60fe2b5f1123d7d5635dff5245277b2777080b9753ccf8b874",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010587057645881175,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "7a0f2ce4999c74e819061e9e320b6e8e19421b124f127a77b228cc06d2a83c4c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.001931343107813696,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3493,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "50e8d127c81637d6808e0a32bfa79cc9548b96d163888bb96526c0436b38b476",
+              "width": 251,
+              "height": 193,
+              "seam": 0.00181063416357534,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "adef65814373d4993851adfa7ca1e6ad16ffd935efa3701b1b325fd5ad2a68b9",
+              "width": 213,
+              "height": 164,
+              "seam": 0.0018099547511312218,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "5f30816f6d2950698f0ad63a8b4005cdd923958001845240ddd067f86bcaf31b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.001803020058598152,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "08e3616be73b0d60fe2b5f1123d7d5635dff5245277b2777080b9753ccf8b874",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010587057645881175,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "7a0f2ce4999c74e819061e9e320b6e8e19421b124f127a77b228cc06d2a83c4c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.001931343107813696,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3655,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "50e8d127c81637d6808e0a32bfa79cc9548b96d163888bb96526c0436b38b476",
+              "width": 251,
+              "height": 193,
+              "seam": 0.00181063416357534,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "adef65814373d4993851adfa7ca1e6ad16ffd935efa3701b1b325fd5ad2a68b9",
+              "width": 213,
+              "height": 164,
+              "seam": 0.0018099547511312218,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "5f30816f6d2950698f0ad63a8b4005cdd923958001845240ddd067f86bcaf31b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.001803020058598152,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "08e3616be73b0d60fe2b5f1123d7d5635dff5245277b2777080b9753ccf8b874",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010587057645881175,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "7a0f2ce4999c74e819061e9e320b6e8e19421b124f127a77b228cc06d2a83c4c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.001931343107813696,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3040,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "3abffefb484bfe39ff9a0aea491909f2d63c29f896565215654c8044d3284cc3",
+              "width": 251,
+              "height": 193,
+              "seam": 0.003806747924394983,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2880,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "0e268acae445240d6dab58b4e649a0870e8645e7d16b4ee2e931ae10265351dc",
+              "width": 251,
+              "height": 193,
+              "seam": 0.003806747924394983,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2879,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "cf90eaf4c3ea1462bf75dfe9338506d91ba6ccdfe65773bdb7d6a3bf140699e6",
+              "width": 251,
+              "height": 193,
+              "seam": 0.003806747924394983,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "browser": "159.0.8154.6",
+      "referenceForm": {
+        "fields": [
+          {
+            "tag": "INPUT",
+            "type": "file",
+            "name": "uploadfile",
+            "value": "",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset3",
+            "value": "2",
+            "options": [
+              {
+                "label": "No.1 (smoothed collage)",
+                "value": "1"
+              },
+              {
+                "label": "No.2 (scattered edges)",
+                "value": "2"
+              },
+              {
+                "label": "No.3 (smoothed copies of all sides)",
+                "value": "6"
+              },
+              {
+                "label": "No.4 (restoring frame)",
+                "value": "3"
+              },
+              {
+                "label": "No.4-A (mainly for small stones)",
+                "value": "4"
+              },
+              {
+                "label": "No.4-B (preferably for grass)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset4",
+            "value": "1",
+            "options": [
+              {
+                "label": "2x2",
+                "value": "1"
+              },
+              {
+                "label": "2x1",
+                "value": "2"
+              },
+              {
+                "label": "1x2",
+                "value": "3"
+              },
+              {
+                "label": "do not create a checking tile",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset6",
+            "value": "4",
+            "options": [
+              {
+                "label": "by red color",
+                "value": "1"
+              },
+              {
+                "label": "by blue color",
+                "value": "2"
+              },
+              {
+                "label": "by green color",
+                "value": "3"
+              },
+              {
+                "label": "disabled (off)",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropleft",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "croptop",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropbottom",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropright",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset2",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset",
+            "value": "5",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "2",
+            "checked": true,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "jpegtype",
+            "value": "1",
+            "options": [
+              {
+                "label": "standard",
+                "value": "1"
+              },
+              {
+                "label": "progressive",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "jpegqual",
+            "value": "92",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "3",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "submit",
+            "name": "",
+            "value": "OK",
+            "checked": false,
+            "options": null
+          }
+        ],
+        "png": "3"
+      },
+      "referenceLinks": [
+        {
+          "text": "Open processed texture",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-lt6ufwt19AAU.png"
+        },
+        {
+          "text": "Download processed texture",
+          "url": "https://srv2.imgonline.com.ua/download.php?file=result_img/imgonline-com-ua-TextureSeamless-lt6ufwt19AAU.png"
+        },
+        {
+          "text": "Tile to check texture seamlessness",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-lt6ufwt19AAU_TILE.png"
+        }
+      ]
+    },
+    {
+      "category": "grass",
+      "url": "https://www.imgonline.com.ua/eng/make-seamless-texture.php",
+      "inputSHA256": "dfffa12983529c7d3bf8aa73db200833969c2e39718f0b9994f9746a899df986",
+      "inputOrigin": "Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo",
+      "width": 251,
+      "height": 193,
+      "repeat": 3,
+      "originalSeam": 0.058287699464170055,
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 5052,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "16c55592b1dbc4612d6856e5dbe8eb4c92edea5c2852ae590d0bd41688cc560c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016961078725784607,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "0b570fec9e46efa2aaa2bb6796d1cfe5d3a1c9745552074183a7a5ef9aad2d3a",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01627919072138139,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "90cf4a0a39c9535d7a3451d3ce9ffb286e819901d5d7090c3d89d38c8542d39f",
+              "width": 213,
+              "height": 164,
+              "seam": 0.017603716995197725,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "527c0f8c9a959dd2315733eebb8565d1c143d4a8abb742164b683faf8fbd408c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016183830889713244,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "faa667099fe1c16a41cbe53ee81ee9d7de7853b5c8a16a903ff1a901199cbc90",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016931637519872814,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 5081,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "16c55592b1dbc4612d6856e5dbe8eb4c92edea5c2852ae590d0bd41688cc560c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016961078725784607,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "0b570fec9e46efa2aaa2bb6796d1cfe5d3a1c9745552074183a7a5ef9aad2d3a",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01627919072138139,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "90cf4a0a39c9535d7a3451d3ce9ffb286e819901d5d7090c3d89d38c8542d39f",
+              "width": 213,
+              "height": 164,
+              "seam": 0.017603716995197725,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "527c0f8c9a959dd2315733eebb8565d1c143d4a8abb742164b683faf8fbd408c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016183830889713244,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "faa667099fe1c16a41cbe53ee81ee9d7de7853b5c8a16a903ff1a901199cbc90",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016931637519872814,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 5072,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "16c55592b1dbc4612d6856e5dbe8eb4c92edea5c2852ae590d0bd41688cc560c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016961078725784607,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "cut",
+              "sha256": "0b570fec9e46efa2aaa2bb6796d1cfe5d3a1c9745552074183a7a5ef9aad2d3a",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01627919072138139,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "structure",
+              "sha256": "90cf4a0a39c9535d7a3451d3ce9ffb286e819901d5d7090c3d89d38c8542d39f",
+              "width": 213,
+              "height": 164,
+              "seam": 0.017603716995197725,
+              "sameDimensions": false
+            },
+            {
+              "candidate": "patch",
+              "sha256": "527c0f8c9a959dd2315733eebb8565d1c143d4a8abb742164b683faf8fbd408c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016183830889713244,
+              "sameDimensions": true
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "faa667099fe1c16a41cbe53ee81ee9d7de7853b5c8a16a903ff1a901199cbc90",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016931637519872814,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3505,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "5853b8c4999f92425fe361d7c13ab9a8b2c638cfaff3bbae16d350fafe751381",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01277453924512748,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3421,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "015a8b355b794f7f7d0ba328c1c4583708c1b9b95914ce2358e732afeec1c45c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01277453924512748,
+              "sameDimensions": true
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3044,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "2a73eb36579e3758191b877d31b60b49cbbbd10197d8a459fd52811289be0d93",
+              "width": 251,
+              "height": 193,
+              "seam": 0.01277453924512748,
+              "sameDimensions": true
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "browser": "159.0.8154.6",
+      "referenceForm": {
+        "fields": [
+          {
+            "tag": "INPUT",
+            "type": "file",
+            "name": "uploadfile",
+            "value": "",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset3",
+            "value": "2",
+            "options": [
+              {
+                "label": "No.1 (smoothed collage)",
+                "value": "1"
+              },
+              {
+                "label": "No.2 (scattered edges)",
+                "value": "2"
+              },
+              {
+                "label": "No.3 (smoothed copies of all sides)",
+                "value": "6"
+              },
+              {
+                "label": "No.4 (restoring frame)",
+                "value": "3"
+              },
+              {
+                "label": "No.4-A (mainly for small stones)",
+                "value": "4"
+              },
+              {
+                "label": "No.4-B (preferably for grass)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset4",
+            "value": "1",
+            "options": [
+              {
+                "label": "2x2",
+                "value": "1"
+              },
+              {
+                "label": "2x1",
+                "value": "2"
+              },
+              {
+                "label": "1x2",
+                "value": "3"
+              },
+              {
+                "label": "do not create a checking tile",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "efset6",
+            "value": "4",
+            "options": [
+              {
+                "label": "by red color",
+                "value": "1"
+              },
+              {
+                "label": "by blue color",
+                "value": "2"
+              },
+              {
+                "label": "by green color",
+                "value": "3"
+              },
+              {
+                "label": "disabled (off)",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropleft",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "croptop",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropbottom",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "cropright",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset2",
+            "value": "0",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "efset",
+            "value": "5",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "2",
+            "checked": true,
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "type": "select-one",
+            "name": "jpegtype",
+            "value": "1",
+            "options": [
+              {
+                "label": "standard",
+                "value": "1"
+              },
+              {
+                "label": "progressive",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "number",
+            "name": "jpegqual",
+            "value": "92",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "radio",
+            "name": "outformat",
+            "value": "3",
+            "checked": false,
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "type": "submit",
+            "name": "",
+            "value": "OK",
+            "checked": false,
+            "options": null
+          }
+        ],
+        "png": "3"
+      },
+      "referenceLinks": [
+        {
+          "text": "Open processed texture",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-T3sORik4UY0.png"
+        },
+        {
+          "text": "Download processed texture",
+          "url": "https://srv2.imgonline.com.ua/download.php?file=result_img/imgonline-com-ua-TextureSeamless-T3sORik4UY0.png"
+        },
+        {
+          "text": "Tile to check texture seamlessness",
+          "url": "https://srv2.imgonline.com.ua/result_img/imgonline-com-ua-TextureSeamless-T3sORik4UY0_TILE.png"
+        }
+      ]
+    }
+  ]
+}
