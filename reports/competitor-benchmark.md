@@ -80,3 +80,15 @@ Architextures terms (https://architextures.org/terms) prohibit automated use and
 ## Supplemental open-source atlas comparison (actual)
 
 Run 46858152905, 30b84f0; Free Texture Packer core 0.5.0 (MIT); 20 identical original PNGs, two repeated images, upright trim and duplicate detection, 512px maximum, padding 2, no extrusion. Three valid executions each. Both recovered all 20 originals byte-exactly on each run; 18 unique frames, two pages, stable output hashes. Own area 341350 px (83.19% utilization), reference area 361418 px (78.57%); medians 96 ms vs 47 ms. Timing is Node benchmark, not browser UI timing. No claim of commercial TexturePacker certification. Source evidence: reports/atlas-benchmark-30b84f0.json. Vextrude retry 46857254753: all three own six-map ZIP/lock tests passed, reference download event timed out, no comparable output.
+
+## Actual 20-file same-input batch comparison
+
+Run 46862087210, commit 1642af7. 19 distinct, non-square original height PNGs plus one corrupt PNG at position 10. Four channels per valid source, three repetitions. Actual own ZIP entries, CRC, source shape, failure manifest and cancel/recovery verified. Reference used its public batch UI and observed existing batch promise; collected individual browser downloads.
+
+| Run | Own valid maps | Ref valid-size named maps | Ref bad-input-name maps | Ref download events |
+|---:|---:|---:|---:|---:|
+| 1 | 76 | 66 | 4 | 70 |
+| 2 | 76 | 66 | 4 | 70 |
+| 3 | 76 | 64 | 2 | 66 |
+
+Own 76/76 valid maps each, no bad-file map; cancel/recovery passed each. Reference emitted fewer download events and some output named after the malformed input. Missing events cannot be attributed solely to reference algorithm (browser individual downloads differ). No equivalent workload speed claim. The original output observations are stored at reports/batch-benchmark-1642af7.json. No new production dependencies.

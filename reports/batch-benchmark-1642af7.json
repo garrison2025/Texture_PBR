@@ -1,0 +1,5072 @@
+{
+  "reference": "https://cpetry.github.io/NormalMap-Online/",
+  "fixtures": [
+    {
+      "name": "height-00.png",
+      "w": 97,
+      "h": 111,
+      "bad": false,
+      "sha256": "e8c1028ac0e3544407e0a71a10054717f0c5ba86b731ad71b43dfe6870a525af"
+    },
+    {
+      "name": "height-01.png",
+      "w": 100,
+      "h": 116,
+      "bad": false,
+      "sha256": "1035c902642fa447ece1ae8936664efa3d08df5c16c1b5a2a5df7150205db769"
+    },
+    {
+      "name": "height-02.png",
+      "w": 103,
+      "h": 121,
+      "bad": false,
+      "sha256": "11a74a5aa37dac57006fd85559103314dacd0bb95cd777e576607d69fd634a95"
+    },
+    {
+      "name": "height-03.png",
+      "w": 106,
+      "h": 126,
+      "bad": false,
+      "sha256": "5c4a63ec1bda989c728342c334206f0850c5eb467d13ffbe9db7c6609b68b6de"
+    },
+    {
+      "name": "height-04.png",
+      "w": 109,
+      "h": 131,
+      "bad": false,
+      "sha256": "1ae363ad4de05b7c3fd6599d626979251eb00436fe0e5767751a9793e479f492"
+    },
+    {
+      "name": "height-05.png",
+      "w": 112,
+      "h": 136,
+      "bad": false,
+      "sha256": "4962a9bd9ea3dc81737b7dc5b26dd92f3ec84963b46e45cbad6cc8f177253062"
+    },
+    {
+      "name": "height-06.png",
+      "w": 115,
+      "h": 141,
+      "bad": false,
+      "sha256": "89baa833b2d4cfa78189e015f8981428e130611eda960413452d8fe374930650"
+    },
+    {
+      "name": "height-07.png",
+      "w": 118,
+      "h": 146,
+      "bad": false,
+      "sha256": "0d81ce7ff07b078a5c93ae14049078094ad0bbaba22032b69d8536d7e1f66b29"
+    },
+    {
+      "name": "height-08.png",
+      "w": 121,
+      "h": 151,
+      "bad": false,
+      "sha256": "2a502fc3492c442362da2d78bc01ec806c472bc6d753c1312aee2dc092f69237"
+    },
+    {
+      "name": "height-09.png",
+      "w": null,
+      "h": null,
+      "bad": true,
+      "sha256": "752c0e146ab635e9598cf45354da61404ea448dec95de5ebd80aaeb4c550933d"
+    },
+    {
+      "name": "height-10.png",
+      "w": 127,
+      "h": 161,
+      "bad": false,
+      "sha256": "a7da85a1a9558d8bad3bdd578acdd50b4afb29f66a8590ab8b14b27aaa5ff114"
+    },
+    {
+      "name": "height-11.png",
+      "w": 130,
+      "h": 166,
+      "bad": false,
+      "sha256": "de138a0d83674cbb9dfc15e4c2adc3d91f56a24d3d9293f8d40eb697ee43fa15"
+    },
+    {
+      "name": "height-12.png",
+      "w": 133,
+      "h": 171,
+      "bad": false,
+      "sha256": "6a8b5df13f1ff8a9212312508c55bfa083976367708df2dc3368405de471efef"
+    },
+    {
+      "name": "height-13.png",
+      "w": 136,
+      "h": 176,
+      "bad": false,
+      "sha256": "044574f575134722f14dc354a2f7589f4a2df6118f16a3179c5437f6bd98cbda"
+    },
+    {
+      "name": "height-14.png",
+      "w": 139,
+      "h": 181,
+      "bad": false,
+      "sha256": "a89c725cc2cf5eb442588ecd89b80a3b736d6f8d1d621167c120f20994edfcaa"
+    },
+    {
+      "name": "height-15.png",
+      "w": 142,
+      "h": 186,
+      "bad": false,
+      "sha256": "7a01abf2a6b6d9b5bebf81dfdf45d1d95b9faf7a7063b3e04ded32b42106eb62"
+    },
+    {
+      "name": "height-16.png",
+      "w": 145,
+      "h": 191,
+      "bad": false,
+      "sha256": "d9dbadf0a0a5a4d0e92654fa189cdc60202d9d5f459563059ca98117f1069dae"
+    },
+    {
+      "name": "height-17.png",
+      "w": 148,
+      "h": 196,
+      "bad": false,
+      "sha256": "fe94d36712919e4af518438cb9e72cd5be658d1a18aff7afa349b28f8c090f0e"
+    },
+    {
+      "name": "height-18.png",
+      "w": 151,
+      "h": 201,
+      "bad": false,
+      "sha256": "0975b641dbca1415ae5c8a0e9c0b0e11a5998d09adc140accb6dc806737e31e9"
+    },
+    {
+      "name": "height-19.png",
+      "w": 154,
+      "h": 206,
+      "bad": false,
+      "sha256": "dec9c14ad3d5168f87751cb067cb2333de0ad685d4a2627d0f8e99c49c0da767"
+    }
+  ],
+  "scope": "19 distinct non-square original height PNGs plus one deliberately malformed PNG at position 10; both public batch workflows, three repetitions; bad-input isolation and actual output sizes, naming, hashes, ZIP integrity. Parameters not calibrated. Cancellation and recovery own only unless present in reference UI.",
+  "runs": [
+    {
+      "rep": 0,
+      "ours": {
+        "elapsedMs": 841,
+        "validMaps": 76,
+        "badInputReported": true,
+        "cancelRecovery": true,
+        "observed": [
+          {
+            "name": "01-normal.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "589d22530d1ce9e7c9d76be079f8c3640b76b0d99233798f4aba02b6ed22d5c2"
+          },
+          {
+            "name": "01-height.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "58dccfeaf1af57a65bbb9064bb88073a2ec08709221c4ed7663907aa192106f9"
+          },
+          {
+            "name": "01-ao.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "3c821fef320f09787a7759939cfcec196c4bf3b3da568f536240f3c238eecc56"
+          },
+          {
+            "name": "01-specular.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "3ff0a508a51b7753da6a02b439a67adb4f17e644efdeaf0c3dd283226b3cb248"
+          },
+          {
+            "name": "02-normal.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "fe9e9689457e9d86728831cb4cb01c4773ec26c5dbb436340baa1c4be7d95d24"
+          },
+          {
+            "name": "02-height.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "c513dc8c1c71e41f071d92f2a663f8164af32cb999bfd0514d95f5de3388fb93"
+          },
+          {
+            "name": "02-ao.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "218c2bcee2463678775ccc705436eba5185d38d7282da7f3fbf1f348322a8705"
+          },
+          {
+            "name": "02-specular.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "e4ef3fece93d0d72b913660127a6471bb48974116b0ab4387f9301e660daf318"
+          },
+          {
+            "name": "03-normal.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "a650f46905508e80fb89fa358e867948b3b8f9b47bc4958b5c68e31597606465"
+          },
+          {
+            "name": "03-height.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "05b144544aec93fc175fc0762758c57ba1598c9315c72403f2896e2a3e8d8022"
+          },
+          {
+            "name": "03-ao.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "c2940d5353520f3da3d75361eb45efd9500187dbee31329ffc9f8b2411928afe"
+          },
+          {
+            "name": "03-specular.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "20621deee6e669a10b45afb13fcee1bc896372c524f0feebf4e3f63f02105064"
+          },
+          {
+            "name": "04-normal.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "2a124af9985287e63365b97e04c21aab917e6e856003f1a10cc63d02f5f7db5e"
+          },
+          {
+            "name": "04-height.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "d5abb87e1327d8b9ff86d1bd77e9e842039a6e8bd63be531722c0c03ded0c2c3"
+          },
+          {
+            "name": "04-ao.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "2d6f8f99dc70d6888bec7495681d45bf1c227f84451709c5d27e27b01ff87602"
+          },
+          {
+            "name": "04-specular.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "628040573652c6483c25b230da43d090507412b25008f5b0ea899de6397900e6"
+          },
+          {
+            "name": "05-normal.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "f2eb51d54c826d54e860f8e1182dbf76cf5a3f27268860460aa93b75a0dc2053"
+          },
+          {
+            "name": "05-height.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "18fcc6a88021bcce9344a9605fcd45e2c1ce22489950d77eb5f675e403eed92b"
+          },
+          {
+            "name": "05-ao.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "65f298f9f3a3f7f9e410874ac807e97005e8aa139f4733a2c80f9fe8050748ce"
+          },
+          {
+            "name": "05-specular.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "f2f3d86f49f866499b9d83375db6c6664689d4378c90db63e89d0e9bdc1e4bce"
+          },
+          {
+            "name": "06-normal.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "aefdd45dcbe997650eaf72c6e9df9facf824e5e34c21e12f045a5f638d4e099d"
+          },
+          {
+            "name": "06-height.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "e49e19cd98ea32eca07871e80cd19d7831579b01b5d2403a521b2015f70d1c9c"
+          },
+          {
+            "name": "06-ao.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "43011d80368c9a5ec1c28134c95d25ed9bc883a1fd06481f2e2be50477dfbdfe"
+          },
+          {
+            "name": "06-specular.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "16c619e0e8a8a89c8680852dfc6bdd5e984765256fc7d2286f2ccfef96c8e9f0"
+          },
+          {
+            "name": "07-normal.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "9b7a9de2de633b41e1ef5a6ba455b152bb318ef73efb378e3910b07abee6284c"
+          },
+          {
+            "name": "07-height.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "6cadf44302383834cc6fd81668abb7521a290a3c3a02e93f26a553a3a3ccdc1b"
+          },
+          {
+            "name": "07-ao.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "4afd76c6caa717ee3a2d78b14ee19db9753263c07846fa3b6467aa0939a6375a"
+          },
+          {
+            "name": "07-specular.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "45e5b77b69e0248a2b6ad17008c4381cf9cc606678d399b3d6184b1c5d39b322"
+          },
+          {
+            "name": "08-normal.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "86424ae98145632e26ab1b86f4aa292f04408e275d2c39fe76d4fa9eb0619a0b"
+          },
+          {
+            "name": "08-height.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "dc30fac613fdf0073d449f9d37459f82f2867314c6e877ee5702030a600a41a4"
+          },
+          {
+            "name": "08-ao.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "1de0eaaf0db2a53c8cf9ea93a10661517e1d11f6b3556e679786b47638716b77"
+          },
+          {
+            "name": "08-specular.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "f462ede07b73c33938c63537024e0015d06dbb019f52a589a1a6eaa76ca9e0a7"
+          },
+          {
+            "name": "09-normal.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "7239c1ea13eb2403adebf33d65d33b4cf80c9851b4b0dfa1b4240b9634e9459c"
+          },
+          {
+            "name": "09-height.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "bc379db83c5cdc8737f0384f6742afb0112ab62baa0c888064697e434b7e5366"
+          },
+          {
+            "name": "09-ao.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "215f1a26b830d08333f341863fdca9d9606e2224d08900b3e272cf127da62bc3"
+          },
+          {
+            "name": "09-specular.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6fc3bf062b2ecdc8b24f7e674a6907d5da0335e003eb640795229b8d3b628805"
+          },
+          {
+            "name": "11-normal.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "e6e26e6e0a1b58bfdddbfe25d6b7b0e1ae22bf1a21a6ff6b54821628dd62e1cb"
+          },
+          {
+            "name": "11-height.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "3bdd5ba8a9ba17fbb05e097939049f74daa3c246a97ae7b0c51dcc4477ce48ed"
+          },
+          {
+            "name": "11-ao.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "6288a47cb55301063cf0fb992f051da8f1e31a6e31c9854d7929706950a41e5d"
+          },
+          {
+            "name": "11-specular.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "94cb555037e48cff77e80ffadc62610b7427a1a1aa6cdc886f7fe590c76105c7"
+          },
+          {
+            "name": "12-normal.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "67cc7e260d0b0173fcccf2739611b07c5bc102e92dc2659f10424618db04d80b"
+          },
+          {
+            "name": "12-height.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "a7afa7c4f59f780ce2836d6f2b54ee6ac5468ba7faae80275f1e38fd7f4081ae"
+          },
+          {
+            "name": "12-ao.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "a1381f69620edd7032689a51bb3d66d15016ab25fc0eed4ec7eea104ed0619d9"
+          },
+          {
+            "name": "12-specular.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "7b06941815975ad40e138c20ae60c2db0ff63ab6b24cc662dae4c2dab9424d60"
+          },
+          {
+            "name": "13-normal.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "f0649259400c09a38e7909fed0a07ac187dd5a522977798b505cdf1152ac5116"
+          },
+          {
+            "name": "13-height.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "9ecac7ebf436597ecebb79efad8ecdd1a7e29f73b1c750af8cc175830723715d"
+          },
+          {
+            "name": "13-ao.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "0745551f26f74a56fcdebd78ed58070796c52ba6b21897825843a4c44b1d6a8a"
+          },
+          {
+            "name": "13-specular.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "13d390a1836bdff86ad6592bb30fca1b29fdd947908d97c8583c85da654eb1f4"
+          },
+          {
+            "name": "14-normal.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "7d285797041c73ce523abb974d49218382b9e85e0d280d29d1a52eca74fc7fd5"
+          },
+          {
+            "name": "14-height.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "1091384892ff1ee9cd6b7ba0294b3f3f249ad60b8edc866177c6b1d69874e7d9"
+          },
+          {
+            "name": "14-ao.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "9e971606cc7c1232b38b67afd7234de7f21a376fb1636a67ad864f3bc2a31f1e"
+          },
+          {
+            "name": "14-specular.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "2d1843da03c997c59ff64dabafe28cbc2d348541500bb59699483fd35664a378"
+          },
+          {
+            "name": "15-normal.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "d1ac627c1162a9ff966991c277b123a0f0882c403253a5cba349a5e1634eaea8"
+          },
+          {
+            "name": "15-height.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "e7d5ab2062f20c027258e727bc8d711537e96d03f8700a489e2a674e8ba00a91"
+          },
+          {
+            "name": "15-ao.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "6ac1e0ab42955c6883b045993f9c4e89afa615b8b9e293ef923e9265b6072755"
+          },
+          {
+            "name": "15-specular.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "5f9c41bb845eec5b8dea2c2b4a71e122ad0f2e2d4286415eeb22f693d84538ca"
+          },
+          {
+            "name": "16-normal.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "22e2aa35593491e78cbf0e377df62784818dfa9136a591c634ff5fcd75d5a3bd"
+          },
+          {
+            "name": "16-height.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "b43de515e70743739056c0c04366778d5daa5d736f5f9e4b0be4e9cd4aaeceeb"
+          },
+          {
+            "name": "16-ao.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "dfaf31b0dfa2fb27fc3f4ec215d8880583ac4912f31bbd67b04cfebbc96cf69e"
+          },
+          {
+            "name": "16-specular.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "4c6ebb2fd2784ab8a0e66f21bb3f71eb04597d0fd7f9c608c732a4a285211198"
+          },
+          {
+            "name": "17-normal.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "f3328cbd762d4e846a197ab967d2be592cd243625c3281c348f05d60aedde7cf"
+          },
+          {
+            "name": "17-height.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "ccaa336ccb61ca5cdbdaa533f285be20d12d51712a4c370fd3809dc88c3e8c43"
+          },
+          {
+            "name": "17-ao.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "ef60c5faf85109f5cb100d2a9e20333e96c8a83fb36a30630c7e6c8fa97b05e1"
+          },
+          {
+            "name": "17-specular.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "d454e682cf47e02126fbeb70e0670fdd36e71497a1b0c35e0056c86047970b71"
+          },
+          {
+            "name": "18-normal.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "dcee16f2fb103c4e240827d184711eb5fd3849db5544501537ab3cd02fe5fe29"
+          },
+          {
+            "name": "18-height.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "fa1079f51fb4b85e8d988c9e6451b6b542d437541b39ffcf5088f8371e87d857"
+          },
+          {
+            "name": "18-ao.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "b8395ac75de49911c4e2126410655fab847c1eeff12db7fbb090528a63f6cd33"
+          },
+          {
+            "name": "18-specular.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "0262051d6d96a11c0415e919b9f1a8a58eddec48c9c38785df2c83aa966e998f"
+          },
+          {
+            "name": "19-normal.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "3b8d233387f923a8776f99217605ae1c48d6b82fb96836233a91c115ac8ad9c3"
+          },
+          {
+            "name": "19-height.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "2fd2c190d6420f9ec31874f98c2645ff50b90385a8023dbae622896ba226561c"
+          },
+          {
+            "name": "19-ao.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "d0380116e6b45afbf50237bbfb1ae49d8f5d221363afea72271f462fd18d983a"
+          },
+          {
+            "name": "19-specular.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "acf424ee7a0067dfdd84d38ef8154acb5fcf3411c8de0c2b0dc3af10b5af5bda"
+          },
+          {
+            "name": "20-normal.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "44f9b5755b44dfdec35a0d61db4ceb115d2253ec69e1cb31a635fa90a1d5c666"
+          },
+          {
+            "name": "20-height.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "da83de8d9ab345096f05246cddbd7870595d6d9306f7dcdb95d1f64050887f1e"
+          },
+          {
+            "name": "20-ao.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "ba1e9dca01ecd0be1c7f666d380de7a9401b11e36870b81c6f9a5683c3575ffa"
+          },
+          {
+            "name": "20-specular.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "2f9c59ac4fa34a88e0fdbb34fe3577efa692097942fc1eb9e7bfe99c008c98c8"
+          }
+        ],
+        "metadata": {
+          "version": 2,
+          "approximate": true,
+          "parameters": {
+            "strength": 3,
+            "kernel": "scharr",
+            "boundary": "repeat",
+            "flip": false,
+            "radius": 8,
+            "smoothRadius": 0
+          },
+          "inputs": [
+            {
+              "index": 1,
+              "source": "height-00.png",
+              "width": 97,
+              "height": 111,
+              "maps": [
+                "01-normal.png",
+                "01-height.png",
+                "01-ao.png",
+                "01-specular.png"
+              ],
+              "crc32": {
+                "01-normal.png": "42671ad1",
+                "01-height.png": "8aca97e9",
+                "01-ao.png": "dc09bdc2",
+                "01-specular.png": "37b623fc"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 2,
+              "source": "height-01.png",
+              "width": 100,
+              "height": 116,
+              "maps": [
+                "02-normal.png",
+                "02-height.png",
+                "02-ao.png",
+                "02-specular.png"
+              ],
+              "crc32": {
+                "02-normal.png": "b214dfcd",
+                "02-height.png": "0771ca23",
+                "02-ao.png": "b84b3ef2",
+                "02-specular.png": "2e11f783"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 3,
+              "source": "height-02.png",
+              "width": 103,
+              "height": 121,
+              "maps": [
+                "03-normal.png",
+                "03-height.png",
+                "03-ao.png",
+                "03-specular.png"
+              ],
+              "crc32": {
+                "03-normal.png": "a541aa46",
+                "03-height.png": "b7ed8d21",
+                "03-ao.png": "d142dbc0",
+                "03-specular.png": "050da8b6"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 4,
+              "source": "height-03.png",
+              "width": 106,
+              "height": 126,
+              "maps": [
+                "04-normal.png",
+                "04-height.png",
+                "04-ao.png",
+                "04-specular.png"
+              ],
+              "crc32": {
+                "04-normal.png": "4ffce74f",
+                "04-height.png": "442e51d8",
+                "04-ao.png": "2a1dc3b3",
+                "04-specular.png": "6d04fbbc"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 5,
+              "source": "height-04.png",
+              "width": 109,
+              "height": 131,
+              "maps": [
+                "05-normal.png",
+                "05-height.png",
+                "05-ao.png",
+                "05-specular.png"
+              ],
+              "crc32": {
+                "05-normal.png": "7d0fbca5",
+                "05-height.png": "ad15409a",
+                "05-ao.png": "c2468faa",
+                "05-specular.png": "ed51b325"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 6,
+              "source": "height-05.png",
+              "width": 112,
+              "height": 136,
+              "maps": [
+                "06-normal.png",
+                "06-height.png",
+                "06-ao.png",
+                "06-specular.png"
+              ],
+              "crc32": {
+                "06-normal.png": "975b020c",
+                "06-height.png": "c52ccef1",
+                "06-ao.png": "40bd82c8",
+                "06-specular.png": "ddc3a17c"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 7,
+              "source": "height-06.png",
+              "width": 115,
+              "height": 141,
+              "maps": [
+                "07-normal.png",
+                "07-height.png",
+                "07-ao.png",
+                "07-specular.png"
+              ],
+              "crc32": {
+                "07-normal.png": "409f40e4",
+                "07-height.png": "f67a854c",
+                "07-ao.png": "efac879a",
+                "07-specular.png": "9b2e8347"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 8,
+              "source": "height-07.png",
+              "width": 118,
+              "height": 146,
+              "maps": [
+                "08-normal.png",
+                "08-height.png",
+                "08-ao.png",
+                "08-specular.png"
+              ],
+              "crc32": {
+                "08-normal.png": "80fee90f",
+                "08-height.png": "750cca76",
+                "08-ao.png": "7ac4d99f",
+                "08-specular.png": "ff55bc68"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 9,
+              "source": "height-08.png",
+              "width": 121,
+              "height": 151,
+              "maps": [
+                "09-normal.png",
+                "09-height.png",
+                "09-ao.png",
+                "09-specular.png"
+              ],
+              "crc32": {
+                "09-normal.png": "348b5718",
+                "09-height.png": "cae58676",
+                "09-ao.png": "03c506a1",
+                "09-specular.png": "5793eb42"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 11,
+              "source": "height-10.png",
+              "width": 127,
+              "height": 161,
+              "maps": [
+                "11-normal.png",
+                "11-height.png",
+                "11-ao.png",
+                "11-specular.png"
+              ],
+              "crc32": {
+                "11-normal.png": "aee11092",
+                "11-height.png": "53f0c466",
+                "11-ao.png": "cfaad16c",
+                "11-specular.png": "f5ea4024"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 12,
+              "source": "height-11.png",
+              "width": 130,
+              "height": 166,
+              "maps": [
+                "12-normal.png",
+                "12-height.png",
+                "12-ao.png",
+                "12-specular.png"
+              ],
+              "crc32": {
+                "12-normal.png": "fbe087cd",
+                "12-height.png": "21b8837b",
+                "12-ao.png": "b9ab12dc",
+                "12-specular.png": "f287dbd9"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 13,
+              "source": "height-12.png",
+              "width": 133,
+              "height": 171,
+              "maps": [
+                "13-normal.png",
+                "13-height.png",
+                "13-ao.png",
+                "13-specular.png"
+              ],
+              "crc32": {
+                "13-normal.png": "058ef669",
+                "13-height.png": "7dd37b34",
+                "13-ao.png": "33f2cd2e",
+                "13-specular.png": "d6bda1a5"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 14,
+              "source": "height-13.png",
+              "width": 136,
+              "height": 176,
+              "maps": [
+                "14-normal.png",
+                "14-height.png",
+                "14-ao.png",
+                "14-specular.png"
+              ],
+              "crc32": {
+                "14-normal.png": "cf9619a7",
+                "14-height.png": "771501c2",
+                "14-ao.png": "f9567e78",
+                "14-specular.png": "1413071f"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 15,
+              "source": "height-14.png",
+              "width": 139,
+              "height": 181,
+              "maps": [
+                "15-normal.png",
+                "15-height.png",
+                "15-ao.png",
+                "15-specular.png"
+              ],
+              "crc32": {
+                "15-normal.png": "60e61c6b",
+                "15-height.png": "4adec748",
+                "15-ao.png": "4f75bb00",
+                "15-specular.png": "e603654f"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 16,
+              "source": "height-15.png",
+              "width": 142,
+              "height": 186,
+              "maps": [
+                "16-normal.png",
+                "16-height.png",
+                "16-ao.png",
+                "16-specular.png"
+              ],
+              "crc32": {
+                "16-normal.png": "cf2518f9",
+                "16-height.png": "dd5d7d30",
+                "16-ao.png": "38a6e5d7",
+                "16-specular.png": "24c5e5ef"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 17,
+              "source": "height-16.png",
+              "width": 145,
+              "height": 191,
+              "maps": [
+                "17-normal.png",
+                "17-height.png",
+                "17-ao.png",
+                "17-specular.png"
+              ],
+              "crc32": {
+                "17-normal.png": "6860e0e7",
+                "17-height.png": "2284bef5",
+                "17-ao.png": "b34975f9",
+                "17-specular.png": "cba8d740"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 18,
+              "source": "height-17.png",
+              "width": 148,
+              "height": 196,
+              "maps": [
+                "18-normal.png",
+                "18-height.png",
+                "18-ao.png",
+                "18-specular.png"
+              ],
+              "crc32": {
+                "18-normal.png": "c2507c18",
+                "18-height.png": "b61e2ca6",
+                "18-ao.png": "fdc641ac",
+                "18-specular.png": "54e3534a"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 19,
+              "source": "height-18.png",
+              "width": 151,
+              "height": 201,
+              "maps": [
+                "19-normal.png",
+                "19-height.png",
+                "19-ao.png",
+                "19-specular.png"
+              ],
+              "crc32": {
+                "19-normal.png": "7b60d7f1",
+                "19-height.png": "04e80efe",
+                "19-ao.png": "1071b3e3",
+                "19-specular.png": "735c0375"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 20,
+              "source": "height-19.png",
+              "width": 154,
+              "height": 206,
+              "maps": [
+                "20-normal.png",
+                "20-height.png",
+                "20-ao.png",
+                "20-specular.png"
+              ],
+              "crc32": {
+                "20-normal.png": "6d25bedc",
+                "20-height.png": "8712aa06",
+                "20-ao.png": "786052b1",
+                "20-specular.png": "5ef3e75b"
+              },
+              "heightBitDepth": 16
+            }
+          ],
+          "failures": [
+            {
+              "index": 10,
+              "source": "height-09.png",
+              "error": "Unsupported or malformed image; use PNG, JPEG, WebP or supported TGA/BMP/TIFF"
+            }
+          ],
+          "requested": 20
+        }
+      },
+      "reference": {
+        "elapsedMs": 12651,
+        "completed": true,
+        "status": {
+          "state": "complete"
+        },
+        "downloads": 70,
+        "validMaps": 66,
+        "wrongOrUnknown": 0,
+        "badInputExports": 4,
+        "observed": [
+          {
+            "name": "height-00_normal.png",
+            "index": 0,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "c1620ff44c4d8402c1a841041cf97f29c36f01b0a2999137df459fd257a2b340"
+          },
+          {
+            "name": "height-00_displacement.png",
+            "index": 1,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "78eb6b8473323aa04ad29131c2e28bc4733ec11ed71b6c42224bf9e3f3390765"
+          },
+          {
+            "name": "height-00_ambient.png",
+            "index": 2,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "0fd04f8d501930102f149433dd8c6b246b579f5c66a05e5032f0844b5f16ea0b"
+          },
+          {
+            "name": "height-00_specular.png",
+            "index": 3,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "0b7dd83a02b8277f102492de87b941e3a3de7feb5ee73e8d022660785277e249"
+          },
+          {
+            "name": "height-01_normal.png",
+            "index": 4,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "b67b15f90fdc6f9e951d92b5dede6ec32aa1c4245e0887342d7cbe18821270ba"
+          },
+          {
+            "name": "height-01_displacement.png",
+            "index": 5,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "a30b779281f698cbbbcf5cf324dba62fa15f4cbf95f9ab919ef807fde56117f2"
+          },
+          {
+            "name": "height-01_ambient.png",
+            "index": 6,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "d30ac7e7b4e13283ba5a2cd8a03d988364885fc43efac4a7c295e93168ada359"
+          },
+          {
+            "name": "height-01_specular.png",
+            "index": 7,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "0cce4fe300fbb3a084150e4d6769ffd3dbeb0b988a02eea2986e704e0f981805"
+          },
+          {
+            "name": "height-02_normal.png",
+            "index": 8,
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "9675e2cf69756ab3c966bcbe1ccfdb429e2d9364b55b59533c8711e1a2da130c"
+          },
+          {
+            "name": "height-02_displacement.png",
+            "index": 9,
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "c0614ff9cb717547a7e883a3b9ff089d3e131e9adde5f41080e6da845af52453"
+          },
+          {
+            "name": "height-03_normal.png",
+            "index": 10,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "ceb56c6ae3c773191840b8aa5b45adc1e267344c4351f3c140b7af05840418f6"
+          },
+          {
+            "name": "height-03_displacement.png",
+            "index": 11,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "c8ed52f4d149248b84dc9614d1aad77720e92b57388cd6310478b4fc185a3f3e"
+          },
+          {
+            "name": "height-03_ambient.png",
+            "index": 12,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "8cb8111dac670af3a64707a6fe8c23c9b0caadee20a5a1dc6a8faa8b3c6a3899"
+          },
+          {
+            "name": "height-03_specular.png",
+            "index": 13,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "3bb614665319c66267cb52dfa45bdfef86147071d826022682c3545e4205f215"
+          },
+          {
+            "name": "height-04_normal.png",
+            "index": 14,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "07488d8a396f7d60223b0f32111a6c12d968a9e83af9f1efcd0b1c29c016af15"
+          },
+          {
+            "name": "height-04_displacement.png",
+            "index": 15,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "ea30f12afd6c78cf0f31868529fcc083189f4626b0bea56d9a26763dcd6e8ceb"
+          },
+          {
+            "name": "height-04_ambient.png",
+            "index": 16,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "08e058988416af17f33e1a691db3bb870850b22cc9b90c8ab8a233ef693d76f6"
+          },
+          {
+            "name": "height-04_specular.png",
+            "index": 17,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "02b6d87d0adbea7d4ee9b5bdde1ccb1ffcb37a043390080e05ae995224e1aad3"
+          },
+          {
+            "name": "height-05_normal.png",
+            "index": 18,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "f14c27fa3c37d546f8042cb49d0ca73edcc70b14265aa44e4d7ab3cbe4f2202d"
+          },
+          {
+            "name": "height-05_displacement.png",
+            "index": 19,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "be20db8acc11fb4ed19906e406e7b644d34f7b020ca97a039b46dd955b52adda"
+          },
+          {
+            "name": "height-05_ambient.png",
+            "index": 20,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "f9df0c7b49e4e55571d1c9559424de0d31bd66e88e9e3b514a8372e97ba72be8"
+          },
+          {
+            "name": "height-05_specular.png",
+            "index": 21,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "5d47854494d41a2d43ea305cda9186a77e7dfeb440d7ba2481db61b05f9f5fc5"
+          },
+          {
+            "name": "height-06_normal.png",
+            "index": 22,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "7283d223260afe50bf595426d1aedfda361042c371c3213ca9f6d4b7c65a3abd"
+          },
+          {
+            "name": "height-06_displacement.png",
+            "index": 23,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "5949332416cd75aa6f8a69b5e2bfd6c79d88326e16bd2010a7204d3664cc9604"
+          },
+          {
+            "name": "height-06_ambient.png",
+            "index": 24,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "ec1fa75a74f3c2dcad7ece01c3c2089afe50355de06244e3f3e634b5dde9fc83"
+          },
+          {
+            "name": "height-06_specular.png",
+            "index": 25,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "6ab0010bf7a9de2ea47d41484891e07edefe52671f4d5c6865d8d8d2a920f9c1"
+          },
+          {
+            "name": "height-07_normal.png",
+            "index": 26,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "0f974ff4c565cace7bb6828e5cf354f0d8fb172b1b19344644bd24ea59d45936"
+          },
+          {
+            "name": "height-07_displacement.png",
+            "index": 27,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "24a2a45ffad0495b654ef49447bfeb4f45c660e693ea7dd70f1bf80a637b1eb2"
+          },
+          {
+            "name": "height-07_ambient.png",
+            "index": 28,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "c02b13a7dcf9969165d8017ee1d3f170098f2778e214da88a480ec22973be79a"
+          },
+          {
+            "name": "height-07_specular.png",
+            "index": 29,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "e3d5290b021cc63d7777003f689ea41b786ab053ca9a1adf5511439f1123258d"
+          },
+          {
+            "name": "height-08_normal.png",
+            "index": 30,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "63cba2ca748c4607052e006babe52275a813df375d36bcdce1a0b99f0bd207cd"
+          },
+          {
+            "name": "height-08_displacement.png",
+            "index": 31,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6b0792a166b626bcd654e4856d9ff6a6f77f408c94d4c677691a576f4dcee7d5"
+          },
+          {
+            "name": "height-08_ambient.png",
+            "index": 32,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "a4fd7d60a7ee92cfebdfc857b468ab60fc9eed637d3fad0df9b8f984ce12abff"
+          },
+          {
+            "name": "height-08_specular.png",
+            "index": 33,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "fab7f4cb9b8dec286e4caff578fedcab912f8d43624c0c2e5c5d52e4a0dc9435"
+          },
+          {
+            "name": "height-09_normal.png",
+            "index": 34,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "63cba2ca748c4607052e006babe52275a813df375d36bcdce1a0b99f0bd207cd"
+          },
+          {
+            "name": "height-09_displacement.png",
+            "index": 35,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6b0792a166b626bcd654e4856d9ff6a6f77f408c94d4c677691a576f4dcee7d5"
+          },
+          {
+            "name": "height-09_ambient.png",
+            "index": 36,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "a4fd7d60a7ee92cfebdfc857b468ab60fc9eed637d3fad0df9b8f984ce12abff"
+          },
+          {
+            "name": "height-09_specular.png",
+            "index": 37,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "fab7f4cb9b8dec286e4caff578fedcab912f8d43624c0c2e5c5d52e4a0dc9435"
+          },
+          {
+            "name": "height-10_normal.png",
+            "index": 38,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "b247a6bd75ce1c7e783e50840129a1b7d027159cbdc84bccc7fc032de9e9de14"
+          },
+          {
+            "name": "height-10_displacement.png",
+            "index": 39,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "129a964c638d4e371ee6d16e80007160729867d384542ad41a765d2718de846d"
+          },
+          {
+            "name": "height-11_normal.png",
+            "index": 40,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "3fb3ca7e2010251c0639b219b43cf3c0550d6c1c32699b9fc72e86f687d4efa8"
+          },
+          {
+            "name": "height-11_displacement.png",
+            "index": 41,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "02b88c876b7c31c751b549843d81ef03e04fff5df6bb91abcc9c96c74a18ef65"
+          },
+          {
+            "name": "height-11_ambient.png",
+            "index": 42,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "cce96a1cfc366119d23ef4ea2ce7c7754c008f4e5b7746c6c57324194aeda79d"
+          },
+          {
+            "name": "height-11_specular.png",
+            "index": 43,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "0be0902aeb118ac666f460aa425e9918a9efae01b0af6cebcdf63b0ed5cec65e"
+          },
+          {
+            "name": "height-12_normal.png",
+            "index": 44,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "05559a626900f47f35d9b14e1edda211ee163ad8bfecab20d9882a385d42efc6"
+          },
+          {
+            "name": "height-12_displacement.png",
+            "index": 45,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "ef047d822ab78ba27b93d677b8ba5246b8d7f38d0a6381e5da8be99fa45dfaad"
+          },
+          {
+            "name": "height-12_ambient.png",
+            "index": 46,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "2a9d688c504ee84cda470bcf1b64eb07de937e3f36178199f7f88dc078f1e4eb"
+          },
+          {
+            "name": "height-12_specular.png",
+            "index": 47,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "8fa429e3c58d02d49157029e722e0714f483bcce6157965ed407b5c86a08bdfe"
+          },
+          {
+            "name": "height-13_normal.png",
+            "index": 48,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "f7e8c8bc28d925dd5d420a7f93dc25903a97cc75ae08afa49aa2883711855c53"
+          },
+          {
+            "name": "height-13_displacement.png",
+            "index": 49,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "bbb0ca312a3df4563beeb8358addcd72b325ba359efcf64784d77fa74f4fa2f4"
+          },
+          {
+            "name": "height-14_normal.png",
+            "index": 50,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "723b484826cf9efdb7a80a294446baeaa20cc3e345a20acdc44bc753ceb218b2"
+          },
+          {
+            "name": "height-14_displacement.png",
+            "index": 51,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "ac2c18668c9afc4ef08d4338693f0325d969cab7551d23727a26d7897c01bef7"
+          },
+          {
+            "name": "height-14_ambient.png",
+            "index": 52,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "1e35f848cd7e18f3398d8733f7011d136dc59036031b9db0810b8f318dd12d96"
+          },
+          {
+            "name": "height-14_specular.png",
+            "index": 53,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "b2c142b2ae2ea41825ad2a888430f04bc4519ed9427f0fcbcab991f8825b80c2"
+          },
+          {
+            "name": "height-15_normal.png",
+            "index": 54,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "4191300131c51da0b9b7558ca4a7a913bc034c9ef544c70826473ec224d77f76"
+          },
+          {
+            "name": "height-15_displacement.png",
+            "index": 55,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "879a5b0e8d7662074ecd0665c1d1b613ea930a3a409d6ad3b2afdbc23a0e448c"
+          },
+          {
+            "name": "height-15_ambient.png",
+            "index": 56,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "90528d7352467655c2e54e8dce4faa688e74f3f0b63fd4fc050c34b3a9dfb2bc"
+          },
+          {
+            "name": "height-15_specular.png",
+            "index": 57,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "98488d6993da73fedf374636712a54d374b0c185498cac3bb168ba7a46a236ae"
+          },
+          {
+            "name": "height-16_normal.png",
+            "index": 58,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "7f3df5fa90c52a16d2ed806069ef2bd8bd4acda9b00d62b72879f843d33f70b8"
+          },
+          {
+            "name": "height-16_displacement.png",
+            "index": 59,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "159e0bfc05cf083a4362178e2ae25caeb58f0b2a4a730111caa8157e98d3af83"
+          },
+          {
+            "name": "height-17_normal.png",
+            "index": 60,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "585553613793f653efaa301fcdbc5232c0acb1d7b6427446050432b212a9b544"
+          },
+          {
+            "name": "height-17_displacement.png",
+            "index": 61,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "9e91df0b77e5dfd44a95a5e4142b3f037ac66a38c76fa2df7b2b2fb023f837b5"
+          },
+          {
+            "name": "height-17_ambient.png",
+            "index": 62,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "508cc988a456880cdd0f0d7f88fa0b53fc8ec2b94c40d97c9093a8113ebfae42"
+          },
+          {
+            "name": "height-17_specular.png",
+            "index": 63,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "9c432645fa66390d387cadb05e10d8bb37144bd365185162fec89d265cbf532e"
+          },
+          {
+            "name": "height-18_normal.png",
+            "index": 64,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "6f1fad26222da2dc425d959d7ab65ecf402df4cfe60322094459ffb05f4147aa"
+          },
+          {
+            "name": "height-18_displacement.png",
+            "index": 65,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "c3c4cbd7ed2ffe46d2d0cc55b43c62859f3b39e17aac78357ce2cf67d186773a"
+          },
+          {
+            "name": "height-18_ambient.png",
+            "index": 66,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "6bfb46422b88acb4ed80cbc17ca6fe91186e9d1bf8a72f479a33f086f1114eea"
+          },
+          {
+            "name": "height-18_specular.png",
+            "index": 67,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "b2ae34aa0f49b83fde9fa188f1983b2f6bfc3b5c974f7e0ff544c47ab0cf1f8d"
+          },
+          {
+            "name": "height-19_normal.png",
+            "index": 68,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "f14783ba1005a77510a18d62a74a9d9f44578f169e7ac050fabae30274e4dee6"
+          },
+          {
+            "name": "height-19_displacement.png",
+            "index": 69,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "6db1a404760905c1b421ea414e23545351b9bfb9f4a0e3ae3f4bdb215b711cfe"
+          }
+        ],
+        "cancelAvailable": false,
+        "settings": [
+          "normal",
+          "displacement",
+          "ambient",
+          "specular"
+        ]
+      }
+    },
+    {
+      "rep": 1,
+      "ours": {
+        "elapsedMs": 808,
+        "validMaps": 76,
+        "badInputReported": true,
+        "cancelRecovery": true,
+        "observed": [
+          {
+            "name": "01-normal.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "589d22530d1ce9e7c9d76be079f8c3640b76b0d99233798f4aba02b6ed22d5c2"
+          },
+          {
+            "name": "01-height.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "58dccfeaf1af57a65bbb9064bb88073a2ec08709221c4ed7663907aa192106f9"
+          },
+          {
+            "name": "01-ao.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "3c821fef320f09787a7759939cfcec196c4bf3b3da568f536240f3c238eecc56"
+          },
+          {
+            "name": "01-specular.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "3ff0a508a51b7753da6a02b439a67adb4f17e644efdeaf0c3dd283226b3cb248"
+          },
+          {
+            "name": "02-normal.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "fe9e9689457e9d86728831cb4cb01c4773ec26c5dbb436340baa1c4be7d95d24"
+          },
+          {
+            "name": "02-height.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "c513dc8c1c71e41f071d92f2a663f8164af32cb999bfd0514d95f5de3388fb93"
+          },
+          {
+            "name": "02-ao.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "218c2bcee2463678775ccc705436eba5185d38d7282da7f3fbf1f348322a8705"
+          },
+          {
+            "name": "02-specular.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "e4ef3fece93d0d72b913660127a6471bb48974116b0ab4387f9301e660daf318"
+          },
+          {
+            "name": "03-normal.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "a650f46905508e80fb89fa358e867948b3b8f9b47bc4958b5c68e31597606465"
+          },
+          {
+            "name": "03-height.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "05b144544aec93fc175fc0762758c57ba1598c9315c72403f2896e2a3e8d8022"
+          },
+          {
+            "name": "03-ao.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "c2940d5353520f3da3d75361eb45efd9500187dbee31329ffc9f8b2411928afe"
+          },
+          {
+            "name": "03-specular.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "20621deee6e669a10b45afb13fcee1bc896372c524f0feebf4e3f63f02105064"
+          },
+          {
+            "name": "04-normal.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "2a124af9985287e63365b97e04c21aab917e6e856003f1a10cc63d02f5f7db5e"
+          },
+          {
+            "name": "04-height.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "d5abb87e1327d8b9ff86d1bd77e9e842039a6e8bd63be531722c0c03ded0c2c3"
+          },
+          {
+            "name": "04-ao.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "2d6f8f99dc70d6888bec7495681d45bf1c227f84451709c5d27e27b01ff87602"
+          },
+          {
+            "name": "04-specular.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "628040573652c6483c25b230da43d090507412b25008f5b0ea899de6397900e6"
+          },
+          {
+            "name": "05-normal.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "f2eb51d54c826d54e860f8e1182dbf76cf5a3f27268860460aa93b75a0dc2053"
+          },
+          {
+            "name": "05-height.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "18fcc6a88021bcce9344a9605fcd45e2c1ce22489950d77eb5f675e403eed92b"
+          },
+          {
+            "name": "05-ao.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "65f298f9f3a3f7f9e410874ac807e97005e8aa139f4733a2c80f9fe8050748ce"
+          },
+          {
+            "name": "05-specular.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "f2f3d86f49f866499b9d83375db6c6664689d4378c90db63e89d0e9bdc1e4bce"
+          },
+          {
+            "name": "06-normal.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "aefdd45dcbe997650eaf72c6e9df9facf824e5e34c21e12f045a5f638d4e099d"
+          },
+          {
+            "name": "06-height.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "e49e19cd98ea32eca07871e80cd19d7831579b01b5d2403a521b2015f70d1c9c"
+          },
+          {
+            "name": "06-ao.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "43011d80368c9a5ec1c28134c95d25ed9bc883a1fd06481f2e2be50477dfbdfe"
+          },
+          {
+            "name": "06-specular.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "16c619e0e8a8a89c8680852dfc6bdd5e984765256fc7d2286f2ccfef96c8e9f0"
+          },
+          {
+            "name": "07-normal.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "9b7a9de2de633b41e1ef5a6ba455b152bb318ef73efb378e3910b07abee6284c"
+          },
+          {
+            "name": "07-height.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "6cadf44302383834cc6fd81668abb7521a290a3c3a02e93f26a553a3a3ccdc1b"
+          },
+          {
+            "name": "07-ao.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "4afd76c6caa717ee3a2d78b14ee19db9753263c07846fa3b6467aa0939a6375a"
+          },
+          {
+            "name": "07-specular.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "45e5b77b69e0248a2b6ad17008c4381cf9cc606678d399b3d6184b1c5d39b322"
+          },
+          {
+            "name": "08-normal.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "86424ae98145632e26ab1b86f4aa292f04408e275d2c39fe76d4fa9eb0619a0b"
+          },
+          {
+            "name": "08-height.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "dc30fac613fdf0073d449f9d37459f82f2867314c6e877ee5702030a600a41a4"
+          },
+          {
+            "name": "08-ao.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "1de0eaaf0db2a53c8cf9ea93a10661517e1d11f6b3556e679786b47638716b77"
+          },
+          {
+            "name": "08-specular.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "f462ede07b73c33938c63537024e0015d06dbb019f52a589a1a6eaa76ca9e0a7"
+          },
+          {
+            "name": "09-normal.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "7239c1ea13eb2403adebf33d65d33b4cf80c9851b4b0dfa1b4240b9634e9459c"
+          },
+          {
+            "name": "09-height.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "bc379db83c5cdc8737f0384f6742afb0112ab62baa0c888064697e434b7e5366"
+          },
+          {
+            "name": "09-ao.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "215f1a26b830d08333f341863fdca9d9606e2224d08900b3e272cf127da62bc3"
+          },
+          {
+            "name": "09-specular.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6fc3bf062b2ecdc8b24f7e674a6907d5da0335e003eb640795229b8d3b628805"
+          },
+          {
+            "name": "11-normal.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "e6e26e6e0a1b58bfdddbfe25d6b7b0e1ae22bf1a21a6ff6b54821628dd62e1cb"
+          },
+          {
+            "name": "11-height.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "3bdd5ba8a9ba17fbb05e097939049f74daa3c246a97ae7b0c51dcc4477ce48ed"
+          },
+          {
+            "name": "11-ao.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "6288a47cb55301063cf0fb992f051da8f1e31a6e31c9854d7929706950a41e5d"
+          },
+          {
+            "name": "11-specular.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "94cb555037e48cff77e80ffadc62610b7427a1a1aa6cdc886f7fe590c76105c7"
+          },
+          {
+            "name": "12-normal.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "67cc7e260d0b0173fcccf2739611b07c5bc102e92dc2659f10424618db04d80b"
+          },
+          {
+            "name": "12-height.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "a7afa7c4f59f780ce2836d6f2b54ee6ac5468ba7faae80275f1e38fd7f4081ae"
+          },
+          {
+            "name": "12-ao.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "a1381f69620edd7032689a51bb3d66d15016ab25fc0eed4ec7eea104ed0619d9"
+          },
+          {
+            "name": "12-specular.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "7b06941815975ad40e138c20ae60c2db0ff63ab6b24cc662dae4c2dab9424d60"
+          },
+          {
+            "name": "13-normal.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "f0649259400c09a38e7909fed0a07ac187dd5a522977798b505cdf1152ac5116"
+          },
+          {
+            "name": "13-height.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "9ecac7ebf436597ecebb79efad8ecdd1a7e29f73b1c750af8cc175830723715d"
+          },
+          {
+            "name": "13-ao.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "0745551f26f74a56fcdebd78ed58070796c52ba6b21897825843a4c44b1d6a8a"
+          },
+          {
+            "name": "13-specular.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "13d390a1836bdff86ad6592bb30fca1b29fdd947908d97c8583c85da654eb1f4"
+          },
+          {
+            "name": "14-normal.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "7d285797041c73ce523abb974d49218382b9e85e0d280d29d1a52eca74fc7fd5"
+          },
+          {
+            "name": "14-height.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "1091384892ff1ee9cd6b7ba0294b3f3f249ad60b8edc866177c6b1d69874e7d9"
+          },
+          {
+            "name": "14-ao.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "9e971606cc7c1232b38b67afd7234de7f21a376fb1636a67ad864f3bc2a31f1e"
+          },
+          {
+            "name": "14-specular.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "2d1843da03c997c59ff64dabafe28cbc2d348541500bb59699483fd35664a378"
+          },
+          {
+            "name": "15-normal.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "d1ac627c1162a9ff966991c277b123a0f0882c403253a5cba349a5e1634eaea8"
+          },
+          {
+            "name": "15-height.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "e7d5ab2062f20c027258e727bc8d711537e96d03f8700a489e2a674e8ba00a91"
+          },
+          {
+            "name": "15-ao.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "6ac1e0ab42955c6883b045993f9c4e89afa615b8b9e293ef923e9265b6072755"
+          },
+          {
+            "name": "15-specular.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "5f9c41bb845eec5b8dea2c2b4a71e122ad0f2e2d4286415eeb22f693d84538ca"
+          },
+          {
+            "name": "16-normal.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "22e2aa35593491e78cbf0e377df62784818dfa9136a591c634ff5fcd75d5a3bd"
+          },
+          {
+            "name": "16-height.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "b43de515e70743739056c0c04366778d5daa5d736f5f9e4b0be4e9cd4aaeceeb"
+          },
+          {
+            "name": "16-ao.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "dfaf31b0dfa2fb27fc3f4ec215d8880583ac4912f31bbd67b04cfebbc96cf69e"
+          },
+          {
+            "name": "16-specular.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "4c6ebb2fd2784ab8a0e66f21bb3f71eb04597d0fd7f9c608c732a4a285211198"
+          },
+          {
+            "name": "17-normal.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "f3328cbd762d4e846a197ab967d2be592cd243625c3281c348f05d60aedde7cf"
+          },
+          {
+            "name": "17-height.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "ccaa336ccb61ca5cdbdaa533f285be20d12d51712a4c370fd3809dc88c3e8c43"
+          },
+          {
+            "name": "17-ao.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "ef60c5faf85109f5cb100d2a9e20333e96c8a83fb36a30630c7e6c8fa97b05e1"
+          },
+          {
+            "name": "17-specular.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "d454e682cf47e02126fbeb70e0670fdd36e71497a1b0c35e0056c86047970b71"
+          },
+          {
+            "name": "18-normal.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "dcee16f2fb103c4e240827d184711eb5fd3849db5544501537ab3cd02fe5fe29"
+          },
+          {
+            "name": "18-height.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "fa1079f51fb4b85e8d988c9e6451b6b542d437541b39ffcf5088f8371e87d857"
+          },
+          {
+            "name": "18-ao.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "b8395ac75de49911c4e2126410655fab847c1eeff12db7fbb090528a63f6cd33"
+          },
+          {
+            "name": "18-specular.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "0262051d6d96a11c0415e919b9f1a8a58eddec48c9c38785df2c83aa966e998f"
+          },
+          {
+            "name": "19-normal.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "3b8d233387f923a8776f99217605ae1c48d6b82fb96836233a91c115ac8ad9c3"
+          },
+          {
+            "name": "19-height.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "2fd2c190d6420f9ec31874f98c2645ff50b90385a8023dbae622896ba226561c"
+          },
+          {
+            "name": "19-ao.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "d0380116e6b45afbf50237bbfb1ae49d8f5d221363afea72271f462fd18d983a"
+          },
+          {
+            "name": "19-specular.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "acf424ee7a0067dfdd84d38ef8154acb5fcf3411c8de0c2b0dc3af10b5af5bda"
+          },
+          {
+            "name": "20-normal.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "44f9b5755b44dfdec35a0d61db4ceb115d2253ec69e1cb31a635fa90a1d5c666"
+          },
+          {
+            "name": "20-height.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "da83de8d9ab345096f05246cddbd7870595d6d9306f7dcdb95d1f64050887f1e"
+          },
+          {
+            "name": "20-ao.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "ba1e9dca01ecd0be1c7f666d380de7a9401b11e36870b81c6f9a5683c3575ffa"
+          },
+          {
+            "name": "20-specular.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "2f9c59ac4fa34a88e0fdbb34fe3577efa692097942fc1eb9e7bfe99c008c98c8"
+          }
+        ],
+        "metadata": {
+          "version": 2,
+          "approximate": true,
+          "parameters": {
+            "strength": 3,
+            "kernel": "scharr",
+            "boundary": "repeat",
+            "flip": false,
+            "radius": 8,
+            "smoothRadius": 0
+          },
+          "inputs": [
+            {
+              "index": 1,
+              "source": "height-00.png",
+              "width": 97,
+              "height": 111,
+              "maps": [
+                "01-normal.png",
+                "01-height.png",
+                "01-ao.png",
+                "01-specular.png"
+              ],
+              "crc32": {
+                "01-normal.png": "42671ad1",
+                "01-height.png": "8aca97e9",
+                "01-ao.png": "dc09bdc2",
+                "01-specular.png": "37b623fc"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 2,
+              "source": "height-01.png",
+              "width": 100,
+              "height": 116,
+              "maps": [
+                "02-normal.png",
+                "02-height.png",
+                "02-ao.png",
+                "02-specular.png"
+              ],
+              "crc32": {
+                "02-normal.png": "b214dfcd",
+                "02-height.png": "0771ca23",
+                "02-ao.png": "b84b3ef2",
+                "02-specular.png": "2e11f783"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 3,
+              "source": "height-02.png",
+              "width": 103,
+              "height": 121,
+              "maps": [
+                "03-normal.png",
+                "03-height.png",
+                "03-ao.png",
+                "03-specular.png"
+              ],
+              "crc32": {
+                "03-normal.png": "a541aa46",
+                "03-height.png": "b7ed8d21",
+                "03-ao.png": "d142dbc0",
+                "03-specular.png": "050da8b6"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 4,
+              "source": "height-03.png",
+              "width": 106,
+              "height": 126,
+              "maps": [
+                "04-normal.png",
+                "04-height.png",
+                "04-ao.png",
+                "04-specular.png"
+              ],
+              "crc32": {
+                "04-normal.png": "4ffce74f",
+                "04-height.png": "442e51d8",
+                "04-ao.png": "2a1dc3b3",
+                "04-specular.png": "6d04fbbc"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 5,
+              "source": "height-04.png",
+              "width": 109,
+              "height": 131,
+              "maps": [
+                "05-normal.png",
+                "05-height.png",
+                "05-ao.png",
+                "05-specular.png"
+              ],
+              "crc32": {
+                "05-normal.png": "7d0fbca5",
+                "05-height.png": "ad15409a",
+                "05-ao.png": "c2468faa",
+                "05-specular.png": "ed51b325"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 6,
+              "source": "height-05.png",
+              "width": 112,
+              "height": 136,
+              "maps": [
+                "06-normal.png",
+                "06-height.png",
+                "06-ao.png",
+                "06-specular.png"
+              ],
+              "crc32": {
+                "06-normal.png": "975b020c",
+                "06-height.png": "c52ccef1",
+                "06-ao.png": "40bd82c8",
+                "06-specular.png": "ddc3a17c"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 7,
+              "source": "height-06.png",
+              "width": 115,
+              "height": 141,
+              "maps": [
+                "07-normal.png",
+                "07-height.png",
+                "07-ao.png",
+                "07-specular.png"
+              ],
+              "crc32": {
+                "07-normal.png": "409f40e4",
+                "07-height.png": "f67a854c",
+                "07-ao.png": "efac879a",
+                "07-specular.png": "9b2e8347"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 8,
+              "source": "height-07.png",
+              "width": 118,
+              "height": 146,
+              "maps": [
+                "08-normal.png",
+                "08-height.png",
+                "08-ao.png",
+                "08-specular.png"
+              ],
+              "crc32": {
+                "08-normal.png": "80fee90f",
+                "08-height.png": "750cca76",
+                "08-ao.png": "7ac4d99f",
+                "08-specular.png": "ff55bc68"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 9,
+              "source": "height-08.png",
+              "width": 121,
+              "height": 151,
+              "maps": [
+                "09-normal.png",
+                "09-height.png",
+                "09-ao.png",
+                "09-specular.png"
+              ],
+              "crc32": {
+                "09-normal.png": "348b5718",
+                "09-height.png": "cae58676",
+                "09-ao.png": "03c506a1",
+                "09-specular.png": "5793eb42"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 11,
+              "source": "height-10.png",
+              "width": 127,
+              "height": 161,
+              "maps": [
+                "11-normal.png",
+                "11-height.png",
+                "11-ao.png",
+                "11-specular.png"
+              ],
+              "crc32": {
+                "11-normal.png": "aee11092",
+                "11-height.png": "53f0c466",
+                "11-ao.png": "cfaad16c",
+                "11-specular.png": "f5ea4024"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 12,
+              "source": "height-11.png",
+              "width": 130,
+              "height": 166,
+              "maps": [
+                "12-normal.png",
+                "12-height.png",
+                "12-ao.png",
+                "12-specular.png"
+              ],
+              "crc32": {
+                "12-normal.png": "fbe087cd",
+                "12-height.png": "21b8837b",
+                "12-ao.png": "b9ab12dc",
+                "12-specular.png": "f287dbd9"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 13,
+              "source": "height-12.png",
+              "width": 133,
+              "height": 171,
+              "maps": [
+                "13-normal.png",
+                "13-height.png",
+                "13-ao.png",
+                "13-specular.png"
+              ],
+              "crc32": {
+                "13-normal.png": "058ef669",
+                "13-height.png": "7dd37b34",
+                "13-ao.png": "33f2cd2e",
+                "13-specular.png": "d6bda1a5"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 14,
+              "source": "height-13.png",
+              "width": 136,
+              "height": 176,
+              "maps": [
+                "14-normal.png",
+                "14-height.png",
+                "14-ao.png",
+                "14-specular.png"
+              ],
+              "crc32": {
+                "14-normal.png": "cf9619a7",
+                "14-height.png": "771501c2",
+                "14-ao.png": "f9567e78",
+                "14-specular.png": "1413071f"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 15,
+              "source": "height-14.png",
+              "width": 139,
+              "height": 181,
+              "maps": [
+                "15-normal.png",
+                "15-height.png",
+                "15-ao.png",
+                "15-specular.png"
+              ],
+              "crc32": {
+                "15-normal.png": "60e61c6b",
+                "15-height.png": "4adec748",
+                "15-ao.png": "4f75bb00",
+                "15-specular.png": "e603654f"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 16,
+              "source": "height-15.png",
+              "width": 142,
+              "height": 186,
+              "maps": [
+                "16-normal.png",
+                "16-height.png",
+                "16-ao.png",
+                "16-specular.png"
+              ],
+              "crc32": {
+                "16-normal.png": "cf2518f9",
+                "16-height.png": "dd5d7d30",
+                "16-ao.png": "38a6e5d7",
+                "16-specular.png": "24c5e5ef"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 17,
+              "source": "height-16.png",
+              "width": 145,
+              "height": 191,
+              "maps": [
+                "17-normal.png",
+                "17-height.png",
+                "17-ao.png",
+                "17-specular.png"
+              ],
+              "crc32": {
+                "17-normal.png": "6860e0e7",
+                "17-height.png": "2284bef5",
+                "17-ao.png": "b34975f9",
+                "17-specular.png": "cba8d740"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 18,
+              "source": "height-17.png",
+              "width": 148,
+              "height": 196,
+              "maps": [
+                "18-normal.png",
+                "18-height.png",
+                "18-ao.png",
+                "18-specular.png"
+              ],
+              "crc32": {
+                "18-normal.png": "c2507c18",
+                "18-height.png": "b61e2ca6",
+                "18-ao.png": "fdc641ac",
+                "18-specular.png": "54e3534a"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 19,
+              "source": "height-18.png",
+              "width": 151,
+              "height": 201,
+              "maps": [
+                "19-normal.png",
+                "19-height.png",
+                "19-ao.png",
+                "19-specular.png"
+              ],
+              "crc32": {
+                "19-normal.png": "7b60d7f1",
+                "19-height.png": "04e80efe",
+                "19-ao.png": "1071b3e3",
+                "19-specular.png": "735c0375"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 20,
+              "source": "height-19.png",
+              "width": 154,
+              "height": 206,
+              "maps": [
+                "20-normal.png",
+                "20-height.png",
+                "20-ao.png",
+                "20-specular.png"
+              ],
+              "crc32": {
+                "20-normal.png": "6d25bedc",
+                "20-height.png": "8712aa06",
+                "20-ao.png": "786052b1",
+                "20-specular.png": "5ef3e75b"
+              },
+              "heightBitDepth": 16
+            }
+          ],
+          "failures": [
+            {
+              "index": 10,
+              "source": "height-09.png",
+              "error": "Unsupported or malformed image; use PNG, JPEG, WebP or supported TGA/BMP/TIFF"
+            }
+          ],
+          "requested": 20
+        }
+      },
+      "reference": {
+        "elapsedMs": 11412,
+        "completed": true,
+        "status": {
+          "state": "complete"
+        },
+        "downloads": 70,
+        "validMaps": 66,
+        "wrongOrUnknown": 0,
+        "badInputExports": 4,
+        "observed": [
+          {
+            "name": "height-00_normal.png",
+            "index": 0,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "c1620ff44c4d8402c1a841041cf97f29c36f01b0a2999137df459fd257a2b340"
+          },
+          {
+            "name": "height-00_displacement.png",
+            "index": 1,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "78eb6b8473323aa04ad29131c2e28bc4733ec11ed71b6c42224bf9e3f3390765"
+          },
+          {
+            "name": "height-00_ambient.png",
+            "index": 2,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "0fd04f8d501930102f149433dd8c6b246b579f5c66a05e5032f0844b5f16ea0b"
+          },
+          {
+            "name": "height-00_specular.png",
+            "index": 3,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "0b7dd83a02b8277f102492de87b941e3a3de7feb5ee73e8d022660785277e249"
+          },
+          {
+            "name": "height-01_normal.png",
+            "index": 4,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "b67b15f90fdc6f9e951d92b5dede6ec32aa1c4245e0887342d7cbe18821270ba"
+          },
+          {
+            "name": "height-01_displacement.png",
+            "index": 5,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "a30b779281f698cbbbcf5cf324dba62fa15f4cbf95f9ab919ef807fde56117f2"
+          },
+          {
+            "name": "height-01_ambient.png",
+            "index": 6,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "d30ac7e7b4e13283ba5a2cd8a03d988364885fc43efac4a7c295e93168ada359"
+          },
+          {
+            "name": "height-01_specular.png",
+            "index": 7,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "0cce4fe300fbb3a084150e4d6769ffd3dbeb0b988a02eea2986e704e0f981805"
+          },
+          {
+            "name": "height-02_normal.png",
+            "index": 8,
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "9675e2cf69756ab3c966bcbe1ccfdb429e2d9364b55b59533c8711e1a2da130c"
+          },
+          {
+            "name": "height-02_displacement.png",
+            "index": 9,
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "c0614ff9cb717547a7e883a3b9ff089d3e131e9adde5f41080e6da845af52453"
+          },
+          {
+            "name": "height-03_normal.png",
+            "index": 10,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "ceb56c6ae3c773191840b8aa5b45adc1e267344c4351f3c140b7af05840418f6"
+          },
+          {
+            "name": "height-03_displacement.png",
+            "index": 11,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "c8ed52f4d149248b84dc9614d1aad77720e92b57388cd6310478b4fc185a3f3e"
+          },
+          {
+            "name": "height-03_ambient.png",
+            "index": 12,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "8cb8111dac670af3a64707a6fe8c23c9b0caadee20a5a1dc6a8faa8b3c6a3899"
+          },
+          {
+            "name": "height-03_specular.png",
+            "index": 13,
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "3bb614665319c66267cb52dfa45bdfef86147071d826022682c3545e4205f215"
+          },
+          {
+            "name": "height-04_normal.png",
+            "index": 14,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "07488d8a396f7d60223b0f32111a6c12d968a9e83af9f1efcd0b1c29c016af15"
+          },
+          {
+            "name": "height-04_displacement.png",
+            "index": 15,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "ea30f12afd6c78cf0f31868529fcc083189f4626b0bea56d9a26763dcd6e8ceb"
+          },
+          {
+            "name": "height-04_ambient.png",
+            "index": 16,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "08e058988416af17f33e1a691db3bb870850b22cc9b90c8ab8a233ef693d76f6"
+          },
+          {
+            "name": "height-04_specular.png",
+            "index": 17,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "02b6d87d0adbea7d4ee9b5bdde1ccb1ffcb37a043390080e05ae995224e1aad3"
+          },
+          {
+            "name": "height-05_normal.png",
+            "index": 18,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "f14c27fa3c37d546f8042cb49d0ca73edcc70b14265aa44e4d7ab3cbe4f2202d"
+          },
+          {
+            "name": "height-05_displacement.png",
+            "index": 19,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "be20db8acc11fb4ed19906e406e7b644d34f7b020ca97a039b46dd955b52adda"
+          },
+          {
+            "name": "height-06_normal.png",
+            "index": 20,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "7283d223260afe50bf595426d1aedfda361042c371c3213ca9f6d4b7c65a3abd"
+          },
+          {
+            "name": "height-06_displacement.png",
+            "index": 21,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "5949332416cd75aa6f8a69b5e2bfd6c79d88326e16bd2010a7204d3664cc9604"
+          },
+          {
+            "name": "height-06_ambient.png",
+            "index": 22,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "ec1fa75a74f3c2dcad7ece01c3c2089afe50355de06244e3f3e634b5dde9fc83"
+          },
+          {
+            "name": "height-06_specular.png",
+            "index": 23,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "6ab0010bf7a9de2ea47d41484891e07edefe52671f4d5c6865d8d8d2a920f9c1"
+          },
+          {
+            "name": "height-07_normal.png",
+            "index": 24,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "0f974ff4c565cace7bb6828e5cf354f0d8fb172b1b19344644bd24ea59d45936"
+          },
+          {
+            "name": "height-07_displacement.png",
+            "index": 25,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "24a2a45ffad0495b654ef49447bfeb4f45c660e693ea7dd70f1bf80a637b1eb2"
+          },
+          {
+            "name": "height-07_ambient.png",
+            "index": 26,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "c02b13a7dcf9969165d8017ee1d3f170098f2778e214da88a480ec22973be79a"
+          },
+          {
+            "name": "height-07_specular.png",
+            "index": 27,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "e3d5290b021cc63d7777003f689ea41b786ab053ca9a1adf5511439f1123258d"
+          },
+          {
+            "name": "height-08_normal.png",
+            "index": 28,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "63cba2ca748c4607052e006babe52275a813df375d36bcdce1a0b99f0bd207cd"
+          },
+          {
+            "name": "height-08_displacement.png",
+            "index": 29,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6b0792a166b626bcd654e4856d9ff6a6f77f408c94d4c677691a576f4dcee7d5"
+          },
+          {
+            "name": "height-09_normal.png",
+            "index": 30,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "63cba2ca748c4607052e006babe52275a813df375d36bcdce1a0b99f0bd207cd"
+          },
+          {
+            "name": "height-09_displacement.png",
+            "index": 31,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6b0792a166b626bcd654e4856d9ff6a6f77f408c94d4c677691a576f4dcee7d5"
+          },
+          {
+            "name": "height-09_ambient.png",
+            "index": 32,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "a4fd7d60a7ee92cfebdfc857b468ab60fc9eed637d3fad0df9b8f984ce12abff"
+          },
+          {
+            "name": "height-09_specular.png",
+            "index": 33,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "fab7f4cb9b8dec286e4caff578fedcab912f8d43624c0c2e5c5d52e4a0dc9435"
+          },
+          {
+            "name": "height-10_normal.png",
+            "index": 34,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "b247a6bd75ce1c7e783e50840129a1b7d027159cbdc84bccc7fc032de9e9de14"
+          },
+          {
+            "name": "height-10_displacement.png",
+            "index": 35,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "129a964c638d4e371ee6d16e80007160729867d384542ad41a765d2718de846d"
+          },
+          {
+            "name": "height-10_ambient.png",
+            "index": 36,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "65c5d5acd167fdd30f8a9dca749f6a3403027eea9b59974ab6418f2b543b816a"
+          },
+          {
+            "name": "height-10_specular.png",
+            "index": 37,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "cbf06cfab7ae193d1e2a7ab275e8b8c88f446ff7c85b3222a0b0dcb8c7390b2e"
+          },
+          {
+            "name": "height-11_normal.png",
+            "index": 38,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "3fb3ca7e2010251c0639b219b43cf3c0550d6c1c32699b9fc72e86f687d4efa8"
+          },
+          {
+            "name": "height-11_displacement.png",
+            "index": 39,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "02b88c876b7c31c751b549843d81ef03e04fff5df6bb91abcc9c96c74a18ef65"
+          },
+          {
+            "name": "height-11_ambient.png",
+            "index": 40,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "cce96a1cfc366119d23ef4ea2ce7c7754c008f4e5b7746c6c57324194aeda79d"
+          },
+          {
+            "name": "height-11_specular.png",
+            "index": 41,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "0be0902aeb118ac666f460aa425e9918a9efae01b0af6cebcdf63b0ed5cec65e"
+          },
+          {
+            "name": "height-12_normal.png",
+            "index": 42,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "05559a626900f47f35d9b14e1edda211ee163ad8bfecab20d9882a385d42efc6"
+          },
+          {
+            "name": "height-12_displacement.png",
+            "index": 43,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "ef047d822ab78ba27b93d677b8ba5246b8d7f38d0a6381e5da8be99fa45dfaad"
+          },
+          {
+            "name": "height-12_ambient.png",
+            "index": 44,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "2a9d688c504ee84cda470bcf1b64eb07de937e3f36178199f7f88dc078f1e4eb"
+          },
+          {
+            "name": "height-12_specular.png",
+            "index": 45,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "8fa429e3c58d02d49157029e722e0714f483bcce6157965ed407b5c86a08bdfe"
+          },
+          {
+            "name": "height-13_normal.png",
+            "index": 46,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "f7e8c8bc28d925dd5d420a7f93dc25903a97cc75ae08afa49aa2883711855c53"
+          },
+          {
+            "name": "height-13_displacement.png",
+            "index": 47,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "bbb0ca312a3df4563beeb8358addcd72b325ba359efcf64784d77fa74f4fa2f4"
+          },
+          {
+            "name": "height-13_ambient.png",
+            "index": 48,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "63b8d8a06d0106b8d2700dd17209fc13aa1b83463fa15738abdaef5743da7e00"
+          },
+          {
+            "name": "height-13_specular.png",
+            "index": 49,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "cbac5d8d686442471eb0d8e718841bda73e6fcdf1d3a94b72b66d043a477c76c"
+          },
+          {
+            "name": "height-14_normal.png",
+            "index": 50,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "723b484826cf9efdb7a80a294446baeaa20cc3e345a20acdc44bc753ceb218b2"
+          },
+          {
+            "name": "height-14_displacement.png",
+            "index": 51,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "ac2c18668c9afc4ef08d4338693f0325d969cab7551d23727a26d7897c01bef7"
+          },
+          {
+            "name": "height-14_ambient.png",
+            "index": 52,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "1e35f848cd7e18f3398d8733f7011d136dc59036031b9db0810b8f318dd12d96"
+          },
+          {
+            "name": "height-14_specular.png",
+            "index": 53,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "b2c142b2ae2ea41825ad2a888430f04bc4519ed9427f0fcbcab991f8825b80c2"
+          },
+          {
+            "name": "height-15_normal.png",
+            "index": 54,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "4191300131c51da0b9b7558ca4a7a913bc034c9ef544c70826473ec224d77f76"
+          },
+          {
+            "name": "height-15_displacement.png",
+            "index": 55,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "879a5b0e8d7662074ecd0665c1d1b613ea930a3a409d6ad3b2afdbc23a0e448c"
+          },
+          {
+            "name": "height-15_ambient.png",
+            "index": 56,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "90528d7352467655c2e54e8dce4faa688e74f3f0b63fd4fc050c34b3a9dfb2bc"
+          },
+          {
+            "name": "height-15_specular.png",
+            "index": 57,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "98488d6993da73fedf374636712a54d374b0c185498cac3bb168ba7a46a236ae"
+          },
+          {
+            "name": "height-16_normal.png",
+            "index": 58,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "7f3df5fa90c52a16d2ed806069ef2bd8bd4acda9b00d62b72879f843d33f70b8"
+          },
+          {
+            "name": "height-16_displacement.png",
+            "index": 59,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "159e0bfc05cf083a4362178e2ae25caeb58f0b2a4a730111caa8157e98d3af83"
+          },
+          {
+            "name": "height-17_normal.png",
+            "index": 60,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "585553613793f653efaa301fcdbc5232c0acb1d7b6427446050432b212a9b544"
+          },
+          {
+            "name": "height-17_displacement.png",
+            "index": 61,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "9e91df0b77e5dfd44a95a5e4142b3f037ac66a38c76fa2df7b2b2fb023f837b5"
+          },
+          {
+            "name": "height-17_ambient.png",
+            "index": 62,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "508cc988a456880cdd0f0d7f88fa0b53fc8ec2b94c40d97c9093a8113ebfae42"
+          },
+          {
+            "name": "height-17_specular.png",
+            "index": 63,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "9c432645fa66390d387cadb05e10d8bb37144bd365185162fec89d265cbf532e"
+          },
+          {
+            "name": "height-18_normal.png",
+            "index": 64,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "6f1fad26222da2dc425d959d7ab65ecf402df4cfe60322094459ffb05f4147aa"
+          },
+          {
+            "name": "height-18_displacement.png",
+            "index": 65,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "c3c4cbd7ed2ffe46d2d0cc55b43c62859f3b39e17aac78357ce2cf67d186773a"
+          },
+          {
+            "name": "height-18_ambient.png",
+            "index": 66,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "6bfb46422b88acb4ed80cbc17ca6fe91186e9d1bf8a72f479a33f086f1114eea"
+          },
+          {
+            "name": "height-18_specular.png",
+            "index": 67,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "b2ae34aa0f49b83fde9fa188f1983b2f6bfc3b5c974f7e0ff544c47ab0cf1f8d"
+          },
+          {
+            "name": "height-19_normal.png",
+            "index": 68,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "f14783ba1005a77510a18d62a74a9d9f44578f169e7ac050fabae30274e4dee6"
+          },
+          {
+            "name": "height-19_displacement.png",
+            "index": 69,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "6db1a404760905c1b421ea414e23545351b9bfb9f4a0e3ae3f4bdb215b711cfe"
+          }
+        ],
+        "cancelAvailable": false,
+        "settings": [
+          "normal",
+          "displacement",
+          "ambient",
+          "specular"
+        ]
+      }
+    },
+    {
+      "rep": 2,
+      "ours": {
+        "elapsedMs": 838,
+        "validMaps": 76,
+        "badInputReported": true,
+        "cancelRecovery": true,
+        "observed": [
+          {
+            "name": "01-normal.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "589d22530d1ce9e7c9d76be079f8c3640b76b0d99233798f4aba02b6ed22d5c2"
+          },
+          {
+            "name": "01-height.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "58dccfeaf1af57a65bbb9064bb88073a2ec08709221c4ed7663907aa192106f9"
+          },
+          {
+            "name": "01-ao.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "3c821fef320f09787a7759939cfcec196c4bf3b3da568f536240f3c238eecc56"
+          },
+          {
+            "name": "01-specular.png",
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "3ff0a508a51b7753da6a02b439a67adb4f17e644efdeaf0c3dd283226b3cb248"
+          },
+          {
+            "name": "02-normal.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "fe9e9689457e9d86728831cb4cb01c4773ec26c5dbb436340baa1c4be7d95d24"
+          },
+          {
+            "name": "02-height.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "c513dc8c1c71e41f071d92f2a663f8164af32cb999bfd0514d95f5de3388fb93"
+          },
+          {
+            "name": "02-ao.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "218c2bcee2463678775ccc705436eba5185d38d7282da7f3fbf1f348322a8705"
+          },
+          {
+            "name": "02-specular.png",
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "e4ef3fece93d0d72b913660127a6471bb48974116b0ab4387f9301e660daf318"
+          },
+          {
+            "name": "03-normal.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "a650f46905508e80fb89fa358e867948b3b8f9b47bc4958b5c68e31597606465"
+          },
+          {
+            "name": "03-height.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "05b144544aec93fc175fc0762758c57ba1598c9315c72403f2896e2a3e8d8022"
+          },
+          {
+            "name": "03-ao.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "c2940d5353520f3da3d75361eb45efd9500187dbee31329ffc9f8b2411928afe"
+          },
+          {
+            "name": "03-specular.png",
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "20621deee6e669a10b45afb13fcee1bc896372c524f0feebf4e3f63f02105064"
+          },
+          {
+            "name": "04-normal.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "2a124af9985287e63365b97e04c21aab917e6e856003f1a10cc63d02f5f7db5e"
+          },
+          {
+            "name": "04-height.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "d5abb87e1327d8b9ff86d1bd77e9e842039a6e8bd63be531722c0c03ded0c2c3"
+          },
+          {
+            "name": "04-ao.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "2d6f8f99dc70d6888bec7495681d45bf1c227f84451709c5d27e27b01ff87602"
+          },
+          {
+            "name": "04-specular.png",
+            "shape": [
+              106,
+              126
+            ],
+            "sha256": "628040573652c6483c25b230da43d090507412b25008f5b0ea899de6397900e6"
+          },
+          {
+            "name": "05-normal.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "f2eb51d54c826d54e860f8e1182dbf76cf5a3f27268860460aa93b75a0dc2053"
+          },
+          {
+            "name": "05-height.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "18fcc6a88021bcce9344a9605fcd45e2c1ce22489950d77eb5f675e403eed92b"
+          },
+          {
+            "name": "05-ao.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "65f298f9f3a3f7f9e410874ac807e97005e8aa139f4733a2c80f9fe8050748ce"
+          },
+          {
+            "name": "05-specular.png",
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "f2f3d86f49f866499b9d83375db6c6664689d4378c90db63e89d0e9bdc1e4bce"
+          },
+          {
+            "name": "06-normal.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "aefdd45dcbe997650eaf72c6e9df9facf824e5e34c21e12f045a5f638d4e099d"
+          },
+          {
+            "name": "06-height.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "e49e19cd98ea32eca07871e80cd19d7831579b01b5d2403a521b2015f70d1c9c"
+          },
+          {
+            "name": "06-ao.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "43011d80368c9a5ec1c28134c95d25ed9bc883a1fd06481f2e2be50477dfbdfe"
+          },
+          {
+            "name": "06-specular.png",
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "16c619e0e8a8a89c8680852dfc6bdd5e984765256fc7d2286f2ccfef96c8e9f0"
+          },
+          {
+            "name": "07-normal.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "9b7a9de2de633b41e1ef5a6ba455b152bb318ef73efb378e3910b07abee6284c"
+          },
+          {
+            "name": "07-height.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "6cadf44302383834cc6fd81668abb7521a290a3c3a02e93f26a553a3a3ccdc1b"
+          },
+          {
+            "name": "07-ao.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "4afd76c6caa717ee3a2d78b14ee19db9753263c07846fa3b6467aa0939a6375a"
+          },
+          {
+            "name": "07-specular.png",
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "45e5b77b69e0248a2b6ad17008c4381cf9cc606678d399b3d6184b1c5d39b322"
+          },
+          {
+            "name": "08-normal.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "86424ae98145632e26ab1b86f4aa292f04408e275d2c39fe76d4fa9eb0619a0b"
+          },
+          {
+            "name": "08-height.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "dc30fac613fdf0073d449f9d37459f82f2867314c6e877ee5702030a600a41a4"
+          },
+          {
+            "name": "08-ao.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "1de0eaaf0db2a53c8cf9ea93a10661517e1d11f6b3556e679786b47638716b77"
+          },
+          {
+            "name": "08-specular.png",
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "f462ede07b73c33938c63537024e0015d06dbb019f52a589a1a6eaa76ca9e0a7"
+          },
+          {
+            "name": "09-normal.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "7239c1ea13eb2403adebf33d65d33b4cf80c9851b4b0dfa1b4240b9634e9459c"
+          },
+          {
+            "name": "09-height.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "bc379db83c5cdc8737f0384f6742afb0112ab62baa0c888064697e434b7e5366"
+          },
+          {
+            "name": "09-ao.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "215f1a26b830d08333f341863fdca9d9606e2224d08900b3e272cf127da62bc3"
+          },
+          {
+            "name": "09-specular.png",
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6fc3bf062b2ecdc8b24f7e674a6907d5da0335e003eb640795229b8d3b628805"
+          },
+          {
+            "name": "11-normal.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "e6e26e6e0a1b58bfdddbfe25d6b7b0e1ae22bf1a21a6ff6b54821628dd62e1cb"
+          },
+          {
+            "name": "11-height.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "3bdd5ba8a9ba17fbb05e097939049f74daa3c246a97ae7b0c51dcc4477ce48ed"
+          },
+          {
+            "name": "11-ao.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "6288a47cb55301063cf0fb992f051da8f1e31a6e31c9854d7929706950a41e5d"
+          },
+          {
+            "name": "11-specular.png",
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "94cb555037e48cff77e80ffadc62610b7427a1a1aa6cdc886f7fe590c76105c7"
+          },
+          {
+            "name": "12-normal.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "67cc7e260d0b0173fcccf2739611b07c5bc102e92dc2659f10424618db04d80b"
+          },
+          {
+            "name": "12-height.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "a7afa7c4f59f780ce2836d6f2b54ee6ac5468ba7faae80275f1e38fd7f4081ae"
+          },
+          {
+            "name": "12-ao.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "a1381f69620edd7032689a51bb3d66d15016ab25fc0eed4ec7eea104ed0619d9"
+          },
+          {
+            "name": "12-specular.png",
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "7b06941815975ad40e138c20ae60c2db0ff63ab6b24cc662dae4c2dab9424d60"
+          },
+          {
+            "name": "13-normal.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "f0649259400c09a38e7909fed0a07ac187dd5a522977798b505cdf1152ac5116"
+          },
+          {
+            "name": "13-height.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "9ecac7ebf436597ecebb79efad8ecdd1a7e29f73b1c750af8cc175830723715d"
+          },
+          {
+            "name": "13-ao.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "0745551f26f74a56fcdebd78ed58070796c52ba6b21897825843a4c44b1d6a8a"
+          },
+          {
+            "name": "13-specular.png",
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "13d390a1836bdff86ad6592bb30fca1b29fdd947908d97c8583c85da654eb1f4"
+          },
+          {
+            "name": "14-normal.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "7d285797041c73ce523abb974d49218382b9e85e0d280d29d1a52eca74fc7fd5"
+          },
+          {
+            "name": "14-height.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "1091384892ff1ee9cd6b7ba0294b3f3f249ad60b8edc866177c6b1d69874e7d9"
+          },
+          {
+            "name": "14-ao.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "9e971606cc7c1232b38b67afd7234de7f21a376fb1636a67ad864f3bc2a31f1e"
+          },
+          {
+            "name": "14-specular.png",
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "2d1843da03c997c59ff64dabafe28cbc2d348541500bb59699483fd35664a378"
+          },
+          {
+            "name": "15-normal.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "d1ac627c1162a9ff966991c277b123a0f0882c403253a5cba349a5e1634eaea8"
+          },
+          {
+            "name": "15-height.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "e7d5ab2062f20c027258e727bc8d711537e96d03f8700a489e2a674e8ba00a91"
+          },
+          {
+            "name": "15-ao.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "6ac1e0ab42955c6883b045993f9c4e89afa615b8b9e293ef923e9265b6072755"
+          },
+          {
+            "name": "15-specular.png",
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "5f9c41bb845eec5b8dea2c2b4a71e122ad0f2e2d4286415eeb22f693d84538ca"
+          },
+          {
+            "name": "16-normal.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "22e2aa35593491e78cbf0e377df62784818dfa9136a591c634ff5fcd75d5a3bd"
+          },
+          {
+            "name": "16-height.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "b43de515e70743739056c0c04366778d5daa5d736f5f9e4b0be4e9cd4aaeceeb"
+          },
+          {
+            "name": "16-ao.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "dfaf31b0dfa2fb27fc3f4ec215d8880583ac4912f31bbd67b04cfebbc96cf69e"
+          },
+          {
+            "name": "16-specular.png",
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "4c6ebb2fd2784ab8a0e66f21bb3f71eb04597d0fd7f9c608c732a4a285211198"
+          },
+          {
+            "name": "17-normal.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "f3328cbd762d4e846a197ab967d2be592cd243625c3281c348f05d60aedde7cf"
+          },
+          {
+            "name": "17-height.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "ccaa336ccb61ca5cdbdaa533f285be20d12d51712a4c370fd3809dc88c3e8c43"
+          },
+          {
+            "name": "17-ao.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "ef60c5faf85109f5cb100d2a9e20333e96c8a83fb36a30630c7e6c8fa97b05e1"
+          },
+          {
+            "name": "17-specular.png",
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "d454e682cf47e02126fbeb70e0670fdd36e71497a1b0c35e0056c86047970b71"
+          },
+          {
+            "name": "18-normal.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "dcee16f2fb103c4e240827d184711eb5fd3849db5544501537ab3cd02fe5fe29"
+          },
+          {
+            "name": "18-height.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "fa1079f51fb4b85e8d988c9e6451b6b542d437541b39ffcf5088f8371e87d857"
+          },
+          {
+            "name": "18-ao.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "b8395ac75de49911c4e2126410655fab847c1eeff12db7fbb090528a63f6cd33"
+          },
+          {
+            "name": "18-specular.png",
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "0262051d6d96a11c0415e919b9f1a8a58eddec48c9c38785df2c83aa966e998f"
+          },
+          {
+            "name": "19-normal.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "3b8d233387f923a8776f99217605ae1c48d6b82fb96836233a91c115ac8ad9c3"
+          },
+          {
+            "name": "19-height.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "2fd2c190d6420f9ec31874f98c2645ff50b90385a8023dbae622896ba226561c"
+          },
+          {
+            "name": "19-ao.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "d0380116e6b45afbf50237bbfb1ae49d8f5d221363afea72271f462fd18d983a"
+          },
+          {
+            "name": "19-specular.png",
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "acf424ee7a0067dfdd84d38ef8154acb5fcf3411c8de0c2b0dc3af10b5af5bda"
+          },
+          {
+            "name": "20-normal.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "44f9b5755b44dfdec35a0d61db4ceb115d2253ec69e1cb31a635fa90a1d5c666"
+          },
+          {
+            "name": "20-height.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "da83de8d9ab345096f05246cddbd7870595d6d9306f7dcdb95d1f64050887f1e"
+          },
+          {
+            "name": "20-ao.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "ba1e9dca01ecd0be1c7f666d380de7a9401b11e36870b81c6f9a5683c3575ffa"
+          },
+          {
+            "name": "20-specular.png",
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "2f9c59ac4fa34a88e0fdbb34fe3577efa692097942fc1eb9e7bfe99c008c98c8"
+          }
+        ],
+        "metadata": {
+          "version": 2,
+          "approximate": true,
+          "parameters": {
+            "strength": 3,
+            "kernel": "scharr",
+            "boundary": "repeat",
+            "flip": false,
+            "radius": 8,
+            "smoothRadius": 0
+          },
+          "inputs": [
+            {
+              "index": 1,
+              "source": "height-00.png",
+              "width": 97,
+              "height": 111,
+              "maps": [
+                "01-normal.png",
+                "01-height.png",
+                "01-ao.png",
+                "01-specular.png"
+              ],
+              "crc32": {
+                "01-normal.png": "42671ad1",
+                "01-height.png": "8aca97e9",
+                "01-ao.png": "dc09bdc2",
+                "01-specular.png": "37b623fc"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 2,
+              "source": "height-01.png",
+              "width": 100,
+              "height": 116,
+              "maps": [
+                "02-normal.png",
+                "02-height.png",
+                "02-ao.png",
+                "02-specular.png"
+              ],
+              "crc32": {
+                "02-normal.png": "b214dfcd",
+                "02-height.png": "0771ca23",
+                "02-ao.png": "b84b3ef2",
+                "02-specular.png": "2e11f783"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 3,
+              "source": "height-02.png",
+              "width": 103,
+              "height": 121,
+              "maps": [
+                "03-normal.png",
+                "03-height.png",
+                "03-ao.png",
+                "03-specular.png"
+              ],
+              "crc32": {
+                "03-normal.png": "a541aa46",
+                "03-height.png": "b7ed8d21",
+                "03-ao.png": "d142dbc0",
+                "03-specular.png": "050da8b6"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 4,
+              "source": "height-03.png",
+              "width": 106,
+              "height": 126,
+              "maps": [
+                "04-normal.png",
+                "04-height.png",
+                "04-ao.png",
+                "04-specular.png"
+              ],
+              "crc32": {
+                "04-normal.png": "4ffce74f",
+                "04-height.png": "442e51d8",
+                "04-ao.png": "2a1dc3b3",
+                "04-specular.png": "6d04fbbc"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 5,
+              "source": "height-04.png",
+              "width": 109,
+              "height": 131,
+              "maps": [
+                "05-normal.png",
+                "05-height.png",
+                "05-ao.png",
+                "05-specular.png"
+              ],
+              "crc32": {
+                "05-normal.png": "7d0fbca5",
+                "05-height.png": "ad15409a",
+                "05-ao.png": "c2468faa",
+                "05-specular.png": "ed51b325"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 6,
+              "source": "height-05.png",
+              "width": 112,
+              "height": 136,
+              "maps": [
+                "06-normal.png",
+                "06-height.png",
+                "06-ao.png",
+                "06-specular.png"
+              ],
+              "crc32": {
+                "06-normal.png": "975b020c",
+                "06-height.png": "c52ccef1",
+                "06-ao.png": "40bd82c8",
+                "06-specular.png": "ddc3a17c"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 7,
+              "source": "height-06.png",
+              "width": 115,
+              "height": 141,
+              "maps": [
+                "07-normal.png",
+                "07-height.png",
+                "07-ao.png",
+                "07-specular.png"
+              ],
+              "crc32": {
+                "07-normal.png": "409f40e4",
+                "07-height.png": "f67a854c",
+                "07-ao.png": "efac879a",
+                "07-specular.png": "9b2e8347"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 8,
+              "source": "height-07.png",
+              "width": 118,
+              "height": 146,
+              "maps": [
+                "08-normal.png",
+                "08-height.png",
+                "08-ao.png",
+                "08-specular.png"
+              ],
+              "crc32": {
+                "08-normal.png": "80fee90f",
+                "08-height.png": "750cca76",
+                "08-ao.png": "7ac4d99f",
+                "08-specular.png": "ff55bc68"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 9,
+              "source": "height-08.png",
+              "width": 121,
+              "height": 151,
+              "maps": [
+                "09-normal.png",
+                "09-height.png",
+                "09-ao.png",
+                "09-specular.png"
+              ],
+              "crc32": {
+                "09-normal.png": "348b5718",
+                "09-height.png": "cae58676",
+                "09-ao.png": "03c506a1",
+                "09-specular.png": "5793eb42"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 11,
+              "source": "height-10.png",
+              "width": 127,
+              "height": 161,
+              "maps": [
+                "11-normal.png",
+                "11-height.png",
+                "11-ao.png",
+                "11-specular.png"
+              ],
+              "crc32": {
+                "11-normal.png": "aee11092",
+                "11-height.png": "53f0c466",
+                "11-ao.png": "cfaad16c",
+                "11-specular.png": "f5ea4024"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 12,
+              "source": "height-11.png",
+              "width": 130,
+              "height": 166,
+              "maps": [
+                "12-normal.png",
+                "12-height.png",
+                "12-ao.png",
+                "12-specular.png"
+              ],
+              "crc32": {
+                "12-normal.png": "fbe087cd",
+                "12-height.png": "21b8837b",
+                "12-ao.png": "b9ab12dc",
+                "12-specular.png": "f287dbd9"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 13,
+              "source": "height-12.png",
+              "width": 133,
+              "height": 171,
+              "maps": [
+                "13-normal.png",
+                "13-height.png",
+                "13-ao.png",
+                "13-specular.png"
+              ],
+              "crc32": {
+                "13-normal.png": "058ef669",
+                "13-height.png": "7dd37b34",
+                "13-ao.png": "33f2cd2e",
+                "13-specular.png": "d6bda1a5"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 14,
+              "source": "height-13.png",
+              "width": 136,
+              "height": 176,
+              "maps": [
+                "14-normal.png",
+                "14-height.png",
+                "14-ao.png",
+                "14-specular.png"
+              ],
+              "crc32": {
+                "14-normal.png": "cf9619a7",
+                "14-height.png": "771501c2",
+                "14-ao.png": "f9567e78",
+                "14-specular.png": "1413071f"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 15,
+              "source": "height-14.png",
+              "width": 139,
+              "height": 181,
+              "maps": [
+                "15-normal.png",
+                "15-height.png",
+                "15-ao.png",
+                "15-specular.png"
+              ],
+              "crc32": {
+                "15-normal.png": "60e61c6b",
+                "15-height.png": "4adec748",
+                "15-ao.png": "4f75bb00",
+                "15-specular.png": "e603654f"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 16,
+              "source": "height-15.png",
+              "width": 142,
+              "height": 186,
+              "maps": [
+                "16-normal.png",
+                "16-height.png",
+                "16-ao.png",
+                "16-specular.png"
+              ],
+              "crc32": {
+                "16-normal.png": "cf2518f9",
+                "16-height.png": "dd5d7d30",
+                "16-ao.png": "38a6e5d7",
+                "16-specular.png": "24c5e5ef"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 17,
+              "source": "height-16.png",
+              "width": 145,
+              "height": 191,
+              "maps": [
+                "17-normal.png",
+                "17-height.png",
+                "17-ao.png",
+                "17-specular.png"
+              ],
+              "crc32": {
+                "17-normal.png": "6860e0e7",
+                "17-height.png": "2284bef5",
+                "17-ao.png": "b34975f9",
+                "17-specular.png": "cba8d740"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 18,
+              "source": "height-17.png",
+              "width": 148,
+              "height": 196,
+              "maps": [
+                "18-normal.png",
+                "18-height.png",
+                "18-ao.png",
+                "18-specular.png"
+              ],
+              "crc32": {
+                "18-normal.png": "c2507c18",
+                "18-height.png": "b61e2ca6",
+                "18-ao.png": "fdc641ac",
+                "18-specular.png": "54e3534a"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 19,
+              "source": "height-18.png",
+              "width": 151,
+              "height": 201,
+              "maps": [
+                "19-normal.png",
+                "19-height.png",
+                "19-ao.png",
+                "19-specular.png"
+              ],
+              "crc32": {
+                "19-normal.png": "7b60d7f1",
+                "19-height.png": "04e80efe",
+                "19-ao.png": "1071b3e3",
+                "19-specular.png": "735c0375"
+              },
+              "heightBitDepth": 16
+            },
+            {
+              "index": 20,
+              "source": "height-19.png",
+              "width": 154,
+              "height": 206,
+              "maps": [
+                "20-normal.png",
+                "20-height.png",
+                "20-ao.png",
+                "20-specular.png"
+              ],
+              "crc32": {
+                "20-normal.png": "6d25bedc",
+                "20-height.png": "8712aa06",
+                "20-ao.png": "786052b1",
+                "20-specular.png": "5ef3e75b"
+              },
+              "heightBitDepth": 16
+            }
+          ],
+          "failures": [
+            {
+              "index": 10,
+              "source": "height-09.png",
+              "error": "Unsupported or malformed image; use PNG, JPEG, WebP or supported TGA/BMP/TIFF"
+            }
+          ],
+          "requested": 20
+        }
+      },
+      "reference": {
+        "elapsedMs": 11035,
+        "completed": true,
+        "status": {
+          "state": "complete"
+        },
+        "downloads": 66,
+        "validMaps": 64,
+        "wrongOrUnknown": 0,
+        "badInputExports": 2,
+        "observed": [
+          {
+            "name": "height-00_normal.png",
+            "index": 0,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "c1620ff44c4d8402c1a841041cf97f29c36f01b0a2999137df459fd257a2b340"
+          },
+          {
+            "name": "height-00_displacement.png",
+            "index": 1,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "78eb6b8473323aa04ad29131c2e28bc4733ec11ed71b6c42224bf9e3f3390765"
+          },
+          {
+            "name": "height-00_ambient.png",
+            "index": 2,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "0fd04f8d501930102f149433dd8c6b246b579f5c66a05e5032f0844b5f16ea0b"
+          },
+          {
+            "name": "height-00_specular.png",
+            "index": 3,
+            "shape": [
+              97,
+              111
+            ],
+            "sha256": "0b7dd83a02b8277f102492de87b941e3a3de7feb5ee73e8d022660785277e249"
+          },
+          {
+            "name": "height-01_normal.png",
+            "index": 4,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "b67b15f90fdc6f9e951d92b5dede6ec32aa1c4245e0887342d7cbe18821270ba"
+          },
+          {
+            "name": "height-01_displacement.png",
+            "index": 5,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "a30b779281f698cbbbcf5cf324dba62fa15f4cbf95f9ab919ef807fde56117f2"
+          },
+          {
+            "name": "height-01_ambient.png",
+            "index": 6,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "d30ac7e7b4e13283ba5a2cd8a03d988364885fc43efac4a7c295e93168ada359"
+          },
+          {
+            "name": "height-01_specular.png",
+            "index": 7,
+            "shape": [
+              100,
+              116
+            ],
+            "sha256": "0cce4fe300fbb3a084150e4d6769ffd3dbeb0b988a02eea2986e704e0f981805"
+          },
+          {
+            "name": "height-02_normal.png",
+            "index": 8,
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "9675e2cf69756ab3c966bcbe1ccfdb429e2d9364b55b59533c8711e1a2da130c"
+          },
+          {
+            "name": "height-02_displacement.png",
+            "index": 9,
+            "shape": [
+              103,
+              121
+            ],
+            "sha256": "c0614ff9cb717547a7e883a3b9ff089d3e131e9adde5f41080e6da845af52453"
+          },
+          {
+            "name": "height-04_normal.png",
+            "index": 10,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "07488d8a396f7d60223b0f32111a6c12d968a9e83af9f1efcd0b1c29c016af15"
+          },
+          {
+            "name": "height-04_displacement.png",
+            "index": 11,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "ea30f12afd6c78cf0f31868529fcc083189f4626b0bea56d9a26763dcd6e8ceb"
+          },
+          {
+            "name": "height-04_ambient.png",
+            "index": 12,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "08e058988416af17f33e1a691db3bb870850b22cc9b90c8ab8a233ef693d76f6"
+          },
+          {
+            "name": "height-04_specular.png",
+            "index": 13,
+            "shape": [
+              109,
+              131
+            ],
+            "sha256": "02b6d87d0adbea7d4ee9b5bdde1ccb1ffcb37a043390080e05ae995224e1aad3"
+          },
+          {
+            "name": "height-05_normal.png",
+            "index": 14,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "f14c27fa3c37d546f8042cb49d0ca73edcc70b14265aa44e4d7ab3cbe4f2202d"
+          },
+          {
+            "name": "height-05_displacement.png",
+            "index": 15,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "be20db8acc11fb4ed19906e406e7b644d34f7b020ca97a039b46dd955b52adda"
+          },
+          {
+            "name": "height-05_ambient.png",
+            "index": 16,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "f9df0c7b49e4e55571d1c9559424de0d31bd66e88e9e3b514a8372e97ba72be8"
+          },
+          {
+            "name": "height-05_specular.png",
+            "index": 17,
+            "shape": [
+              112,
+              136
+            ],
+            "sha256": "5d47854494d41a2d43ea305cda9186a77e7dfeb440d7ba2481db61b05f9f5fc5"
+          },
+          {
+            "name": "height-06_normal.png",
+            "index": 18,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "7283d223260afe50bf595426d1aedfda361042c371c3213ca9f6d4b7c65a3abd"
+          },
+          {
+            "name": "height-06_displacement.png",
+            "index": 19,
+            "shape": [
+              115,
+              141
+            ],
+            "sha256": "5949332416cd75aa6f8a69b5e2bfd6c79d88326e16bd2010a7204d3664cc9604"
+          },
+          {
+            "name": "height-07_normal.png",
+            "index": 20,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "0f974ff4c565cace7bb6828e5cf354f0d8fb172b1b19344644bd24ea59d45936"
+          },
+          {
+            "name": "height-07_displacement.png",
+            "index": 21,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "24a2a45ffad0495b654ef49447bfeb4f45c660e693ea7dd70f1bf80a637b1eb2"
+          },
+          {
+            "name": "height-07_ambient.png",
+            "index": 22,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "c02b13a7dcf9969165d8017ee1d3f170098f2778e214da88a480ec22973be79a"
+          },
+          {
+            "name": "height-07_specular.png",
+            "index": 23,
+            "shape": [
+              118,
+              146
+            ],
+            "sha256": "e3d5290b021cc63d7777003f689ea41b786ab053ca9a1adf5511439f1123258d"
+          },
+          {
+            "name": "height-08_normal.png",
+            "index": 24,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "63cba2ca748c4607052e006babe52275a813df375d36bcdce1a0b99f0bd207cd"
+          },
+          {
+            "name": "height-08_displacement.png",
+            "index": 25,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6b0792a166b626bcd654e4856d9ff6a6f77f408c94d4c677691a576f4dcee7d5"
+          },
+          {
+            "name": "height-08_ambient.png",
+            "index": 26,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "a4fd7d60a7ee92cfebdfc857b468ab60fc9eed637d3fad0df9b8f984ce12abff"
+          },
+          {
+            "name": "height-08_specular.png",
+            "index": 27,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "fab7f4cb9b8dec286e4caff578fedcab912f8d43624c0c2e5c5d52e4a0dc9435"
+          },
+          {
+            "name": "height-09_normal.png",
+            "index": 28,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "63cba2ca748c4607052e006babe52275a813df375d36bcdce1a0b99f0bd207cd"
+          },
+          {
+            "name": "height-09_displacement.png",
+            "index": 29,
+            "shape": [
+              121,
+              151
+            ],
+            "sha256": "6b0792a166b626bcd654e4856d9ff6a6f77f408c94d4c677691a576f4dcee7d5"
+          },
+          {
+            "name": "height-10_normal.png",
+            "index": 30,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "b247a6bd75ce1c7e783e50840129a1b7d027159cbdc84bccc7fc032de9e9de14"
+          },
+          {
+            "name": "height-10_displacement.png",
+            "index": 31,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "129a964c638d4e371ee6d16e80007160729867d384542ad41a765d2718de846d"
+          },
+          {
+            "name": "height-10_ambient.png",
+            "index": 32,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "65c5d5acd167fdd30f8a9dca749f6a3403027eea9b59974ab6418f2b543b816a"
+          },
+          {
+            "name": "height-10_specular.png",
+            "index": 33,
+            "shape": [
+              127,
+              161
+            ],
+            "sha256": "cbf06cfab7ae193d1e2a7ab275e8b8c88f446ff7c85b3222a0b0dcb8c7390b2e"
+          },
+          {
+            "name": "height-11_normal.png",
+            "index": 34,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "3fb3ca7e2010251c0639b219b43cf3c0550d6c1c32699b9fc72e86f687d4efa8"
+          },
+          {
+            "name": "height-11_displacement.png",
+            "index": 35,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "02b88c876b7c31c751b549843d81ef03e04fff5df6bb91abcc9c96c74a18ef65"
+          },
+          {
+            "name": "height-11_ambient.png",
+            "index": 36,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "cce96a1cfc366119d23ef4ea2ce7c7754c008f4e5b7746c6c57324194aeda79d"
+          },
+          {
+            "name": "height-11_specular.png",
+            "index": 37,
+            "shape": [
+              130,
+              166
+            ],
+            "sha256": "0be0902aeb118ac666f460aa425e9918a9efae01b0af6cebcdf63b0ed5cec65e"
+          },
+          {
+            "name": "height-12_normal.png",
+            "index": 38,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "05559a626900f47f35d9b14e1edda211ee163ad8bfecab20d9882a385d42efc6"
+          },
+          {
+            "name": "height-12_displacement.png",
+            "index": 39,
+            "shape": [
+              133,
+              171
+            ],
+            "sha256": "ef047d822ab78ba27b93d677b8ba5246b8d7f38d0a6381e5da8be99fa45dfaad"
+          },
+          {
+            "name": "height-13_normal.png",
+            "index": 40,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "f7e8c8bc28d925dd5d420a7f93dc25903a97cc75ae08afa49aa2883711855c53"
+          },
+          {
+            "name": "height-13_displacement.png",
+            "index": 41,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "bbb0ca312a3df4563beeb8358addcd72b325ba359efcf64784d77fa74f4fa2f4"
+          },
+          {
+            "name": "height-13_ambient.png",
+            "index": 42,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "63b8d8a06d0106b8d2700dd17209fc13aa1b83463fa15738abdaef5743da7e00"
+          },
+          {
+            "name": "height-13_specular.png",
+            "index": 43,
+            "shape": [
+              136,
+              176
+            ],
+            "sha256": "cbac5d8d686442471eb0d8e718841bda73e6fcdf1d3a94b72b66d043a477c76c"
+          },
+          {
+            "name": "height-14_normal.png",
+            "index": 44,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "723b484826cf9efdb7a80a294446baeaa20cc3e345a20acdc44bc753ceb218b2"
+          },
+          {
+            "name": "height-14_displacement.png",
+            "index": 45,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "ac2c18668c9afc4ef08d4338693f0325d969cab7551d23727a26d7897c01bef7"
+          },
+          {
+            "name": "height-14_ambient.png",
+            "index": 46,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "1e35f848cd7e18f3398d8733f7011d136dc59036031b9db0810b8f318dd12d96"
+          },
+          {
+            "name": "height-14_specular.png",
+            "index": 47,
+            "shape": [
+              139,
+              181
+            ],
+            "sha256": "b2c142b2ae2ea41825ad2a888430f04bc4519ed9427f0fcbcab991f8825b80c2"
+          },
+          {
+            "name": "height-15_normal.png",
+            "index": 48,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "4191300131c51da0b9b7558ca4a7a913bc034c9ef544c70826473ec224d77f76"
+          },
+          {
+            "name": "height-15_displacement.png",
+            "index": 49,
+            "shape": [
+              142,
+              186
+            ],
+            "sha256": "879a5b0e8d7662074ecd0665c1d1b613ea930a3a409d6ad3b2afdbc23a0e448c"
+          },
+          {
+            "name": "height-16_normal.png",
+            "index": 50,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "7f3df5fa90c52a16d2ed806069ef2bd8bd4acda9b00d62b72879f843d33f70b8"
+          },
+          {
+            "name": "height-16_displacement.png",
+            "index": 51,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "159e0bfc05cf083a4362178e2ae25caeb58f0b2a4a730111caa8157e98d3af83"
+          },
+          {
+            "name": "height-16_ambient.png",
+            "index": 52,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "285246a4762517e997b49f191e060008da05b741df3f703bfbfca149a1ccc069"
+          },
+          {
+            "name": "height-16_specular.png",
+            "index": 53,
+            "shape": [
+              145,
+              191
+            ],
+            "sha256": "a88eb963027f83b5277fc68ee67f714c543419fbb12fea412ea53427b49ed84c"
+          },
+          {
+            "name": "height-17_normal.png",
+            "index": 54,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "585553613793f653efaa301fcdbc5232c0acb1d7b6427446050432b212a9b544"
+          },
+          {
+            "name": "height-17_displacement.png",
+            "index": 55,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "9e91df0b77e5dfd44a95a5e4142b3f037ac66a38c76fa2df7b2b2fb023f837b5"
+          },
+          {
+            "name": "height-17_ambient.png",
+            "index": 56,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "508cc988a456880cdd0f0d7f88fa0b53fc8ec2b94c40d97c9093a8113ebfae42"
+          },
+          {
+            "name": "height-17_specular.png",
+            "index": 57,
+            "shape": [
+              148,
+              196
+            ],
+            "sha256": "9c432645fa66390d387cadb05e10d8bb37144bd365185162fec89d265cbf532e"
+          },
+          {
+            "name": "height-18_normal.png",
+            "index": 58,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "6f1fad26222da2dc425d959d7ab65ecf402df4cfe60322094459ffb05f4147aa"
+          },
+          {
+            "name": "height-18_displacement.png",
+            "index": 59,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "c3c4cbd7ed2ffe46d2d0cc55b43c62859f3b39e17aac78357ce2cf67d186773a"
+          },
+          {
+            "name": "height-18_ambient.png",
+            "index": 60,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "6bfb46422b88acb4ed80cbc17ca6fe91186e9d1bf8a72f479a33f086f1114eea"
+          },
+          {
+            "name": "height-18_specular.png",
+            "index": 61,
+            "shape": [
+              151,
+              201
+            ],
+            "sha256": "b2ae34aa0f49b83fde9fa188f1983b2f6bfc3b5c974f7e0ff544c47ab0cf1f8d"
+          },
+          {
+            "name": "height-19_normal.png",
+            "index": 62,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "f14783ba1005a77510a18d62a74a9d9f44578f169e7ac050fabae30274e4dee6"
+          },
+          {
+            "name": "height-19_displacement.png",
+            "index": 63,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "6db1a404760905c1b421ea414e23545351b9bfb9f4a0e3ae3f4bdb215b711cfe"
+          },
+          {
+            "name": "height-19_ambient.png",
+            "index": 64,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "5bdf64466601c90d224f51d138772975adae87d8a033b84669fcf34d5a339c56"
+          },
+          {
+            "name": "height-19_specular.png",
+            "index": 65,
+            "shape": [
+              154,
+              206
+            ],
+            "sha256": "355d3c442825f09112adc4ac95673ea323954d2185fcb7b47160b67da6349823"
+          }
+        ],
+        "cancelAvailable": false,
+        "settings": [
+          "normal",
+          "displacement",
+          "ambient",
+          "specular"
+        ]
+      }
+    }
+  ],
+  "state": "OBSERVED_BATCH_ERROR_HANDLING",
+  "browser": "159.0.8154.6",
+  "run": 46862087210,
+  "commit": "1642af7b0d387c71a2f2ece9e8c90cd477dae51b"
+}

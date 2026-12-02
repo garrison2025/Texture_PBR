@@ -340,6 +340,58 @@
       "ownMedianMs": 96,
       "referenceMedianMs": 47,
       "limitation": "Test-only open source reference; not commercial TexturePacker certification or browser performance measurement."
+    },
+    "batchCompetitor": {
+      "state": "OBSERVED_BATCH_ERROR_HANDLING",
+      "run": 46862087210,
+      "commit": "1642af7b0d387c71a2f2ece9e8c90cd477dae51b",
+      "report": "reports/batch-benchmark-1642af7.json",
+      "scope": "19 distinct non-square original height PNGs plus one deliberately malformed PNG at position 10; both public batch workflows, three repetitions; bad-input isolation and actual output sizes, naming, hashes, ZIP integrity. Parameters not calibrated. Cancellation and recovery own only unless present in reference UI.",
+      "rows": [
+        {
+          "rep": 0,
+          "ownValid": 76,
+          "refValid": 66,
+          "refBad": 4,
+          "refWrong": 0,
+          "refDownloadEvents": 70,
+          "ownCancellation": true,
+          "ownMs": 841,
+          "refMs": 12651,
+          "refCompletion": {
+            "state": "complete"
+          }
+        },
+        {
+          "rep": 1,
+          "ownValid": 76,
+          "refValid": 66,
+          "refBad": 4,
+          "refWrong": 0,
+          "refDownloadEvents": 70,
+          "ownCancellation": true,
+          "ownMs": 808,
+          "refMs": 11412,
+          "refCompletion": {
+            "state": "complete"
+          }
+        },
+        {
+          "rep": 2,
+          "ownValid": 76,
+          "refValid": 64,
+          "refBad": 2,
+          "refWrong": 0,
+          "refDownloadEvents": 66,
+          "ownCancellation": true,
+          "ownMs": 838,
+          "refMs": 11035,
+          "refCompletion": {
+            "state": "complete"
+          }
+        }
+      ],
+      "limitation": "Reference browser emitted fewer downloads than expected; cannot attribute missing files to algorithm vs browser timing. Bad-file-named output events actually observed. Own ZIP and reference individual downloads differ; do not compare speed as equivalent workload."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
