@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "2d9b3d1655b8f23906d2003ae52684b1297a1635",
+  "validatedProductCommit": "d702f8c321e24a37f4a55fabb40d9672fdf618df",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -27,7 +27,7 @@
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46837884767,
+    "previewOnline": 46844372104,
     "normalCompetitor": {
       "run": 46837533252,
       "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
@@ -90,6 +90,24 @@
       "maxUnitError": 0.006464570847540707,
       "status": "PASS",
       "limitation": "Numeric direction and height/normal alignment only; final perceived quality and measured physical scale not certified"
+    },
+    "visualSixAxis": {
+      "file": "reports/visual-review-six-axis-provisional.json",
+      "records": 84,
+      "provisionallyMeets": 55,
+      "belowThreshold": 29,
+      "finalHumanPass": 0,
+      "limitations": "AI visual scores; nominal proportion, cross-map semantic alignment and final human verification remain open"
+    },
+    "coreNormalBenchmark": {
+      "run": 46844769954,
+      "scope": "36 core recipe same-input height-to-normal comparisons only, not complete appearance comparison",
+      "state": "NOT_RUN until verified"
+    },
+    "exportContract": {
+      "commit": "50dbe2ca37e044dad831c011a0aded7c28d66dac",
+      "description": "Version, shader, linear/sRGB, normal convention, CRC and coverage",
+      "state": "UNDER_VALIDATION"
     }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",

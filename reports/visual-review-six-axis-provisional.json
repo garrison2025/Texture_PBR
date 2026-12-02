@@ -1,0 +1,2867 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-02",
+  "criteria": "V2.3 §5.3.3: no zero, ≥10/12. Scores are conservative provisional AI observations; a 2 for normalDirection reflects the independent Scharr reference and quantization bound, not a measured physical normal. A 1 for alignment reflects coordinate checks for height/normal and equal dimensions but not full independent six-channel semantic alignment. No final human acceptance.",
+  "recipeCount": 84,
+  "provisionallyMeets": 55,
+  "belowThreshold": 29,
+  "finalHumanPass": 0,
+  "records": [
+    {
+      "id": "wood-01",
+      "name": "oak boards",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-01.png",
+          "wood-01-channels.png"
+        ],
+        "note": "Readable board grid; approximate coverage only"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-02",
+      "name": "walnut",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-02.png",
+          "wood-02-channels.png"
+        ],
+        "note": "Mechanical longitudinal waves"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-03",
+      "name": "end grain",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 8,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-03.png",
+          "wood-03-channels.png"
+        ],
+        "note": "Repeated bullseye end grain, visible motif repetition"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-04",
+      "name": "pine knots",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-04.png",
+          "wood-04-channels.png"
+        ],
+        "note": "Knots visible but repeating regularly"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-05",
+      "name": "ash grain",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-05.png",
+          "wood-05-channels.png"
+        ],
+        "note": "Uniform narrow grain"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-06",
+      "name": "birch grain",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-06.png",
+          "wood-06-channels.png"
+        ],
+        "note": "Curved fibers but artificial repetition"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-07",
+      "name": "weathered planks",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-07.png",
+          "wood-07-channels.png"
+        ],
+        "note": "Weathered boards recognizable"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-07",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-08",
+      "name": "parquet blocks",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-08.png",
+          "wood-08-channels.png"
+        ],
+        "note": "Alternating grain squares"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-08",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-09",
+      "name": "herringbone oak",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-09.png",
+          "wood-09-channels.png"
+        ],
+        "note": "Herringbone visible"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-09",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-10",
+      "name": "chevron wood",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-10.png",
+          "wood-10-channels.png"
+        ],
+        "note": "Alternating mitres visible"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-10",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-11",
+      "name": "staggered floorboards",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-11.png",
+          "wood-11-channels.png"
+        ],
+        "note": "Staggered short boards"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-11",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "wood-12",
+      "name": "rough sawn timber",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "wood-12.png",
+          "wood-12-channels.png"
+        ],
+        "note": "Sawn board grid; saw detail weak"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "wood-12",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-01",
+      "name": "running bond",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-01.png",
+          "brick-01-channels.png"
+        ],
+        "note": "Running bond"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-02",
+      "name": "Flemish bond",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-02.png",
+          "brick-02-channels.png"
+        ],
+        "note": "Header/stretcher contrast remains weak"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-03",
+      "name": "worn brick",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-03.png",
+          "brick-03-channels.png"
+        ],
+        "note": "Worn running bond"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-04",
+      "name": "stack bond",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-04.png",
+          "brick-04-channels.png"
+        ],
+        "note": "Stacked joints"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-05",
+      "name": "English bond",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-05.png",
+          "brick-05-channels.png"
+        ],
+        "note": "English bond distinction subtle"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-06",
+      "name": "header bond",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-06.png",
+          "brick-06-channels.png"
+        ],
+        "note": "Header bond at overview scale ambiguous"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-07",
+      "name": "basketweave brick",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-07.png",
+          "brick-07-channels.png"
+        ],
+        "note": "Basket arrangement"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-07",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "brick-08",
+      "name": "herringbone paving",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "brick-08.png",
+          "brick-08-channels.png"
+        ],
+        "note": "Orthogonal herringbone"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "brick-08",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-01",
+      "name": "cobblestone",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-01.png",
+          "stone-01-channels.png"
+        ],
+        "note": "Distinct cobbled faces"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-02",
+      "name": "granite",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-02.png",
+          "stone-02-channels.png"
+        ],
+        "note": "Mineral granules recognizable"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-03",
+      "name": "slate",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-03.png",
+          "stone-03-channels.png"
+        ],
+        "note": "Slate layers too parallel"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-04",
+      "name": "limestone",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-04.png",
+          "stone-04-channels.png"
+        ],
+        "note": "Light porous limestone"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-05",
+      "name": "sandstone",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-05.png",
+          "stone-05-channels.png"
+        ],
+        "note": "Sandstone strata too uniformly parallel"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-06",
+      "name": "marble veining",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-06.png",
+          "stone-06-channels.png"
+        ],
+        "note": "Marble veins too parallel"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-07",
+      "name": "flagstone",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "stone-07.png",
+          "stone-07-channels.png"
+        ],
+        "note": "Large irregular slabs"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-07",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "stone-08",
+      "name": "dry stone wall",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46835698873,
+        "commit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
+        "files": [
+          "stone-08.png",
+          "stone-08-channels.png"
+        ],
+        "note": "Horizontal courses now recognizable; excessively rectangular blocks, not measured scale."
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "stone-08",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-01",
+      "name": "brushed steel",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-01.png",
+          "metal-01-channels.png"
+        ],
+        "note": "Directional brushed metal"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-02",
+      "name": "oxidized iron",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-02.png",
+          "metal-02-channels.png"
+        ],
+        "note": "Rust and metal distinctly masked"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-03",
+      "name": "hammered metal",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-03.png",
+          "metal-03-channels.png"
+        ],
+        "note": "Hammered surface facets"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-04",
+      "name": "polished steel",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-04.png",
+          "metal-04-channels.png"
+        ],
+        "note": "Polished low-roughness highlight"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-05",
+      "name": "cross-brushed aluminum",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-05.png",
+          "metal-05-channels.png"
+        ],
+        "note": "Cross brushed pattern"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-06",
+      "name": "patinated copper",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-06.png",
+          "metal-06-channels.png"
+        ],
+        "note": "Patina and copper color contrast"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-07",
+      "name": "cast metal",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-07.png",
+          "metal-07-channels.png"
+        ],
+        "note": "Cast granularity"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-07",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "metal-08",
+      "name": "diamond plate",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "metal-08.png",
+          "metal-08-channels.png"
+        ],
+        "note": "Alternating raised treads"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "metal-08",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "concrete-01",
+      "name": "cast concrete",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "concrete-01.png",
+          "concrete-01-channels.png"
+        ],
+        "note": "Cast pores"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "concrete-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "concrete-02",
+      "name": "polished concrete",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "concrete-02.png",
+          "concrete-02-channels.png"
+        ],
+        "note": "Polished appearance"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "concrete-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "concrete-03",
+      "name": "exposed aggregate",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "concrete-03.png",
+          "concrete-03-channels.png"
+        ],
+        "note": "Exposed coarse aggregate"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "concrete-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "concrete-04",
+      "name": "board-formed concrete",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "concrete-04.png",
+          "concrete-04-channels.png"
+        ],
+        "note": "Wood imprint without distinct board divisions"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "concrete-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "concrete-05",
+      "name": "microcement finish",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "concrete-05.png",
+          "concrete-05-channels.png"
+        ],
+        "note": "Trowel texture"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "concrete-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "concrete-06",
+      "name": "cracked concrete",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "concrete-06.png",
+          "concrete-06-channels.png"
+        ],
+        "note": "Irregular network of cracks"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "concrete-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-01",
+      "name": "plain weave",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-01.png",
+          "fabric-01-channels.png"
+        ],
+        "note": "Visible cloth structure"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-02",
+      "name": "twill",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-02.png",
+          "fabric-02-channels.png"
+        ],
+        "note": "Diagonal weave on sphere"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-03",
+      "name": "knit",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-03.png",
+          "fabric-03-channels.png"
+        ],
+        "note": "Knit loops weak at overview"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-04",
+      "name": "linen slub",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-04.png",
+          "fabric-04-channels.png"
+        ],
+        "note": "Regular weave; linen differentiation weak"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-05",
+      "name": "satin weave",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-05.png",
+          "fabric-05-channels.png"
+        ],
+        "note": "Satin-like surface response"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-06",
+      "name": "basket weave",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-06.png",
+          "fabric-06-channels.png"
+        ],
+        "note": "Basket weave"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-07",
+      "name": "canvas weave",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-07.png",
+          "fabric-07-channels.png"
+        ],
+        "note": "Similar to plain weave"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-07",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "fabric-08",
+      "name": "rib knit",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "fabric-08.png",
+          "fabric-08-channels.png"
+        ],
+        "note": "Rib texture weak at overview"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "fabric-08",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "grass-01",
+      "name": "short lawn",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46835698873,
+        "commit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
+        "files": [
+          "grass-01.png",
+          "grass-01-channels.png"
+        ],
+        "note": "Green continuous dense short lawn, individual blades visible in diagnostic sphere; scale unmeasured."
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "grass-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "grass-02",
+      "name": "meadow",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "grass-02.png",
+          "grass-02-channels.png"
+        ],
+        "note": "Meadow blades visible but coverage sparse"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "grass-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "grass-03",
+      "name": "dry grass",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "grass-03.png",
+          "grass-03-channels.png"
+        ],
+        "note": "Dry sparse blades and soil recognizable"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "grass-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "grass-04",
+      "name": "clover mix",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "grass-04.png",
+          "grass-04-channels.png"
+        ],
+        "note": "Clover visible but repeating leaf clusters"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "grass-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "grass-05",
+      "name": "patchy turf",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "grass-05.png",
+          "grass-05-channels.png"
+        ],
+        "note": "Patchy coverage visible"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "grass-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "grass-06",
+      "name": "dense fescue",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46835698873,
+        "commit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
+        "files": [
+          "grass-06.png",
+          "grass-06-channels.png"
+        ],
+        "note": "Dense green cover improved, sparse fine blades on overview; blade length not measured."
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "grass-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "carpet-01",
+      "name": "loop pile",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "carpet-01.png",
+          "carpet-01-channels.png"
+        ],
+        "note": "Loop pattern very regular"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "carpet-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "carpet-02",
+      "name": "cut pile",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "carpet-02.png",
+          "carpet-02-channels.png"
+        ],
+        "note": "Short cut pile appearance"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "carpet-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "carpet-03",
+      "name": "woven rug",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "carpet-03.png",
+          "carpet-03-channels.png"
+        ],
+        "note": "Woven directional texture"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "carpet-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "carpet-04",
+      "name": "shag pile",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "carpet-04.png",
+          "carpet-04-channels.png"
+        ],
+        "note": "Shag too uniform and streaked"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "carpet-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "carpet-05",
+      "name": "ribbed carpet",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "carpet-05.png",
+          "carpet-05-channels.png"
+        ],
+        "note": "Ribbed channels"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "carpet-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "carpet-06",
+      "name": "tufted geometric rug",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46835698873,
+        "commit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
+        "files": [
+          "carpet-06.png",
+          "carpet-06-channels.png"
+        ],
+        "note": "Diagonal tuft motif replaces mechanical bumps; fine pile detail still indistinct."
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "carpet-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "leather-01",
+      "name": "fine grain",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "leather-01.png",
+          "leather-01-channels.png"
+        ],
+        "note": "Fine pores"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "leather-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "leather-02",
+      "name": "pebbled",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "leather-02.png",
+          "leather-02-channels.png"
+        ],
+        "note": "Pebbled cells recognizable"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "leather-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "leather-03",
+      "name": "creased leather",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "leather-03.png",
+          "leather-03-channels.png"
+        ],
+        "note": "Creases and grain"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "leather-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "leather-04",
+      "name": "suede nap",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "leather-04.png",
+          "leather-04-channels.png"
+        ],
+        "note": "Suede overly streaked"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "leather-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "leather-05",
+      "name": "embossed grain",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "leather-05.png",
+          "leather-05-channels.png"
+        ],
+        "note": "Embossed repeat weak at overview"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "leather-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "leather-06",
+      "name": "cracked leather",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "leather-06.png",
+          "leather-06-channels.png"
+        ],
+        "note": "Aging cracks not clearly differentiated from fine pores"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "leather-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-01",
+      "name": "square ceramic",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-01.png",
+          "tile-01-channels.png"
+        ],
+        "note": "Square tiles"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-02",
+      "name": "herringbone",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-02.png",
+          "tile-02-channels.png"
+        ],
+        "note": "Herringbone"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-03",
+      "name": "hexagonal",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-03.png",
+          "tile-03-channels.png"
+        ],
+        "note": "Regular hexagonal arrangement"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-04",
+      "name": "subway offset",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-04.png",
+          "tile-04-channels.png"
+        ],
+        "note": "Subway offset"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-05",
+      "name": "chevron tile",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-05.png",
+          "tile-05-channels.png"
+        ],
+        "note": "Chevron direction visible"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-05",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-06",
+      "name": "basketweave tile",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-06.png",
+          "tile-06-channels.png"
+        ],
+        "note": "Basketweave modules"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-06",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-07",
+      "name": "terrazzo tile",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-07.png",
+          "tile-07-channels.png"
+        ],
+        "note": "Terrazzo dots somewhat mechanical"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-07",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "tile-08",
+      "name": "octagon and dot",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "tile-08.png",
+          "tile-08-channels.png"
+        ],
+        "note": "Octagon and separately colored dots"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "tile-08",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "asphalt-01",
+      "name": "fine asphalt",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "asphalt-01.png",
+          "asphalt-01-channels.png"
+        ],
+        "note": "Fine aggregate"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "asphalt-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "asphalt-02",
+      "name": "coarse asphalt",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "asphalt-02.png",
+          "asphalt-02-channels.png"
+        ],
+        "note": "Coarse aggregate"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "asphalt-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "asphalt-03",
+      "name": "weathered asphalt",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "asphalt-03.png",
+          "asphalt-03-channels.png"
+        ],
+        "note": "Weathering weak at overview"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "asphalt-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "asphalt-04",
+      "name": "patched asphalt",
+      "tier": "新增",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "asphalt-04.png",
+          "asphalt-04-channels.png"
+        ],
+        "note": "Patch differences"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "asphalt-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "plastic-01",
+      "name": "matte",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "plastic-01.png",
+          "plastic-01-channels.png"
+        ],
+        "note": "Matte response"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "plastic-01",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "plastic-02",
+      "name": "glossy",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "plastic-02.png",
+          "plastic-02-channels.png"
+        ],
+        "note": "Glossy specular highlight"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "plastic-02",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "plastic-03",
+      "name": "recycled speckle",
+      "tier": "核心基准",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 10,
+      "status": "NOT_RUN",
+      "thresholdResult": "PROVISIONALLY_MEETS",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "plastic-03.png",
+          "plastic-03-channels.png"
+        ],
+        "note": "Recycled speckles"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "plastic-03",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    },
+    {
+      "id": "plastic-04",
+      "name": "injection molded",
+      "tier": "新增",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 1
+      },
+      "score": 9,
+      "status": "FAIL",
+      "thresholdResult": "BELOW_THRESHOLD",
+      "reviewType": "AI-assisted visual + independent numerical evidence; not final human visual signoff",
+      "visualEvidence": {
+        "run": 46834193179,
+        "commit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+        "files": [
+          "plastic-04.png",
+          "plastic-04-channels.png"
+        ],
+        "note": "Injection flow marks weak"
+      },
+      "normalAndAlignmentEvidence": {
+        "run": 46842392188,
+        "artifact": 15585207294,
+        "recipe": "plastic-04",
+        "normalSamples": 1880,
+        "source": "84 recipe 512px actual numerical audit; height-to-normal direction PASS; cross-map semantic alignment only partially checked, scored 1"
+      },
+      "physicalScale": "Nominal coverage only; no measured reference scale signoff"
+    }
+  ]
+}
