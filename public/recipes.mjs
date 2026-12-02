@@ -3,6 +3,7 @@
 import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
 import {additionalMaterial} from './recipes-extra.mjs';
 import {exactLayout} from './geometry.mjs';
+import {herringboneCell,woodFiber} from './material-shapes.mjs';
 const fract=x=>mod(x,1),pi=Math.PI;
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[188,151,105],[214,183,137],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
@@ -21,10 +22,10 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    let U=u,V=v,edge=1,index=0,grid;
    if([0,6,10,11].includes(variant)){grid=plank(u,v,count,variant===10?rows:2,variant===10?1:0);U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
    if(variant===7){grid=weave(u,v,Math.max(2,Math.round(count/2)*2));U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
-   if(variant===8||variant===9){let a=(u+v)*count,b=(v-u)*count;let ia=Math.floor(a),ib=Math.floor(b),fa=fract(a),fb=fract(b);let rot=(ia+ib)%2;if(variant===8){U=rot?fb:fa;V=rot?fa:fb}else{U=fa;V=fract(b+Math.abs(fa-.5)*2);};edge=Math.min(U,1-U,V,1-V);index=mod(ia+ib,2*count)}
+   if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){let a=(u+v)*count,b=(v-u)*count;let ia=Math.floor(a),ib=Math.floor(b),fa=fract(a),fb=fract(b);let rot=(ia+ib)%2;if(variant===8){U=rot?fb:fa;V=rot?fa:fb}else{U=fa;V=fract(b+Math.abs(fa-.5)*2);};edge=Math.min(U,1-U,V,1-V);index=mod(ia+ib,2*count)}
    let f=[24,12,14,20,32,46,16,25,24,24,24,20][variant]||24;
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
-   let phase=U*f+warp*f,grain=.5+.5*Math.sin(2*pi*phase);
+   let phase=U*f+warp*f,grain=woodFiber(U,V,seed,f,variant,index);
    if(variant===2){let dx=Math.sin(pi*u),dy=Math.sin(pi*v),rr=Math.hypot(dx,dy);grain=.5+.5*Math.cos(2*pi*rr*14);let a=Math.atan2(dy,dx);grain*=1-.3*Math.pow(Math.abs(Math.sin(a*12)),24)}
    if(variant===3){let dx=fract(u*3)-.5,dy=fract(v*2)-.5,k=Math.exp(-22*(dx*dx+dy*dy));grain=.5+.5*Math.sin(2*pi*(U*f+4*k+warp));}
    let pores=variant===4?Math.pow(1-fine,7):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);
@@ -32,7 +33,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
    z=clamp(.48+.24*grain+.16*(n-.5)-.22*pores-.3*crack+saw);col=colors[variant]||colors[0];
    let seam=smooth(gap*.5,gap*1.4,edge);z*=.22+.78*seam;oc=.45+.55*seam;r=clamp(.53+.23*(1-grain)+.1*crack);
-   const tint=(hash(index,1,seed)-.5)*.16;col=col.map(c=>c*(.72+.42*grain+tint+.18*(n-.5))*(.35+.65*seam));
+   const tint=(hash(mod(index,Math.max(1,count*rows*16)),1,seed)-.5)*.16;col=col.map(c=>c*(.72+.42*grain+tint+.18*(n-.5))*(.35+.65*seam));
   }else{
    let row=Math.floor(v*rows),X=u*count,Y=v*rows,rot=0;let mode=variant;
    if(mode===0||mode===2)X+=row%2*.5;
@@ -41,7 +42,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    else if(mode===5)X*=2;
    else if(mode===6){let g=weave(u,v,Math.max(2,Math.round(count/2)*2));X=g.x*2;Y=g.y;rot=g.rot}
    else if(mode===7){X=(u+v)*count;Y=(v-u)*count*2}
-   let xx=fract(X),yy=fract(Y),edge=Math.min(xx,1-xx,yy,1-yy),wear=mode===2?(.018+.025*n):0;
+   let xx=fract(X),yy=fract(Y),edge=Math.min(xx,1-xx,yy,1-yy);if(mode===7){const h=herringboneCell(u,v,Math.max(12,count*2),3);edge=h.edge;X=h.index;row=0}let wear=mode===2?(.018+.025*n):0;
    let mask=smooth(gap*.5,gap*1.4+wear,edge),brickNoise=hash(mod(Math.floor(X),count*6),mod(row,rows),seed);
    let pits=Math.pow(1-fine,8);z=clamp(.12+mask*(.58+.19*(n-.5)-.16*pits));oc=.4+.6*mask;r=.76+.13*(1-mask);let brick=[169,83,53].map(c=>c*(.82+.35*brickNoise+.15*(n-.5)));col=brick.map((c,j)=>c*mask+[112,107,98][j]*(1-mask));
   }

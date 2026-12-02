@@ -1,4 +1,5 @@
 import {rgb,mod,hash,noise,fbm,voronoi,clamp} from './engine.mjs';
+import {herringboneCell,bladeField} from './material-shapes.mjs';
 const f=x=>mod(x,1),T=2*Math.PI;
 const wave=x=>.5+.5*Math.sin(T*x);
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -53,10 +54,10 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  else z=.18+.55*(over?warp:weft)+(k===3?.17*n:0)+(k===6?.10*grain:0);
  z+=.08*fine;r=k===4?.4:.82;o=.5+.5*z;break}
  case 'grass':{
- const leaf=wave(u*density+1.5*noise(u,v,seed,Math.max(2,freq*2))+v*freq),blade=Math.pow(leaf,k===5?12:5);
+ const blades=bladeField(u,v,seed,Math.max(16,Math.min(64,freq*5)),k),blade=blades.blade;shade=.75+.32*blades.tone+.24*n;
  if(k===0)z=.28+.53*blade+.13*fine;
  if(k===1)z=.25+.38*blade+.23*wave(v*freq+n);
- if(k===2){z=.22+.35*blade*(n>.43)+.19*fine;shade=.75+.5*n}
+ if(k===2){z=.22+.35*blade*(n>.43)+.19*fine;shade=.72+.4*n+.14*blades.tone}
  if(k===3){const X=f(u*freq*3)-.5,Y=f(v*freq*3)-.5;let leaf3=Math.max(...[0,1,2].map(j=>Math.exp(-65*((X-.16*Math.cos(j*T/3))**2+(Y-.16*Math.sin(j*T/3))**2))));z=.25+.50*leaf3+.15*blade}
  if(k===4)z=.22+.53*blade*smooth(.36,.55,n);
  if(k===5)z=.25+.53*blade+.1*wave(v*density/2);
@@ -71,8 +72,8 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===5)z=.24+.48*smooth(.3,.65,Math.abs(Math.sin(T*u*freq)*Math.sin(T*v*freq)))+.12*fine;
  r=.88;o=.5+.5*z;break}
  case 'leather':{
- let [p,q]=voronoi(u,v,seed,k===1?freq*3:freq*6);
- z=.35+.42*smooth(.03,.25,q-p)+.13*fine;
+ let warp=(noise(u,v,seed+11,9)-.5)*.025,warpY=(noise(u,v,seed+31,9)-.5)*.025;let [p,q]=voronoi(f(u+warp),f(v+warpY),seed,k===1?freq*3:freq*6);
+ z=.35+.42*smooth(.03,.25,q-p)+.13*fine;shade=.83+.22*smooth(.01,.18,q-p)+.15*n;
  if(k===2)z-=.25*wave(u*freq+2*n)**10;
  if(k===3){z=.48+.17*wave(u*density+n)+.17*grain;r=.91}
  if(k===4)z=.3+.5*Math.pow(Math.abs(Math.sin(T*u*freq)*Math.sin(T*v*freq)),3);
@@ -80,7 +81,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  o=.6+.4*z;break}
  case 'tile':{
  let X=u*freq,Y=v*freq,ex=f(X),ey=f(Y),e=Math.min(ex,1-ex,ey,1-ey);
- if(k===1||k===4){ex=f((u+v)*freq);ey=f((v-u)*freq*(k===1?2:1)+ (k===4?Math.abs(ex-.5)*2:0));e=Math.min(ex,1-ex,ey,1-ey)}
+ if(k===1){const h=herringboneCell(u,v,Math.max(12,freq*2),3);e=h.edge}else if(k===4){ex=f((u+v)*freq);ey=f((v-u)*freq+Math.abs(ex-.5)*2);e=Math.min(ex,1-ex,ey,1-ey)}
  if(k===2){let d=1;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){let dx=(X-Math.floor(X)-i-(mod(Math.floor(Y)+j,2)*.5)),dy=(Y-Math.floor(Y)-j)*.866;d=Math.min(d,Math.max(Math.abs(dx),Math.abs(.5*dx+.866*dy),Math.abs(.5*dx-.866*dy)))}e=.5-d}
  if(k===3){ex=f(X*.5+Math.floor(Y)%2*.5);e=Math.min(ex,1-ex,ey,1-ey)}
  if(k===5){let swap=(Math.floor(X)+Math.floor(Y))%2;let xx=swap?f(ey*2):f(ex*2);e=Math.min(e,xx,1-xx)}
