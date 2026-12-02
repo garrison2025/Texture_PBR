@@ -98,3 +98,28 @@ test('regular hexagonal physical layout has true flat-to-flat body size and join
  const m=structuredMaterial('tile',80,60,42,2,1,{exactLayout:true,coverage:606,coverageH:g.pitchY,unit:300,unitH:300,joint:3});
  assert.equal(m.geometry.pattern,'hexagonal');assert.ok(m.heightField.every(Number.isFinite));
 });
+
+import {inspectExportPNG,inspectExportZIP} from '../scripts/export-integrity.mjs';
+test('non-periodic crop normals clamp opposite edges instead of wrapping',()=>{
+ const field=Float32Array.from([0,.2,1,0,.2,1,0,.2,1]);
+ const clamped=normalMap(field,3,3,3,false,'clamp'),wrapped=normalMap(field,3,3,3);
+ assert.ok(clamped.data[0]<128);assert.ok(wrapped.data[0]>128);
+});
+test('all six strip PNGs equal direct sampling for periodic and cropped complex physical layouts',async()=>{
+ for(const [variant,fitLayout,unit] of [[0,false,600],[1,false,603],[1,true,603],[2,false,300],[2,true,300]]){
+  const width=73,height=67,options={exactLayout:true,coverage:1150,coverageH:780,unit,unitH:300,joint:3,fitLayout};
+  const direct=structuredMaps(structuredMaterial('tile',width,height,42,variant,1,options),3);
+  const r=await highResMaterial({category:'tile',variant,width,height,seed:42,options});
+  assert.equal(r.manifest.normalBoundary,fitLayout?'repeat':'clamp');
+  for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width,height,key,reference:direct[key]});
+  const entries=[...Object.entries(r.maps).map(([k,v])=>[k+'.png',v]),['manifest.json',new Blob([JSON.stringify(r.manifest)])]];
+  await inspectExportZIP(await zipBlobs(entries),entries);
+ }
+});
+test('independent export reader detects damaged PNG and ZIP payloads',async()=>{
+ const r=await highResMaterial({category:'tile',width:24,height:35,maps:['height']});
+ const bytes=new Uint8Array(await r.maps.height.arrayBuffer());bytes[40]^=1;
+ await assert.rejects(inspectExportPNG(new Blob([bytes]),{width:24,height:35,key:'height'}));
+ const entries=[['height.png',r.maps.height]],zip=await zipBlobs(entries),z=new Uint8Array(await zip.arrayBuffer());z[41]^=1;
+ await assert.rejects(inspectExportZIP(new Blob([z]),entries));
+});

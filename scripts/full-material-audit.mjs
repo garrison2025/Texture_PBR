@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {structuredMaterial,structuredMaps} from '../public/recipes.mjs';
 import {rgb,seamScore,shadeSphere} from '../public/engine.mjs';
-import {crc32,decodeGray16} from '../public/codecs.mjs';
+import {crc32} from '../public/codecs.mjs';
+import {inspectExportPNG,inspectExportZIP} from './export-integrity.mjs';
 import {highResMaterial,zipBlobs} from '../public/highres.mjs';
 import {encodePNG} from './preview-png.mjs';
 const {recipes}=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
@@ -25,14 +26,15 @@ for(const r of selected){
    const sheet=rgb(576,384);const sphere=shadeSphere(small,192,192,.3,.6);
    function draw(m,x0,y0){for(let y=0;y<m.height;y++)sheet.data.set(m.data.subarray(y*m.width*4,(y+1)*m.width*4),((y+y0)*sheet.width+x0)*4)}
    draw(small,0,0);draw(sphere,0,192);for(let y=0;y<3;y++)for(let x=0;x<3;x++){const tiny=rgb(128,128);for(let j=0;j<128;j++)for(let i=0;i<128;i++){let k=(Math.floor(j*192/128)*192+Math.floor(i*192/128))*4;tiny.data.set(small.data.subarray(k,k+4),(j*128+i)*4)}draw(tiny,192+x*128,y*128)}
-   await fs.writeFile(root+'/'+r.id+'.png',encodePNG(sheet));scores.push({id:r.id,structure:null,seams:null,scale:null,color:null,normalDirection:null,alignment:null,status:'NOT_REVIEWED',evidence:r.id+'.png'});
+   await fs.writeFile(root+'/'+r.id+'.png',encodePNG(sheet));
+   const channelSheet=rgb(576,384);for(const [j,key] of ['base','normal','height','roughness','metallic','ao'].entries()){const m=maps[key];for(let y=0;y<192;y++)for(let x=0;x<192;x++){let i=(Math.floor(y*size/192)*size+Math.floor(x*size/192))*4;channelSheet.data.set(m.data.subarray(i,i+4),((Math.floor(j/3)*192+y)*576+j%3*192+x)*4)}}
+   await fs.writeFile(root+'/'+r.id+'-channels.png',encodePNG(channelSheet));scores.push({id:r.id,structure:null,seams:null,scale:null,color:null,normalDirection:null,alignment:null,status:'NOT_REVIEWED',evidence:r.id+'.png',channelEvidence:r.id+'-channels.png',channelOrder:['base','normal','height','roughness','metallic','ao'],sphereMode:'color-only diagnostic, not full PBR'});
   }
  }
 }
 const start=performance.now(),four=await highResMaterial({category,variant:0,width:4096,height:4096,seed:42});const maps=[];
-for(const [key,blob] of Object.entries(four.maps)){const h=new DataView(await blob.slice(0,33).arrayBuffer());assert.equal(h.getUint32(16),4096);assert.equal(h.getUint32(20),4096);assert.equal(h.getUint8(24),key==='height'?16:8);maps.push({key,bytes:blob.size,bitDepth:h.getUint8(24)})}
-const zip=await zipBlobs([...Object.entries(four.maps).map(([k,v])=>[k+'.png',v]),['manifest.json',new Blob([JSON.stringify(four.manifest)])]]);
-assert.equal(new DataView(await zip.slice(0,4).arrayBuffer()).getUint32(0,true),0x04034b50);
-const end=new DataView(await zip.slice(-22).arrayBuffer());assert.equal(end.getUint16(10,true),7);
-await fs.writeFile(root+'/report.json',JSON.stringify({category,numerical:records,fourK:{...four.manifest,maps,zipBytes:zip.size,elapsedMs:Math.round(performance.now()-start)},visual:scores,environment:{node:process.version,platform:process.platform,arch:process.arch},visualAcceptance:'NOT_REVIEWED',competitorAcceptance:'NOT_RUN'},null,2));
-console.log(category+': '+records.length+' 512/2048 numeric cases, six-map 4K file headers and ZIP directory, '+scores.length+' visual sheets generated; human visual review NOT_RUN.');
+for(const [key,blob] of Object.entries(four.maps)){const info=await inspectExportPNG(blob,{width:4096,height:4096,key});if(key==='height')assert.ok(info.uniqueHeightLevels>256,'Height precision collapsed to 8 bits');maps.push(info)}
+const entries=[...Object.entries(four.maps).map(([k,v])=>[k+'.png',v]),['manifest.json',new Blob([JSON.stringify(four.manifest)])]];
+const zip=await zipBlobs(entries),archive=await inspectExportZIP(zip,entries);
+await fs.writeFile(root+'/report.json',JSON.stringify({category,numerical:records,fourK:{...four.manifest,maps,archive,elapsedMs:Math.round(performance.now()-start)},visual:scores,environment:{node:process.version,platform:process.platform,arch:process.arch},visualAcceptance:'NOT_REVIEWED',competitorAcceptance:'NOT_RUN'},null,2));
+console.log(category+': '+records.length+' 512/2048 numeric cases, six full 4K PNG payloads and ZIP contents verified, '+scores.length+' visual and six-channel sheets generated; human visual review NOT_RUN.');

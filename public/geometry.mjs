@@ -50,7 +50,7 @@ export function exactLayout(category,variant,w,h,seed,options){
  const g=(pattern?complexLayoutGeometry:layoutGeometry)({pattern,width:options.coverage,height:options.coverageH,bodyW:options.unit,bodyH:options.unitH,joint:options.joint,fit:options.fitLayout!==false,offset:category==='tile'?variant===3:variant!==3});
  const fullH=options.fullHeight||h,startY=options.startY||0,out=rgb(w,h),height=new Float32Array(w*h),rough=new Float32Array(w*h),ao=new Float32Array(w*h),metallic=new Float32Array(w*h),depth=clamp(options.jointDepth??.2,0,1),bevel=Math.min(g.bodyW/4,g.bodyH/4,Math.max(0,options.bevel??2));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
- const u=(x+.5)/w,v=(mod(startY+y,fullH)+.5)/fullH,mmX=u*g.widthMm,mmY=v*g.heightMm,row=Math.floor(mmY/g.pitchY),sx=mmX+(g.offset&&row%2?g.pitchX/2:0),col=Math.floor(sx/g.pitchX),X=mod(sx,g.pitchX),Y=mod(mmY,g.pitchY),edge=Math.min(X-g.joint/2,g.pitchX-X-g.joint/2,Y-g.joint/2,g.pitchY-Y-g.joint/2);
+ const u=(x+.5)/w,v=((g.periodic?mod(startY+y,fullH):Math.max(0,Math.min(fullH-1,startY+y)))+.5)/fullH,mmX=u*g.widthMm,mmY=v*g.heightMm,row=Math.floor(mmY/g.pitchY),sx=mmX+(g.offset&&row%2?g.pitchX/2:0),col=Math.floor(sx/g.pitchX),X=mod(sx,g.pitchX),Y=mod(mmY,g.pitchY),edge=Math.min(X-g.joint/2,g.pitchX-X-g.joint/2,Y-g.joint/2,g.pitchY-Y-g.joint/2);
  const cell=pattern?complexLayoutSample(g,mmX,mmY):{edge,col:g.periodic?mod(col,g.cols):col,row:g.periodic?mod(row,g.rows):row};
  const mask=bevel?clamp(cell.edge/bevel):+(cell.edge>=0),mix=mask*mask*(3-2*mask),fine=noise(u,v,seed+7,96),n=noise(u,v,seed,16),i=y*w+x,tint=hash(cell.col,cell.row,seed);
  const color=category==='brick'?[170,82,54]:[212,205,189],mortar=[112,109,101],shade=.82+.28*tint+.1*(fine-.5);
