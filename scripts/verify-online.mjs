@@ -8,9 +8,15 @@ const request=async path=>{const r=await fetch(new URL(path,base),{redirect:'err
 const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs','graph-repair.mjs','presets.mjs','preview.mjs','patterns.mjs','geometry.mjs','highres.mjs','highres-worker.mjs','sprite.mjs','image-dimensions.mjs','texture-preprocess.mjs','material-shapes.mjs'];
 // Wait for the complete deployment, not only an unchanged editor entry point.
 const expected=new Map(await Promise.all(assets.map(async name=>[name,hash(await fs.readFile('public/'+name))])));
+const verifyMissing=async path=>{
+ const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});
+ assert.equal(r.status,404,path+' should return a real HTTP 404');
+ assert.match(await r.text(),/<h1>Page not found<\/h1>/);
+};
 for(let attempt=0;;attempt++){
  try{
   await Promise.all(assets.map(async name=>{const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),name+' version mismatch')}));
+  await Promise.all(['/sitemap.xml','/ads.txt','/__release-check-missing-route__/'].map(verifyMissing));
   for(const name of assets)console.log('Asset matches repository:',name);
   break;
  }catch(e){if(attempt>=9)throw e;console.log('Deployment not yet consistent:',e.message);await new Promise(r=>setTimeout(r,15000))}
