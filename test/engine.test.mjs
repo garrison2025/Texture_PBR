@@ -251,3 +251,18 @@ test('organic material variants preserve exact strip sampling with aligned maps'
   for(const [key,blob] of Object.entries(result.maps))await inspectExportPNG(blob,{width,height,key,reference:direct[key]});
  }
 });
+
+import {dryStoneCell} from '../public/material-shapes.mjs';
+test('dry stone wall courses use irregular but periodic individual stone boundaries',()=>{
+ const samples=[[.122,.317],[.996,.002],[.4,.65]];
+ for(const [u,v] of samples){const a=dryStoneCell(u,v,42,7,21),b=dryStoneCell(u+1,v-1,42,7,21);assert.ok(Math.abs(a.edge-b.edge)<1e-9);assert.equal(a.row,b.row);assert.equal(a.col,b.col);assert.equal(a.tone,b.tone);assert.ok(a.cx>=0&&a.cx<=1&&a.cy>=0&&a.cy<=1)}
+ const counts=new Set(Array.from({length:40},(_,i)=>dryStoneCell(.31,i/40,42,6,18).row));assert.ok(counts.size>=16);
+});
+test('four visual correction recipes retain aligned direct and strip output',async()=>{
+ for(const [category,variant] of [['stone',7],['grass',0],['grass',5],['carpet',5]]){
+  const width=67,height=65,seed=42;
+  const direct=structuredMaps(structuredMaterial(category,width,height,seed,variant));
+  const result=await highResMaterial({category,variant,width,height,seed});
+  for(const [key,blob] of Object.entries(result.maps))await inspectExportPNG(blob,{width,height,key,reference:direct[key]});
+ }
+});

@@ -57,3 +57,17 @@ export function treadField(u,v,seed,cells){
   z=Math.max(z,h*h*(3-2*h));
  }return z;
 }
+
+
+// Dry stone wall: jittered horizontal courses with independently varied stone widths.
+// Boundary identities use wrapped integer indices; no row is stretched or cut at the texture seam.
+export function dryStoneCell(u,v,seed,cols,rows=cols*2){
+ const x=u*cols,y=v*rows,jitterY=j=>.28*(hash(mod(j,rows),19,seed)-.5),boundaryY=j=>j+jitterY(j);
+ let row=Math.floor(y);if(y<boundaryY(row))row--;else if(y>=boundaryY(row+1))row++;
+ const low=boundaryY(row),high=boundaryY(row+1),phase=hash(mod(row,rows),31,seed),xx=x+phase;
+ const jitterX=i=>.68*(hash(mod(i,cols),mod(row,rows),seed+27)-.5),boundaryX=i=>i+jitterX(i);
+ let col=Math.floor(xx);if(xx<boundaryX(col))col--;else if(xx>=boundaryX(col+1))col++;
+ const left=boundaryX(col),right=boundaryX(col+1),cx=(xx-left)/(right-left),cy=(y-low)/(high-low);
+ const edge=Math.min((xx-left)*rows/cols,(right-xx)*rows/cols,y-low,high-y);
+ return {edge,tone:hash(mod(col,cols),mod(row,rows),seed+61),cx,cy,col:mod(col,cols),row:mod(row,rows)};
+}

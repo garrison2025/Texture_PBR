@@ -29,3 +29,7 @@ Downloaded all 12 category artifacts from run 46830364875 (commit cf55e47), open
 - Plastic: 03 has distinct speckles, 01/02/04 mostly distinguished by surface response rather than structure.
 
 Priority correction in this commit: default chevron wood/tile, default complex brick/tile layouts, octagon square inset coloring, odd-count subway wrapping, wood growth-ring/knot variation and brick face microstructure. Re-run the visual sheets on the new commit. Do not treat the previous review as a final six-criteria score, measured scale, or scan-grade realism.
+
+## Fourth correction — following review of e5d69b0 evidence
+
+The per-recipe review is retained in reports/visual-review-e5d69b0.json. Explicit failures: stone-08 (dry stone wall), grass-01 (short lawn), grass-06 (dense fescue), carpet-06 (geometric tufted rug). Implemented variable-width horizontal dry stone courses, two-layer blade coverage and dense base foliage, and fine pile relief over a separate diagonal geometric motif. The prior review is not upgraded to PASS by these code edits; new output requires review.

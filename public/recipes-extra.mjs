@@ -1,5 +1,5 @@
 import {rgb,mod,hash,noise,fbm,voronoi,clamp,anisotropicNoise} from './engine.mjs';
-import {herringboneCell,bladeField,warpedCell,shrinkageCrack,treadField} from './material-shapes.mjs';
+import {herringboneCell,bladeField,warpedCell,shrinkageCrack,treadField,dryStoneCell} from './material-shapes.mjs';
 import {normalizedPattern,normalizedPatternSample} from './geometry.mjs';
 const f=x=>mod(x,1),T=2*Math.PI;
 const wave=x=>.5+.5*Math.sin(T*x);
@@ -21,10 +21,10 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  switch(category){
  case 'stone': {
  if(k===0||k===6||k===7){
-  const cell=warpedCell(u,v,seed,k===6?Math.max(2,Math.round(freq*.55)):k===7?freq*2:freq,.65),face=smooth(.018,k===0?.25:.09,cell.edge),round=k===0?Math.max(0,1-cell.distance*cell.distance*.55):1;
+  const cell=k===7?dryStoneCell(u,v,seed,Math.max(3,freq),Math.max(6,freq*3)):warpedCell(u,v,seed,k===6?Math.max(2,Math.round(freq*.55)):freq,.65),face=smooth(.018,k===0?.25:.09,cell.edge),round=k===0?Math.max(0,1-cell.distance*cell.distance*.55):1;
   z=.15+face*(.56*round+.09*fine);o=.42+.58*face;r=.8;
   c=base.map((b,j)=>b*(.82+.35*cell.tone+.12*(grain-.5))*face+[81,76,68][j]*(1-face));
-  if(k===7){const courses=anisotropicNoise(u,v,seed+88,freq,2*freq),jointLine=Math.pow(1-courses,8);z-=.13*jointLine}
+  if(k===7){const roughFace=anisotropicNoise(u,v,seed+88,freq*3,freq*9);z=.13+face*(.53+.10*(roughFace-.5)+.07*(grain-.5));shade=.87+.22*cell.tone+.1*roughFace}
  }else if(k===1){
   const mineral=warpedCell(u,v,seed+12,Math.max(12,density),.5),chip=smooth(.055,.16,mineral.edge),tone=mineral.tone,crystal=tone<.23?[55,56,53]:tone>.76?[210,207,198]:base;
   z=.48+.12*chip+.07*(grain-.5);c=crystal.map(v=>v*(.82+.28*chip+.14*(fine-.5)));r=.72;
@@ -66,9 +66,9 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  else z=.18+.55*(over?warp:weft)+(k===3?.17*n:0)+(k===6?.10*grain:0);
  z+=.08*fine;r=k===4?.4:.82;o=.5+.5*z;break}
  case 'grass':{
- const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),blade=blades.blade,patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.45,.67,patch):k===4?smooth(.29,.62,patch):1;
- const leaf=clamp(blade*1.6*cover),soil=k===2?[114,89,54]:[66,58,37],green=base.map(v=>v*(.77+.46*blades.tone+.22*n));
- z=.19+.13*fine+.57*leaf;c=soil.map((v,j)=>v*(1-leaf)+green[j]*leaf);
+ const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.45,.67,patch):k===4?smooth(.29,.62,patch):1;
+ const foliage=dense?.64+.22*patch:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
+ z=.19+.13*fine+.30*leaf+.25*blade*cover;c=soil.map((v,j)=>v*(1-leaf)+green[j]*leaf);
  if(k===1){z+=.09*leaf*n;c=c.map((v,j)=>v*(.85+.27*patch))}
  if(k===3){const clover=warpedCell(u,v,seed+80,Math.max(4,freq*3),.35),angle=clover.tone*T;let leaves=0;for(let i=0;i<3;i++){const t=angle+i*T/3,dx=clover.dx-.18*Math.cos(t),dy=clover.dy-.18*Math.sin(t);leaves=Math.max(leaves,Math.exp(-45*(dx*dx+dy*dy)))}const mask=smooth(.15,.65,leaves);z=Math.max(z,.28+.55*mask);c=c.map((v,j)=>v*(1-mask)+[63,128,48][j]*mask)}
  if(k===5)z+=.08*leaf*grain;
@@ -80,7 +80,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===2)z=.32+.30*wave(u*density+v*density)+.17*loop;
  if(k===3)z=.28+.47*wave(u*density+n*3)+.16*fine;
  if(k===4)z=.25+.50*rib+.13*fine;
- if(k===5)z=.24+.48*smooth(.3,.65,Math.abs(Math.sin(T*u*freq)*Math.sin(T*v*freq)))+.12*fine;
+ if(k===5){const X=f(u*freq),Y=f(v*freq),band=Math.min(Math.abs(X-Y),1-Math.abs(X-Y)),motif=1-smooth(.13,.22,band),pile=anisotropicNoise(u,v,seed+51,density,density*2),tuft=clamp(.4*grain+.6*pile);z=.25+.20*motif+.31*tuft+.06*fine;c=base.map((v,j)=>v*(.82+.19*motif+.18*tuft));o=.66+.34*z;}
  r=.88;o=.5+.5*z;break}
  case 'leather':{
  let warp=(noise(u,v,seed+11,9)-.5)*.025,warpY=(noise(u,v,seed+31,9)-.5)*.025;const cell=warpedCell(u+warp,v+warpY,seed,k===1?freq*3:freq*8,.5),face=smooth(.025,k===1?.25:.12,cell.edge);
