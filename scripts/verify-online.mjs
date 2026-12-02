@@ -5,7 +5,7 @@ const base=new URL('https://texture-pbr.pages.dev/');
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const request=async path=>{const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});assert.equal(r.status,200,path+' HTTP '+r.status);return r};
-const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs'];
+const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs','graph-repair.mjs'];
 for(let attempt=0;;attempt++){try{const r=await request('/editor.mjs');assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(await fs.readFile('public/editor.mjs')));break}catch(e){if(attempt>=9)throw e;await new Promise(r=>setTimeout(r,15000))}}
 for(const name of assets){const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),hash(await fs.readFile('public/'+name)),name+' version mismatch');console.log('Asset matches repository:',name)}
 for(const path of ['/',...catalog.routes.map(r=>r.path)]){
