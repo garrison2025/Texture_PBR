@@ -1,0 +1,1596 @@
+{
+  "features": [
+    {
+      "id": "01",
+      "group": "贴图",
+      "name": "Normal Map Generator",
+      "path": "/normal-map-generator/",
+      "spec": "高度场求梯度；Sobel/Scharr、强度、细节、平滑、翻转、周期边界；四方向受控光照照片重建输入模式；单位法线及PNG"
+    },
+    {
+      "id": "02",
+      "group": "贴图",
+      "name": "Image to Normal Map",
+      "path": "/normal-map-generator/",
+      "spec": "图像亮度代理高度、去光照可选；标注推断；切换输入模式"
+    },
+    {
+      "id": "03",
+      "group": "贴图",
+      "name": "Height to Normal Map",
+      "path": "/normal-map-generator/",
+      "spec": "16位高度输入、线性取样；不走sRGB亮度变换"
+    },
+    {
+      "id": "04",
+      "group": "贴图",
+      "name": "Normal Map Converter",
+      "path": "/normal-map-converter/",
+      "spec": "OpenGL/DirectX Y翻转、XY重建Z、向量归一化；不改变非目标通道"
+    },
+    {
+      "id": "05",
+      "group": "贴图",
+      "name": "Normal Map Editor",
+      "path": "/normal-map-converter/",
+      "spec": "局部通道、强度、混合、平坦法线修复、曲率与边缘遮罩；可撤销"
+    },
+    {
+      "id": "06",
+      "group": "贴图",
+      "name": "Bump Map Generator",
+      "path": "/bump-map-generator/",
+      "spec": "灰阶凹凸、反相、阈值、曲线及细节控制"
+    },
+    {
+      "id": "07",
+      "group": "贴图",
+      "name": "Height Map Generator",
+      "path": "/height-map-generator/",
+      "spec": "材质高度而非地理DEM；16位PNG线性高度及8位预览"
+    },
+    {
+      "id": "08",
+      "group": "贴图",
+      "name": "Displacement Map Generator",
+      "path": "/displacement-map-generator/",
+      "spec": "高度重映射、midlevel、幅度及法线积分模式；误差提示"
+    },
+    {
+      "id": "09",
+      "group": "贴图",
+      "name": "Roughness / Smoothness / Gloss",
+      "path": "/roughness-map-generator/",
+      "spec": "粗糙度推断及手动编辑；smoothness=1-roughness；同一页切换"
+    },
+    {
+      "id": "10",
+      "group": "贴图",
+      "name": "Metallic Map Generator",
+      "path": "/metallic-map-generator/",
+      "spec": "材质预设、区域遮罩、阈值及手动金属度；不得声称自动准确识别"
+    },
+    {
+      "id": "11",
+      "group": "贴图",
+      "name": "Specular Map Generator",
+      "path": "/specular-map-generator/",
+      "spec": "高光强度/颜色、介电与金属预设；区分spec-gloss工作流"
+    },
+    {
+      "id": "12",
+      "group": "贴图",
+      "name": "AO Map Generator",
+      "path": "/ao-map-generator/",
+      "spec": "高度邻域近似遮蔽、半径、多尺度；不冒充真实几何烘焙"
+    },
+    {
+      "id": "13",
+      "group": "贴图",
+      "name": "Emission Map Generator",
+      "path": "/emission-map-generator/",
+      "spec": "亮度/色相遮罩、颜色和强度；导出自发光色图"
+    },
+    {
+      "id": "14",
+      "group": "贴图",
+      "name": "Albedo Map Generator",
+      "path": "/albedo-map-generator/",
+      "spec": "去低频光照、颜色校正、残留阴影警告；原图对比"
+    },
+    {
+      "id": "15",
+      "group": "材质",
+      "name": "Wood Texture",
+      "path": "/textures/wood/",
+      "spec": "年轮、木纹、木板拼接、纹理方向、节疤、色差；周期采样"
+    },
+    {
+      "id": "16",
+      "group": "材质",
+      "name": "Brick Texture",
+      "path": "/textures/brick/",
+      "spec": "砖长宽、砂浆、错缝、磨损及多种砌法"
+    },
+    {
+      "id": "17",
+      "group": "材质",
+      "name": "Stone Texture",
+      "path": "/textures/stone/",
+      "spec": "Voronoi石块、裂缝、颗粒、粗糙度；岩石/铺石预设"
+    },
+    {
+      "id": "18",
+      "group": "材质",
+      "name": "Metal Texture",
+      "path": "/textures/metal/",
+      "spec": "拉丝、锈斑、划痕、方向性及可调金属度"
+    },
+    {
+      "id": "19",
+      "group": "材质",
+      "name": "Concrete Texture",
+      "path": "/textures/concrete/",
+      "spec": "骨料、孔隙、斑驳、磨光、颜色及高度"
+    },
+    {
+      "id": "20",
+      "group": "材质",
+      "name": "Fabric Texture",
+      "path": "/textures/fabric/",
+      "spec": "经纬线、编织密度、织法及纤维方向"
+    },
+    {
+      "id": "21",
+      "group": "材质",
+      "name": "Grass Texture",
+      "path": "/textures/grass/",
+      "spec": "俯视草地、叶片分布与方向、密度、色差"
+    },
+    {
+      "id": "22",
+      "group": "材质",
+      "name": "Carpet Texture",
+      "path": "/textures/carpet/",
+      "spec": "纤维、绒面、随机色、编织及地毯图案"
+    },
+    {
+      "id": "23",
+      "group": "材质",
+      "name": "Leather Texture",
+      "path": "/textures/leather/",
+      "spec": "颗粒、褶皱、皮纹；不仿造品牌标识"
+    },
+    {
+      "id": "24",
+      "group": "材质",
+      "name": "Tile Texture",
+      "path": "/textures/tile/",
+      "spec": "瓷砖尺寸、接缝、排列、色差、人字/六角预设"
+    },
+    {
+      "id": "25",
+      "group": "材质",
+      "name": "Asphalt Texture",
+      "path": "/textures/asphalt/",
+      "spec": "骨料、裂缝、粗糙度、明暗变化"
+    },
+    {
+      "id": "26",
+      "group": "材质",
+      "name": "Plastic Texture",
+      "path": "/textures/plastic/",
+      "spec": "颗粒、斑点、哑光/亮面预设及磨损"
+    },
+    {
+      "id": "27",
+      "group": "处理",
+      "name": "Seamless Texture Generator",
+      "path": "/seamless-texture-generator/",
+      "spec": "预裁剪、明暗均衡、自动偏移搜索、边缘融合、镜像、最小割与结构感知修补、候选比较；同步多图；保留原始尺寸选项"
+    },
+    {
+      "id": "28",
+      "group": "处理",
+      "name": "Texture Tiler",
+      "path": "/texture-tiler/",
+      "spec": "1–10重复、XY独立缩放、偏移、旋转；可下载平铺图"
+    },
+    {
+      "id": "29",
+      "group": "处理",
+      "name": "Seamless Texture Checker",
+      "path": "/seamless-texture-checker/",
+      "spec": "接缝误差可视化、环绕差异热图、平铺预览；非视觉绝对判定"
+    },
+    {
+      "id": "30",
+      "group": "处理",
+      "name": "Texture Blender",
+      "path": "/texture-blender/",
+      "spec": "两图或多图遮罩混合、图层、透明度、同尺寸校验"
+    },
+    {
+      "id": "31",
+      "group": "处理",
+      "name": "Texture De-lighting",
+      "path": "/albedo-map-generator/",
+      "spec": "低频光照抑制/分离，提示阴影无法无损恢复"
+    },
+    {
+      "id": "32",
+      "group": "处理",
+      "name": "Texture Color Correction",
+      "path": "/texture-blender/",
+      "spec": "色阶、曲线、饱和度、色相及灰度处理；非色彩图默认线性"
+    },
+    {
+      "id": "33",
+      "group": "处理",
+      "name": "Texture Resizer",
+      "path": "/batch-texture-converter/",
+      "spec": "POT/NPOT、保比例、裁切、插值及法线重归一化"
+    },
+    {
+      "id": "34",
+      "group": "处理",
+      "name": "Batch Texture Converter",
+      "path": "/batch-texture-converter/",
+      "spec": "可取消队列、格式质量、后缀命名、进度及ZIP"
+    },
+    {
+      "id": "35",
+      "group": "图案",
+      "name": "Perlin Noise",
+      "path": "/noise-texture-generator/",
+      "spec": "周期格点噪声、种子、频率、八度及输出灰阶"
+    },
+    {
+      "id": "36",
+      "group": "图案",
+      "name": "Simplex Noise",
+      "path": "/noise-texture-generator/",
+      "spec": "可平铺采样、独立频率与归一化；可复现"
+    },
+    {
+      "id": "37",
+      "group": "图案",
+      "name": "Voronoi Generator",
+      "path": "/voronoi-generator/",
+      "spec": "F1/F2、距离度量、边缘图、周期邻域"
+    },
+    {
+      "id": "38",
+      "group": "图案",
+      "name": "Fractal Noise",
+      "path": "/noise-texture-generator/",
+      "spec": "fBm、ridged、turbulence；频带及权重"
+    },
+    {
+      "id": "39",
+      "group": "图案",
+      "name": "Camouflage Pattern",
+      "path": "/camouflage-pattern-generator/",
+      "spec": "原创可平铺迷彩图案、色板、斑块尺寸及密度"
+    },
+    {
+      "id": "40",
+      "group": "图案",
+      "name": "Checkerboard",
+      "path": "/pattern-generator/",
+      "spec": "格数、颜色、旋转、边缘抗锯齿"
+    },
+    {
+      "id": "41",
+      "group": "图案",
+      "name": "Grid Pattern",
+      "path": "/pattern-generator/",
+      "spec": "线宽、间距、透明背景及重复验证"
+    },
+    {
+      "id": "42",
+      "group": "图案",
+      "name": "Custom Pattern / Texture Generator",
+      "path": "/texture-generator/",
+      "spec": "统一程序化生成入口、种子和预设；链接专用编辑器"
+    },
+    {
+      "id": "43",
+      "group": "专业",
+      "name": "PBR Channel Packer",
+      "path": "/pbr-channel-packer/",
+      "spec": "独立RGBA、自定义通道、glTF ORM、RMA、缺省常量及尺寸规则"
+    },
+    {
+      "id": "44",
+      "group": "专业",
+      "name": "Channel Splitter",
+      "path": "/pbr-channel-packer/",
+      "spec": "RGBA无损分离，alpha/线性处理，单通道PNG"
+    },
+    {
+      "id": "45",
+      "group": "专业",
+      "name": "Texture Atlas Packer",
+      "path": "/texture-atlas-packer/",
+      "spec": "MaxRects、trim、去重、多图集、padding/extrusion、旋转、JSON UV、无重叠"
+    },
+    {
+      "id": "46",
+      "group": "专业",
+      "name": "Sprite Sheet Maker",
+      "path": "/sprite-sheet-maker/",
+      "spec": "规则帧序列、帧尺寸、顺序、透明度、动画预览及JSON坐标；与任意图集不同"
+    },
+    {
+      "id": "47",
+      "group": "专业",
+      "name": "Texture Compression",
+      "path": "/texture-compressor/",
+      "spec": "PNG/JPEG/WebP质量与大小对比；不将文件压缩称为GPU块压缩"
+    },
+    {
+      "id": "48",
+      "group": "专业",
+      "name": "Texture Memory Calculator",
+      "path": "/texture-memory-calculator/",
+      "spec": "宽高、mip链、数组层、块格式与字节精确计算"
+    },
+    {
+      "id": "49",
+      "group": "工作台",
+      "name": "PBR Texture Generator",
+      "path": "/pbr-texture-generator/",
+      "spec": "多源导入、贴图依赖与锁定、手动校正、同步变换、预设、ZIP和manifest"
+    },
+    {
+      "id": "50",
+      "group": "工作台",
+      "name": "3D Material Preview",
+      "path": "/3d-material-preview/",
+      "spec": "球/平面/立方/圆柱、旋转灯光、曝光、UV重复、单通道诊断、A/B对照及截图导出"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/normal-map-generator/",
+      "ids": [
+        "01",
+        "02",
+        "03"
+      ],
+      "name": "Normal Map Generator",
+      "title": "Free Normal Map Generator – Image to Normal Map Online",
+      "description": "Generate tangent-space normal maps from images, height maps or calibrated directional-light photos. Adjust strength and orientation, preview and export locally.",
+      "sections": [
+        "Image / Height / Multi-Light Input",
+        "Strength & Direction",
+        "Preview and Export"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/normal-map-converter/",
+      "ids": [
+        "04",
+        "05"
+      ],
+      "name": "Normal Map Converter",
+      "title": "Normal Map Converter – OpenGL, DirectX & Channel Repair",
+      "description": "Convert normal maps between OpenGL and DirectX, repair vectors and adjust channels with an interactive preview.",
+      "sections": [
+        "OpenGL vs DirectX",
+        "Channel Diagnostics",
+        "Repair and Export"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/bump-map-generator/",
+      "ids": [
+        "06"
+      ],
+      "name": "Bump Map Generator",
+      "title": "Bump Map Generator – Create Grayscale Bump Textures",
+      "description": "Create grayscale bump maps from images with curves, inversion and detail controls for material workflows.",
+      "sections": [
+        "Grayscale Bump Input",
+        "Curves and Detail",
+        "Bump vs Normal"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/height-map-generator/",
+      "ids": [
+        "07"
+      ],
+      "name": "Height Map Generator from Images",
+      "title": "Height Map Generator from Images – 16-bit PNG",
+      "description": "Create material height maps from images or grayscale input, adjust levels and export true 16-bit PNG for displacement.",
+      "sections": [
+        "Image to Material Height",
+        "16-bit Export",
+        "Height vs Terrain"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/displacement-map-generator/",
+      "ids": [
+        "08"
+      ],
+      "name": "Displacement Map Generator",
+      "title": "Displacement Map Generator – Height & Normal Map Conversion",
+      "description": "Remap material height into displacement textures with amplitude and midpoint controls, or approximate height from normals.",
+      "sections": [
+        "Height Remapping",
+        "Normal Integration",
+        "Scale and Limitations"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/roughness-map-generator/",
+      "ids": [
+        "09"
+      ],
+      "name": "Roughness Map Generator",
+      "title": "Roughness Map Generator – Roughness, Smoothness & Gloss",
+      "description": "Create and edit roughness, smoothness and gloss maps with material presets, masks and linear grayscale output.",
+      "sections": [
+        "Roughness and Smoothness",
+        "Gloss Conversion",
+        "Mask Editing"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/metallic-map-generator/",
+      "ids": [
+        "10"
+      ],
+      "name": "Metallic Map Generator",
+      "title": "Metallic Map Generator – Edit Metalness Masks",
+      "description": "Build metallic masks using material presets and editable regions, then export linear metalness maps.",
+      "sections": [
+        "Metal vs Dielectric",
+        "Region Masks",
+        "Linear Metalness Export"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/specular-map-generator/",
+      "ids": [
+        "11"
+      ],
+      "name": "Specular Map Generator",
+      "title": "Specular Map Generator – Edit Specular Color & Intensity",
+      "description": "Create specular textures with editable color and intensity for compatible specular-gloss material workflows.",
+      "sections": [
+        "Specular Color",
+        "Specular-Gloss Workflow",
+        "Export Limits"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/ao-map-generator/",
+      "ids": [
+        "12"
+      ],
+      "name": "Ambient Occlusion Map Generator",
+      "title": "Ambient Occlusion Map Generator – Approximate AO from Height",
+      "description": "Approximate ambient occlusion from material height with radius and intensity controls; preview the result before export.",
+      "sections": [
+        "Height-based AO",
+        "Radius and Intensity",
+        "Approximation vs Baking"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/emission-map-generator/",
+      "ids": [
+        "13"
+      ],
+      "name": "Emission Map Generator",
+      "title": "Emission Map Generator – Create Emissive Texture Masks",
+      "description": "Create emission maps from luminance or color masks, adjust glow color and export texture data for your renderer.",
+      "sections": [
+        "Luminance and Color Masks",
+        "Emission Preview",
+        "Export"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/albedo-map-generator/",
+      "ids": [
+        "14",
+        "31"
+      ],
+      "name": "Albedo Map Generator",
+      "title": "Albedo Map Generator – Reduce Lighting in Color Textures",
+      "description": "Reduce low-frequency lighting in photos and edit base color with before-and-after previews.",
+      "sections": [
+        "Photo De-lighting",
+        "Color Comparison",
+        "Residual Shadow Limits"
+      ],
+      "group": "贴图",
+      "indexable": false
+    },
+    {
+      "path": "/textures/wood/",
+      "ids": [
+        "15"
+      ],
+      "name": "Wood Texture Generator",
+      "title": "Free Wood Textures – Seamless Wood Texture Generator",
+      "description": "Create editable seamless wood textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Wood Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/brick/",
+      "ids": [
+        "16"
+      ],
+      "name": "Brick Texture Generator",
+      "title": "Free Brick Textures – Seamless Brick Texture Generator",
+      "description": "Create editable seamless brick textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Brick Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/stone/",
+      "ids": [
+        "17"
+      ],
+      "name": "Stone Texture Generator",
+      "title": "Free Stone Textures – Seamless Stone Texture Generator",
+      "description": "Create editable seamless stone textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Stone Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/metal/",
+      "ids": [
+        "18"
+      ],
+      "name": "Metal Texture Generator",
+      "title": "Free Metal Textures – Seamless Metal Texture Generator",
+      "description": "Create editable seamless metal textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Metal Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/concrete/",
+      "ids": [
+        "19"
+      ],
+      "name": "Concrete Texture Generator",
+      "title": "Free Concrete Textures – Seamless Concrete Texture Generator",
+      "description": "Create editable seamless concrete textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Concrete Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/fabric/",
+      "ids": [
+        "20"
+      ],
+      "name": "Fabric Texture Generator",
+      "title": "Seamless Fabric Textures – Free Fabric Texture Generator",
+      "description": "Create editable seamless fabric textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Fabric Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/grass/",
+      "ids": [
+        "21"
+      ],
+      "name": "Grass Texture Generator",
+      "title": "Free Grass Textures – Seamless Grass Texture Generator",
+      "description": "Create editable seamless grass textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Grass Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/carpet/",
+      "ids": [
+        "22"
+      ],
+      "name": "Carpet Texture Generator",
+      "title": "Free Carpet Textures – Seamless Carpet Texture Generator",
+      "description": "Create editable seamless carpet textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Carpet Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/leather/",
+      "ids": [
+        "23"
+      ],
+      "name": "Leather Texture Generator",
+      "title": "Free Leather Textures – Seamless Leather Texture Generator",
+      "description": "Create editable seamless leather textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Leather Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/tile/",
+      "ids": [
+        "24"
+      ],
+      "name": "Tile Texture Generator",
+      "title": "Free Tile Textures – Seamless Tile Texture Generator",
+      "description": "Create editable seamless tile textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Tile Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/asphalt/",
+      "ids": [
+        "25"
+      ],
+      "name": "Asphalt Texture Generator",
+      "title": "Free Asphalt Textures – Seamless Asphalt Texture Generator",
+      "description": "Create editable seamless asphalt textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Asphalt Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/textures/plastic/",
+      "ids": [
+        "26"
+      ],
+      "name": "Plastic Texture Generator",
+      "title": "Free Plastic Textures – Seamless Plastic Texture Generator",
+      "description": "Create editable seamless plastic textures with procedural presets, material maps and local downloads. Preview repeats and customize your own material.",
+      "sections": [
+        "Free Editable Plastic Texture Presets",
+        "Customize Size and Surface",
+        "Download Seamless PBR Maps"
+      ],
+      "group": "材质",
+      "indexable": false
+    },
+    {
+      "path": "/seamless-texture-generator/",
+      "ids": [
+        "27"
+      ],
+      "name": "Seamless Texture Generator",
+      "title": "Seamless Texture Generator – Make Tileable Textures Online",
+      "description": "Make textures tileable with offset search, blending, seam-cut and structure-aware repair. Compare candidates and export locally.",
+      "sections": [
+        "Make a Texture Seamless",
+        "Compare Repair Methods",
+        "Check Repeats and Export"
+      ],
+      "group": "处理",
+      "indexable": false
+    },
+    {
+      "path": "/texture-tiler/",
+      "ids": [
+        "28"
+      ],
+      "name": "Texture Tiler",
+      "title": "Image Tiler – Tile and Repeat Textures Online",
+      "description": "Repeat an image into an adjustable tile grid, preview seams and export a repeated texture without uploading files.",
+      "sections": [
+        "Repeat an Image",
+        "Rows, Columns and Offset",
+        "Download a Tiled Image"
+      ],
+      "group": "处理",
+      "indexable": false
+    },
+    {
+      "path": "/seamless-texture-checker/",
+      "ids": [
+        "29"
+      ],
+      "name": "Seamless Texture Checker",
+      "title": "Seamless Texture Checker – Inspect Tile Edges & Repeats",
+      "description": "Inspect texture seams using tiled previews and edge-difference heatmaps, with adjustable thresholds.",
+      "sections": [
+        "Inspect Edges",
+        "Heatmap and Repeat Preview",
+        "Interpret False Positives"
+      ],
+      "group": "处理",
+      "indexable": false
+    },
+    {
+      "path": "/texture-blender/",
+      "ids": [
+        "30",
+        "32"
+      ],
+      "name": "Texture Blender",
+      "title": "Texture Blender – Mix Textures with Masks & Layers",
+      "description": "Blend textures with masks, opacity and color adjustments while keeping material channels aligned.",
+      "sections": [
+        "Blend Material Layers",
+        "Mask and Color Controls",
+        "Preserve Map Alignment"
+      ],
+      "group": "处理",
+      "indexable": false
+    },
+    {
+      "path": "/batch-texture-converter/",
+      "ids": [
+        "33",
+        "34"
+      ],
+      "name": "Batch Texture Converter",
+      "title": "Batch Texture Converter – Resize, Convert & Export ZIP",
+      "description": "Resize and convert local texture files in a cancellable queue, with naming rules and ZIP export.",
+      "sections": [
+        "Batch Queue",
+        "Resize and Format Settings",
+        "ZIP Export"
+      ],
+      "group": "处理",
+      "indexable": false
+    },
+    {
+      "path": "/noise-texture-generator/",
+      "ids": [
+        "35",
+        "36",
+        "38"
+      ],
+      "name": "Noise Texture Generator",
+      "title": "Noise Texture Generator – Perlin, Simplex & Fractal Noise",
+      "description": "Create repeatable Perlin, Simplex and fractal noise with seeds, frequency and octave controls.",
+      "sections": [
+        "Perlin, Simplex and Fractal",
+        "Seeds and Octaves",
+        "Tileable Sampling"
+      ],
+      "group": "图案",
+      "indexable": false
+    },
+    {
+      "path": "/voronoi-generator/",
+      "ids": [
+        "37"
+      ],
+      "name": "Voronoi Generator",
+      "title": "Voronoi Generator – Tileable Cells & Distance Fields",
+      "description": "Generate tileable Voronoi cells and distance fields with adjustable seeds, edge width and distance metrics.",
+      "sections": [
+        "Cells and Distance Metrics",
+        "Periodic Edges",
+        "Export Fields"
+      ],
+      "group": "图案",
+      "indexable": false
+    },
+    {
+      "path": "/camouflage-pattern-generator/",
+      "ids": [
+        "39"
+      ],
+      "name": "Camouflage Pattern Generator",
+      "title": "Camouflage Pattern Generator – Custom Tileable Camo",
+      "description": "Create original repeating camouflage-style textures with adjustable palettes, blob sizes and seeds.",
+      "sections": [
+        "Custom Palette",
+        "Pattern Scale and Seed",
+        "Seamless Preview"
+      ],
+      "group": "图案",
+      "indexable": false
+    },
+    {
+      "path": "/pattern-generator/",
+      "ids": [
+        "40",
+        "41"
+      ],
+      "name": "Pattern Generator",
+      "title": "Pattern Generator – Repeating Grids & Checkerboards",
+      "description": "Design repeating checkerboard and grid patterns, with configurable colors, spacing and rotation.",
+      "sections": [
+        "Grid and Checkerboard",
+        "Spacing and Rotation",
+        "Export Pattern"
+      ],
+      "group": "图案",
+      "indexable": false
+    },
+    {
+      "path": "/texture-generator/",
+      "ids": [
+        "42"
+      ],
+      "name": "Texture Generator",
+      "title": "Procedural Texture Generator – Create Editable Textures",
+      "description": "Create procedural textures using editable material and noise presets, preview repeats and export locally.",
+      "sections": [
+        "Choose a Procedural Recipe",
+        "Customize Structure",
+        "Export Material"
+      ],
+      "group": "图案",
+      "indexable": false
+    },
+    {
+      "path": "/pbr-channel-packer/",
+      "ids": [
+        "43",
+        "44"
+      ],
+      "name": "PBR Channel Packer",
+      "title": "PBR Channel Packer – ORM, RMA & Custom RGBA",
+      "description": "Pack and split material channels for ORM, RMA and custom RGBA workflows with explicit channel assignments.",
+      "sections": [
+        "Pack ORM and RMA",
+        "Split Channels",
+        "Engine Channel Layouts"
+      ],
+      "group": "专业",
+      "indexable": false
+    },
+    {
+      "path": "/texture-atlas-packer/",
+      "ids": [
+        "45"
+      ],
+      "name": "Texture Atlas Packer",
+      "title": "Texture Atlas Packer – Pack Images with UV Metadata",
+      "description": "Pack images into texture atlases with trimming, deduplication, padding, extrusion and JSON UV metadata.",
+      "sections": [
+        "Import and Trim Images",
+        "Pack Atlas",
+        "UV and Rotation Metadata"
+      ],
+      "group": "专业",
+      "indexable": false
+    },
+    {
+      "path": "/sprite-sheet-maker/",
+      "ids": [
+        "46"
+      ],
+      "name": "Sprite Sheet Maker",
+      "title": "Sprite Sheet Maker – Arrange Frames & Export Metadata",
+      "description": "Build ordered sprite sheets from local image frames with configurable rows, columns and frame metadata.",
+      "sections": [
+        "Order Frames",
+        "Grid and Animation Preview",
+        "Frame Metadata"
+      ],
+      "group": "专业",
+      "indexable": false
+    },
+    {
+      "path": "/texture-compressor/",
+      "ids": [
+        "47"
+      ],
+      "name": "Texture Compressor",
+      "title": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes",
+      "description": "Compare PNG, JPEG and WebP texture file sizes and export settings with visible quality and transparency trade-offs.",
+      "sections": [
+        "Compare File Size and Quality",
+        "Alpha and Data Maps",
+        "Disk vs VRAM"
+      ],
+      "group": "专业",
+      "indexable": false
+    },
+    {
+      "path": "/texture-memory-calculator/",
+      "ids": [
+        "48"
+      ],
+      "name": "Texture Memory Calculator",
+      "title": "Texture Memory Calculator – GPU Formats & Mipmaps",
+      "description": "Calculate texture memory from dimensions, mip levels, layers and pixel or block formats.",
+      "sections": [
+        "Dimensions and Formats",
+        "Mipmaps and Layers",
+        "Estimate Limits"
+      ],
+      "group": "专业",
+      "indexable": false
+    },
+    {
+      "path": "/pbr-texture-generator/",
+      "ids": [
+        "49"
+      ],
+      "name": "PBR Texture Generator",
+      "title": "Free PBR Texture Generator – Create Material Maps Online",
+      "description": "Generate and edit a complete set of material maps with synchronized transforms, 3D preview and ZIP export.",
+      "sections": [
+        "Import or Generate Maps",
+        "Lock and Recalculate",
+        "Preview and Export PBR"
+      ],
+      "group": "工作台",
+      "indexable": false
+    },
+    {
+      "path": "/3d-material-preview/",
+      "ids": [
+        "50"
+      ],
+      "name": "3D Material Preview",
+      "title": "3D Material Preview – View PBR Maps with Lighting & UVs",
+      "description": "Preview material maps on a sphere, plane, cube or cylinder with adjustable lighting and UV repeats.",
+      "sections": [
+        "Import Material Maps",
+        "Lighting and UV Controls",
+        "Diagnose Channels"
+      ],
+      "group": "工作台",
+      "indexable": false
+    }
+  ],
+  "recipes": [
+    {
+      "id": "wood-01",
+      "name": "oak boards",
+      "category": "wood",
+      "structure": "直纹橡木、180mm板宽",
+      "tier": "核心基准"
+    },
+    {
+      "id": "wood-02",
+      "name": "walnut",
+      "category": "wood",
+      "structure": "宽波纹、弯曲纤维及较深心材",
+      "tier": "核心基准"
+    },
+    {
+      "id": "wood-03",
+      "name": "end grain",
+      "category": "wood",
+      "structure": "横切同心年轮及放射裂隙",
+      "tier": "核心基准"
+    },
+    {
+      "id": "wood-04",
+      "name": "pine knots",
+      "category": "wood",
+      "structure": "软木节疤与树脂纹",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-05",
+      "name": "ash grain",
+      "category": "wood",
+      "structure": "粗直纹、开放孔隙",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-06",
+      "name": "birch grain",
+      "category": "wood",
+      "structure": "细密波纹、浅色纤维",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-07",
+      "name": "weathered planks",
+      "category": "wood",
+      "structure": "开裂风化板面、边缘磨损",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-08",
+      "name": "parquet blocks",
+      "category": "wood",
+      "structure": "方块拼花、交替纹向",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-09",
+      "name": "herringbone oak",
+      "category": "wood",
+      "structure": "矩形板人字交错",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-10",
+      "name": "chevron wood",
+      "category": "wood",
+      "structure": "45°斜切鱼骨端缝",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-11",
+      "name": "staggered floorboards",
+      "category": "wood",
+      "structure": "错缝木地板、长短板",
+      "tier": "新增"
+    },
+    {
+      "id": "wood-12",
+      "name": "rough sawn timber",
+      "category": "wood",
+      "structure": "锯切条痕、毛刺与纵纹",
+      "tier": "新增"
+    },
+    {
+      "id": "brick-01",
+      "name": "running bond",
+      "category": "brick",
+      "structure": "半砖错缝",
+      "tier": "核心基准"
+    },
+    {
+      "id": "brick-02",
+      "name": "Flemish bond",
+      "category": "brick",
+      "structure": "一顺一丁",
+      "tier": "核心基准"
+    },
+    {
+      "id": "brick-03",
+      "name": "worn brick",
+      "category": "brick",
+      "structure": "破损边缘、凹陷砂浆",
+      "tier": "核心基准"
+    },
+    {
+      "id": "brick-04",
+      "name": "stack bond",
+      "category": "brick",
+      "structure": "上下对缝",
+      "tier": "新增"
+    },
+    {
+      "id": "brick-05",
+      "name": "English bond",
+      "category": "brick",
+      "structure": "顺砖层与丁砖层交替",
+      "tier": "新增"
+    },
+    {
+      "id": "brick-06",
+      "name": "header bond",
+      "category": "brick",
+      "structure": "丁砖排列",
+      "tier": "新增"
+    },
+    {
+      "id": "brick-07",
+      "name": "basketweave brick",
+      "category": "brick",
+      "structure": "双砖篮编",
+      "tier": "新增"
+    },
+    {
+      "id": "brick-08",
+      "name": "herringbone paving",
+      "category": "brick",
+      "structure": "人字形砖铺装",
+      "tier": "新增"
+    },
+    {
+      "id": "stone-01",
+      "name": "cobblestone",
+      "category": "stone",
+      "structure": "不规则圆角铺石",
+      "tier": "核心基准"
+    },
+    {
+      "id": "stone-02",
+      "name": "granite",
+      "category": "stone",
+      "structure": "多尺度晶粒",
+      "tier": "核心基准"
+    },
+    {
+      "id": "stone-03",
+      "name": "slate",
+      "category": "stone",
+      "structure": "层状断面",
+      "tier": "核心基准"
+    },
+    {
+      "id": "stone-04",
+      "name": "limestone",
+      "category": "stone",
+      "structure": "细孔与沉积斑块",
+      "tier": "新增"
+    },
+    {
+      "id": "stone-05",
+      "name": "sandstone",
+      "category": "stone",
+      "structure": "层理及砂粒",
+      "tier": "新增"
+    },
+    {
+      "id": "stone-06",
+      "name": "marble veining",
+      "category": "stone",
+      "structure": "弯曲矿物脉纹",
+      "tier": "新增"
+    },
+    {
+      "id": "stone-07",
+      "name": "flagstone",
+      "category": "stone",
+      "structure": "大块不规则铺石缝",
+      "tier": "新增"
+    },
+    {
+      "id": "stone-08",
+      "name": "dry stone wall",
+      "category": "stone",
+      "structure": "多尺寸垒石及接缝",
+      "tier": "新增"
+    },
+    {
+      "id": "metal-01",
+      "name": "brushed steel",
+      "category": "metal",
+      "structure": "单向细密拉丝",
+      "tier": "核心基准"
+    },
+    {
+      "id": "metal-02",
+      "name": "oxidized iron",
+      "category": "metal",
+      "structure": "分层锈蚀",
+      "tier": "核心基准"
+    },
+    {
+      "id": "metal-03",
+      "name": "hammered metal",
+      "category": "metal",
+      "structure": "局部锤击凹坑",
+      "tier": "核心基准"
+    },
+    {
+      "id": "metal-04",
+      "name": "polished steel",
+      "category": "metal",
+      "structure": "低粗糙度微划痕",
+      "tier": "新增"
+    },
+    {
+      "id": "metal-05",
+      "name": "cross-brushed aluminum",
+      "category": "metal",
+      "structure": "交叉方向细纹",
+      "tier": "新增"
+    },
+    {
+      "id": "metal-06",
+      "name": "patinated copper",
+      "category": "metal",
+      "structure": "不连续氧化覆盖层",
+      "tier": "新增"
+    },
+    {
+      "id": "metal-07",
+      "name": "cast metal",
+      "category": "metal",
+      "structure": "铸造颗粒及细孔",
+      "tier": "新增"
+    },
+    {
+      "id": "metal-08",
+      "name": "diamond plate",
+      "category": "metal",
+      "structure": "规则凸起菱纹防滑板",
+      "tier": "新增"
+    },
+    {
+      "id": "concrete-01",
+      "name": "cast concrete",
+      "category": "concrete",
+      "structure": "模板浇筑细孔",
+      "tier": "核心基准"
+    },
+    {
+      "id": "concrete-02",
+      "name": "polished concrete",
+      "category": "concrete",
+      "structure": "磨平骨料、较低粗糙度",
+      "tier": "核心基准"
+    },
+    {
+      "id": "concrete-03",
+      "name": "exposed aggregate",
+      "category": "concrete",
+      "structure": "外露粗骨料",
+      "tier": "核心基准"
+    },
+    {
+      "id": "concrete-04",
+      "name": "board-formed concrete",
+      "category": "concrete",
+      "structure": "模板木纹压痕",
+      "tier": "新增"
+    },
+    {
+      "id": "concrete-05",
+      "name": "microcement finish",
+      "category": "concrete",
+      "structure": "细尺度抹面纹",
+      "tier": "新增"
+    },
+    {
+      "id": "concrete-06",
+      "name": "cracked concrete",
+      "category": "concrete",
+      "structure": "多尺度收缩裂纹",
+      "tier": "新增"
+    },
+    {
+      "id": "fabric-01",
+      "name": "plain weave",
+      "category": "fabric",
+      "structure": "1/1经纬",
+      "tier": "核心基准"
+    },
+    {
+      "id": "fabric-02",
+      "name": "twill",
+      "category": "fabric",
+      "structure": "2/2斜纹",
+      "tier": "核心基准"
+    },
+    {
+      "id": "fabric-03",
+      "name": "knit",
+      "category": "fabric",
+      "structure": "针织线圈",
+      "tier": "核心基准"
+    },
+    {
+      "id": "fabric-04",
+      "name": "linen slub",
+      "category": "fabric",
+      "structure": "粗细变化经纬纱",
+      "tier": "新增"
+    },
+    {
+      "id": "fabric-05",
+      "name": "satin weave",
+      "category": "fabric",
+      "structure": "长浮线缎纹",
+      "tier": "新增"
+    },
+    {
+      "id": "fabric-06",
+      "name": "basket weave",
+      "category": "fabric",
+      "structure": "双纱篮编",
+      "tier": "新增"
+    },
+    {
+      "id": "fabric-07",
+      "name": "canvas weave",
+      "category": "fabric",
+      "structure": "粗厚紧密平纹",
+      "tier": "新增"
+    },
+    {
+      "id": "fabric-08",
+      "name": "rib knit",
+      "category": "fabric",
+      "structure": "纵向罗纹线圈",
+      "tier": "新增"
+    },
+    {
+      "id": "grass-01",
+      "name": "short lawn",
+      "category": "grass",
+      "structure": "密集短叶",
+      "tier": "核心基准"
+    },
+    {
+      "id": "grass-02",
+      "name": "meadow",
+      "category": "grass",
+      "structure": "长短叶混合",
+      "tier": "核心基准"
+    },
+    {
+      "id": "grass-03",
+      "name": "dry grass",
+      "category": "grass",
+      "structure": "稀疏枯叶和土壤",
+      "tier": "核心基准"
+    },
+    {
+      "id": "grass-04",
+      "name": "clover mix",
+      "category": "grass",
+      "structure": "三叶轮廓与细叶",
+      "tier": "新增"
+    },
+    {
+      "id": "grass-05",
+      "name": "patchy turf",
+      "category": "grass",
+      "structure": "斑块稀疏覆盖",
+      "tier": "新增"
+    },
+    {
+      "id": "grass-06",
+      "name": "dense fescue",
+      "category": "grass",
+      "structure": "细长弯曲叶束",
+      "tier": "新增"
+    },
+    {
+      "id": "carpet-01",
+      "name": "loop pile",
+      "category": "carpet",
+      "structure": "闭合绒圈",
+      "tier": "核心基准"
+    },
+    {
+      "id": "carpet-02",
+      "name": "cut pile",
+      "category": "carpet",
+      "structure": "短截绒端",
+      "tier": "核心基准"
+    },
+    {
+      "id": "carpet-03",
+      "name": "woven rug",
+      "category": "carpet",
+      "structure": "扁平交织",
+      "tier": "核心基准"
+    },
+    {
+      "id": "carpet-04",
+      "name": "shag pile",
+      "category": "carpet",
+      "structure": "长绒束与方向变化",
+      "tier": "新增"
+    },
+    {
+      "id": "carpet-05",
+      "name": "ribbed carpet",
+      "category": "carpet",
+      "structure": "纵向沟槽绒束",
+      "tier": "新增"
+    },
+    {
+      "id": "carpet-06",
+      "name": "tufted geometric rug",
+      "category": "carpet",
+      "structure": "有实际绒高差的几何织纹",
+      "tier": "新增"
+    },
+    {
+      "id": "leather-01",
+      "name": "fine grain",
+      "category": "leather",
+      "structure": "细粒皮纹",
+      "tier": "核心基准"
+    },
+    {
+      "id": "leather-02",
+      "name": "pebbled",
+      "category": "leather",
+      "structure": "圆形粗粒",
+      "tier": "核心基准"
+    },
+    {
+      "id": "leather-03",
+      "name": "creased leather",
+      "category": "leather",
+      "structure": "定向褶皱",
+      "tier": "核心基准"
+    },
+    {
+      "id": "leather-04",
+      "name": "suede nap",
+      "category": "leather",
+      "structure": "细绒毛方向",
+      "tier": "新增"
+    },
+    {
+      "id": "leather-05",
+      "name": "embossed grain",
+      "category": "leather",
+      "structure": "规则压纹",
+      "tier": "新增"
+    },
+    {
+      "id": "leather-06",
+      "name": "cracked leather",
+      "category": "leather",
+      "structure": "老化裂纹及细粒",
+      "tier": "新增"
+    },
+    {
+      "id": "tile-01",
+      "name": "square ceramic",
+      "category": "tile",
+      "structure": "方形釉面砖",
+      "tier": "核心基准"
+    },
+    {
+      "id": "tile-02",
+      "name": "herringbone",
+      "category": "tile",
+      "structure": "长条人字拼",
+      "tier": "核心基准"
+    },
+    {
+      "id": "tile-03",
+      "name": "hexagonal",
+      "category": "tile",
+      "structure": "六角镶嵌",
+      "tier": "核心基准"
+    },
+    {
+      "id": "tile-04",
+      "name": "subway offset",
+      "category": "tile",
+      "structure": "长方形半砖错缝",
+      "tier": "新增"
+    },
+    {
+      "id": "tile-05",
+      "name": "chevron tile",
+      "category": "tile",
+      "structure": "斜切鱼骨拼",
+      "tier": "新增"
+    },
+    {
+      "id": "tile-06",
+      "name": "basketweave tile",
+      "category": "tile",
+      "structure": "篮编长方砖",
+      "tier": "新增"
+    },
+    {
+      "id": "tile-07",
+      "name": "terrazzo tile",
+      "category": "tile",
+      "structure": "板块内随机石粒",
+      "tier": "新增"
+    },
+    {
+      "id": "tile-08",
+      "name": "octagon and dot",
+      "category": "tile",
+      "structure": "八角砖加方形填砖",
+      "tier": "新增"
+    },
+    {
+      "id": "asphalt-01",
+      "name": "fine asphalt",
+      "category": "asphalt",
+      "structure": "细粒沥青",
+      "tier": "核心基准"
+    },
+    {
+      "id": "asphalt-02",
+      "name": "coarse asphalt",
+      "category": "asphalt",
+      "structure": "粗粒骨料",
+      "tier": "核心基准"
+    },
+    {
+      "id": "asphalt-03",
+      "name": "weathered asphalt",
+      "category": "asphalt",
+      "structure": "老化及微裂隙",
+      "tier": "核心基准"
+    },
+    {
+      "id": "asphalt-04",
+      "name": "patched asphalt",
+      "category": "asphalt",
+      "structure": "接缝修补区、不同骨料层",
+      "tier": "新增"
+    },
+    {
+      "id": "plastic-01",
+      "name": "matte",
+      "category": "plastic",
+      "structure": "细微磨砂颗粒",
+      "tier": "核心基准"
+    },
+    {
+      "id": "plastic-02",
+      "name": "glossy",
+      "category": "plastic",
+      "structure": "光滑面和轻微流纹",
+      "tier": "核心基准"
+    },
+    {
+      "id": "plastic-03",
+      "name": "recycled speckle",
+      "category": "plastic",
+      "structure": "多相颗粒斑点",
+      "tier": "核心基准"
+    },
+    {
+      "id": "plastic-04",
+      "name": "injection molded",
+      "category": "plastic",
+      "structure": "注塑流痕与细刮痕",
+      "tier": "新增"
+    }
+  ]
+}

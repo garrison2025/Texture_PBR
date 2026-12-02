@@ -1,3 +1,20 @@
-# Texture & PBR
+# Texture Studio — development preview
 
-Local-first material and texture tools. Development target: V2.3 — 50 capabilities, 40 product routes, 84 original material recipes. This repository is not a released product. Do not enable search indexing or ads until the release gates are satisfied.
+V2.3 target: 50 capability IDs, 40 product routes, 84 material recipes. The source catalog is derived from the confirmed plan; the numeric SEO evidence remains in the user's plan, not exposed on this public repository. This is **not a release**. The 84 recipe records are not 84 accepted algorithms. No ads or public indexing.
+
+## Run
+
+Node 22+: `npm test`, `npm run build`, `npm run preview` (localhost:4173). No runtime or build package dependencies. Cloudflare Pages preview build command `npm run build`, output `dist`. The dependency-free static generator is an implementation choice for this development branch rather than the planned Astro stack; reassess before release.
+
+## UI references
+
+- Adobe Substance 3D Sampler workspace and panels (official documentation updated 2026): https://experienceleague.adobe.com/en/docs/substance-3d-sampler/using/interface/interface
+- Substance 3D Designer workspace, September 2026: https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/workspace/interface
+- Architextures viewport workflow: https://stories.architextures.org/post/editor-quickstart/
+- Browser material editor reference: https://normalmapai.com/app
+
+Original dark visual system, canvas-led layout, split result views, local samples, responsive controls, local processing and CPU worker. No borrowed competitor images.
+
+## Release gates still open
+
+Advanced photometric reconstruction, true 16-bit decoding/encoding, professional seamless graph-cut/patch synthesis, distinct 84-recipe quality, true PBR GPU renderer, full project DAG/ZIP, robust codecs, MaxRects/multi-atlas, batch queue, engine import validation, all 50 feature contracts, SEO/SERP and 364-keyword execution, images, accessibility, device/performance and ad isolation. Do not enable ads until a separately verified isolated workspace exists. CI tests cover initial engine invariants and route generation, not the complete V2.3 acceptance suite. No final domain or deployment configured.
