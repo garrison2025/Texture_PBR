@@ -1,3 +1,46 @@
-# Texture & PBR
+# Texture Studio — development preview
 
-Local-first material and texture tools. Development target: V2.3 — 50 capabilities, 40 product routes, 84 original material recipes. This repository is not a released product. Do not enable search indexing or ads until the release gates are satisfied.
+V2.3 target: 50 capability IDs, 40 product routes, 84 material recipes. The source catalog is derived from the confirmed plan; the numeric SEO evidence remains in the user's plan, not exposed on this public repository. This is **not a release**. The 84 recipe records are not 84 accepted algorithms. No ads or public indexing.
+
+## Run
+
+Node 22+: `npm test`, `npm run build`, `npm run preview` (localhost:4173). No runtime or build package dependencies. Cloudflare Pages preview build command `npm run build`, output `dist`. The dependency-free static generator is an implementation choice for this development branch rather than the planned Astro stack; reassess before release.
+
+## UI references
+
+- Adobe Substance 3D Sampler workspace and panels (official documentation updated 2026): https://experienceleague.adobe.com/en/docs/substance-3d-sampler/using/interface/interface
+- Substance 3D Designer workspace, September 2026: https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/workspace/interface
+- Architextures viewport workflow: https://stories.architextures.org/post/editor-quickstart/
+- Browser material editor reference: https://normalmapai.com/app
+
+Original dark visual system, canvas-led layout, split result views, local samples, responsive controls, local processing and CPU worker. No borrowed competitor images.
+
+## Release gates still open
+
+Advanced photometric reconstruction, true 16-bit decoding/encoding, professional seamless graph-cut/patch synthesis, distinct 84-recipe quality, true PBR GPU renderer, full project DAG/ZIP, robust codecs, MaxRects/multi-atlas, batch queue, engine import validation, all 50 feature contracts, SEO/SERP and 364-keyword execution, images, accessibility, device/performance and ad isolation. Do not enable ads until a separately verified isolated workspace exists. CI tests cover initial engine invariants and route generation, not the complete V2.3 acceptance suite. No final domain or deployment configured.
+
+## Incremental development evidence
+
+The 364-keyword route map preserves exact words and source categories (search-volume/CPC evidence remains in the supplied V2.3 plan). All targets are pending SERP and content review. Added true grayscale 16-bit PNG codec (non-interlaced grayscale subset), four-light reconstruction under explicitly calibrated equal 45-degree illumination with confidence diagnostics, local uncompressed ZIP, bounded sequential image conversion, and single-page MaxRects. These are not full format, photometric calibration, multi-page packing, PBR, or production acceptance contracts. 
+
+A diagnostic WebGL2 GGX viewer uses base color, normal, roughness, metalness and AO with sphere/plane/cylinder controls. Full geometry and actual device validation remain open. Pinned Playwright is used only in CI for browser checks, not in production. Browser screenshots are saved as a short-lived artifact.
+
+## Increment: material project and overlap repair
+
+Added independent base/height/normal/roughness/metallic/AO slot import, locking, revision dependencies and stale-map blocking for complete ZIP export on the PBR generator. Current project is in memory; safe project restoration, undo of map edits and persistence are still pending. Added minimum-cost monotone overlap paths, gradient-weighted candidates, crop-aware results and border heatmap. These are not general graph-cut/patch synthesis. Aligned repair primitive is tested; multi-map editor UI and perceptual competitor tests remain pending.
+
+## Structured wood and masonry previews
+
+20 wood/brick recipe variants have dedicated structural branches, including planks, end grain, knots, parquet, chevron-style, staggered floors and brick bond variants. Nominal size and joint controls are quantized to a repeat cell; output is a procedural approximation. Distinct pixel/seed tests are not proof of realistic wood, correct professional bond geometry, or perceptual quality. The other 64 recipe contracts are still open. Imported unlocked PBR maps now survive generic regeneration unless explicitly recalculated.
+
+## Remaining recipe structures
+
+All 84 named recipes now have explicit structural branches and six derived map outputs; the 64 new variants include mineral veins, oxide masks, fabric interlacing, leaf and pile patterns, tile joints, aggregate and molded surfaces. Pixel diversity and deterministic tests are not visual or professional geometry acceptance. The physical controls are approximations; exact periodic geometry, perceptual checks and high resolution performance are still open.
+
+## Local project recovery
+
+PBR Studio can explicitly save and reopen its own bounded, uncompressed ZIP project format. It preserves map bytes, Float32 height fields, revision graph, locks and stale state; CRC and strict entry/schema/size checks reject malformed archives. No arbitrary ZIP import or script execution. This is manual file recovery, not automatic IndexedDB recovery or cross-tool persistence. Project ZIPs contain user images and are never uploaded.
+
+## Desktop texture format subsets
+
+TGA import: uncompressed/RLE true-color 24/32-bit and 8-bit gray, explicit origin and alpha. TGA export: uncompressed 32-bit top-origin. BMP: BI_RGB 24/32-bit, opaque high byte. TIFF: classic single-page strips, unsigned 8-bit RGB/unassociated RGBA or grayscale 8/16-bit, uncompressed/Deflate, no tiles/ICC/predictor/rotated orientation. Unsupported variants reject rather than masquerade as compatible. Synthetic fixture tests and browser TGA roundtrip are included; external real-file and engine validation remain open.
