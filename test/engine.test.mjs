@@ -171,6 +171,24 @@ test('anisotropic wood fiber stays periodic on both axes',()=>{
   assert.ok(Math.abs(woodFiber(u,v,42,24,1)-woodFiber(u+1,v+1,42,24,1))<1e-10);
  }
 });
+test('walnut has bounded, seed-dependent directional fibers at visual-preview scale',()=>{
+ const step=1/320, seeds=[42,137,281], seen=new Set();
+ for(const seed of seeds){
+  let across=0,along=0,lo=1,hi=0;
+  for(let y=0;y<32;y++)for(let x=0;x<96;x++){
+   const u=x/96,v=y/32,a=woodFiber(u,v,seed,12,1);
+   assert.ok(a>=0&&a<=1);
+   assert.ok(Math.abs(a-woodFiber(u+1,v-1,seed,12,1))<1e-10);
+   across+=Math.abs(a-woodFiber(u+step,v,seed,12,1));
+   along+=Math.abs(a-woodFiber(u,v+step,seed,12,1));
+   lo=Math.min(lo,a);hi=Math.max(hi,a);
+  }
+  assert.ok(hi-lo>.45,'the profile should retain broad and fine tonal variation');
+  assert.ok(across>4*along,'elongated vessels must read across rather than along the grain');
+  seen.add(woodFiber(.22,.39,seed,12,1));
+ }
+ assert.equal(seen.size,seeds.length);
+});
 test('CPU GGX diagnostic uses normal, roughness, metallic and AO without editing maps',()=>{
  const m=structuredMaps(structuredMaterial('metal',48,48,42,1)),original=Object.fromEntries(Object.entries(m).map(([k,v])=>[k,crc32(v.data)]));
  const before=shadePBRSphere(m,64,64),normalOff=shadePBRSphere(m,64,64,{normalOn:false}),aoOff=shadePBRSphere(m,64,64,{aoOn:false});
