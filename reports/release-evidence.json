@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -75,8 +75,9 @@
     },
     "phaserRotation": {
       "run": 46839879165,
-      "result": "FAIL",
-      "reason": "Actual Phaser 3.90 rotated sprite pixels mismatched; independent upright compatibility repack implemented; retest required"
+      "result": "NATIVE_ROTATION_UNSUPPORTED",
+      "mitigationRun": 46841997577,
+      "mitigation": "Upright compatibility repack, actual Phaser render PASS"
     },
     "seoContract": "src/seo-decisions.json",
     "monthly512": {
@@ -112,7 +113,8 @@
     "exportContract": {
       "commit": "50dbe2ca37e044dad831c011a0aded7c28d66dac",
       "description": "Version, shader, linear/sRGB, normal convention, CRC and coverage",
-      "state": "UNDER_VALIDATION"
+      "state": "PASS_NUMERIC_ONLY",
+      "run": 46844849261
     },
     "visualCorrectionsLatest": {
       "sourceCommit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
@@ -123,8 +125,20 @@
       "state": "AI_VISUAL_REVIEW_ONLY",
       "file": "reports/visual-review-d75f019-corrections.json",
       "limitations": "Not measured scale or independent human signoff. A further source revision invalidates affected recipes."
-    }
+    },
+    "numericalPrevious": {
+      "run": 46846171723,
+      "commit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
+      "state": "PASS",
+      "note": "Historical evidence; material changes invalidate current numerical certification"
+    },
+    "numericalPending": {
+      "commit": "67ed8ed215c19878e42098351aa23c83e2470915",
+      "run": 46847565915,
+      "state": "UNDER_VALIDATION"
+    },
+    "currentVisualGate": "Requires 84 current generator fingerprint signoffs; old review retained, never promoted"
   },
-  "visualFile": "reports/visual-review-e5d69b0.json",
+  "visualFile": "reports/visual-review-six-axis-provisional.json",
   "keywordFile": "data/serp-review.json"
 }
