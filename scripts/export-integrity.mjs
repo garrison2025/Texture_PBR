@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {inflateSync} from 'node:zlib';
 import {crc32} from '../public/codecs.mjs';
 export async function inspectExportPNG(blob,{width,height,key,reference=null}){
- const b=Buffer.from(await blob.arrayBuffer()),depth=key==='height'?16:8,color=['base','normal'].includes(key)?6:0,channels=color===6?4:1,stride=width*channels*(depth/8);
+ const b=Buffer.from(await blob.arrayBuffer()),depth=key==='height'?16:8,color=['base','normal','orm','metallicSmoothness','mask'].includes(key)?6:0,channels=color===6?4:1,stride=width*channels*(depth/8);
  assert.deepEqual([...b.subarray(0,8)],[137,80,78,71,13,10,26,10]);
  let pos=8,parts=[],ended=false,header=false;
  while(pos+12<=b.length){
@@ -24,7 +24,7 @@ export async function inspectExportPNG(blob,{width,height,key,reference=null}){
   for(let x=0;x<width;x++){
    const i=y*width+x,j=off+1+x*channels*(depth/8);
    if(depth===16){const v=raw.readUInt16BE(j);if(!values[v]){values[v]=1;unique++}if(reference)assert.equal(v,Math.round(Math.max(0,Math.min(1,reference.heightField[i]))*65535),'Height mismatch at '+i)}
-   else if(channels===4){assert.equal(raw[j+3],255);if(reference)for(let k=0;k<4;k++)assert.equal(raw[j+k],reference.data[i*4+k],key+' mismatch at '+i)}
+   else if(channels===4){if(!['metallicSmoothness','mask'].includes(key))assert.equal(raw[j+3],255);if(reference)for(let k=0;k<4;k++)assert.equal(raw[j+k],reference.data[i*4+k],key+' mismatch at '+i)}
    else if(reference)assert.equal(raw[j],reference.data[i*4],key+' mismatch at '+i);
   }
  }

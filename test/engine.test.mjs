@@ -197,3 +197,17 @@ test('project history evicts large snapshots and never retains unbounded maps',(
  assert.ok(h.states.length<=3);assert.ok(h.index===h.states.length-1);
  const small=new ProjectHistory({maxBytes:1});small.capture(p);p.recalculate();small.capture(p);assert.equal(small.canUndo,false);assert.equal(small.states.length,1);
 });
+
+test('streamed engine bundles match ordinary export layouts including normal convention and alpha',async()=>{
+ const category='metal',variant=1,width=71,height=69,seed=42;
+ const source=structuredMaps(structuredMaterial(category,width,height,seed,variant),3);
+ for(const target of ['blender','unity-standard','unity-urp','unity-hdrp','unreal','godot','gltf']){
+  const direct=engineMaps(source,target),r=await highResMaterial({category,variant,width,height,seed,target});
+  assert.deepEqual(Object.keys(r.maps),Object.keys(direct.maps));assert.equal(r.manifest.export.target,target);
+  assert.equal(r.manifest.normalConvention,target==='unreal'?'DirectX':'OpenGL');
+  assert.deepEqual(r.manifest.export.channels,direct.manifest.channels);
+  for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width,height,key,reference:direct.maps[key]});
+ }
+ await assert.rejects(highResMaterial({category,width,height,target:'unreal',maps:['normal']}),/complete map bundle/);
+ await assert.rejects(highResMaterial({category,width,height,target:'unknown'}),/Unknown export target/);
+});
