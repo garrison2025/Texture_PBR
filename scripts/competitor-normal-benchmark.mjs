@@ -6,15 +6,17 @@ import assert from 'node:assert/strict';
 import {rgb} from '../public/engine.mjs';
 import {structuredMaterial} from '../public/recipes.mjs';
 import {encodePNG} from './preview-png.mjs';
-const dir='competitor-results',url='https://cpetry.github.io/NormalMap-Online/';
+const category=process.argv[2]||null,catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8')),core=category?catalog.recipes.filter(r=>r.category===category&&r.tier==='核心基准'):[];if(category&&core.length!==3)throw Error('Expected three core recipes');
+const dir=category?'core-normal-results/'+category:'competitor-results',url='https://cpetry.github.io/NormalMap-Online/';
 await fs.mkdir(dir,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const manifest=[],report={date:new Date().toISOString(),competitor:url,license:'Original synthetic fixtures only; no private or competitor source assets',protocol:'Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.',cases:[],state:'NOT_RUN'};
-const w=257,h=263; // deliberately differs from the reference sample and CSS preview size
-for(const name of ['constant','sine','positive-ramp','negative-ramp','brick']){
- const im=rgb(w,h),mat=name==='brick'?structuredMaterial('brick',w,h,42,0):null;
+const w=category?509:257,h=category?521:263;
+report.scope=category?'Core recipe height-to-normal only; not full material appearance comparison':'Analytic and brick normal fixtures';
+for(const name of category?core.map(r=>r.id):['constant','sine','positive-ramp','negative-ramp','brick']){
+ const im=rgb(w,h),mat=category?structuredMaterial(category,w,h,42,Number(name.split('-').at(-1))-1):name==='brick'?structuredMaterial('brick',w,h,42,0):null;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const val=name==='constant'?.5:name==='sine'?.5+.3*Math.sin(2*Math.PI*x/w*4):name==='positive-ramp'?.15+.7*x/(w-1):name==='negative-ramp'?.85-.7*x/(w-1):mat.heightField[y*w+x];const n=Math.round(val*255);im.data.set([n,n,n,255],(y*w+x)*4)}
- const bytes=encodePNG(im),file=dir+'/'+name+'-input.png';await fs.writeFile(file,bytes);manifest.push({name,file,width:w,height:h,sha256:hash(bytes),origin:'Original deterministic synthetic fixture',seed:name==='brick'?42:null});
+ const bytes=encodePNG(im),file=dir+'/'+name+'-input.png';await fs.writeFile(file,bytes);manifest.push({name,file,width:w,height:h,sha256:hash(bytes),origin:'Original deterministic synthetic fixture',seed:category||name==='brick'?42:null});
 }
 await fs.writeFile(dir+'/manifest.json',JSON.stringify(manifest,null,2));
 const proc=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;
