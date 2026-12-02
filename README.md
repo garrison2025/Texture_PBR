@@ -58,3 +58,7 @@ Local draft storage is opt-in for the ad-free preview: IndexedDB stores bounded 
 Added bounded s-t graph-cut on periodic overlap, shared graph masks for aligned data/normal maps, best-offset search, and bounded interior patch matching. The 8-bit flat normal integration fixture now uses 1/255 quantization tolerance; measured residual is not suppressed. Perceptual seam quality, full-resolution patch refinement, user-controlled color/alpha semantics, and real samples still require acceptance. 
 
 Added independent map slots to the 3D viewer, analytic cube preview, screenshot export, explicit unverified engine channel layouts (generic, Blender, Unity Standard/URP/HDRP, Unreal, Godot, glTF), output CRCs, and opt-in atlas rotation/POT. Actual external engine imports are NOT certified. The same-origin preview remains ad-free.
+
+## Separate-origin build contract (not deployed)
+
+`npm run build` remains ad-free and noindex. `BUILD_ROLE=outer|workspace OUTER_ORIGIN=https://<main> WORKSPACE_ORIGIN=https://<studio> npm run build:isolated` generates dist-outer or dist-workspace from one commit. Outer has no editor/storage modules and embeds a sandboxed cross-origin editor; workspace uses a static catalog module and connect-src none, no advertising shell. No cross-origin messages are needed; explicit handoff remains in workspace-origin storage. This requires two actual origins and real online browser security/CMP tests; no ads are enabled by any role. Test artifact separation uses localhost only. No paid dependencies.

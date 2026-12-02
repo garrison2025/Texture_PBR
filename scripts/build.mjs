@@ -15,7 +15,7 @@ const materialColors={wood:'#a66c40',brick:'#a65a40',stone:'#8f938e',metal:'#9da
 const site=process.env.SITE_URL?.replace(/\/$/,'')||'';
 await fs.rm('dist',{recursive:true,force:true});await fs.mkdir('dist',{recursive:true});
 await fs.cp('public','dist',{recursive:true});
-await fs.writeFile('dist/catalog.json',JSON.stringify({routes,recipes}));
+await fs.writeFile('dist/catalog.json',JSON.stringify({routes,recipes}));await fs.writeFile('dist/catalog.mjs','export default '+JSON.stringify({routes,recipes})+';');
 await fs.mkdir('dist/material-previews',{recursive:true});
 const previews={};for(const r of recipes){const ix=Number(r.id.split('-').at(-1))-1;const im=structuredMaterial(r.category,192,192,42,ix,1,{});if(!im)throw Error('Missing recipe '+r.id);const stem=r.id+'-'+r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const flat='/material-previews/'+stem+'.png',sphere='/material-previews/'+stem+'-surface.png';await fs.writeFile('dist'+flat,encodePNG(im));await fs.writeFile('dist'+sphere,encodePNG(shadeSphere(im,192,192,.3,.6)));previews[r.id]={flat,sphere}}
 await fs.writeFile('dist/material-previews/manifest.json',JSON.stringify(previews));
