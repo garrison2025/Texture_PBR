@@ -9,14 +9,34 @@ export function herringboneCell(u,v,count=12,L=3){
  if(d<L){short=fy;long=fx+d;sx=i-d;sy=j;vertical=false}else{short=fx;long=fy+(period-1-d);sx=i;sy=j-(period-1-d);vertical=true}
  return {short,long:long/L,edge:Math.min(short,1-short,long,L-long),vertical,index:mod(sx,n)+n*mod(sy,n),repeat:n,aspect:L};
 }
+// Walnut face grain: broad growth groups, finer longitudinal vessels and
+// a local bend that varies by group instead of evenly spaced sine stripes.
+function walnutFiber(u,v,salt,frequency){
+ const tau=2*Math.PI,n=Math.max(4,Math.round(frequency));
+ const sweep=(noise(u,v,salt+3,3)-.5)*.102;
+ const curl=(noise(u,v,salt+31,5)-.5)*.047;
+ const cross=u+sweep+curl;
+ const growth=anisotropicNoise(cross,v,salt+43,Math.max(5,n-3),3);
+ const aged=anisotropicNoise(cross,v,salt+67,Math.max(3,Math.round(n*.5)),3);
+ const fiber=anisotropicNoise(cross,v,salt+103,n*9,5);
+ const vessel=anisotropicNoise(cross,v,salt+127,n*13,9);
+ const saturation=anisotropicNoise(cross,v,salt+149,n*2,2);
+ const phase=tau*(n*cross+.45*(growth-.5));
+ const late=Math.pow(.5+.5*Math.sin(phase),4);
+ const interrupted=late*(.28+.72*growth);
+ const pores=Math.pow(Math.max(0,1-vessel),8);
+ return Math.max(0,Math.min(1,.13+.27*aged+.22*saturation+.28*fiber+.25*interrupted-.24*pores));
+}
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
- const salt=seed+(idx%4096)*13,warp=(noise(u,v,salt+3,4)-.5)*(variant===1?.19:variant===5?.065:.055)+(noise(u,v,salt+23,11)-.5)*.019;
+ const salt=seed+(idx%4096)*13;
+ if(variant===1)return walnutFiber(u,v,salt,frequency);
+ const warp=(noise(u,v,salt+3,4)-.5)*(variant===5?.065:.055)+(noise(u,v,salt+23,11)-.5)*.019;
  const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
- const phase=(u+warp+growth*(variant===1?.38:.08))*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
+ const phase=(u+warp+growth*.08)*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
  const band=.5+.5*Math.sin(2*Math.PI*phase);
- const latewood=Math.pow(band,variant===1?2.3:1.65);
- if([1,3,4,5].includes(variant)){const fiber=anisotropicNoise(u+warp,v,salt+103,frequency*3,variant===1?5:3),long=anisotropicNoise(u+warp,v,salt+127,Math.max(4,frequency),2),pore=Math.pow(1-fiber,variant===4?4:7);return Math.max(0,Math.min(1,.20+.36*latewood+.29*fiber+.14*long-.17*pore))}return .14+.72*latewood+.12*streak;
+ const latewood=Math.pow(band,1.65);
+ if([3,4,5].includes(variant)){const fiber=anisotropicNoise(u+warp,v,salt+103,frequency*3,3),long=anisotropicNoise(u+warp,v,salt+127,Math.max(4,frequency),2),pore=Math.pow(1-fiber,variant===4?4:7);return Math.max(0,Math.min(1,.20+.36*latewood+.29*fiber+.14*long-.17*pore))}return .14+.72*latewood+.12*streak;
 }
 // A local neighborhood of deterministic curved blades; no image assets or remote scans.
 export function bladeField(u,v,seed,cells=36,variant=0){
