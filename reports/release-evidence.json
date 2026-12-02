@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
+  "validatedProductCommit": "67ed8ed215c19878e42098351aa23c83e2470915",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "NOT_RUN",
+    "materialNumerical": "PASS",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -23,11 +23,11 @@
     "phaser": "PASS"
   },
   "evidence": {
-    "numerical": 46846171723,
+    "numerical": 46847565915,
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46846669333,
+    "previewOnline": 46847821130,
     "normalCompetitor": {
       "run": 46837533252,
       "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
@@ -135,9 +135,34 @@
     "numericalPending": {
       "commit": "67ed8ed215c19878e42098351aa23c83e2470915",
       "run": 46847565915,
-      "state": "UNDER_VALIDATION"
+      "state": "PASS"
     },
-    "currentVisualGate": "Requires 84 current generator fingerprint signoffs; old review retained, never promoted"
+    "currentVisualGate": "Requires 84 current generator fingerprint signoffs; old review retained, never promoted",
+    "candidateBuild": {
+      "state": "UNDER_VALIDATION",
+      "scope": "Noindex two-origin candidate preflight only; production HTTPS NOT_RUN"
+    },
+    "fourLightCompetitor": {
+      "state": "NOT_RUN",
+      "scope": "Original analytic four-light photos, browser UI, independent known normal, three repetitions each"
+    },
+    "latestVisualRecheck": {
+      "run": 46847565915,
+      "commit": "67ed8ed215c19878e42098351aa23c83e2470915",
+      "reviewed": [
+        "wood-02",
+        "wood-03",
+        "wood-04",
+        "wood-05",
+        "wood-06",
+        "stone-03",
+        "stone-05",
+        "stone-06",
+        "grass-04",
+        "plastic-04"
+      ],
+      "observations": "Wood-04 knots recognizable, wood-02/05/06 grain softer but regular; wood-03 single pith and radial splits with repetitive mirrored motif; stone-03/05 more restrained strata; stone-06 polygonal vein network still not convincing marble; grass-04 greener, clover outline weak; plastic-04 subdued flow. No final visual pass."
+    }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
   "keywordFile": "data/serp-review.json"

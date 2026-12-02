@@ -42,6 +42,8 @@ jobs:
           ISOLATION_TEST=1 BUILD_ROLE=outer OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs
           ISOLATION_TEST=1 BUILD_ROLE=workspace OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs
           node scripts/check-isolation.mjs
+      - name: Verify safe production candidate without a formal domain
+        run: node scripts/check-release-candidate.mjs
   browser-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 12
