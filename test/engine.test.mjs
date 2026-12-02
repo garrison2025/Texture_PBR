@@ -162,3 +162,23 @@ test('all brick and tile exact recipes export six aligned maps with physical per
   for(const [key,blob] of Object.entries(result.maps))await inspectExportPNG(blob,{width,height,key,reference:m[key]});
  }
 });
+
+import {anisotropicNoise,shadePBRSphere} from '../public/engine.mjs';
+import {woodFiber} from '../public/material-shapes.mjs';
+test('anisotropic wood fiber stays periodic on both axes',()=>{
+ for(const [u,v] of [[.125,.32],[.33,.91],[.997,.002]]){
+  assert.ok(Math.abs(anisotropicNoise(u,v,42,96,4)-anisotropicNoise(u+1,v-1,42,96,4))<1e-10);
+  assert.ok(Math.abs(woodFiber(u,v,42,24,1)-woodFiber(u+1,v+1,42,24,1))<1e-10);
+ }
+});
+test('CPU GGX diagnostic uses normal, roughness, metallic and AO without editing maps',()=>{
+ const m=structuredMaps(structuredMaterial('metal',48,48,42,1)),original=Object.fromEntries(Object.entries(m).map(([k,v])=>[k,crc32(v.data)]));
+ const before=shadePBRSphere(m,64,64),normalOff=shadePBRSphere(m,64,64,{normalOn:false}),aoOff=shadePBRSphere(m,64,64,{aoOn:false});
+ assert.notDeepEqual(before.data,normalOff.data);
+ // Oxidized metal recipe AO is unity; use an independently controlled AO fixture.
+ const dark=rgb(48,48);dark.data.fill(0);for(let i=3;i<dark.data.length;i+=4)dark.data[i]=255;
+ assert.notDeepEqual(before.data,shadePBRSphere({...m,ao:dark},64,64).data);
+ assert.notDeepEqual(before.data,shadePBRSphere({...m,metallic:dark},64,64).data);
+ assert.notDeepEqual(before.data,shadePBRSphere({...m,roughness:dark},64,64).data);
+ assert.deepEqual(Object.fromEntries(Object.entries(m).map(([k,v])=>[k,crc32(v.data)])),original);
+});

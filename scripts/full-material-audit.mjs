@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {structuredMaterial,structuredMaps} from '../public/recipes.mjs';
-import {rgb,seamScore,shadeSphere} from '../public/engine.mjs';
+import {rgb,seamScore,shadePBRSphere} from '../public/engine.mjs';
 import {crc32} from '../public/codecs.mjs';
 import {inspectExportPNG,inspectExportZIP} from './export-integrity.mjs';
 import {highResMaterial,zipBlobs} from '../public/highres.mjs';
@@ -23,12 +23,12 @@ for(const r of selected){
   records.push({id:r.id,seed,size,hashes:Object.fromEntries(Object.entries(maps).map(([k,m])=>[k,crc32(m.data)])),maxNormalError,edgeDifference:seamScore(im),elapsedMs:Math.round(performance.now()-start)});
   if(seed===42&&size===512){
    const small=rgb(192,192);for(let y=0;y<192;y++)for(let x=0;x<192;x++){let i=(Math.floor(y*size/192)*size+Math.floor(x*size/192))*4;small.data.set(im.data.subarray(i,i+4),(y*192+x)*4)}
-   const sheet=rgb(576,384);const sphere=shadeSphere(small,192,192,.3,.6);
+   const sheet=rgb(576,384);const sphere=shadePBRSphere(maps,192,192);
    function draw(m,x0,y0){for(let y=0;y<m.height;y++)sheet.data.set(m.data.subarray(y*m.width*4,(y+1)*m.width*4),((y+y0)*sheet.width+x0)*4)}
    draw(small,0,0);draw(sphere,0,192);for(let y=0;y<3;y++)for(let x=0;x<3;x++){const tiny=rgb(128,128);for(let j=0;j<128;j++)for(let i=0;i<128;i++){let k=(Math.floor(j*192/128)*192+Math.floor(i*192/128))*4;tiny.data.set(small.data.subarray(k,k+4),(j*128+i)*4)}draw(tiny,192+x*128,y*128)}
    await fs.writeFile(root+'/'+r.id+'.png',encodePNG(sheet));
    const channelSheet=rgb(576,384);for(const [j,key] of ['base','normal','height','roughness','metallic','ao'].entries()){const m=maps[key];for(let y=0;y<192;y++)for(let x=0;x<192;x++){let i=(Math.floor(y*size/192)*size+Math.floor(x*size/192))*4;channelSheet.data.set(m.data.subarray(i,i+4),((Math.floor(j/3)*192+y)*576+j%3*192+x)*4)}}
-   await fs.writeFile(root+'/'+r.id+'-channels.png',encodePNG(channelSheet));scores.push({id:r.id,structure:null,seams:null,scale:null,color:null,normalDirection:null,alignment:null,status:'NOT_REVIEWED',evidence:r.id+'.png',channelEvidence:r.id+'-channels.png',channelOrder:['base','normal','height','roughness','metallic','ao'],sphereMode:'color-only diagnostic, not full PBR'});
+   await fs.writeFile(root+'/'+r.id+'-channels.png',encodePNG(channelSheet));scores.push({id:r.id,structure:null,seams:null,scale:null,color:null,normalDirection:null,alignment:null,status:'NOT_REVIEWED',evidence:r.id+'.png',channelEvidence:r.id+'-channels.png',channelOrder:['base','normal','height','roughness','metallic','ao'],sphereMode:'CPU GGX diagnostic using aligned base, normal, roughness, metallic and AO'});
   }
  }
 }

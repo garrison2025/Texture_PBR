@@ -1,4 +1,4 @@
-import {mod,hash,noise} from './engine.mjs';
+import {mod,hash,noise,anisotropicNoise} from './engine.mjs';
 // Orthogonal herringbone: diagonal bands of L horizontal and L vertical unit cells.
 // The repeat grid is an integer multiple of 2L on both axes. Coordinates describe
 // the true rectangular board; this is a normalized pattern, not physical layout sizing.
@@ -12,7 +12,7 @@ export function herringboneCell(u,v,count=12,L=3){
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
  const salt=seed+(idx%4096)*13,warp=(noise(u,v,salt+3,4)-.5)*.055+(noise(u,v,salt+23,11)-.5)*.019;
- const streak=noise(u*3,v*.13,salt+31,32),growth=(noise(u,v*.22,salt+43,13)-.5)*.18;
+ const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
  const phase=(u+warp+growth*.08)*frequency+.17*streak;
  const band=.5+.5*Math.sin(2*Math.PI*phase);
  const latewood=Math.pow(band,variant===1?2.3:1.65);

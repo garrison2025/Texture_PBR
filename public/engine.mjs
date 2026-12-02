@@ -34,3 +34,25 @@ export function packChannels(images,w,h,defaults=[255,128,0,255]){let out=rgb(w,
 
 export function reconstructFour(images,lightAngle=Math.PI/4){if(images.length!==4)throw Error('Select exactly four calibrated images: top, right, bottom, left');const {width:w,height:h}=images[0];if(images.some(im=>im.width!==w||im.height!==h))throw Error('All four images must have the same dimensions');const out=rgb(w,h),confidence=rgb(w,h),s=Math.sin(lightAngle),c=Math.cos(lightAngle);let low=0;const linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4;const luminance=(im,i)=>.2126*linear(im.data[i]/255)+.7152*linear(im.data[i+1]/255)+.0722*linear(im.data[i+2]/255);for(let i=0;i<w*h*4;i+=4){const [top,right,bottom,left]=images.map(im=>luminance(im,i));const gx=(right-left)/(2*s),gy=(top-bottom)/(2*s),gz=(top+right+bottom+left)/(4*c),len=Math.hypot(gx,gy,gz);const residual=Math.abs((right+left)-(top+bottom))/Math.max(.001,right+left+top+bottom);const good=len>.015&&residual<.20&&Math.min(top,right,bottom,left)>.002&&Math.max(top,right,bottom,left)<.98;const n=good?[gx/len,gy/len,gz/len]:[0,0,1];if(!good)low++;out.data.set([(n[0]*.5+.5)*255,(n[1]*.5+.5)*255,(n[2]*.5+.5)*255,255],i);confidence.data.set([good?255:0,good?255:0,good?255:0,255],i)}return {out,confidence,low:low/(w*h)}}
 export function maxRects(items,max=2048,padding=2){if(!Number.isInteger(max)||max<1||max>4096||padding<0)throw Error('Invalid atlas limits');const order=items.map((it,i)=>({...it,i})).sort((a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h||a.i-b.i);let free=[{x:0,y:0,w:max,h:max}],frames=[];const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;const contains=(a,b)=>a.x<=b.x&&a.y<=b.y&&a.x+a.w>=b.x+b.w&&a.y+a.h>=b.y+b.h;for(const it of order){const w=it.w+padding*2,h=it.h+padding*2;if(it.w<1||it.h<1)throw Error('Empty atlas item');const f=free.filter(r=>w<=r.w&&h<=r.h).sort((a,b)=>Math.min(a.w-w,a.h-h)-Math.min(b.w-w,b.h-h)||a.y-b.y||a.x-b.x)[0];if(!f)throw Error('Atlas does not fit. Reduce images or increase atlas size.');const used={x:f.x,y:f.y,w,h},next=[];for(const r of free){if(!overlap(r,used)){next.push(r);continue}if(used.x>r.x)next.push({x:r.x,y:r.y,w:used.x-r.x,h:r.h});if(used.x+used.w<r.x+r.w)next.push({x:used.x+used.w,y:r.y,w:r.x+r.w-used.x-used.w,h:r.h});if(used.y>r.y)next.push({x:r.x,y:r.y,w:r.w,h:used.y-r.y});if(used.y+used.h<r.y+r.h)next.push({x:r.x,y:used.y+used.h,w:r.w,h:r.y+r.h-used.y-used.h})}free=next.filter((r,i)=>!next.some((s,j)=>i!==j&&contains(s,r)&&(!contains(r,s)||j<i)));frames.push({index:it.i,x:used.x+padding,y:used.y+padding,w:it.w,h:it.h})}return {frames:frames.sort((a,b)=>a.index-b.index),width:Math.max(1,...frames.map(r=>r.x+r.w+padding)),height:Math.max(1,...frames.map(r=>r.y+r.h+padding))}}
+
+export function anisotropicNoise(u,v,seed=42,fx=16,fy=4){
+ if(!Number.isInteger(fx)||!Number.isInteger(fy)||fx<1||fy<1)throw Error('Positive integer noise frequencies required');
+ const x=u*fx,y=v*fy,ix=Math.floor(x),iy=Math.floor(y),a=smooth(x-ix),b=smooth(y-iy),s=(i,j)=>hash(mod(i,fx),mod(j,fy),seed);
+ return (s(ix,iy)*(1-a)+s(ix+1,iy)*a)*(1-b)+(s(ix,iy+1)*(1-a)+s(ix+1,iy+1)*a)*b;
+}
+// CPU GGX diagnostic sphere using the actual aligned PBR maps, not a color-only illustration.
+export function shadePBRSphere(maps,w=192,h=192,settings={}){
+ const out=rgb(w,h),radius=Math.min(w,h)*.41,pi=Math.PI,rotation=settings.rotation??.3,roughScale=settings.roughness??.6,exposure=settings.exposure??1;
+ const unit=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return [x/l,y/l,z/l]},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],L=unit(Math.cos(rotation*2*pi)*.7,.55,Math.sin(rotation*2*pi)*.65+.45),H=unit(L[0],L[1],L[2]+1);
+ const get=(key,u,v,c,fallback)=>{const m=maps[key];return m?m.data[(Math.min(m.height-1,Math.floor(v*m.height))*m.width+Math.min(m.width-1,Math.floor(u*m.width)))*4+c]/255:fallback};
+ const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const sx=(x+.5-w/2)/radius,sy=(h/2-y-.5)/radius,rr=sx*sx+sy*sy,i=(y*w+x)*4;
+  if(rr>1){const b=20+9*Math.max(0,1-Math.sqrt(rr)*.5);out.data.set([b,b+2,b+7,255],i);continue}
+  const sz=Math.sqrt(1-rr),u=mod(Math.atan2(sx,sz)/(2*pi)+.5,1),v=Math.acos(clamp(sy,-1,1))/pi,t=unit(sz,0,-sx),bt=[sy*t[2],sz*t[0]-sx*t[2],-sy*t[0]];
+  const a=[0,1,2].map(c=>lin(get('base',u,v,c,.6))),nx=get('normal',u,v,0,.5)*2-1,ny=get('normal',u,v,1,.5)*2-1,nz=get('normal',u,v,2,1)*2-1;
+  const n=settings.normalOn===false?[sx,sy,sz]:unit(t[0]*nx+bt[0]*ny+sx*nz,t[1]*nx+bt[1]*ny+sy*nz,t[2]*nx+bt[2]*ny+sz*nz),r=clamp(get('roughness',u,v,0,.6)*roughScale/.6,.045,1),metal=get('metallic',u,v,0,0),ao=settings.aoOn===false?1:get('ao',u,v,0,1),nv=Math.max(n[2],.001),nl=Math.max(dot(n,L),0),nh=Math.max(dot(n,H),0),vh=Math.max(H[2],0),a2=r**4,den=nh*nh*(a2-1)+1,D=a2/(pi*den*den+.00001),k=(r+1)**2/8,G=nv/(nv*(1-k)+k)*nl/(nl*(1-k)+k);
+  for(let c=0;c<3;c++){const f0=.04*(1-metal)+a[c]*metal,F=f0+(1-f0)*(1-vh)**5,value=(((1-F)*(1-metal)*a[c]/pi+D*G*F/Math.max(4*nv*nl,.001))*nl*3.2+ao*(a[c]*(1-metal)*.2+f0*.12))*exposure;out.data[i+c]=255*Math.max(0,value/(1+value))**(1/2.2)}
+  out.data[i+3]=255;
+ }return out;
+}

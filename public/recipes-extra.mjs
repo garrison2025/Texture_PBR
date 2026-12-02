@@ -46,7 +46,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===5)z=.56+.16*fine-.45*fracture;
  o=.6+.4*z;break}
  case 'fabric':{
- let N=Math.max(8,Math.round(density/2)*2),i=Math.floor(u*N),j=Math.floor(v*N),X=f(u*N),Y=f(v*N),warp=Math.sin(Math.PI*X),weft=Math.sin(Math.PI*Y),over=(i+j)%2===0;
+ const period=k===4?5:[1,5].includes(k)?4:2;let N=Math.max(period*2,Math.round(density/period)*period),i=Math.floor(u*N),j=Math.floor(v*N),X=f(u*N),Y=f(v*N),warp=Math.sin(Math.PI*X),weft=Math.sin(Math.PI*Y),over=(i+j)%2===0;
  if(k===1)over=mod(i-j,4)<2;
  if(k===4)over=mod(i+2*j,5)!==0;
  if(k===5)over=(Math.floor(i/2)+Math.floor(j/2))%2===0;
