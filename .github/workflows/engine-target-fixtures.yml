@@ -1,0 +1,27 @@
+name: One-time Unity and Unreal texture fixture verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/release-audit]
+    paths: ['scripts/engine-target-fixtures.mjs','engine-tests/**','.github/workflows/engine-target-fixtures.yml']
+permissions:
+  contents: read
+jobs:
+  fixture-payload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/engine-target-fixtures.mjs
+      - run: python3 -m py_compile engine-tests/unreal/texture_pbr_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unity-unreal-engine-fixtures-and-runner
+          path: |
+            engine-target-fixtures/
+            engine-tests/
+          retention-days: 14
