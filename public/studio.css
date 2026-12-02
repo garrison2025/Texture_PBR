@@ -8,3 +8,5 @@
 .local-opt{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted)}.toolbar{row-gap:8px}#draft-status{overflow-wrap:anywhere}
 
 .workflow-section{margin:20px 0;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:12px}.workflow-section p{margin-bottom:8px}.control input[type=color]{width:100%;height:38px;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--raised)}.toolbar button,.toolbar .local-opt{flex-shrink:0}.canvasarea{min-width:0}.maplist>select{max-width:100%}
+
+#highres{width:100%;margin:8px 0}#info{overflow-wrap:anywhere}

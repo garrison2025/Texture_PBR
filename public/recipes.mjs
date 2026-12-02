@@ -2,19 +2,21 @@
 // Each wood/brick recipe changes geometric or surface structure, not just its seed.
 import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
 import {additionalMaterial} from './recipes-extra.mjs';
+import {exactLayout} from './geometry.mjs';
 const fract=x=>mod(x,1),pi=Math.PI;
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[188,151,105],[214,183,137],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
 function plank(u,v,n,m,style){let x=u*n,y=v*m,row=Math.floor(y),xx=fract(x+(style===1?row%2*.5:0)),yy=fract(y);return {x:xx,y:yy,edge:Math.min(xx,1-xx,yy,1-yy),index:Math.floor(x+(style===1?row%2*.5:0))+row*n}}
 function weave(u,v,n){let i=Math.floor(u*n),j=Math.floor(v*n),x=fract(u*n),y=fract(v*n),rot=(i+j)%2;return {x:rot?y:x,y:rot?x:y,edge:Math.min(x,1-x,y,1-y),index:i+j*n,rot}}
 export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,options={}){
+ if(options.exactLayout)return exactLayout(category,variant,w,h,seed,options);
  if(!['wood','brick'].includes(category))return additionalMaterial(category,w,h,seed,variant,scale,options);
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>4194304)throw Error('Structured recipe preview limited to 4 MP');
  const out=rgb(w,h),height=new Float32Array(w*h),rough=new Float32Array(w*h),ao=new Float32Array(w*h);
  let coverage=clamp(options.coverage||1000,100,10000),unit=clamp(options.unit|| (category==='wood'?180:215),20,1000),joint=clamp(options.joint??(category==='wood'?2:10),.1,30);
  let count=Math.max(2,Math.min(40,Math.round(coverage/unit*scale))),rows=Math.max(2,Math.min(60,Math.round(coverage/(category==='brick'?75:unit*2))));if(rows%2)rows++;const gap=clamp(joint/(coverage/count),.002,.22);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const u=x/w,v=y/h,n=fbm(u,v,seed,5),fine=noise(u,v,seed+71,96),i=y*w+x;let z=.5,col,r=.6,oc=1;
+  const u=x/w,v=mod(y+(options.startY||0),options.fullHeight||h)/(options.fullHeight||h),n=fbm(u,v,seed,5),fine=noise(u,v,seed+71,96),i=y*w+x;let z=.5,col,r=.6,oc=1;
   if(category==='wood'){
    let U=u,V=v,edge=1,index=0,grid;
    if([0,6,10,11].includes(variant)){grid=plank(u,v,count,variant===10?rows:2,variant===10?1:0);U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}

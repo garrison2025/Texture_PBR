@@ -12,7 +12,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  const coverage=clamp(options.coverage||defaults[category],100,10000),freq=Math.max(2,Math.min(48,Math.round(6*scale*coverage/defaults[category]))),density=Math.max(4,Math.min(160,freq*12)),joint=clamp((options.joint??3)/Math.max(1,coverage/freq),.004,.18);
  const base=palettes[category][k];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
- let u=x/w,v=y/h,n=fbm(u,v,seed,freq),fine=noise(u,v,seed+51,density),z=.5,r=.65,m=0,o=1,c=base,shade=1;
+ let u=x/w,v=mod(y+(options.startY||0),options.fullHeight||h)/(options.fullHeight||h),n=fbm(u,v,seed,freq),fine=noise(u,v,seed+51,density),z=.5,r=.65,m=0,o=1,c=base,shade=1;
  const [a,b]=voronoi(u,v,seed,freq),edge=b-a,grain=noise(u,v,seed+3,density*2),fracture=Math.pow(Math.abs(Math.sin(T*(u*freq+n*.8))),24);
  switch(category){
  case 'stone': {
