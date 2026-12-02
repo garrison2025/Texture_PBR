@@ -37,6 +37,11 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.65.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/browser-smoke.mjs
+      - name: Build isolated origins and test browser security
+        run: |
+          ISOLATION_TEST=1 BUILD_ROLE=outer OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs
+          ISOLATION_TEST=1 BUILD_ROLE=workspace OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs
+          node scripts/isolation-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
