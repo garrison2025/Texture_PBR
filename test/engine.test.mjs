@@ -123,3 +123,42 @@ test('independent export reader detects damaged PNG and ZIP payloads',async()=>{
  const entries=[['height.png',r.maps.height]],zip=await zipBlobs(entries),z=new Uint8Array(await zip.arrayBuffer());z[41]^=1;
  await assert.rejects(inspectExportZIP(new Blob([z]),entries));
 });
+
+test('exact basketweave alternates two intact boards and rejects mismatched dimensions',()=>{
+ const g=complexLayoutGeometry({pattern:'basketweave',width:1212,height:1212,bodyW:603,bodyH:300,joint:3});
+ assert.equal(g.pitchX,1212);assert.equal(g.pitchY,1212);
+ assert.equal(complexLayoutSample(g,100,100).vertical,false);assert.equal(complexLayoutSample(g,700,100).vertical,true);
+ assert.equal(complexLayoutSample(g,100,303).edge,-1.5);
+ assert.throws(()=>complexLayoutGeometry({pattern:'basketweave',bodyW:600,bodyH:300,joint:3}));
+});
+test('chevron uses 45 degree edge, physical width and periodic mitre seams',()=>{
+ const g=complexLayoutGeometry({pattern:'chevron',bodyW:600,bodyH:100,joint:3});
+ assert.ok(Math.abs((g.boardPitch-3)*Math.SQRT2-600)<1e-9);
+ assert.ok(Math.abs(g.pitchY/Math.SQRT2-103)<1e-9);
+ const x=70,y=70+g.pitchY/2,a=complexLayoutSample(g,x,y),b=complexLayoutSample(g,x+g.pitchX,y+g.pitchY);
+ assert.ok(Math.abs(a.edge-50)<1e-8);assert.ok(Math.abs(a.edge-b.edge)<1e-8);assert.equal(complexLayoutSample(g,0,y).edge,-1.5);
+});
+test('octagon and dot uses regular octagon and derived square separated by requested joint',()=>{
+ const g=complexLayoutGeometry({pattern:'octagon-dot',bodyW:300,bodyH:100,joint:3});
+ const a=complexLayoutSample(g,0,0),d=complexLayoutSample(g,g.pitchX/2,g.pitchY/2);
+ assert.equal(a.dot,false);assert.equal(a.edge,150);assert.equal(d.dot,true);
+ assert.ok(Math.abs(d.edge-g.dotSideMm/2)<1e-8);
+ assert.ok(Math.abs((g.cornerCut+3-g.dotRadius)/Math.SQRT2-3)<1e-8);
+});
+test('brick bond headers and stretchers use aligned physical modules',()=>{
+ for(const pattern of ['flemish','english','header']){
+  const g=complexLayoutGeometry({pattern,width:1000,height:500,bodyW:215,bodyH:65,joint:10});
+  assert.equal(g.headerWidth,102.5);
+  const a=complexLayoutSample(g,31,25),b=complexLayoutSample(g,31+g.widthMm,25+g.heightMm);
+  assert.ok(Math.abs(a.edge-b.edge)<1e-8);assert.equal(a.col,b.col);assert.equal(a.row,b.row);
+ }
+});
+test('all brick and tile exact recipes export six aligned maps with physical period metadata',async()=>{
+ for(const category of ['brick','tile'])for(let variant=0;variant<8;variant++){
+  const width=39,height=35,options={exactLayout:true,coverage:1200,coverageH:800,unit:603,unitH:300,joint:3,fitLayout:true};
+  const direct=structuredMaterial(category,width,height,42,variant,1,options),m=structuredMaps(direct);
+  assert.equal(direct.geometry.periodic,true);
+  const result=await highResMaterial({category,variant,width,height,seed:42,options});
+  for(const [key,blob] of Object.entries(result.maps))await inspectExportPNG(blob,{width,height,key,reference:m[key]});
+ }
+});
