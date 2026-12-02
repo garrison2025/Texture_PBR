@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const {routes,recipes,features}=catalog;
+const keywordMap=JSON.parse(await fs.readFile('src/keyword-map.json','utf8'));if(keywordMap.length!==364)throw Error('Keyword inventory mismatch');
 if(routes.length!==40||features.length!==50||recipes.length!==84)throw Error('Frozen catalog mismatch');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const groups={'贴图':'Material maps','材质':'Material textures','处理':'Texture processing','图案':'Patterns & noise','专业':'Texture utilities','工作台':'Material studio'};
@@ -26,7 +27,7 @@ const home='<section class="hero"><div><div class="eyebrow"><span class="dot"></
 await page('/',layout('Free Texture & PBR Material Tools','Local-first material and texture creation tools.',home));
 await page('/tools/',layout('Texture tools','Browse material and texture tools.','<div class="pagetop"><div class="eyebrow">TOOL DIRECTORY</div><h1>Find your next tool.</h1><input id="search" class="search" type="search" placeholder="Search tools…" aria-label="Search tools"></div>'+allGroups(routes),'/tools/'));
 await page('/textures/',layout('Procedural textures','Explore editable material textures.','<div class="pagetop"><div class="eyebrow">MATERIAL LIBRARY</div><h1>Surfaces, made locally.</h1><p>Original procedural approximations, not scanned materials.</p></div><div class="materialgrid">'+routes.filter(r=>r.group==='材质').map(materialCard).join('')+'</div>','/textures/'));
-for(const r of routes){const cat=r.group==='材质'?r.path.split('/')[2]:'';const isMemory=r.ids.includes('48');const desc=r.description;const title=r.title;const editor='<div id="editor" data-route="'+r.path+'" data-id="'+r.ids[0]+'" data-category="'+cat+'"><div class="loading" role="status">Loading local editor…</div></div>';
+for(const r of routes){const cat=r.group==='材质'?r.path.split('/')[2]:'';const isMemory=r.ids.includes('48');const desc=r.group==='材质'?'Explore an experimental local procedural '+cat+' texture preview. Recipe quality is not yet validated.':'Local '+r.name.toLowerCase()+' development preview. Advanced V2.3 features are pending.';const title=r.title;const editor='<div id="editor" data-route="'+r.path+'" data-id="'+r.ids[0]+'" data-category="'+cat+'"><div class="loading" role="status">Loading local editor…</div></div>';
 const info='<section class="details"><div class="eyebrow">WORKFLOW NOTES</div><h2>About this tool</h2><p>'+esc(desc)+'</p><p>This is a development preview. Advanced V2.3 functions, material recipes, color-space and export contracts are not yet fully verified. Only the controls exposed in the editor are available.</p><h2>Related tools</h2><div class="toolgrid">'+routes.filter(q=>q.path!==r.path&&(q.group===r.group||q.ids.includes('49'))).slice(0,3).map(card).join('')+'</div></section>';
 await page(r.path,layout(title,desc,'<div class="crumb"><a href="/">Home</a> / <a href="/tools/">'+groups[r.group]+'</a> / '+esc(r.name)+'</div><div class="editor-heading"><div><div class="eyebrow">'+groups[r.group].toUpperCase()+'</div><h1>'+esc(r.name)+'</h1></div><span class="preview-label">DEVELOPMENT PREVIEW</span></div>'+editor+info,r.path,'<script type="module" src="/editor.mjs"></script>'));
 }

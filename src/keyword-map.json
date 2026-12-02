@@ -1,0 +1,2186 @@
+[
+  {
+    "word": "bump map maker",
+    "intent": "A",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bump map generator",
+    "intent": "A",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bump map creator",
+    "intent": "A",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "generate bump map",
+    "intent": "A",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bump texture generator",
+    "intent": "A",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bumpmap generator",
+    "intent": "A",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "camo generator",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "camouflage generator",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "camo maker",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "camouflage maker",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "camo pattern generator",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "camouflage pattern generator",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "custom camouflage patterns",
+    "intent": "A",
+    "route": "/camouflage-pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "disp map",
+    "intent": "A",
+    "route": "/displacement-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "convert normal map to displacement map",
+    "intent": "A",
+    "route": "/displacement-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "displacement map generator",
+    "intent": "A",
+    "route": "/displacement-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "emission map generator",
+    "intent": "A",
+    "route": "/emission-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metalness map generator",
+    "intent": "A",
+    "route": "/metallic-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "noise map generator",
+    "intent": "A",
+    "route": "/noise-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "noise texture generator",
+    "intent": "A",
+    "route": "/noise-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "perlin noise seamless",
+    "intent": "A",
+    "route": "/noise-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "cloud noise texture",
+    "intent": "A",
+    "route": "/noise-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless noise texture",
+    "intent": "A",
+    "route": "/noise-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map converter",
+    "intent": "A",
+    "route": "/normal-map-converter/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map creator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normalmap generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "generate normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map maker",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make normal map online",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "create normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map online generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "convert to normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image to normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal texture generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture to normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "create normal map online",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map generator online",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "nrm generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "online normal map generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map maker online",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "free normal map generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "generate normals",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make a normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal maps generator",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normalmap maker",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "online normal map maker",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "picture to normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "create normal map from image",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "generate normal map from image",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "height to normal map",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal maps online",
+    "intent": "A",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "pbr generator",
+    "intent": "A",
+    "route": "/pbr-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "pbr texture generator",
+    "intent": "A",
+    "route": "/pbr-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "roughness map generator",
+    "intent": "A",
+    "route": "/roughness-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "create roughness map",
+    "intent": "A",
+    "route": "/roughness-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture checker",
+    "intent": "A",
+    "route": "/seamless-texture-checker/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless pattern check",
+    "intent": "A",
+    "route": "/seamless-texture-checker/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture generator",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "4k seamless texture generator",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture creator",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture maker",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make seamless texture",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "create seamless texture",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make texture seamless",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make a texture seamless",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make a seamless texture",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless image",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image seamless",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make image seamless",
+    "intent": "A",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "make specular map online",
+    "intent": "A",
+    "route": "/specular-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "specular map generator",
+    "intent": "A",
+    "route": "/specular-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "voronoi tessellation generator",
+    "intent": "A",
+    "route": "/voronoi-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "albedo map",
+    "intent": "B",
+    "route": "/albedo-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "albedo texture",
+    "intent": "B",
+    "route": "/albedo-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "diffusemap",
+    "intent": "B",
+    "route": "/albedo-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "albedo image",
+    "intent": "B",
+    "route": "/albedo-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "ambient occlusion",
+    "intent": "B",
+    "route": "/ao-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bump map",
+    "intent": "B",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bumpmap",
+    "intent": "B",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bump texture",
+    "intent": "B",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bump map texture",
+    "intent": "B",
+    "route": "/bump-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map range",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal mapping 2d animation",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "flat normal map color",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map values",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "flat normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map base color",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map blank",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to make a normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to make normal maps",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map flat",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to create normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map colors",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map neutral",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map smooth",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to make normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map color",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal maps unity",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map value",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "whats a normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "making a normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "making normal maps",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "blank normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "creating a normal map",
+    "intent": "B",
+    "route": "/guides/normal-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "2k texture size",
+    "intent": "B",
+    "route": "/guides/pbr-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "what does ambient occlusion do",
+    "intent": "B",
+    "route": "/guides/pbr-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "1k texture size",
+    "intent": "B",
+    "route": "/guides/pbr-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "what is an albedo texture",
+    "intent": "B",
+    "route": "/guides/pbr-maps/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to create a photoshop pattern",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to create seamless textures",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to make a texture seamless",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to make a tileable texture",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to make seamless textures",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "how to create a seamless texture",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture photoshop",
+    "intent": "B",
+    "route": "/guides/seamless-textures/",
+    "status": "pending-review"
+  },
+  {
+    "word": "heightmap",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "heightmap generator",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "height map generator",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "heightmaps",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "heightmap maker",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "height map maker",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "generate heightmap",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "height maps generator",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "generate height map",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grayscale height map",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image to height map",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "heightmap generator from image",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "height mapper",
+    "intent": "B",
+    "route": "/height-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "map normal",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map online",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal maps",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normalmap online",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normalmap",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal mapping",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map texture",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal texture",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "surface normal map",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture normal map",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "normal map textures",
+    "intent": "B",
+    "route": "/normal-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image pattern generator",
+    "intent": "B",
+    "route": "/pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile generator",
+    "intent": "B",
+    "route": "/pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "hex tile pattern generator",
+    "intent": "B",
+    "route": "/pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile creator",
+    "intent": "B",
+    "route": "/pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile pattern generator free",
+    "intent": "B",
+    "route": "/pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tiled pattern generator",
+    "intent": "B",
+    "route": "/pattern-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "pbr maps",
+    "intent": "B",
+    "route": "/pbr-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "pbr map",
+    "intent": "B",
+    "route": "/pbr-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "pbr mapping",
+    "intent": "B",
+    "route": "/pbr-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "gloss map",
+    "intent": "B",
+    "route": "/roughness-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "roughness texture",
+    "intent": "B",
+    "route": "/roughness-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless file checker",
+    "intent": "B",
+    "route": "/seamless-texture-checker/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless checker",
+    "intent": "B",
+    "route": "/seamless-texture-checker/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable texture",
+    "intent": "B",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture",
+    "intent": "B",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless textures",
+    "intent": "B",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture seamless",
+    "intent": "B",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tilable",
+    "intent": "B",
+    "route": "/seamless-texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "specular map",
+    "intent": "B",
+    "route": "/specular-map-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "atlasing textures",
+    "intent": "B",
+    "route": "/texture-atlas-packer/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture atlases",
+    "intent": "B",
+    "route": "/texture-atlas-packer/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture generator",
+    "intent": "B",
+    "route": "/texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture maker",
+    "intent": "B",
+    "route": "/texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image to texture",
+    "intent": "B",
+    "route": "/texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "effect texture maker",
+    "intent": "B",
+    "route": "/texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "textures maker",
+    "intent": "B",
+    "route": "/texture-generator/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image to tiles",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile image",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image tiler",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tiling textures",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture tiler",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image tile",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "image tile generator",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless tiling",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile picture generator",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tiles generator",
+    "intent": "B",
+    "route": "/texture-tiler/",
+    "status": "pending-review"
+  },
+  {
+    "word": "asphalt texture",
+    "intent": "M",
+    "route": "/textures/asphalt/",
+    "status": "pending-review"
+  },
+  {
+    "word": "asphalt texture seamless",
+    "intent": "M",
+    "route": "/textures/asphalt/",
+    "status": "pending-review"
+  },
+  {
+    "word": "asphalt seamless texture",
+    "intent": "M",
+    "route": "/textures/asphalt/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick wall texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brickwork texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick textures",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick wall tileable",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick tileable",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bricks texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick texture seamless",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick seamless texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless brick texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stone brick texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture brick",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "white brick texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "cinder brick wall texture seamless",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick texture drawing",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brick wall textures",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grey brick texture",
+    "intent": "M",
+    "route": "/textures/brick/",
+    "status": "pending-review"
+  },
+  {
+    "word": "carpet texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "rug texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "rug texture seamless",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture carpet",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "carpet texture seamless",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless carpet texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless rug texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless grey rug texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "carpet seamless texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "rug seamless texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "carpet floor texture",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless carpet",
+    "intent": "M",
+    "route": "/textures/carpet/",
+    "status": "pending-review"
+  },
+  {
+    "word": "microtopping texture seamless",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "concrete texture seamless",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "concrete wall texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "congrete texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless concrete texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "concrete floor texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "conrete texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "cement block texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "concrete block texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "polished concrete texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture concrete",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "floor concrete texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable concrete texture",
+    "intent": "M",
+    "route": "/textures/concrete/",
+    "status": "pending-review"
+  },
+  {
+    "word": "cloth texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "fabric textures",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "linen texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "felt texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture for fabric",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "fabric texture seamless",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "white fabric texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "cloth texture seamless",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless fabric texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless textile texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable cloth texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "textile texture seamless",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable fabric texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "cloth seamless texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "fabric seamless texture",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "fabric material seamless",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless fabric textures",
+    "intent": "M",
+    "route": "/textures/fabric/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grass texture",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "textured grass",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grass texture seamless",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grass textures",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless grass texture",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grass seamless texture",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "repeating grass texture",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable grass textures",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "grass tile texture",
+    "intent": "M",
+    "route": "/textures/grass/",
+    "status": "pending-review"
+  },
+  {
+    "word": "leather texture",
+    "intent": "M",
+    "route": "/textures/leather/",
+    "status": "pending-review"
+  },
+  {
+    "word": "leather texture seamless",
+    "intent": "M",
+    "route": "/textures/leather/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless leather texture",
+    "intent": "M",
+    "route": "/textures/leather/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metallic texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "bronze glass texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "dark bronze texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal textures",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "steel texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stainless steel texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "black metal texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brass texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "copper texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal texture black",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "iron texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless metal texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "black steel texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "blackened steel texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "steel texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal sheet texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture black metal",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "gun metal seamless texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal panel texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "sheet metal texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "corten steel texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metal seamless texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless brass metal texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "black steel texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brass seamless texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "brass texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "metallic seamless texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture metal",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stainless steel seamless texture",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stainless steel texture seamless",
+    "intent": "M",
+    "route": "/textures/metal/",
+    "status": "pending-review"
+  },
+  {
+    "word": "recycled plastic texture",
+    "intent": "M",
+    "route": "/textures/plastic/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "sandstone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "granite texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stone wall texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "limestone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stone textures",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture stone",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "white marble texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "sand stone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "yellow kota stone texture seamless",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wall stone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless marble texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless stone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "travertine texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless sandstone texture",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "stone texture tileable",
+    "intent": "M",
+    "route": "/textures/stone/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile floor texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "floor tile texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "porcelain tile texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "ceramic tile texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "subway tile texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile flooring texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless tile texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "terrazzo texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tile texture seamless",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless texture tiles",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "terrazzo texture seamless",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tiles texture seamless",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless terrazzo texture",
+    "intent": "M",
+    "route": "/textures/tile/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood texture pbr material",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wooden texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood floor texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood flooring texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood texture seamless",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood textures",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wooden floor texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood floor textures",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood plank texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood planks texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood seamless texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "plywood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable texture wood",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wooden plank texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "oak wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless wood textures",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture plywood",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "tileable wood textures",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "white wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood panel texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "black wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture oak wood",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "white oak texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood texture oak",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wooden texture seamless",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "oak texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "timber texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "texture wood floor",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood floor seamless",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wooden floorboard texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless dark wood texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "seamless wood floor texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood tileable",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "timber flooring texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood texture tileable",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "wood trim texture",
+    "intent": "M",
+    "route": "/textures/wood/",
+    "status": "pending-review"
+  },
+  {
+    "word": "ai seamless texture generator",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "ai heightmap generator",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "ai pbr texture generator",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "ai pbr texture generator free",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "pbr ai generator",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "free displacement maps",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "random height map generator",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "heightmapper",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  },
+  {
+    "word": "free height maps",
+    "intent": "C",
+    "route": null,
+    "status": "excluded"
+  }
+]

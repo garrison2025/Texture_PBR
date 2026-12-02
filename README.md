@@ -18,3 +18,7 @@ Original dark visual system, canvas-led layout, split result views, local sample
 ## Release gates still open
 
 Advanced photometric reconstruction, true 16-bit decoding/encoding, professional seamless graph-cut/patch synthesis, distinct 84-recipe quality, true PBR GPU renderer, full project DAG/ZIP, robust codecs, MaxRects/multi-atlas, batch queue, engine import validation, all 50 feature contracts, SEO/SERP and 364-keyword execution, images, accessibility, device/performance and ad isolation. Do not enable ads until a separately verified isolated workspace exists. CI tests cover initial engine invariants and route generation, not the complete V2.3 acceptance suite. No final domain or deployment configured.
+
+## Incremental development evidence
+
+The 364-keyword route map preserves exact words and source categories (search-volume/CPC evidence remains in the supplied V2.3 plan). All targets are pending SERP and content review. Added true grayscale 16-bit PNG codec (non-interlaced grayscale subset), four-light reconstruction under explicitly calibrated equal 45-degree illumination with confidence diagnostics, local uncompressed ZIP, bounded sequential image conversion, and single-page MaxRects. These are not full format, photometric calibration, multi-page packing, PBR, or production acceptance contracts. 
