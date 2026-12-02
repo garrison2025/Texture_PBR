@@ -40,3 +40,7 @@ All 84 named recipes now have explicit structural branches and six derived map o
 ## Local project recovery
 
 PBR Studio can explicitly save and reopen its own bounded, uncompressed ZIP project format. It preserves map bytes, Float32 height fields, revision graph, locks and stale state; CRC and strict entry/schema/size checks reject malformed archives. No arbitrary ZIP import or script execution. This is manual file recovery, not automatic IndexedDB recovery or cross-tool persistence. Project ZIPs contain user images and are never uploaded.
+
+## Desktop texture format subsets
+
+TGA import: uncompressed/RLE true-color 24/32-bit and 8-bit gray, explicit origin and alpha. TGA export: uncompressed 32-bit top-origin. BMP: BI_RGB 24/32-bit, opaque high byte. TIFF: classic single-page strips, unsigned 8-bit RGB/unassociated RGBA or grayscale 8/16-bit, uncompressed/Deflate, no tiles/ICC/predictor/rotated orientation. Unsupported variants reject rather than masquerade as compatible. Synthetic fixture tests and browser TGA roundtrip are included; external real-file and engine validation remain open.
