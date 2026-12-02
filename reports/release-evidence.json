@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "d213cb3be72ec19b5756514e65314a1f1a70c96c",
+  "validatedProductCommit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "NOT_RUN",
+    "materialNumerical": "PASS",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -24,7 +24,7 @@
     "engineExportContract": "PASS"
   },
   "evidence": {
-    "numerical": 46851951380,
+    "numerical": 46857582594,
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
@@ -189,7 +189,7 @@
       "run": 46851951553
     },
     "materialRevision": {
-      "state": "UNDER_VALIDATION",
+      "state": "PASS_NUMERICAL_VISUAL_OPEN",
       "changes": [
         "wood-03 tapered edge growth rings and radial splits",
         "wood-04 knot internal fibre variation",
@@ -283,23 +283,25 @@
       "currentRun": 46856706438
     },
     "lastCompleteMaterialAudit": {
-      "run": 46855608641,
-      "commit": "91b3fad509a380139e3dc47490641225143d1c58",
+      "run": 46857582594,
+      "commit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
       "state": "PASS",
-      "scope": "336 numerical combinations and 12 4K bundles; not current material fingerprint"
+      "scope": "All 12 category jobs, 336 numeric combinations, 12 4K bundles; not final visual acceptance"
     },
     "latestMaterialVisualObservation": {
       "run": 46857582594,
       "commit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
       "reviewed": [
         "stone-06",
-        "carpet-04"
+        "carpet-04",
+        "wood-03"
       ],
       "state": "QUALITY_GAPS",
-      "observations": "Actual side-by-side flat, sphere and 3x3 sheets compared to 91b3fad: marble vein line becomes more intermittent, still thin and repetitive; long pile has stronger coarse/fine layering but reads as pale scratch lines, not convincingly dense pile.",
+      "observations": "Actual side-by-side flat, sphere and 3x3 sheets compared to 91b3fad: marble vein line becomes more intermittent, still thin and repetitive; long pile has stronger coarse/fine layering but reads as pale scratch lines, not convincingly dense pile. Wood-03 mirrored ring lobes at tile boundaries largely removed; radial cracks still overly evenly spaced and concentric arcs too regular. No final six-axis score.",
       "artifacts": {
         "stone": 15591008628,
-        "carpet": 15591737334
+        "carpet": 15591737334,
+        "wood": 15592187120
       }
     },
     "atlasComparison": {
