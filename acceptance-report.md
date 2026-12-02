@@ -14,3 +14,10 @@ Scope frozen: 50 capabilities, 40 product routes, 84 recipes, 364 original keywo
 - No new paid dependency or scheduled job; existing monthly GitHub cron unchanged. All one-time audit scripts are development-only.
 
 See reports/release-evidence.json and docs/release-gates.md. No missing evidence may be marked PASS.
+
+## Latest follow-up
+
+- 1fd7f03 verified online in run 46835900534; 336 numerical and 12 full category 4K cases pass in run 46835698873. Four material corrections visibly improved in before/after review, not final six-axis signoff.
+- WebKit 27.2 passed run 46837533364 job 143309574225 (16-bit, local import, WebGL2, strip export, IndexedDB). Native Firefox passed previously; latest container failed launch due to HOME ownership/sandbox. Split runners to keep native Firefox and preinstalled WebKit.
+- NormalMap-Online benchmark initial timeout was an incorrect readiness condition on scaled UI canvases. Retry checks actual source dimensions and full normal output canvas, using 257×263 original fixtures. Run 46837533252 is not yet certified.
+- Phaser actual multi-atlas acceptance added in run 46837638498, non-rotated only; not yet certified.

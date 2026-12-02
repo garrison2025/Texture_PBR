@@ -19,7 +19,7 @@
     "unityURP": "NOT_RUN",
     "unityHDRP": "NOT_RUN",
     "unreal": "NOT_RUN",
-    "webkit": "BLOCKED",
+    "webkit": "PASS",
     "phaser": "NOT_RUN"
   },
   "evidence": {
@@ -39,7 +39,21 @@
         "carpet-06"
       ],
       "result": "All four visibly improved; not full six-axis signoff"
-    }
+    },
+    "webkit": {
+      "run": 46837533364,
+      "job": 143309574225,
+      "version": "27.2",
+      "realDevice": false
+    },
+    "firefox": {
+      "run": 46832586259,
+      "job": 143293072840,
+      "latestContainerRun": 46837533364,
+      "latestContainerStatus": "Failed to launch due to HOME ownership/sandbox environment; native runner restored"
+    },
+    "normalCompetitorRetry": 46837533252,
+    "phaserAttempt": 46837638498
   },
   "visualFile": "reports/visual-review-e5d69b0.json",
   "keywordFile": "data/serp-review.json"

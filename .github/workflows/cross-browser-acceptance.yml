@@ -7,11 +7,25 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [firefox, webkit]
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.65.1
+      - run: npx playwright install --with-deps firefox
+      - run: node scripts/cross-browser-acceptance.mjs firefox
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence-firefox
+          path: cross-browser-results/
+          retention-days: 7
+  webkit:
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -24,10 +38,10 @@ jobs:
           node-version: '22'
       - run: npm run build
       - run: npm install --no-save --package-lock=false playwright@1.65.1
-      - run: node scripts/cross-browser-acceptance.mjs ${{ matrix.browser }}
+      - run: node scripts/cross-browser-acceptance.mjs webkit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-evidence-${{ matrix.browser }}
+          name: browser-evidence-webkit
           path: cross-browser-results/
           retention-days: 7
