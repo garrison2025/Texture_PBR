@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -178,8 +178,21 @@
       "csvSHA256": "cc0a4dd89d28b9271e4ed2fd71ad0fe2d53f41e7ec07b895c3114e208549101c",
       "rows": 364,
       "missingKD": 1,
+      "state": "PASS",
+      "currentUSSERP": false,
+      "run": 46851255587
+    },
+    "proceduralNormalScale": {
       "state": "UNDER_VALIDATION",
-      "currentUSSERP": false
+      "scope": "UV 512 reference strength for procedural normal only; full-image/strip consistency, not physical height calibration"
+    },
+    "materialRevision": {
+      "state": "UNDER_VALIDATION",
+      "changes": [
+        "normal reference strength",
+        "stone-06 directional mineral veins",
+        "grass-04 distinct clover leaflets"
+      ]
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

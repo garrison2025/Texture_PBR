@@ -1,5 +1,5 @@
 import {rgb,mod,hash,noise,fbm,voronoi,clamp,anisotropicNoise} from './engine.mjs';
-import {herringboneCell,bladeField,warpedCell,shrinkageCrack,treadField,dryStoneCell,knitField,pileField} from './material-shapes.mjs';
+import {herringboneCell,bladeField,warpedCell,shrinkageCrack,treadField,dryStoneCell,knitField,pileField,marbleVeins,cloverField} from './material-shapes.mjs';
 import {normalizedPattern,normalizedPatternSample} from './geometry.mjs';
 const f=x=>mod(x,1),T=2*Math.PI;
 const wave=x=>.5+.5*Math.sin(T*x);
@@ -33,11 +33,8 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
   z=.38+(k===2?.24:.12)*ridge+.19*grain+.13*n;shade=.83+.16*ridge+.18*n+.16*(fine-.5);r=.76;
  }else if(k===3){const pore=Math.pow(1-fine,5);z=.58-.28*pore+.17*n;shade=.8+.31*n-.16*pore;r=.78}
  else if(k===5){
-  const flow=anisotropicNoise(u,v,seed+17,Math.max(2,freq),3),warpX=.13*(flow-.5),warpY=.12*(noise(u,v,seed+23,5)-.5);
-  const primary=warpedCell(u+warpX,v+warpY,seed+37,Math.max(2,Math.round(freq/2)),.85);
-  const secondary=warpedCell(u+warpX,v+warpY,seed+71,Math.max(4,freq),.65);
-  const gate=smooth(.18,.48,noise(u,v,seed+81,5)),vein=(1-smooth(.010,.064+.06*fine,primary.edge))*(.38+.62*gate),branch=(1-smooth(.008,.028,secondary.edge))*.28*gate,mask=clamp(vein+branch);
-  z=.56+.023*(grain-.5)-.029*mask;shade=.99-.33*mask-.07*n;r=.27+.08*mask;
+  const field=marbleVeins(u,v,seed,freq),mask=field.vein;
+  z=.56+.021*(grain-.5)-.017*mask;c=base.map((b,j)=>b*(1-.22*mask)+[62,69,77][j]*.22*mask);shade=.93+.10*field.cloud-.12*mask;r=.25+.09*mask;
  }
  o=Math.min(o,.64+.36*z);break}
  case 'metal': {
@@ -72,7 +69,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  const foliage=k===1?.34+.27*patch:k===3?.21+.28*patch:dense?.64+.22*patch:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
  z=.19+.13*fine+.30*leaf+.25*blade*cover;c=soil.map((v,j)=>v*(1-leaf)+green[j]*leaf);
  if(k===1){z+=.09*leaf*n;c=c.map((v,j)=>v*(.85+.27*patch))}
- if(k===3){const clover=warpedCell(u,v,seed+80,Math.max(4,freq*3),.35),angle=clover.tone*T;let leaves=0;for(let i=0;i<3;i++){const t=angle+i*T/3,dx=clover.dx-.18*Math.cos(t),dy=clover.dy-.18*Math.sin(t);leaves=Math.max(leaves,Math.exp(-45*(dx*dx+dy*dy)))}const mask=smooth(.15,.65,leaves)*smooth(.25,.6,noise(u,v,seed+92,5));z=Math.max(z,.28+.55*mask);c=c.map((v,j)=>v*(1-mask)+[63,128,48][j]*mask)}
+ if(k===3){const clover=cloverField(u,v,seed+80,Math.max(4,Math.round(freq*1.8))),mask=clover.mask*smooth(.22,.52,noise(u,v,seed+92,5));z=Math.max(z,.28+.48*mask+.07*clover.rib);const tint=[49,111,43].map(a=>a*(.84+.24*clover.tone)+25*clover.rib);c=c.map((v,j)=>v*(1-mask)+tint[j]*mask)}
  if(k===5){const long=bladeField(u+.13/cells,v+.61/cells,seed+211,cells,5).blade;z+=.14*long+.07*leaf*grain;c=c.map((v,j)=>v*(.91+.18*long))}
  r=.87;o=.45+.55*clamp(z+.15);break}
  case 'carpet':{

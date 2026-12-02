@@ -277,3 +277,7 @@ test('full resolution manifest declares physical coverage and streaming encoded 
 
 import {endGrainField,knotField,knitField,pileField} from '../public/material-shapes.mjs';
 test('new structural material fields repeat exactly at full-period coordinates',()=>{for(const field of [(u,v)=>endGrainField(u,v,42),(u,v)=>knotField(u,v,42),(u,v)=>knitField(u,v,42,72,true),(u,v)=>pileField(u,v,42,43,true)])for(const [u,v] of [[.13,.22],[.92,.81],[.001,.998]]){const a=field(u,v),b=field(u+1,v+1);for(const k of Object.keys(a))assert.ok(Math.abs(a[k]-b[k])<1e-8,k)}});
+
+import {marbleVeins,cloverField} from '../public/material-shapes.mjs';
+test('procedural reference-strength is resolution-stable for analytic UV gradients',()=>{const sample=n=>{const im=rgb(n,n);im.heightField=new Float32Array(n*n);im.roughnessField=new Float32Array(n*n);im.aoField=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++)im.heightField[y*n+x]=.5+.2*Math.sin(2*Math.PI*x/n*3)+.2*Math.cos(2*Math.PI*y/n*3);return [...structuredMaps(im,24).normal.data.slice((n*n/8+n/8)*4,(n*n/8+n/8)*4+4)]};let a=sample(256),b=sample(1024);assert.ok(a.every((v,i)=>Math.abs(v-b[i])<=1),JSON.stringify({a,b}));});
+test('marble vein and clover leaflet masks repeat continuously across periods',()=>{for(const fn of [marbleVeins,cloverField])for(const [u,v] of [[.12,.31],[.91,.81],[.003,.997]]){const a=fn(u,v,42,6),b=fn(u+1,v+1,42,6);for(const k of Object.keys(a))assert.ok(Math.abs(a[k]-b[k])<1e-8,k)}});

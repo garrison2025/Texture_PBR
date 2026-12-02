@@ -106,3 +106,23 @@ export function pileField(u,v,seed,n,shag=false){
  if(z>best){best=z;tone=hash(a,b,seed+51)}
  }return {height:best,tone};
 }
+
+
+// A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
+// Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
+export function marbleVeins(u,v,seed,freq){
+ const broad=anisotropicNoise(u,v,seed+12,3,5),fine=noise(u,v,seed+23,17),flow=u*2+v+.63*(broad-.5)+.13*Math.sin(2*Math.PI*v)+.08*(fine-.5);
+ const phase=mod(flow,1),dist=Math.min(phase,1-phase),width=.013+.035*noise(u,v,seed+39,7);
+ const main=Math.max(0,1-dist/width),halo=Math.max(0,1-dist/(width*3.7))*.23;
+ const branch=mod(flow+.18+.16*(noise(u,v,seed+47,5)-.5)+.11*Math.sin(2*Math.PI*(v+u)),1),b=Math.min(branch,1-branch);
+ const fork=Math.max(0,1-b/.015)*Math.max(0,(noise(u,v,seed+51,4)-.38)*1.6)*.6;
+ return {vein:Math.min(1,main+halo+fork),cloud:broad};
+}
+// Leaflets have a midrib and a shallow heart-shaped outer notch.
+export function cloverField(u,v,seed,n){
+ const cell=materialCell(u,v,seed,n),angle=cell.tone*Math.PI*2;let mask=0,rib=0;
+ for(let j=0;j<3;j++){const t=angle+j*2*Math.PI/3,co=Math.cos(t),si=Math.sin(t),x=cell.dx*co+cell.dy*si,y=-cell.dx*si+cell.dy*co;
+ const q=(x-.23)/.23,s=y/.175,outline=q*q+s*s+.38*Math.exp(-75*y*y-95*(x-.43)**2);
+ const a=Math.max(0,Math.min(1,(1-outline)*8));const vein=a*Math.exp(-240*y*y)*Math.max(0,1-Math.abs(q));if(a>mask){mask=a;rib=vein}}
+ return {mask,rib,tone:cell.tone};
+}
