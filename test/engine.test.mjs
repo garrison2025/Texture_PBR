@@ -47,3 +47,7 @@ test('identity color correction and tile transform dimensions',()=>{let a=rgb(2,
 
 import {graphRepair,graphAligned,patchBoth,chooseOffset} from '../public/graph-repair.mjs';
 test('bounded graph cut and aligned maps use consistent cropped dimensions',()=>{const a=material('brick',40,32),r=graphRepair(a,.2);assert.equal(r.out.width,32);assert.equal(r.out.height,26);const b=graphAligned(a,r.plan,'color');assert.deepEqual(b.data,r.out.data);assert.equal(patchBoth(a,.08).width,40);assert.equal(patchBoth(a,.08).height,32);assert.ok(Number.isFinite(chooseOffset(a).score))});
+
+import {engineMaps} from '../public/presets.mjs';
+test('engine layout packs ORM and Unity HDRP mask without changing inputs',()=>{const m=structuredMaps(structuredMaterial('metal',8,8,42,0));let a=engineMaps(m,'gltf'),b=engineMaps(m,'unity-hdrp');assert.equal(a.maps.orm.data[0],m.ao.data[0]);assert.equal(a.maps.orm.data[1],m.roughness.data[0]);assert.equal(a.maps.orm.data[2],m.metallic.data[0]);assert.deepEqual([...b.maps.mask.data.slice(0,4)],[m.metallic.data[0],m.ao.data[0],255,255-m.roughness.data[0]]);assert.equal(a.manifest.verified,false);assert.equal(engineMaps(m,'unreal').maps.normal.data[1],255-m.normal.data[1])});
+test('atlas POT and rotation preserve source trim dimensions',()=>{let a=rgb(17,8);a.data.fill(255);let r=packAtlas([a],{max:512,rotate:true,pot:true});assert.equal(r.frames[0].sourceWidth,17);assert.equal(r.frames[0].sourceHeight,8);assert.ok(Number.isInteger(Math.log2(r.pages[0].width)));assert.ok(Number.isInteger(Math.log2(r.pages[0].height)))});
