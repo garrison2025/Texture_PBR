@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-02",
+  "validatedProductCommit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+  "productionDomain": null,
+  "workspaceOrigin": null,
+  "verifiedContact": null,
+  "adsEnabled": false,
+  "publicationApproved": false,
+  "states": {
+    "materialNumerical": "PASS",
+    "materialVisual": "FAIL",
+    "coreCompetitors": "NOT_RUN",
+    "US108SERP": "NOT_RUN",
+    "productionHttpsIsolation": "BLOCKED",
+    "productionRollback": "BLOCKED",
+    "physicalMobile": "NOT_RUN",
+    "unityStandard": "NOT_RUN",
+    "unityURP": "NOT_RUN",
+    "unityHDRP": "NOT_RUN",
+    "unreal": "NOT_RUN",
+    "webkit": "BLOCKED",
+    "phaser": "NOT_RUN"
+  },
+  "evidence": {
+    "numerical": 46834193179,
+    "blenderAndGltf": 46833697628,
+    "godot": 46834362280,
+    "batchAndPreviews": 46834767046,
+    "previewOnline": 46834389866,
+    "normalCompetitor": 46834901195
+  },
+  "visualFile": "reports/visual-review-e5d69b0.json",
+  "keywordFile": "data/serp-review.json"
+}

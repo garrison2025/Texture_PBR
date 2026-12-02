@@ -1,0 +1,16 @@
+# V2.3 release acceptance — 2026-12-02
+
+Scope frozen: 50 capabilities, 40 product routes, 84 recipes, 364 original keyword mappings. This report does not certify production publication.
+
+- e5d69b0: full 336/336 numerical cases, 12/12 category 4K six-map PNG payload and ZIP checks, 84 visual and 84 channel sheets, workflow https://github.com/garrison2025/Texture_PBR/actions/runs/46834193179 . Actual artifacts were downloaded and all 84 flat/sphere/3×3 contact sheets reviewed. See reports/visual-review-e5d69b0.json for per-recipe AI-assisted observations, including the four explicit structural failures; not independent human final six-axis scoring.
+- Blender 4.5.17: 2 original materials, 6 map imports and rendered spheres plus 2 glTF imported/rendered cases, https://github.com/garrison2025/Texture_PBR/actions/runs/46833697628 . Representative tests, not all engines or material combinations.
+- Godot 4.4.1: 2 original materials, 6 maps loaded, 5 bound, glTF PackedScene loaded, lighting response measured. Height independently imported; parallax not tested. Editor import logged two null-parameter errors; render report passed. https://github.com/garrison2025/Texture_PBR/actions/runs/46834362280 .
+- 6ccfd6c: 20 inputs including first corrupt file, 19 valid outputs and error isolation, full regression and PBR preview artifact checks passed: https://github.com/garrison2025/Texture_PBR/actions/runs/46834767046 .
+- Firefox and Chromium pass on tested versions; WebKit install canceled, physical iOS and Android devices not tested.
+- Official competitor capability references updated; same-input normal comparison workflow https://github.com/garrison2025/Texture_PBR/actions/runs/46834901195 . Other §10.3 tasks and 36 core recipe comparisons pending.
+- 108 original high-value keyword records extracted from V2.3 §7.3.2 into data/serp-review.json, preserving historical metrics. All fresh US-specific evidence missing; NOT_RUN/HOLD, not US live SERP. No invented rank or result URL.
+- Production domain, workspace HTTPS, verified contact, consent, real rollback, search-console submissions and actual search eligibility remain blocked. No approved ad ID. Preview remains ad-free and noindex. Account-level free quotas and branch protection not independently confirmed.
+- Unity Built-in, URP, HDRP, Unreal and Phaser runtime import remain not run. Existing export layouts are checked numerically, not certified.
+- No new paid dependency or scheduled job; existing monthly GitHub cron unchanged. All one-time audit scripts are development-only.
+
+See reports/release-evidence.json and docs/release-gates.md. No missing evidence may be marked PASS.
