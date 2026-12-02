@@ -1,0 +1,31 @@
+name: One-time real engine import
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/release-audit]
+    paths: ['scripts/engine-fixtures.mjs', 'scripts/blender-acceptance.py', '.github/workflows/engine-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  blender-gltf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/engine-fixtures.mjs
+      - name: Install free Blender for one-time headless acceptance
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Real Blender and glTF imports
+        run: blender -b --python-exit-code 1 --python scripts/blender-acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-blender-gltf-evidence
+          path: engine-evidence/
+          retention-days: 7
