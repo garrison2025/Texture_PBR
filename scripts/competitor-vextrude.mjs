@@ -46,7 +46,7 @@ try{
      await page.screenshot({path:root+'/reference-'+rep+'-before-zip.jpg'});
      let dl;try{[dl]=await Promise.all([page.waitForEvent('download',{timeout:25000}),button.click()])}catch(e){quotaStopped=true;throw Error('ZIP not offered; stop rather than bypass quota or restrictions: '+e.message)}
      const archive=root+'/reference-'+rep+'.zip';await dl.saveAs(archive);stats.quotaAfter=await quota.innerText().catch(()=>null);const maps=unzipStored(await fs.readFile(archive));stats.archiveEntries=Object.keys(maps);
-     for(const [name,re] of [['normal',/normal/i],['height',/displacement|height/i],['ao',/(?:ambient|(?:^|[_-])ao(?:[_-.]|$))/i],['roughness',/roughness/i],['metallic',/metallic|metalness/i],['specular',/specular/i],['orm',/orm/i]]){
+     for(const [name,re] of [['normal',/normal/i],['height',/displacement|height/i],['ao',/(?:ambient|(?:^|[_-])ao(?:[_.-]|$))/i],['roughness',/roughness/i],['metallic',/metallic|metalness/i],['specular',/specular/i],['orm',/orm/i]]){
       const key=Object.keys(maps).find(k=>k.toLowerCase().endsWith('.png')&&re.test(k));if(key)output[name]=maps[key];
      }
      for(const key of ['normal','height','ao'])assert.ok(output[key],key+' absent from reference ZIP');
