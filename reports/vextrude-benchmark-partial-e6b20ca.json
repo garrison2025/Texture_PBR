@@ -1,0 +1,1183 @@
+{
+  "date": "2026-12-02T10:37:19.304Z",
+  "reference": "https://vextrude.com/normal_map",
+  "inputSHA256": "6a1cc8c59b1b7b477d4d557d19f06378e8ae7273137917f7b44b28249bed2171",
+  "size": [
+    257,
+    263
+  ],
+  "fixture": "Original brick height, identical grayscale PNG in both tools. No personal data.",
+  "scope": "Full own six-map ZIP and common normal/height/AO comparison. Actual public All Maps (ZIP) option, shared quota-respecting browser session. Compare available channels only; specular is not equivalent to metallic or roughness. Same diagnostic renderer, fixed common roughness and metallic.",
+  "runs": [
+    {
+      "rep": 0,
+      "ours": {
+        "lockedNormalPreserved": true,
+        "manifest": {
+          "version": 2,
+          "approximate": true,
+          "slots": {
+            "base": {
+              "source": "imported",
+              "revision": 7,
+              "inputs": {},
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "height": {
+              "source": "generated",
+              "revision": 8,
+              "inputs": {
+                "base": 7
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "normal": {
+              "source": "generated",
+              "revision": 9,
+              "inputs": {
+                "height": 8
+              },
+              "locked": true,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "roughness": {
+              "source": "generated",
+              "revision": 13,
+              "inputs": {
+                "height": 8
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "metallic": {
+              "source": "generated",
+              "revision": 11,
+              "inputs": {},
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "ao": {
+              "source": "generated",
+              "revision": 12,
+              "inputs": {
+                "height": 8
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            }
+          },
+          "parameters": {
+            "strength": 3,
+            "flip": false,
+            "flipX": false,
+            "invert": false,
+            "threshold": 0.5,
+            "blend": 0.15,
+            "repeat": 3,
+            "repeatY": 3,
+            "size": 256,
+            "previewHeight": 0,
+            "seed": 42,
+            "frequency": 8,
+            "variant": 0,
+            "material": "stone",
+            "mode": "fractal",
+            "inputMode": "image",
+            "repairMode": "blend",
+            "coverage": 1000,
+            "unit": 180,
+            "joint": 2,
+            "coverageH": 606,
+            "unitH": 300,
+            "exactLayout": false,
+            "fitLayout": false,
+            "jointDepth": 0.2,
+            "bevel": 2,
+            "kernel": "scharr",
+            "boundary": "repeat",
+            "smoothRadius": 0,
+            "delight": false,
+            "normalMode": "flip",
+            "rebuildZ": false,
+            "repairNormal": false,
+            "mix": 0.5,
+            "displaceMode": "remap",
+            "iterations": 100,
+            "roughMode": "roughness",
+            "metalMode": "threshold",
+            "emissionColor": "#ffffff",
+            "blendMode": "layers",
+            "channelMode": "rgba",
+            "black": 0,
+            "white": 1,
+            "gamma": 1,
+            "midlevel": 0.5,
+            "radius": 8,
+            "octaves": 4,
+            "saturation": 1,
+            "hue": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "rotation": 0,
+            "autoOffset": false,
+            "alignedNormal": false,
+            "cellMode": "f1",
+            "metric": "euclidean",
+            "colorA": "#191c25",
+            "colorB": "#e5e7ed",
+            "colorC": "#708056",
+            "colorD": "#af9c73",
+            "density": 0.5,
+            "lineWidth": 0.06,
+            "transparent": false,
+            "specMode": "estimate",
+            "specColor": "#ffffff",
+            "specLevel": 0.04,
+            "cropLeft": 0,
+            "cropTop": 0,
+            "cropRight": 0,
+            "cropBottom": 0,
+            "equalize": 0,
+            "equalizeRadius": 16
+          },
+          "export": {
+            "target": "generic",
+            "verified": false,
+            "exportContract": "Representative payload and channel checks; current asset not engine-certified",
+            "actualImportRequiredForPublication": null,
+            "version": null,
+            "shader": "metallic-roughness workflow",
+            "actualImport": "not engine-specific",
+            "sourceNormalConvention": "OpenGL",
+            "outputNormalConvention": "OpenGL",
+            "channels": {},
+            "colorSpaces": {
+              "base": "sRGB",
+              "height": "linear/non-color",
+              "normal": "linear/non-color",
+              "roughness": "linear/non-color",
+              "metallic": "linear/non-color",
+              "ao": "linear/non-color"
+            },
+            "notes": [
+              "Export channel contract is distinct from actual engine import. Inspect color space, tangent convention and material settings. Base color sRGB; scalar and normal data non-color."
+            ]
+          },
+          "crc32": {
+            "base.png": "110a3b0e",
+            "height.png": "75c9f583",
+            "normal.png": "d1229191",
+            "roughness.png": "1a469930",
+            "metallic.png": "2d11ffa9",
+            "ao.png": "0bda1309"
+          },
+          "maps": [
+            "base",
+            "height",
+            "normal",
+            "roughness",
+            "metallic",
+            "ao"
+          ],
+          "width": 257,
+          "height": 263
+        },
+        "elapsedMs": 8359,
+        "files": {
+          "base": {
+            "sha256": "8be07303e031ad8d30ed30089804b4d6414563518cc81a6a59ce846b19e37837",
+            "width": 257,
+            "height": 263,
+            "bytes": 66557
+          },
+          "normal": {
+            "sha256": "3a484de9172f5c92f012e2b2ea8c2d5dd723f87744646f3459b1255bdb7697f6",
+            "width": 257,
+            "height": 263,
+            "bytes": 131258
+          },
+          "height": {
+            "sha256": "60dba0e63c876935cdcb339f8050ee73de7208dc71f36d6cefe8e714ddda4b2d",
+            "width": 257,
+            "height": 263,
+            "bytes": 47619
+          },
+          "roughness": {
+            "sha256": "a8eb3b82af2ae9def4e822af738d69d439296aaf02f8f51d7ac3fc24a3843e01",
+            "width": 257,
+            "height": 263,
+            "bytes": 46613
+          },
+          "metallic": {
+            "sha256": "3695fdcf7cf1ec30f5d59b9dc333e204d0a747e487c500b905f98b3a022fe56c",
+            "width": 257,
+            "height": 263,
+            "bytes": 2421
+          },
+          "ao": {
+            "sha256": "c6ea3da7693f3e1de70a48e9a5e45a67ae590ed6b4f3ab30f0f04f67559f7615",
+            "width": 257,
+            "height": 263,
+            "bytes": 74802
+          }
+        },
+        "normal": {
+          "maxUnitError": 0.005719896677427894,
+          "meanUnitError": 0.001175141899973943
+        }
+      },
+      "reference": {
+        "quotaBefore": "5/5\nfree today",
+        "quotaAfter": "4/5\nfree today",
+        "archiveEntries": [
+          "normal-map.png",
+          "displacement-map.png",
+          "ambient-occlusion.png",
+          "specular-map.png",
+          "roughness-map.png",
+          "curvature-map.png",
+          "metallic-map.png",
+          "orm-packed.png"
+        ],
+        "elapsedMs": 7879,
+        "files": {
+          "normal": {
+            "sha256": "928bb28453b5ed7ab42f6d98b4082d578626b196a651a41b91f28175db4e87ce",
+            "width": 257,
+            "height": 263,
+            "bytes": 189400
+          },
+          "height": {
+            "sha256": "fea42de1a5fb23373de725b13bad0c9ba40b543aecf171245a567941c2383125",
+            "width": 257,
+            "height": 263,
+            "bytes": 49266
+          },
+          "ao": {
+            "sha256": "079bb4468366904e11bd9af9217b62f115e2532451f17413081e9b5929540251",
+            "width": 257,
+            "height": 263,
+            "bytes": 59414
+          },
+          "roughness": {
+            "sha256": "1c67a44cfb95191c7db8d3a7449dea54b4a098291eb595174173d48e57a2ea9e",
+            "width": 257,
+            "height": 263,
+            "bytes": 80402
+          },
+          "metallic": {
+            "sha256": "144820797f96ab55c6e2b5c6742a7bad2bbb545011314efbf1bf4c194162eedb",
+            "width": 257,
+            "height": 263,
+            "bytes": 69364
+          },
+          "specular": {
+            "sha256": "8be07303e031ad8d30ed30089804b4d6414563518cc81a6a59ce846b19e37837",
+            "width": 257,
+            "height": 263,
+            "bytes": 66557
+          },
+          "orm": {
+            "sha256": "928bb28453b5ed7ab42f6d98b4082d578626b196a651a41b91f28175db4e87ce",
+            "width": 257,
+            "height": 263,
+            "bytes": 189400
+          }
+        },
+        "normal": {
+          "maxUnitError": 0.2820770825192038,
+          "meanUnitError": 0.10775767656669503
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "ours": {
+        "lockedNormalPreserved": true,
+        "manifest": {
+          "version": 2,
+          "approximate": true,
+          "slots": {
+            "base": {
+              "source": "imported",
+              "revision": 7,
+              "inputs": {},
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "height": {
+              "source": "generated",
+              "revision": 8,
+              "inputs": {
+                "base": 7
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "normal": {
+              "source": "generated",
+              "revision": 9,
+              "inputs": {
+                "height": 8
+              },
+              "locked": true,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "roughness": {
+              "source": "generated",
+              "revision": 13,
+              "inputs": {
+                "height": 8
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "metallic": {
+              "source": "generated",
+              "revision": 11,
+              "inputs": {},
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "ao": {
+              "source": "generated",
+              "revision": 12,
+              "inputs": {
+                "height": 8
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            }
+          },
+          "parameters": {
+            "strength": 3,
+            "flip": false,
+            "flipX": false,
+            "invert": false,
+            "threshold": 0.5,
+            "blend": 0.15,
+            "repeat": 3,
+            "repeatY": 3,
+            "size": 256,
+            "previewHeight": 0,
+            "seed": 42,
+            "frequency": 8,
+            "variant": 0,
+            "material": "stone",
+            "mode": "fractal",
+            "inputMode": "image",
+            "repairMode": "blend",
+            "coverage": 1000,
+            "unit": 180,
+            "joint": 2,
+            "coverageH": 606,
+            "unitH": 300,
+            "exactLayout": false,
+            "fitLayout": false,
+            "jointDepth": 0.2,
+            "bevel": 2,
+            "kernel": "scharr",
+            "boundary": "repeat",
+            "smoothRadius": 0,
+            "delight": false,
+            "normalMode": "flip",
+            "rebuildZ": false,
+            "repairNormal": false,
+            "mix": 0.5,
+            "displaceMode": "remap",
+            "iterations": 100,
+            "roughMode": "roughness",
+            "metalMode": "threshold",
+            "emissionColor": "#ffffff",
+            "blendMode": "layers",
+            "channelMode": "rgba",
+            "black": 0,
+            "white": 1,
+            "gamma": 1,
+            "midlevel": 0.5,
+            "radius": 8,
+            "octaves": 4,
+            "saturation": 1,
+            "hue": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "rotation": 0,
+            "autoOffset": false,
+            "alignedNormal": false,
+            "cellMode": "f1",
+            "metric": "euclidean",
+            "colorA": "#191c25",
+            "colorB": "#e5e7ed",
+            "colorC": "#708056",
+            "colorD": "#af9c73",
+            "density": 0.5,
+            "lineWidth": 0.06,
+            "transparent": false,
+            "specMode": "estimate",
+            "specColor": "#ffffff",
+            "specLevel": 0.04,
+            "cropLeft": 0,
+            "cropTop": 0,
+            "cropRight": 0,
+            "cropBottom": 0,
+            "equalize": 0,
+            "equalizeRadius": 16
+          },
+          "export": {
+            "target": "generic",
+            "verified": false,
+            "exportContract": "Representative payload and channel checks; current asset not engine-certified",
+            "actualImportRequiredForPublication": null,
+            "version": null,
+            "shader": "metallic-roughness workflow",
+            "actualImport": "not engine-specific",
+            "sourceNormalConvention": "OpenGL",
+            "outputNormalConvention": "OpenGL",
+            "channels": {},
+            "colorSpaces": {
+              "base": "sRGB",
+              "height": "linear/non-color",
+              "normal": "linear/non-color",
+              "roughness": "linear/non-color",
+              "metallic": "linear/non-color",
+              "ao": "linear/non-color"
+            },
+            "notes": [
+              "Export channel contract is distinct from actual engine import. Inspect color space, tangent convention and material settings. Base color sRGB; scalar and normal data non-color."
+            ]
+          },
+          "crc32": {
+            "base.png": "110a3b0e",
+            "height.png": "75c9f583",
+            "normal.png": "d1229191",
+            "roughness.png": "1a469930",
+            "metallic.png": "2d11ffa9",
+            "ao.png": "0bda1309"
+          },
+          "maps": [
+            "base",
+            "height",
+            "normal",
+            "roughness",
+            "metallic",
+            "ao"
+          ],
+          "width": 257,
+          "height": 263
+        },
+        "elapsedMs": 8367,
+        "files": {
+          "base": {
+            "sha256": "8be07303e031ad8d30ed30089804b4d6414563518cc81a6a59ce846b19e37837",
+            "width": 257,
+            "height": 263,
+            "bytes": 66557
+          },
+          "normal": {
+            "sha256": "3a484de9172f5c92f012e2b2ea8c2d5dd723f87744646f3459b1255bdb7697f6",
+            "width": 257,
+            "height": 263,
+            "bytes": 131258
+          },
+          "height": {
+            "sha256": "60dba0e63c876935cdcb339f8050ee73de7208dc71f36d6cefe8e714ddda4b2d",
+            "width": 257,
+            "height": 263,
+            "bytes": 47619
+          },
+          "roughness": {
+            "sha256": "a8eb3b82af2ae9def4e822af738d69d439296aaf02f8f51d7ac3fc24a3843e01",
+            "width": 257,
+            "height": 263,
+            "bytes": 46613
+          },
+          "metallic": {
+            "sha256": "3695fdcf7cf1ec30f5d59b9dc333e204d0a747e487c500b905f98b3a022fe56c",
+            "width": 257,
+            "height": 263,
+            "bytes": 2421
+          },
+          "ao": {
+            "sha256": "c6ea3da7693f3e1de70a48e9a5e45a67ae590ed6b4f3ab30f0f04f67559f7615",
+            "width": 257,
+            "height": 263,
+            "bytes": 74802
+          }
+        },
+        "normal": {
+          "maxUnitError": 0.005719896677427894,
+          "meanUnitError": 0.001175141899973943
+        }
+      },
+      "reference": {
+        "error": "ZIP not offered; stop rather than bypass quota or restrictions: locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('#download-all-btn')\n    - locator resolved to <button type=\"button\" id=\"download-all-btn\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not stable\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not stable\n    - retrying click action\n      - waiting 100ms\n    - found locator('#vex-emergency-dismiss'), intercepting action to run the handler\n    - locator handler has finished, waiting for locator('#vex-emergency-dismiss') to be hidden\n    3 × locator resolved to visible <button type=\"button\" class=\"vex-emergency-btn\" id=\"vex-emergency-dismiss\">I Understand</button>\n    - interception handler has finished, continuing\n    3 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <canvas width=\"1440\" height=\"911\" data-engine=\"three.js r160\"></canvas> from <div id=\"preview-3d-bg\">…</di",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "tools-menu-button",
+            "text": "Tools",
+            "type": "submit",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "lang-switcher-btn",
+            "text": "English",
+            "type": "submit",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "vxdl-pill",
+            "text": "4/5\nfree today",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "mobile-menu-btn",
+            "text": "",
+            "type": "submit",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "image-input",
+            "text": "",
+            "type": "file",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-panel-btn",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-panel-close",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "strength-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "ao-strength-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "blur-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "specular-strength-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "disp-contrast-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "rough-strength-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "curv-strength-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "metal-amount-slider",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "id": "normal-filter",
+            "text": "Sobel\nScharr (finer)",
+            "type": "select-one",
+            "options": [
+              "Sobel",
+              "Scharr (finer)"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "id": "invert-x",
+            "text": "",
+            "type": "checkbox",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "invert-y",
+            "text": "",
+            "type": "checkbox",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-reset",
+            "text": "Reset to defaults",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "id": "engine-preset",
+            "text": "OpenGL / Unity (+Y)\nDirectX / Unreal (-Y)",
+            "type": "select-one",
+            "options": [
+              "OpenGL / Unity (+Y)",
+              "DirectX / Unreal (-Y)"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "id": "preview-tiling",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "id": "preview-shape",
+            "text": "Plane\nSphere\nCube\nCylinder",
+            "type": "select-one",
+            "options": [
+              "Plane",
+              "Sphere",
+              "Cube",
+              "Cylinder"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "id": "mat-rough",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "mat-metal",
+            "text": "",
+            "type": "range",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "mat-color",
+            "text": "",
+            "type": "color",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-open",
+            "text": "OPEN",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-dl-trigger",
+            "text": "DOWNLOAD",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "SELECT",
+            "id": "download-map",
+            "text": "Normal\nDisplacement\nAO\nSpecular\nRoughness\nCurvature\nMetallic\nORM (packed)",
+            "type": "select-one",
+            "options": [
+              "Normal",
+              "Displacement",
+              "AO",
+              "Specular",
+              "Roughness",
+              "Curvature",
+              "Metallic",
+              "ORM (packed)"
+            ]
+          },
+          {
+            "tag": "SELECT",
+            "id": "download-format",
+            "text": "PNG\nJPG\nWEBP",
+            "type": "select-one",
+            "options": [
+              "PNG",
+              "JPG",
+              "WEBP"
+            ]
+          },
+          {
+            "tag": "BUTTON",
+            "id": "download-btn",
+            "text": "DOWNLOAD THIS MAP",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "download-all-btn",
+            "text": "ALL MAPS (ZIP)",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-grid",
+            "text": "GRID",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-autorotate",
+            "text": "SPIN",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-reset-cam",
+            "text": "RESET VIEW",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-view-out",
+            "text": "−",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-view-in",
+            "text": "+",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-view-fit",
+            "text": "FIT",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-view-dl",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "nm-view-close",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "newsletter-email",
+            "text": "",
+            "type": "email",
+            "options": null
+          },
+          {
+            "tag": "INPUT",
+            "id": "newsletter-hp",
+            "text": "",
+            "type": "text",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "Subscribe",
+            "type": "submit",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "vx-theme-toggle",
+            "text": "",
+            "type": "button",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "Do Not Sell or Share My Personal Information",
+            "type": "submit",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": " Dismiss",
+            "type": "submit",
+            "options": null
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": " Opt out",
+            "type": "submit",
+            "options": null
+          }
+        ]
+      }
+    },
+    {
+      "rep": 2,
+      "ours": {
+        "lockedNormalPreserved": true,
+        "manifest": {
+          "version": 2,
+          "approximate": true,
+          "slots": {
+            "base": {
+              "source": "imported",
+              "revision": 7,
+              "inputs": {},
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "height": {
+              "source": "generated",
+              "revision": 8,
+              "inputs": {
+                "base": 7
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "normal": {
+              "source": "generated",
+              "revision": 9,
+              "inputs": {
+                "height": 8
+              },
+              "locked": true,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "roughness": {
+              "source": "generated",
+              "revision": 13,
+              "inputs": {
+                "height": 8
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "metallic": {
+              "source": "generated",
+              "revision": 11,
+              "inputs": {},
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            },
+            "ao": {
+              "source": "generated",
+              "revision": 12,
+              "inputs": {
+                "height": 8
+              },
+              "locked": false,
+              "stale": false,
+              "width": 257,
+              "height": 263
+            }
+          },
+          "parameters": {
+            "strength": 3,
+            "flip": false,
+            "flipX": false,
+            "invert": false,
+            "threshold": 0.5,
+            "blend": 0.15,
+            "repeat": 3,
+            "repeatY": 3,
+            "size": 256,
+            "previewHeight": 0,
+            "seed": 42,
+            "frequency": 8,
+            "variant": 0,
+            "material": "stone",
+            "mode": "fractal",
+            "inputMode": "image",
+            "repairMode": "blend",
+            "coverage": 1000,
+            "unit": 180,
+            "joint": 2,
+            "coverageH": 606,
+            "unitH": 300,
+            "exactLayout": false,
+            "fitLayout": false,
+            "jointDepth": 0.2,
+            "bevel": 2,
+            "kernel": "scharr",
+            "boundary": "repeat",
+            "smoothRadius": 0,
+            "delight": false,
+            "normalMode": "flip",
+            "rebuildZ": false,
+            "repairNormal": false,
+            "mix": 0.5,
+            "displaceMode": "remap",
+            "iterations": 100,
+            "roughMode": "roughness",
+            "metalMode": "threshold",
+            "emissionColor": "#ffffff",
+            "blendMode": "layers",
+            "channelMode": "rgba",
+            "black": 0,
+            "white": 1,
+            "gamma": 1,
+            "midlevel": 0.5,
+            "radius": 8,
+            "octaves": 4,
+            "saturation": 1,
+            "hue": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "rotation": 0,
+            "autoOffset": false,
+            "alignedNormal": false,
+            "cellMode": "f1",
+            "metric": "euclidean",
+            "colorA": "#191c25",
+            "colorB": "#e5e7ed",
+            "colorC": "#708056",
+            "colorD": "#af9c73",
+            "density": 0.5,
+            "lineWidth": 0.06,
+            "transparent": false,
+            "specMode": "estimate",
+            "specColor": "#ffffff",
+            "specLevel": 0.04,
+            "cropLeft": 0,
+            "cropTop": 0,
+            "cropRight": 0,
+            "cropBottom": 0,
+            "equalize": 0,
+            "equalizeRadius": 16
+          },
+          "export": {
+            "target": "generic",
+            "verified": false,
+            "exportContract": "Representative payload and channel checks; current asset not engine-certified",
+            "actualImportRequiredForPublication": null,
+            "version": null,
+            "shader": "metallic-roughness workflow",
+            "actualImport": "not engine-specific",
+            "sourceNormalConvention": "OpenGL",
+            "outputNormalConvention": "OpenGL",
+            "channels": {},
+            "colorSpaces": {
+              "base": "sRGB",
+              "height": "linear/non-color",
+              "normal": "linear/non-color",
+              "roughness": "linear/non-color",
+              "metallic": "linear/non-color",
+              "ao": "linear/non-color"
+            },
+            "notes": [
+              "Export channel contract is distinct from actual engine import. Inspect color space, tangent convention and material settings. Base color sRGB; scalar and normal data non-color."
+            ]
+          },
+          "crc32": {
+            "base.png": "110a3b0e",
+            "height.png": "75c9f583",
+            "normal.png": "d1229191",
+            "roughness.png": "1a469930",
+            "metallic.png": "2d11ffa9",
+            "ao.png": "0bda1309"
+          },
+          "maps": [
+            "base",
+            "height",
+            "normal",
+            "roughness",
+            "metallic",
+            "ao"
+          ],
+          "width": 257,
+          "height": 263
+        },
+        "elapsedMs": 8343,
+        "files": {
+          "base": {
+            "sha256": "8be07303e031ad8d30ed30089804b4d6414563518cc81a6a59ce846b19e37837",
+            "width": 257,
+            "height": 263,
+            "bytes": 66557
+          },
+          "normal": {
+            "sha256": "3a484de9172f5c92f012e2b2ea8c2d5dd723f87744646f3459b1255bdb7697f6",
+            "width": 257,
+            "height": 263,
+            "bytes": 131258
+          },
+          "height": {
+            "sha256": "60dba0e63c876935cdcb339f8050ee73de7208dc71f36d6cefe8e714ddda4b2d",
+            "width": 257,
+            "height": 263,
+            "bytes": 47619
+          },
+          "roughness": {
+            "sha256": "a8eb3b82af2ae9def4e822af738d69d439296aaf02f8f51d7ac3fc24a3843e01",
+            "width": 257,
+            "height": 263,
+            "bytes": 46613
+          },
+          "metallic": {
+            "sha256": "3695fdcf7cf1ec30f5d59b9dc333e204d0a747e487c500b905f98b3a022fe56c",
+            "width": 257,
+            "height": 263,
+            "bytes": 2421
+          },
+          "ao": {
+            "sha256": "c6ea3da7693f3e1de70a48e9a5e45a67ae590ed6b4f3ab30f0f04f67559f7615",
+            "width": 257,
+            "height": 263,
+            "bytes": 74802
+          }
+        },
+        "normal": {
+          "maxUnitError": 0.005719896677427894,
+          "meanUnitError": 0.001175141899973943
+        }
+      },
+      "reference": {
+        "error": "Free quota or access limit encountered; no retry in a new session"
+      }
+    }
+  ],
+  "state": "BLOCKED",
+  "browser": "159.0.8154.6",
+  "run": 46862197791,
+  "commit": "e6b20ca6be7fc7c47f743f0b093ff74eedf10510",
+  "rawArchiveArtifact": 15593179832,
+  "manualArchiveVerification": {
+    "state": "PASS_ONE_REFERENCE_ZIP_ONLY",
+    "allEightPNGDimensions": [
+      257,
+      263
+    ],
+    "correctORMFilename": "orm-packed.png",
+    "correctORMSHA256": "65845630d142b75d1f43ee2bbe7dbd1f3087d1886ec885d2e34d43a6ddd6107e",
+    "curvatureSHA256": "26515e25151a02a818c96f9ff8bcfd0906225ef796dfd24aa1565d8a063b4787",
+    "note": "Initial loose /orm/i selection incorrectly selected normal-map.png. The actual original ZIP was opened separately and all eight entries decoded; use corrected ORM hash, not runs[0].reference.files.orm. Only 5 comparable common types; one reference output. Own height is 16-bit grayscale, reference displacement RGBA8; normalized display mapping. Defaults not calibrated, no quality or speed parity claim."
+  }
+}

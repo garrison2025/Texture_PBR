@@ -92,3 +92,7 @@ Run 46862087210, commit 1642af7. 19 distinct, non-square original height PNGs pl
 | 3 | 76 | 64 | 2 | 66 |
 
 Own 76/76 valid maps each, no bad-file map; cancel/recovery passed each. Reference emitted fewer download events and some output named after the malformed input. Missing events cannot be attributed solely to reference algorithm (browser individual downloads differ). No equivalent workload speed claim. The original output observations are stored at reports/batch-benchmark-1642af7.json. No new production dependencies.
+
+## Vextrude actual public ZIP, partial observation
+
+Run 46862197791, original archive artifact 15593179832, source report reports/vextrude-benchmark-partial-e6b20ca.json. Own six-map ZIP + normal slot lock passed 3/3; reference all-map ZIP 1/3. Eight actual 257×263 PNGs in archive. Common normal, displacement, AO, roughness and metallic outputs viewed side-by-side. Own height 16-bit grayscale versus reference RGBA8; default parameter differences prevent calibrated equivalence. Corrected loose ORM filename selection by independently opening original archive. Reference allowance decreased 5 to 4, second UI click blocked by overlay, no third attempt. No paid or access restrictions circumvented. Original benchmark requires 3 valid reference runs; retain incomplete state. Materialize and ShaderMap original comparisons not performed; ShaderMap free license is noncommercial.

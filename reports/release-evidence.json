@@ -189,12 +189,13 @@
       "run": 46851951553
     },
     "materialRevision": {
-      "state": "UNDER_VALIDATION",
+      "state": "PARTIAL_CURRENT_FULL_AUDIT",
       "changes": [
         "stone-06 domain warped multiscale mineral bands with broad halo + narrow core; locally prototyped for two seeds",
         "carpet-04 overlapping wide curved fibre tufts with compact support instead of single bright lines"
       ],
-      "scope": "Actual product outputs and full audit required before pass; local concept prototype not final engine render"
+      "scope": "Actual product outputs and full audit required before pass; local concept prototype not final engine render",
+      "completedCategories": 11
     },
     "engineFixturePayload": {
       "run": 46852375747,
@@ -268,11 +269,28 @@
       ]
     },
     "vextrude": {
-      "state": "BLOCKED",
-      "run": 46857254753,
-      "ownSixMapZip": "PASS_3_RUNS",
-      "reference": "No download event despite actual UI trigger. No comparable payload.",
-      "note": "Do not infer competitor failure or parity."
+      "state": "OBSERVED_ONE_REFERENCE_ZIP_REPETITIONS_INCOMPLETE",
+      "run": 46862197791,
+      "artifact": 15593179832,
+      "report": "reports/vextrude-benchmark-partial-e6b20ca.json",
+      "ownValidSixMapZipRuns": 3,
+      "ownNormalLockPreserved": true,
+      "referenceValidZipRuns": 1,
+      "referenceZipMaps": 8,
+      "commonMaps": [
+        "normal",
+        "height",
+        "ao",
+        "roughness",
+        "metallic"
+      ],
+      "size": [
+        257,
+        263
+      ],
+      "quotaBefore": "5/5",
+      "quotaAfter": "4/5",
+      "limitation": "Second public download action blocked by page overlay, third skipped per no-bypass rule; reference raw archive independently checked, loose ORM match corrected. Not complete 3-repeat or Materialize comparison."
     },
     "engineExportGate": {
       "state": "PASS",
@@ -288,20 +306,18 @@
       "scope": "All 12 category jobs, 336 numeric combinations, 12 4K bundles; not final visual acceptance"
     },
     "latestMaterialVisualObservation": {
-      "run": 46857582594,
-      "commit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
+      "run": 46862686952,
+      "commit": "ac5877cd99589c0479317eeb9bc728c08d01b2f9",
+      "state": "AI_REVIEW_IMPROVED_NOT_FINAL_SIGNOFF",
       "reviewed": [
         "stone-06",
-        "carpet-04",
-        "wood-03"
+        "carpet-04"
       ],
-      "state": "QUALITY_GAPS",
-      "observations": "Actual side-by-side flat, sphere and 3x3 sheets compared to 91b3fad: marble vein line becomes more intermittent, still thin and repetitive; long pile has stronger coarse/fine layering but reads as pale scratch lines, not convincingly dense pile. Wood-03 mirrored ring lobes at tile boundaries largely removed; radial cracks still overly evenly spaced and concentric arcs too regular. No final six-axis score.",
       "artifacts": {
-        "stone": 15591008628,
-        "carpet": 15591737334,
-        "wood": 15592187120
-      }
+        "stone": 15594557099,
+        "carpet": 15595137247
+      },
+      "observations": "New marble broad cloud halos and irregular narrow mineral lines, avoids regular repeated phase line pattern; 3x3 still recognizable periodic motif. Carpet now broad densely textured individual tufts rather than thin bright scratches; periodic patch repetition remains visible. Final independent human six-axis signoff not performed."
     },
     "atlasComparison": {
       "state": "PASS_EXACT_RECONSTRUCTION_BOTH",
@@ -394,8 +410,9 @@
       "limitation": "Reference browser emitted fewer downloads than expected; cannot attribute missing files to algorithm vs browser timing. Bad-file-named output events actually observed. Own ZIP and reference individual downloads differ; do not compare speed as equivalent workload."
     },
     "normalLocalMask": {
-      "state": "UNDER_VALIDATION",
-      "scope": "User-provided aligned grayscale/alpha mask, normalized vector blend, exact black/transparent preservation, raw RGBA8 PNG. ShaderMap Basic license noncommercial; actual ShaderMap comparison BLOCKED; independent mathematical truth tests, no commercial license purchased."
+      "state": "PASS_UNIT_AND_BROWSER_SMOKE",
+      "scope": "User-provided aligned grayscale/alpha mask, normalized vector blend, exact black/transparent preservation, raw RGBA8 PNG. ShaderMap Basic license noncommercial; actual ShaderMap comparison BLOCKED; independent mathematical truth tests, no commercial license purchased.",
+      "run": 46863287426
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

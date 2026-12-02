@@ -1,9 +1,6 @@
 name: One-time Vextrude common PBR same-input comparison
 on:
   workflow_dispatch:
-  push:
-    branches: [build/release-audit]
-    paths: ['scripts/competitor-vextrude.mjs','.github/workflows/vextrude-acceptance.yml']
 permissions:
   contents: read
 jobs:
