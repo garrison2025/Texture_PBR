@@ -32,7 +32,7 @@
     ],
     "27": [
       "Repair texture repeats with local blend, graph-cut and patch candidates.",
-      "Load an image, choose overlap width and optionally search a periodic offset.",
+      "Load an image, choose overlap width and optionally search a periodic offset. Crop margins and optional low-frequency lighting equalization can prepare the source before seam repair.",
       "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask.",
       "Inspect repeated patterns and internal details before export. Edge score alone does not prove seamless appearance."
     ],
@@ -134,7 +134,7 @@
     ],
     "01": [
       "Create tangent-space normal maps from color images or height data with a local gradient filter.",
-      "Import a color image or linear height map. For calibrated four-light reconstruction, select four equal-exposure images in top, right, bottom, left order.",
+      "Import a color image or linear height map. For calibrated four-light reconstruction, select four equal-exposure images in top, right, bottom, left order. Batch height-map mode creates normal, height, AO and specular sets for up to 16 inputs.",
       "Adjust strength, gradient kernel and smoothing. Select Repeat for tiled height fields or Clamp for non-periodic images.",
       "Compare the source and result, inspect the confidence map when available and export a PNG. A photograph only provides an estimated surface."
     ],

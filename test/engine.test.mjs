@@ -68,3 +68,7 @@ test('non-square strip export has actual requested height and all channels',asyn
 
 import {imageDimensions} from '../public/image-dimensions.mjs';
 test('raster header preflight rejects oversized PNG before decoding',()=>{const a=new Uint8Array(33);a.set([137,80,78,71,13,10,26,10]);a.set([73,72,68,82],12);const d=new DataView(a.buffer);d.setUint32(16,4096);d.setUint32(20,4096);assert.equal(imageDimensions(a).width,4096);d.setUint32(20,4097);assert.throws(()=>imageDimensions(a));assert.throws(()=>imageDimensions(new Uint8Array(12)))});
+
+import {cropAligned,preprocessSeam,batchMapSet} from '../public/texture-preprocess.mjs';
+test('seam crop dimensions and aligned bytes are predictable',()=>{const a=rgb(8,8);a.data.set([1,2,3,255],(2*8+1)*4);const b=cropAligned(a,{cropLeft:1,cropTop:2,cropRight:3,cropBottom:1});assert.equal(b.width,4);assert.equal(b.height,5);assert.deepEqual([...b.data.slice(0,4)],[1,2,3,255]);assert.throws(()=>cropAligned(a,{cropLeft:8}));assert.equal(preprocessSeam(a,{equalize:.4}).width,8)});
+test('batch height map set yields 4 aligned maps and high precision field',()=>{const a=rgb(8,8);let m=batchMapSet(a,{strength:3});assert.deepEqual(Object.keys(m),['normal','height','ao','specular']);assert.equal(m.height.heightField.length,64);assert.equal(m.normal.data[2],255)});
