@@ -208,12 +208,19 @@
       "state": "OBSERVED_6_CASES",
       "seamCases": 5,
       "tiling": "FAIL: 189693 components mismatched in own first run; competitor <=1",
-      "limitations": "Synthetic cropped procedural fixtures, no real photographs. Compare equal-size outputs only; cut/structure cropped."
+      "limitations": "Synthetic cropped procedural fixtures, no real photographs. Compare equal-size outputs only; cut/structure cropped.",
+      "visualReview": {
+        "run": 46852503523,
+        "observed": "IMGonline clearer illumination continuity on fabric, grass and wood; own brick numeric boundary lower but interior ghosting; stone all methods retain visible tile boundaries. Equal size and cropped modes kept separate.",
+        "state": "QUALITY_GAPS",
+        "fix": "Center join blend weighting and optional robust directional equalization require fresh comparison"
+      }
     },
     "tilingRepair": {
-      "state": "UNDER_VALIDATION",
+      "state": "PASS_UNIT_AND_BROWSER_SMOKE",
       "reason": "Floating pixel boundary rounding and canvas premultiplied alpha loss",
-      "scope": "Exact integer repetition and raw non-interlaced unmanaged RGBA8 PNG decode/encode"
+      "scope": "Exact integer repetition and raw non-interlaced unmanaged RGBA8 PNG decode/encode",
+      "run": 46853591617
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

@@ -284,3 +284,9 @@ test('marble vein and clover leaflet masks repeat continuously across periods',(
 
 import {decodeRGBA8,pngRGBA8} from '../public/codecs.mjs';
 test('odd-size semitransparent tile preserves exact RGBA including zero alpha',async()=>{const im=rgb(251,193);for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++)im.data.set([x%256,y%256,(x*17+y*29)%256,(x+y)%256],(y*im.width+x)*4);const decoded=await decodeRGBA8(await pngRGBA8(im));assert.deepEqual(decoded.data,im.data);const out=tileTransform(decoded,{repeat:3,repeatY:3,rotation:0,offsetX:0,offsetY:0,scaleX:1,scaleY:1});assert.equal(out.width,753);assert.equal(out.height,579);const restored=await decodeRGBA8(await pngRGBA8(out));for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++){const k=(y*out.width+x)*4,j=((y%193)*251+x%251)*4;for(let c=0;c<4;c++)assert.equal(restored.data[k+c],im.data[j+c])}});
+
+import {equalizePlane} from '../public/texture-preprocess.mjs';
+test('directional illumination equalization removes a controlled ramp without erasing fine detail',()=>{const w=251,h=193,im=rgb(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let z=(120+(x%2?18:-18))*(.7+.3*x/(w-1));im.data.set([z,z,z,255],(y*w+x)*4)}let out=equalizePlane(im,1),band=(m,l,r)=>{let sum=0,n=0;for(let y=0;y<h;y++)for(let x=l;x<r;x++){sum+=m.data[(y*w+x)*4];n++}return sum/n};assert.ok(Math.abs(band(out,0,20)-band(out,w-20,w))<Math.abs(band(im,0,20)-band(im,w-20,w))*.25);assert.ok(Math.abs(out.data[(100*w+100)*4]-out.data[(100*w+101)*4])>25);assert.equal(out.data[3],255)});
+test('offset blend averages both pixels at the central join for odd and even widths',()=>{for(const w of [251,252]){const h=8,a=rgb(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let z=Math.round(32+192*x/(w-1));a.data.set([z,z,z,255],(y*w+x)*4)}const result=seamless(a,.15),x=w-Math.floor(w/2);assert.ok(Math.abs(result.data[(3*w+x)*4]-result.data[(3*w+x-1)*4])<=1);}});
+
+import {seamless} from '../public/engine.mjs';
