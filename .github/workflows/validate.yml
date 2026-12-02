@@ -55,3 +55,19 @@ jobs:
           node-version: '22'
       - name: Check deployed preview HTTP and source assets
         run: node scripts/verify-online.mjs
+
+  material-quality:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/material-quality.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: material-numerical-and-4k-evidence
+          path: quality-results/
+          retention-days: 7
