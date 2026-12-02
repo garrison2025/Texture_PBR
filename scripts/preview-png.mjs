@@ -1,0 +1,3 @@
+import {deflateSync} from 'node:zlib';
+import {crc32} from '../public/codecs.mjs';
+export function encodePNG(im){const {width:w,height:h,data}=im;const header=Buffer.alloc(13);header.writeUInt32BE(w);header.writeUInt32BE(h,4);header[8]=8;header[9]=6;const chunk=(type,data)=>{let b=Buffer.from(type),payload=Buffer.concat([b,Buffer.from(data)]),size=Buffer.alloc(4),crc=Buffer.alloc(4);size.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(payload));return Buffer.concat([size,payload,crc])};let raw=Buffer.alloc(h*(w*4+1));for(let y=0;y<h;y++)raw.set(data.subarray(y*w*4,(y+1)*w*4),y*(w*4+1)+1);return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(raw,{level:6})),chunk('IEND',Buffer.alloc(0))])}

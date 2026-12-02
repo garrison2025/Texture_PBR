@@ -44,3 +44,7 @@ PBR Studio can explicitly save and reopen its own bounded, uncompressed ZIP proj
 ## Desktop texture format subsets
 
 TGA import: uncompressed/RLE true-color 24/32-bit and 8-bit gray, explicit origin and alpha. TGA export: uncompressed 32-bit top-origin. BMP: BI_RGB 24/32-bit, opaque high byte. TIFF: classic single-page strips, unsigned 8-bit RGB/unassociated RGBA or grayscale 8/16-bit, uncompressed/Deflate, no tiles/ICC/predictor/rotated orientation. Unsupported variants reject rather than masquerade as compatible. Synthetic fixture tests and browser TGA roundtrip are included; external real-file and engine validation remain open.
+
+## Material gallery and atlas improvements
+
+Build generates 168 original 192px procedural flat and approximate shaded-color previews from 84 recipes. Category galleries expose recipe selection and sample download without adding routes. Atlas export now supports alpha trimming, exact duplicate detection, bounded multipage MaxRects, extrusion and ZIP frame metadata. Rotation and engine-specific format import remain pending. Sprite grid adds a basic FPS play/pause preview; no frame reordering yet. Preview images and distinct hashes are not visual-quality certification.
