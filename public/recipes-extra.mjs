@@ -29,13 +29,15 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
   const mineral=warpedCell(u,v,seed+12,Math.max(12,density),.5),chip=smooth(.055,.16,mineral.edge),tone=mineral.tone,crystal=tone<.23?[55,56,53]:tone>.76?[210,207,198]:base;
   z=.48+.12*chip+.07*(grain-.5);c=crystal.map(v=>v*(.82+.28*chip+.14*(fine-.5)));r=.72;
  }else if(k===2||k===4){
-  const flow=anisotropicNoise(u,v,seed+41,3,freq*5),breaks=noise(u,v,seed+52,freq*2),layer=wave(v*freq*(k===2?3:2)+2.1*flow+.85*breaks+.25*Math.sin(T*u*3)),ridge=Math.pow(layer,k===2?5:2);
-  z=.38+(k===2?.32:.19)*ridge+.14*grain+.1*n;shade=.74+.28*ridge+.24*n;r=.76;
+  const flow=anisotropicNoise(u,v,seed+41,3,freq*5),breaks=noise(u,v,seed+52,freq*2),layer=wave(v*freq*(k===2?3:2)+.42*flow+.22*breaks+.15*Math.sin(T*u*3)),ridge=Math.pow(layer,k===2?7:3)*(.4+.6*noise(u,v,seed+93,freq*4));
+  z=.38+(k===2?.24:.12)*ridge+.19*grain+.13*n;shade=.83+.16*ridge+.18*n+.16*(fine-.5);r=.76;
  }else if(k===3){const pore=Math.pow(1-fine,5);z=.58-.28*pore+.17*n;shade=.8+.31*n-.16*pore;r=.78}
  else if(k===5){
-  const flow=anisotropicNoise(u,v,seed+17,Math.max(2,freq),3),warp=(flow-.5)*3.1+(noise(u,v,seed+23,5)-.5)*2.2+.8*Math.sin(T*v*2);
-  const vein=Math.pow(1-Math.abs(Math.sin(Math.PI*(u*freq+warp))),10),branch=Math.pow(1-Math.abs(Math.sin(Math.PI*(u*freq*2+v+warp*1.8))),18)*.35,mask=clamp(vein+branch);
-  z=.56+.03*(grain-.5)-.045*mask;shade=.97-.43*mask-.1*n;r=.29+.12*mask;
+  const flow=anisotropicNoise(u,v,seed+17,Math.max(2,freq),3),warpX=.13*(flow-.5),warpY=.12*(noise(u,v,seed+23,5)-.5);
+  const primary=warpedCell(u+warpX,v+warpY,seed+37,Math.max(2,Math.round(freq/2)),.85);
+  const secondary=warpedCell(u+warpX,v+warpY,seed+71,Math.max(4,freq),.65);
+  const gate=smooth(.18,.48,noise(u,v,seed+81,5)),vein=(1-smooth(.010,.064+.06*fine,primary.edge))*(.38+.62*gate),branch=(1-smooth(.008,.028,secondary.edge))*.28*gate,mask=clamp(vein+branch);
+  z=.56+.023*(grain-.5)-.029*mask;shade=.99-.33*mask-.07*n;r=.27+.08*mask;
  }
  o=Math.min(o,.64+.36*z);break}
  case 'metal': {
@@ -66,8 +68,8 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  else if(k===3){const slub=anisotropicNoise(u,v,seed+74,Math.max(4,N/2|0),3);z=.16+.61*(over?warp**(.45+1.6*slub):weft**(.45+1.6*slub));shade=.81+.30*slub}else if(k===6){z=.18+.58*(over?warp**.38:weft**.38)+.08*grain;shade=.82+.20*(over?warp:weft)}else z=.18+.55*(over?warp:weft);
  z+=.08*fine;r=k===4?.4:.82;o=.5+.5*z;break}
  case 'grass':{
- const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5||k===1,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.45,.67,patch):k===4?smooth(.29,.62,patch):1;
- const foliage=k===1?.34+.27*patch:dense?.64+.22*patch:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
+ const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5||k===1||k===3,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.45,.67,patch):k===4?smooth(.29,.62,patch):1;
+ const foliage=k===1?.34+.27*patch:k===3?.21+.28*patch:dense?.64+.22*patch:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
  z=.19+.13*fine+.30*leaf+.25*blade*cover;c=soil.map((v,j)=>v*(1-leaf)+green[j]*leaf);
  if(k===1){z+=.09*leaf*n;c=c.map((v,j)=>v*(.85+.27*patch))}
  if(k===3){const clover=warpedCell(u,v,seed+80,Math.max(4,freq*3),.35),angle=clover.tone*T;let leaves=0;for(let i=0;i<3;i++){const t=angle+i*T/3,dx=clover.dx-.18*Math.cos(t),dy=clover.dy-.18*Math.sin(t);leaves=Math.max(leaves,Math.exp(-45*(dx*dx+dy*dy)))}const mask=smooth(.15,.65,leaves)*smooth(.25,.6,noise(u,v,seed+92,5));z=Math.max(z,.28+.55*mask);c=c.map((v,j)=>v*(1-mask)+[63,128,48][j]*mask)}
@@ -109,7 +111,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  z=.55+.1*fine;r=.65;
  if(k===1){z=.55+.035*wave(u*freq+n);r=.14}
  if(k===2){let speckle=smooth(.72,.9,fine);z=.46+.16*speckle;c=base.map((v,j)=>v*(1-speckle)+[212,177,123][j]*speckle)}
- if(k===3){const flow=wave(u*freq*3+2.4*n+.7*Math.sin(T*v*2)),scratch=Math.pow(1-anisotropicNoise(u,v,seed+73,density,4),8);z=.55+.095*flow+.045*grain-.08*scratch;r=.36+.18*flow;shade=.86+.16*flow-.12*scratch}break}
+ if(k===3){const flow=wave(u*freq*3+1.3*n+.35*Math.sin(T*v*2)),scratch=Math.pow(1-anisotropicNoise(u,v,seed+73,density,4),8),patch=noise(u,v,seed+101,freq*2);z=.55+.038*flow*(.25+.75*patch)+.045*grain-.08*scratch;r=.36+.08*flow+.08*patch;shade=.93+.05*flow-.10*scratch}break}
  }
  z=clamp(z);height[y*w+x]=z;roughness[y*w+x]=clamp(r);ao[y*w+x]=clamp(o);metallic[y*w+x]=clamp(m);out.data.set([...c.map(v=>clamp(v*shade*(.78+.28*z+.10*(fine-.5)),0,255)),255],(y*w+x)*4);
  }

@@ -16,7 +16,7 @@ export function woodFiber(u,v,seed,frequency,variant,idx=0){
  const phase=(u+warp+growth*(variant===1?.38:.08))*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
  const band=.5+.5*Math.sin(2*Math.PI*phase);
  const latewood=Math.pow(band,variant===1?2.3:1.65);
- return .14+.72*latewood+.12*streak;
+ if([1,3,4,5].includes(variant)){const fiber=anisotropicNoise(u+warp,v,salt+103,frequency*3,variant===1?5:3),long=anisotropicNoise(u+warp,v,salt+127,Math.max(4,frequency),2),pore=Math.pow(1-fiber,variant===4?4:7);return Math.max(0,Math.min(1,.20+.36*latewood+.29*fiber+.14*long-.17*pore))}return .14+.72*latewood+.12*streak;
 }
 // A local neighborhood of deterministic curved blades; no image assets or remote scans.
 export function bladeField(u,v,seed,cells=36,variant=0){
@@ -74,18 +74,19 @@ export function dryStoneCell(u,v,seed,cols,rows=cols*2){
 
 
 export function endGrainField(u,v,seed){
- const x=Math.sin(Math.PI*2*(u-hash(3,7,seed)))*.5,y=Math.sin(Math.PI*2*(v-hash(9,7,seed)))*.5;
- const r=Math.hypot(x,y),a=Math.atan2(y,x),n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,17);
- const band=.5+.5*Math.cos(Math.PI*2*(r*19+1.1*n+.32*j+.45*Math.sin(a*3)*r));
- const split=Math.pow(Math.abs(Math.cos(a*8+.22*n)),38)*Math.max(0,Math.min(1,(r-.18)*4))*Math.pow(noise(u,v,seed+43,5),2);
- return {grain:Math.max(0,.17+.72*band**1.5+.11*j-.42*split),split};
+ const dx=mod(u-.38-.24*hash(3,7,seed)+.5,1)-.5,dy=mod(v-.38-.24*hash(9,7,seed)+.5,1)-.5,x=.75*Math.sin(Math.PI*dx),y=Math.sin(Math.PI*dy);
+ const r=Math.hypot(x,y),a=Math.atan2(y,x),n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,19),window=Math.cos(Math.PI*dx)**2*Math.cos(Math.PI*dy)**2;
+ // One off-center pith per tile, periodic squared chord radius; angular details fade at wrap.
+ const phase=r*17+.68*n+.19*j+.22*Math.sin(a*3)*r*window,band=.5+.5*Math.cos(Math.PI*2*phase);
+ const split=Math.pow(Math.abs(Math.cos(a*7+.22*n)),32)*Math.max(0,Math.min(1,(r-.08)*6))*window*(.3+.7*noise(u,v,seed+43,5));
+ return {grain:Math.max(0,.22+.48*band**2+.21*j+.08*n-.48*split),split};
 }
 export function knotField(u,v,seed){
  const n=3,m=2,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
  const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.32)continue;
  const dx=x-ix-i-.17-.66*hash(a,b,seed+23),dy=y-iy-j-.16-.68*hash(a,b,seed+31),r=dx*dx+dy*dy*.64;
- const size=.065+.11*hash(a,b,seed+59);eye=Math.max(eye,Math.exp(-r/(size*size)));bend+=dx*Math.exp(-r*12)*(.22+.30*hash(a,b,seed+41));
+ const size=.15+.12*hash(a,b,seed+59);eye=Math.max(eye,Math.exp(-r/(size*size)));bend+=dx*Math.exp(-r*6)*(.65+.30*hash(a,b,seed+41));
  }return {eye,bend};
 }
 export function knitField(u,v,seed,n,rib=false){

@@ -23,7 +23,7 @@
     "phaser": "PASS"
   },
   "evidence": {
-    "numerical": 46835698873,
+    "numerical": 46846171723,
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
@@ -115,10 +115,14 @@
       "state": "UNDER_VALIDATION"
     },
     "visualCorrectionsLatest": {
-      "commit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
+      "sourceCommit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
       "run": 46846171723,
-      "state": "UNDER_REVIEW",
-      "count": 29
+      "reviewed": 29,
+      "clearStructure": 12,
+      "stillWeak": 17,
+      "state": "AI_VISUAL_REVIEW_ONLY",
+      "file": "reports/visual-review-d75f019-corrections.json",
+      "limitations": "Not measured scale or independent human signoff. A further source revision invalidates affected recipes."
     }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",
