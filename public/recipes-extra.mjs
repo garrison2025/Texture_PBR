@@ -77,7 +77,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===0){const p=pileField(u,v,seed,Math.max(12,Math.round(density*.7)));z=.23+.55*p.height+.09*fine;shade=.8+.24*p.tone+.13*p.height}
  if(k===1)z=.35+.40*fine+.13*grain;
  if(k===2)z=.32+.30*wave(u*density+v*density)+.17*loop;
- if(k===3){const p=pileField(u,v,seed,Math.max(12,Math.round(density*.45)),true);z=.29+.45*p.height+.13*fine+.08*grain;shade=.86+.16*p.tone+.13*p.height+.08*grain}
+ if(k===3){const p=pileField(u,v,seed,Math.max(9,Math.round(density*.22)),true),q=pileField(u,v,seed+131,Math.max(12,Math.round(density*.54)),true),cluster=noise(u,v,seed+137,9);z=.20+.35*p.height+.23*q.height+.11*fine+.10*cluster;shade=.76+.14*p.tone+.12*q.tone+.14*p.height+.10*cluster}
  if(k===4)z=.25+.50*rib+.13*fine;
  if(k===5){const X=f(u*freq),Y=f(v*freq),band=Math.min(Math.abs(X-Y),1-Math.abs(X-Y)),motif=1-smooth(.13,.22,band),pile=anisotropicNoise(u,v,seed+51,density,density*2),tuft=clamp(.28*grain+.32*pile+.40*pileField(u,v,seed+37,Math.max(12,Math.round(density*.6)),true).height);z=.25+.20*motif+.31*tuft+.06*fine;c=base.map((v,j)=>v*(.82+.19*motif+.18*tuft));o=.66+.34*z;}
  r=.88;o=.5+.5*z;break}

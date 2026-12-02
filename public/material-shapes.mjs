@@ -74,12 +74,16 @@ export function dryStoneCell(u,v,seed,cols,rows=cols*2){
 
 
 export function endGrainField(u,v,seed){
- const dx=mod(u-.38-.24*hash(3,7,seed)+.5,1)-.5,dy=mod(v-.38-.24*hash(9,7,seed)+.5,1)-.5,x=.75*Math.sin(Math.PI*dx),y=Math.sin(Math.PI*dy);
- const r=Math.hypot(x,y),a=Math.atan2(y,x),n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,19),window=Math.cos(Math.PI*dx)**2*Math.cos(Math.PI*dy)**2;
- // One off-center pith per tile, periodic squared chord radius; angular details fade at wrap.
- const phase=r*17+.68*n+.19*j+.22*Math.sin(a*3)*r*window,band=.5+.5*Math.cos(Math.PI*2*phase);
- const split=Math.pow(Math.abs(Math.cos(a*7+.22*n)),32)*Math.max(0,Math.min(1,(r-.08)*6))*window*(.3+.7*noise(u,v,seed+43,5));
- return {grain:Math.max(0,.22+.48*band**2+.21*j+.08*n-.48*split),split};
+ const dx=mod(u-.5-.09*(hash(3,7,seed)-.5)+.5,1)-.5,dy=mod(v-.5-.09*(hash(9,7,seed)-.5)+.5,1)-.5;
+ const x=dx+.035*(noise(u,v,seed+101,5)-.5),y=dy*1.13+.035*(noise(u,v,seed+113,5)-.5),r=Math.hypot(x,y),a=Math.atan2(y,x);
+ const n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,29),edge=Math.min(.5-Math.abs(dx),.5-Math.abs(dy)),t=Math.max(0,Math.min(1,edge/.11)),window=t*t*(3-2*t);
+ const phase=r*25+.55*noise(u,v,seed+67,4)+.27*n+.16*j+.37*r*Math.sin(a*3);
+ const band=.5+.5*Math.cos(Math.PI*2*phase),late=band**8;
+ const split=Math.pow(Math.abs(Math.cos(a*5+.25*n)),48)*Math.max(0,Math.min(1,(r-.06)*5))*window*(.25+.75*noise(u,v,seed+43,5));
+ // Fade the outer growth-ring arcs into subtle cross-cut fibres at the
+ // toroidal boundary, avoiding reflected ring centres in repeated tiles.
+ const ring=.59-.34*late+.15*j+.10*n,outer=.49+.18*noise(u,v,seed+81,37)+.10*noise(u,v,seed+91,12);
+ return {grain:Math.max(0,Math.min(1,outer+(ring-outer)*window-.52*split)),split};
 }
 export function knotField(u,v,seed){
  const n=3,m=2,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
@@ -111,15 +115,15 @@ export function pileField(u,v,seed,n,shag=false){
 // A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
- const broad=anisotropicNoise(u,v,seed+12,3,5),fine=noise(u,v,seed+23,23);
- // An irregular single main sweep, locally interrupted by broad cloud masks.
- const flow=u+v+.88*(broad-.5)+.23*Math.sin(2*Math.PI*v)+.14*(fine-.5);
- const phase=mod(flow,1),dist=Math.min(phase,1-phase),width=.008+.031*noise(u,v,seed+39,7);
- const density=.24+.76*Math.pow(noise(u,v,seed+69,3),1.2);
- const main=Math.max(0,1-dist/width)*density,halo=Math.max(0,1-dist/(width*5))*.24*density;
- const other=mod(u-v+.71*(noise(u,v,seed+47,5)-.5)+.22*Math.sin(2*Math.PI*(u+v)),1),b=Math.min(other,1-other);
- const fork=Math.max(0,1-b/(.009+.018*fine))*Math.max(0,(noise(u,v,seed+51,4)-.42)*1.9)*.75;
- return {vein:Math.min(1,main+halo+fork),cloud:broad};
+ const broad=anisotropicNoise(u,v,seed+12,3,5),cloud=noise(u,v,seed+17,5),fine=noise(u,v,seed+23,31);
+ const twist=.30*(noise(u,v,seed+41,3)-.5)+.13*(noise(u,v,seed+43,7)-.5);
+ const flow=u+v+1.13*(broad-.5)+twist+.20*Math.sin(2*Math.PI*v)+.13*(fine-.5);
+ const phase=mod(flow,1),dist=Math.min(phase,1-phase),width=.006+.022*noise(u,v,seed+39,7);
+ const density=Math.max(0,Math.min(1,(noise(u,v,seed+69,3)-.23)*1.9));
+ const main=Math.max(0,1-dist/width)*density,halo=Math.max(0,1-dist/(width*6))*.24*density;
+ const other=mod(u-v+.94*(noise(u,v,seed+47,5)-.5)+.23*Math.sin(2*Math.PI*(u+v)),1),b=Math.min(other,1-other);
+ const fork=Math.max(0,1-b/(.006+.018*fine))*Math.max(0,(noise(u,v,seed+51,4)-.38)*1.8)*.63;
+ return {vein:Math.min(1,main+halo+fork),cloud:.58*cloud+.42*broad};
 }
 // Leaflets have a midrib and a shallow heart-shaped outer notch.
 export function cloverField(u,v,seed,n){

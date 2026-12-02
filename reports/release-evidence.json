@@ -191,9 +191,10 @@
     "materialRevision": {
       "state": "UNDER_VALIDATION",
       "changes": [
-        "stone-06 irregular crossing partial veins",
-        "carpet-04 and carpet-06 overlapping curved fiber segments",
-        "wood exact paving geometry"
+        "wood-03 tapered edge growth rings and radial splits",
+        "wood-04 knot internal fibre variation",
+        "stone-06 multiscale variable-density mineral veins",
+        "carpet-04 multi-scale overlapping long pile"
       ]
     },
     "engineFixturePayload": {
@@ -276,7 +277,28 @@
       "state": "PASS",
       "historicalRun": 46852375747,
       "scope": "8 representative PNG/ZIP export bundles passed; current source independently checked in CI and before production build; actual import NOT_RUN",
-      "policy": "P0 mandatory"
+      "policy": "P0 mandatory",
+      "currentRun": 46856706438
+    },
+    "lastCompleteMaterialAudit": {
+      "run": 46855608641,
+      "commit": "91b3fad509a380139e3dc47490641225143d1c58",
+      "state": "PASS",
+      "scope": "336 numerical combinations and 12 4K bundles; not current material fingerprint"
+    },
+    "latestMaterialVisualObservation": {
+      "run": 46855608641,
+      "commit": "91b3fad509a380139e3dc47490641225143d1c58",
+      "reviewed": [
+        "stone-06",
+        "carpet-04",
+        "carpet-06",
+        "wood-03",
+        "wood-04",
+        "wood-05"
+      ],
+      "state": "QUALITY_GAPS",
+      "observations": "Actual diagnostic sheets: marble still repetitive; long pile fine and flat; end grain reflected rings at tiled boundaries; pine knots overly dark; ash grain legible but regular."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

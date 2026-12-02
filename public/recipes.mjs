@@ -29,7 +29,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
    let grain=woodFiber(U,V,seed,f,variant,index),eye=0,radialSplit=0;
    if(variant===2){const field=endGrainField(u,v,seed);grain=field.grain;radialSplit=field.split}
-   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;grain=woodFiber(U+k.bend,V,seed,f,variant,index)*(1-.72*eye);}
+   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;const streak=woodFiber(U+k.bend,V,seed,f,variant,index);grain=streak*(1-.50*eye)+.16*eye*noise(u,v,seed+97,38);}
    let pores=variant===4?Math.pow(1-woodFiber(U,V,seed+139,54,4,index),3)*(.4+.6*grain):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);if(variant===4)grain=.73*grain+.27*noise(u,v,seed+56,19);if(variant===5)grain=.76*grain+.24*noise(u,v,seed+37,9);
    let crack=variant===6?Math.pow(Math.abs(Math.sin(2*pi*(u*9+n*.6))),30):0;
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
