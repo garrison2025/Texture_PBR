@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "asOf": "2026-12-02",
-  "validatedProductCommit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
+  "asOf": "2026-12-03",
+  "validatedProductCommit": "ac5877cd99589c0479317eeb9bc728c08d01b2f9",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "NOT_RUN",
+    "materialNumerical": "PASS",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -24,11 +24,11 @@
     "engineExportContract": "PASS"
   },
   "evidence": {
-    "numerical": 46857582594,
+    "numerical": 46862686952,
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46857915624,
+    "previewOnline": 46990055043,
     "normalCompetitor": {
       "run": 46837533252,
       "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
@@ -189,13 +189,13 @@
       "run": 46851951553
     },
     "materialRevision": {
-      "state": "PARTIAL_CURRENT_FULL_AUDIT",
+      "state": "PASS_NUMERICAL_VISUAL_OPEN",
       "changes": [
         "stone-06 domain warped multiscale mineral bands with broad halo + narrow core; locally prototyped for two seeds",
         "carpet-04 overlapping wide curved fibre tufts with compact support instead of single bright lines"
       ],
       "scope": "Actual product outputs and full audit required before pass; local concept prototype not final engine render",
-      "completedCategories": 11
+      "completedCategories": 12
     },
     "engineFixturePayload": {
       "run": 46852375747,
@@ -300,10 +300,10 @@
       "currentRun": 46856706438
     },
     "lastCompleteMaterialAudit": {
-      "run": 46857582594,
-      "commit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
+      "run": 46862686952,
+      "commit": "ac5877cd99589c0479317eeb9bc728c08d01b2f9",
       "state": "PASS",
-      "scope": "All 12 category jobs, 336 numeric combinations, 12 4K bundles; not final visual acceptance"
+      "scope": "336 numeric combinations and 12 4K bundles; all 12 jobs successful. Visual signoff remains open."
     },
     "latestMaterialVisualObservation": {
       "run": 46862686952,
