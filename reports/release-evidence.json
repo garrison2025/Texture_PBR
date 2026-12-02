@@ -392,6 +392,10 @@
         }
       ],
       "limitation": "Reference browser emitted fewer downloads than expected; cannot attribute missing files to algorithm vs browser timing. Bad-file-named output events actually observed. Own ZIP and reference individual downloads differ; do not compare speed as equivalent workload."
+    },
+    "normalLocalMask": {
+      "state": "UNDER_VALIDATION",
+      "scope": "User-provided aligned grayscale/alpha mask, normalized vector blend, exact black/transparent preservation, raw RGBA8 PNG. ShaderMap Basic license noncommercial; actual ShaderMap comparison BLOCKED; independent mathematical truth tests, no commercial license purchased."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

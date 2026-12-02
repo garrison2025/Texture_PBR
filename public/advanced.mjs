@@ -5,7 +5,28 @@ const srgb=x=>x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055;
 export function heightInput(img,mode='image',delight=false){if(img.heightField)return img.heightField;if(mode==='height')return gray(img);let a=new Float32Array(img.width*img.height);for(let i=0;i<a.length;i++){let j=i*4;a[i]=.2126*linear(img.data[j]/255)+.7152*linear(img.data[j+1]/255)+.0722*linear(img.data[j+2]/255)}if(delight){const low=blur(a,img.width,img.height,Math.max(2,Math.min(64,Math.round(Math.min(img.width,img.height)/12))));for(let i=0;i<a.length;i++)a[i]=s(.5+a[i]-low[i])}return a}
 export function blur(a,w,h,r=2){r=Math.max(0,Math.min(64,Math.round(r)));if(!r)return a.slice();const b=new Float32Array(a.length),o=new Float32Array(a.length),n=2*r+1;for(let y=0;y<h;y++){let total=0;for(let i=-r;i<=r;i++)total+=a[y*w+mod(i,w)];for(let x=0;x<w;x++){b[y*w+x]=total/n;total+=a[y*w+mod(x+r+1,w)]-a[y*w+mod(x-r,w)]}}for(let x=0;x<w;x++){let total=0;for(let i=-r;i<=r;i++)total+=b[mod(i,h)*w+x];for(let y=0;y<h;y++){o[y*w+x]=total/n;total+=b[mod(y+r+1,h)*w+x]-b[mod(y-r,h)*w+x]}}return o}
 export function normalAdvanced(a,w,h,p={}){const f=p.smoothRadius?blur(a,w,h,p.smoothRadius):a,o=rgb(w,h),q=(x,y)=>f[(p.boundary==='clamp'?Math.max(0,Math.min(h-1,y)):mod(y,h))*w+(p.boundary==='clamp'?Math.max(0,Math.min(w-1,x)):mod(x,w))];const [k,m,div]=p.kernel==='sobel'?[1,2,8]:[3,10,32];for(let y=0;y<h;y++)for(let x=0;x<w;x++){let dx=(k*(q(x+1,y-1)-q(x-1,y-1))+m*(q(x+1,y)-q(x-1,y))+k*(q(x+1,y+1)-q(x-1,y+1)))/div,dy=(k*(q(x-1,y+1)-q(x-1,y-1))+m*(q(x,y+1)-q(x,y-1))+k*(q(x+1,y+1)-q(x+1,y-1)))/div;let nx=-dx*(p.strength||1)*(p.flipX?-1:1),ny=dy*(p.strength||1)*(p.flip?-1:1),len=Math.hypot(nx,ny,1);o.data.set([(nx/len*.5+.5)*255,(ny/len*.5+.5)*255,(1/len*.5+.5)*255,255],(y*w+x)*4)}return o}
-export function editNormal(im,p={},detail){let o=rgb(im.width,im.height);if(detail&&(detail.width!==im.width||detail.height!==im.height))throw Error('Detail normal dimensions differ');let bad=0;for(let i=0;i<im.data.length;i+=4){let x=im.data[i]/127.5-1,y=im.data[i+1]/127.5-1,z=im.data[i+2]/127.5-1;let l=Math.hypot(x,y,z);if(l<.1||z<0)bad++;if(p.rebuildZ)z=Math.sqrt(Math.max(0,1-x*x-y*y));if(detail){x+=p.mix* (detail.data[i]/127.5-1);y+=p.mix*(detail.data[i+1]/127.5-1)}x*= (p.flipX?-1:1)*(p.strength||1);y*= (p.flip?-1:1)*(p.strength||1);l=Math.hypot(x,y,z);if(l<.01||p.repairNormal&&z<0){x=y=0;z=1;l=1}o.data.set([(x/l*.5+.5)*255,(y/l*.5+.5)*255,(z/l*.5+.5)*255,im.data[i+3]],i)}return {out:o,bad:bad/(im.width*im.height)}}
+export function editNormal(im,p={},detail,mask){
+ let o=rgb(im.width,im.height);for(const [name,layer] of [['Detail',detail],['Mask',mask]])if(layer&&(layer.width!==im.width||layer.height!==im.height||layer.data.length!==im.data.length))throw Error(name+' normal dimensions differ');
+ let bad=0,masked=0;const m=Number.isFinite(p.mix)?Math.max(0,Math.min(1,p.mix)):.5,st=Number.isFinite(p.strength)?Math.max(0,p.strength):1;
+ for(let i=0;i<im.data.length;i+=4){
+  const a=im.data,ox=a[i]/127.5-1,oy=a[i+1]/127.5-1,oz=a[i+2]/127.5-1;let x=ox,y=oy,z=oz,l=Math.hypot(x,y,z);
+  if(l<.1||z<0)bad++;
+  const t=mask?((.2126*mask.data[i]+.7152*mask.data[i+1]+.0722*mask.data[i+2])/255)*(mask.data[i+3]/255):1;
+  if(t<=0){o.data.set(a.subarray(i,i+4),i);masked++;continue}
+  if(p.rebuildZ)z=Math.sqrt(Math.max(0,1-x*x-y*y));
+  if(detail){x+=m*(detail.data[i]/127.5-1);y+=m*(detail.data[i+1]/127.5-1)}
+  x*=(p.flipX?-1:1)*st;y*=(p.flip?-1:1)*st;l=Math.hypot(x,y,z);
+  if(l<.01||p.repairNormal&&z<0){x=y=0;z=1;l=1}
+  x/=l;y/=l;z/=l;
+  if(t<1){
+   const old=Math.hypot(ox,oy,oz),bx=old>=.01?ox/old:0,by=old>=.01?oy/old:0,bz=old>=.01?oz/old:1;
+   x=bx*(1-t)+x*t;y=by*(1-t)+y*t;z=bz*(1-t)+z*t;l=Math.hypot(x,y,z);
+   if(l<.01){x=y=0;z=1;l=1}x/=l;y/=l;z/=l;
+  }
+  o.data.set([(x*.5+.5)*255,(y*.5+.5)*255,(z*.5+.5)*255,a[i+3]],i);
+ }
+ return {out:o,bad:bad/(im.width*im.height),masked:masked/(im.width*im.height)};
+}
 export function curvature(im,strength=3,threshold=.15){const {width:w,height:h,data:a}=im,c=new Float32Array(w*h),e=new Float32Array(w*h),q=(x,y,k)=>a[(mod(y,h)*w+mod(x,w))*4+k]/127.5-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=(q(x+1,y,0)-q(x-1,y,0)-q(x,y+1,1)+q(x,y-1,1))*.5*strength;c[y*w+x]=s(.5+v*.5);e[y*w+x]=s((Math.abs(v)-threshold)*4)}return {curvature:scalar(c,w,h),edge:scalar(e,w,h)}}
 export function integrateNormal(im,iterations=100,strength=1,flip=false){const {width:w,height:h,data:a}=im;if(w*h>1048576)throw Error('Normal integration limited to 1 MP; resize first');const n=w*h,dx=new Float32Array(n),dy=new Float32Array(n),div=new Float32Array(n);let x=new Float32Array(n),y=x.slice();for(let i=0;i<n;i++){let z=Math.max(.1,a[i*4+2]/127.5-1);dx[i]=-(a[i*4]/127.5-1)/z;dy[i]=(a[i*4+1]/127.5-1)/z*(flip?-1:1)}for(let j=0;j<h;j++)for(let i=0;i<w;i++){let k=j*w+i;div[k]=dx[k]-dx[j*w+mod(i-1,w)]+dy[k]-dy[mod(j-1,h)*w+i]}for(let k=0;k<Math.min(200,Math.max(1,iterations));k++){for(let j=0;j<h;j++)for(let i=0;i<w;i++){let v=j*w+i;y[v]=(x[j*w+mod(i-1,w)]+x[j*w+mod(i+1,w)]+x[mod(j-1,h)*w+i]+x[mod(j+1,h)*w+i]-div[v])*.25}let t=x;x=y;y=t}let err=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){let k=j*w+i;err+=(x[j*w+mod(i+1,w)]-x[k]-dx[k])**2+(x[mod(j+1,h)*w+i]-x[k]-dy[k])**2}let mean=x.reduce((a,b)=>a+b,0)/n;return {field:x.map(v=>s(.5+(v-mean)*strength)),residual:Math.sqrt(err/(n*2))}}
 export function remap(a,p){let low=Math.min(.99,p.black??0),high=Math.max(low+.01,p.white??1),gamma=Math.max(.1,p.gamma??1);return a.map(v=>s((Math.pow(s((p.invert?1-v:v)-low)/(high-low),1/gamma)-.5)*(p.strength||1)+(p.midlevel??.5)))}
