@@ -1,0 +1,1032 @@
+{
+  "version": 1,
+  "productionIndexApproved": false,
+  "productRoutes": [
+    {
+      "path": "/normal-map-generator/",
+      "featureIds": [
+        "01",
+        "02",
+        "03"
+      ],
+      "proposedTitle": "Free Normal Map Generator – Image to Normal Map Online",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "normal map generator",
+        "normal map creator",
+        "normalmap generator",
+        "generate normal map",
+        "normal map maker",
+        "make normal map online",
+        "create normal map",
+        "normal map online generator",
+        "convert to normal map",
+        "image to normal map",
+        "normal texture generator",
+        "normal generator",
+        "texture to normal map",
+        "create normal map online",
+        "normal map generator online",
+        "nrm generator",
+        "online normal map generator",
+        "normal map maker online",
+        "free normal map generator",
+        "generate normals",
+        "make a normal map",
+        "make normal map",
+        "normal maps generator",
+        "normalmap maker",
+        "online normal map maker",
+        "picture to normal map",
+        "create normal map from image",
+        "generate normal map from image",
+        "height to normal map",
+        "normal maps online",
+        "normal map",
+        "map normal",
+        "normal map online",
+        "normal maps",
+        "normalmap online",
+        "normalmap",
+        "normal mapping",
+        "normal map texture",
+        "normal texture",
+        "surface normal map",
+        "texture normal map",
+        "normal map textures"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Free Normal Map Generator – Image to Normal Map Online"
+    },
+    {
+      "path": "/normal-map-converter/",
+      "featureIds": [
+        "04",
+        "05"
+      ],
+      "proposedTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "normal map converter"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair"
+    },
+    {
+      "path": "/bump-map-generator/",
+      "featureIds": [
+        "06"
+      ],
+      "proposedTitle": "Bump Map Generator – Create Grayscale Bump Textures",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "bump map maker",
+        "bump map generator",
+        "bump map creator",
+        "generate bump map",
+        "bump texture generator",
+        "bumpmap generator",
+        "bump map",
+        "bumpmap",
+        "bump texture",
+        "bump map texture"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Bump Map Generator – Create Grayscale Bump Textures"
+    },
+    {
+      "path": "/height-map-generator/",
+      "featureIds": [
+        "07"
+      ],
+      "proposedTitle": "Height Map Generator from Images – 16-bit PNG",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "heightmap",
+        "heightmap generator",
+        "height map generator",
+        "heightmaps",
+        "heightmap maker",
+        "height map maker",
+        "generate heightmap",
+        "height maps generator",
+        "generate height map",
+        "grayscale height map",
+        "image to height map",
+        "heightmap generator from image",
+        "height mapper"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Height Map Generator from Images – 16-bit PNG"
+    },
+    {
+      "path": "/displacement-map-generator/",
+      "featureIds": [
+        "08"
+      ],
+      "proposedTitle": "Displacement Map Generator – Height & Normal Map Conversion",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "disp map",
+        "convert normal map to displacement map",
+        "displacement map generator"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Displacement Map Generator – Height & Normal Map Conversion"
+    },
+    {
+      "path": "/roughness-map-generator/",
+      "featureIds": [
+        "09"
+      ],
+      "proposedTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "roughness map generator",
+        "create roughness map",
+        "gloss map",
+        "roughness texture"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss"
+    },
+    {
+      "path": "/metallic-map-generator/",
+      "featureIds": [
+        "10"
+      ],
+      "proposedTitle": "Metallic Map Generator – Edit Metalness Masks",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "metalness map generator"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Metallic Map Generator – Edit Metalness Masks"
+    },
+    {
+      "path": "/specular-map-generator/",
+      "featureIds": [
+        "11"
+      ],
+      "proposedTitle": "Specular Map Generator – Edit Specular Color & Intensity",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "make specular map online",
+        "specular map generator",
+        "specular map"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Specular Map Generator – Edit Specular Color & Intensity"
+    },
+    {
+      "path": "/ao-map-generator/",
+      "featureIds": [
+        "12"
+      ],
+      "proposedTitle": "Ambient Occlusion Map Generator – Approximate AO from Height",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "ambient occlusion"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Ambient Occlusion Map Generator – Approximate AO from Height"
+    },
+    {
+      "path": "/emission-map-generator/",
+      "featureIds": [
+        "13"
+      ],
+      "proposedTitle": "Emission Map Generator – Create Emissive Texture Masks",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "emission map generator"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Emission Map Generator – Create Emissive Texture Masks"
+    },
+    {
+      "path": "/albedo-map-generator/",
+      "featureIds": [
+        "14",
+        "31"
+      ],
+      "proposedTitle": "Albedo Map Generator – Reduce Lighting in Color Textures",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "albedo map",
+        "albedo texture",
+        "diffusemap",
+        "albedo image"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Albedo Map Generator – Reduce Lighting in Color Textures"
+    },
+    {
+      "path": "/textures/wood/",
+      "featureIds": [
+        "15"
+      ],
+      "proposedTitle": "Free Wood Textures – Seamless Wood Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "wood texture",
+        "wood texture pbr material",
+        "wooden texture",
+        "wood floor texture",
+        "seamless wood texture",
+        "wood flooring texture",
+        "wood texture seamless",
+        "wood textures",
+        "wooden floor texture",
+        "wood floor textures",
+        "wood plank texture",
+        "tileable wood texture",
+        "wood planks texture",
+        "wood seamless texture",
+        "plywood texture",
+        "tileable texture wood",
+        "wooden plank texture",
+        "oak wood texture",
+        "seamless wood textures",
+        "texture plywood",
+        "tileable wood textures",
+        "white wood texture",
+        "wood panel texture",
+        "black wood texture",
+        "texture oak wood",
+        "white oak texture",
+        "wood texture oak",
+        "wooden texture seamless",
+        "oak texture",
+        "timber texture",
+        "texture wood floor",
+        "wood floor seamless",
+        "wooden floorboard texture",
+        "seamless dark wood texture",
+        "seamless wood floor texture",
+        "wood tileable",
+        "timber flooring texture",
+        "wood texture tileable",
+        "wood trim texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Wood Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/brick/",
+      "featureIds": [
+        "16"
+      ],
+      "proposedTitle": "Free Brick Textures – Seamless Brick Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "brick texture",
+        "brick wall texture",
+        "brickwork texture",
+        "brick textures",
+        "brick wall tileable",
+        "brick tileable",
+        "bricks texture",
+        "brick texture seamless",
+        "brick seamless texture",
+        "seamless brick texture",
+        "stone brick texture",
+        "texture brick",
+        "white brick texture",
+        "cinder brick wall texture seamless",
+        "brick texture drawing",
+        "brick wall textures",
+        "grey brick texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Brick Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/stone/",
+      "featureIds": [
+        "17"
+      ],
+      "proposedTitle": "Free Stone Textures – Seamless Stone Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "stone texture",
+        "sandstone texture",
+        "granite texture",
+        "stone wall texture",
+        "limestone texture",
+        "stone textures",
+        "texture stone",
+        "white marble texture",
+        "sand stone texture",
+        "yellow kota stone texture seamless",
+        "wall stone texture",
+        "seamless marble texture",
+        "seamless stone texture",
+        "travertine texture",
+        "seamless sandstone texture",
+        "stone texture tileable"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Stone Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/metal/",
+      "featureIds": [
+        "18"
+      ],
+      "proposedTitle": "Free Metal Textures – Seamless Metal Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "metal texture",
+        "metallic texture",
+        "bronze glass texture seamless",
+        "dark bronze texture seamless",
+        "metal textures",
+        "steel texture",
+        "stainless steel texture",
+        "black metal texture",
+        "brass texture",
+        "copper texture",
+        "metal texture black",
+        "iron texture",
+        "metal texture seamless",
+        "seamless metal texture",
+        "black steel texture",
+        "blackened steel texture",
+        "steel texture seamless",
+        "metal sheet texture",
+        "texture black metal",
+        "gun metal seamless texture",
+        "metal panel texture",
+        "sheet metal texture",
+        "corten steel texture",
+        "metal seamless texture",
+        "seamless brass metal texture",
+        "black steel texture seamless",
+        "brass seamless texture",
+        "brass texture seamless",
+        "metallic seamless texture",
+        "seamless texture metal",
+        "stainless steel seamless texture",
+        "stainless steel texture seamless"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Metal Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/concrete/",
+      "featureIds": [
+        "19"
+      ],
+      "proposedTitle": "Free Concrete Textures – Seamless Concrete Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "microtopping texture seamless",
+        "concrete texture seamless",
+        "concrete wall texture",
+        "congrete texture",
+        "seamless concrete texture",
+        "concrete floor texture",
+        "conrete texture",
+        "cement block texture",
+        "concrete block texture",
+        "polished concrete texture",
+        "texture concrete",
+        "floor concrete texture",
+        "tileable concrete texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Concrete Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/fabric/",
+      "featureIds": [
+        "20"
+      ],
+      "proposedTitle": "Seamless Fabric Textures – Free Fabric Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "cloth texture",
+        "fabric textures",
+        "linen texture",
+        "felt texture",
+        "texture for fabric",
+        "fabric texture seamless",
+        "white fabric texture",
+        "cloth texture seamless",
+        "seamless fabric texture",
+        "seamless textile texture",
+        "tileable cloth texture",
+        "textile texture seamless",
+        "tileable fabric texture",
+        "cloth seamless texture",
+        "fabric seamless texture",
+        "fabric material seamless",
+        "seamless fabric textures"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Fabric Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/grass/",
+      "featureIds": [
+        "21"
+      ],
+      "proposedTitle": "Free Grass Textures – Seamless Grass Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "grass texture",
+        "textured grass",
+        "grass texture seamless",
+        "grass textures",
+        "seamless grass texture",
+        "grass seamless texture",
+        "repeating grass texture",
+        "tileable grass textures",
+        "grass tile texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Grass Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/carpet/",
+      "featureIds": [
+        "22"
+      ],
+      "proposedTitle": "Free Carpet Textures – Seamless Carpet Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "carpet texture",
+        "rug texture",
+        "rug texture seamless",
+        "texture carpet",
+        "carpet texture seamless",
+        "seamless carpet texture",
+        "seamless rug texture",
+        "seamless grey rug texture",
+        "carpet seamless texture",
+        "rug seamless texture",
+        "carpet floor texture",
+        "seamless carpet"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Carpet Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/leather/",
+      "featureIds": [
+        "23"
+      ],
+      "proposedTitle": "Free Leather Textures – Seamless Leather Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "leather texture",
+        "leather texture seamless",
+        "seamless leather texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Leather Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/tile/",
+      "featureIds": [
+        "24"
+      ],
+      "proposedTitle": "Free Tile Textures – Seamless Tile Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "tile floor texture",
+        "floor tile texture",
+        "porcelain tile texture",
+        "ceramic tile texture",
+        "subway tile texture",
+        "tile flooring texture",
+        "seamless tile texture",
+        "terrazzo texture",
+        "tile texture seamless",
+        "seamless texture tiles",
+        "terrazzo texture seamless",
+        "tiles texture seamless",
+        "seamless terrazzo texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Tile Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/asphalt/",
+      "featureIds": [
+        "25"
+      ],
+      "proposedTitle": "Free Asphalt Textures – Seamless Asphalt Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "asphalt texture",
+        "asphalt texture seamless",
+        "asphalt seamless texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Asphalt Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/textures/plastic/",
+      "featureIds": [
+        "26"
+      ],
+      "proposedTitle": "Free Plastic Textures – Seamless Plastic Texture Generator",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "recycled plastic texture"
+      ],
+      "evidenceGrade": "M",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Plastic Texture Generator – Editable Procedural Textures"
+    },
+    {
+      "path": "/seamless-texture-generator/",
+      "featureIds": [
+        "27"
+      ],
+      "proposedTitle": "Seamless Texture Generator – Make Tileable Textures Online",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "seamless texture generator",
+        "4k seamless texture generator",
+        "seamless texture creator",
+        "seamless texture maker",
+        "make seamless texture",
+        "create seamless texture",
+        "make texture seamless",
+        "make a texture seamless",
+        "make a seamless texture",
+        "seamless image",
+        "image seamless",
+        "make image seamless",
+        "tileable texture",
+        "seamless texture",
+        "seamless textures",
+        "texture seamless",
+        "tilable"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Seamless Texture Generator – Make Tileable Textures Online"
+    },
+    {
+      "path": "/texture-tiler/",
+      "featureIds": [
+        "28"
+      ],
+      "proposedTitle": "Image Tiler – Tile and Repeat Textures Online",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "image to tiles",
+        "tile image",
+        "image tiler",
+        "tileable",
+        "tiling textures",
+        "texture tiler",
+        "image tile",
+        "image tile generator",
+        "seamless tiling",
+        "tile picture generator",
+        "tiles generator"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Image Tiler – Tile and Repeat Textures Online"
+    },
+    {
+      "path": "/seamless-texture-checker/",
+      "featureIds": [
+        "29"
+      ],
+      "proposedTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "seamless texture checker",
+        "seamless pattern check",
+        "seamless file checker",
+        "seamless checker"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats"
+    },
+    {
+      "path": "/texture-blender/",
+      "featureIds": [
+        "30",
+        "32"
+      ],
+      "proposedTitle": "Texture Blender – Mix Textures with Masks & Layers",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Texture Blender – Mix Textures with Masks & Layers"
+    },
+    {
+      "path": "/batch-texture-converter/",
+      "featureIds": [
+        "33",
+        "34"
+      ],
+      "proposedTitle": "Batch Texture Converter – Resize, Convert & Export ZIP",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Batch Texture Converter – Resize, Convert & Export ZIP"
+    },
+    {
+      "path": "/noise-texture-generator/",
+      "featureIds": [
+        "35",
+        "36",
+        "38"
+      ],
+      "proposedTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "noise map generator",
+        "noise texture generator",
+        "perlin noise seamless",
+        "cloud noise texture",
+        "seamless noise texture"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise"
+    },
+    {
+      "path": "/voronoi-generator/",
+      "featureIds": [
+        "37"
+      ],
+      "proposedTitle": "Voronoi Generator – Tileable Cells & Distance Fields",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "voronoi tessellation generator"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Voronoi Generator – Tileable Cells & Distance Fields"
+    },
+    {
+      "path": "/camouflage-pattern-generator/",
+      "featureIds": [
+        "39"
+      ],
+      "proposedTitle": "Camouflage Pattern Generator – Custom Tileable Camo",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "camo generator",
+        "camouflage generator",
+        "camo maker",
+        "camouflage maker",
+        "camo pattern generator",
+        "camouflage pattern generator",
+        "custom camouflage patterns"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Camouflage Pattern Generator – Custom Tileable Camo"
+    },
+    {
+      "path": "/pattern-generator/",
+      "featureIds": [
+        "40",
+        "41"
+      ],
+      "proposedTitle": "Pattern Generator – Repeating Grids & Checkerboards",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "image pattern generator",
+        "tile generator",
+        "hex tile pattern generator",
+        "tile creator",
+        "tile pattern generator free",
+        "tiled pattern generator"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Pattern Generator – Repeating Grids & Checkerboards"
+    },
+    {
+      "path": "/texture-generator/",
+      "featureIds": [
+        "42"
+      ],
+      "proposedTitle": "Procedural Texture Generator – Create Editable Textures",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "texture generator",
+        "texture maker",
+        "image to texture",
+        "effect texture maker",
+        "textures maker"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Procedural Texture Generator – Create Editable Textures"
+    },
+    {
+      "path": "/pbr-channel-packer/",
+      "featureIds": [
+        "43",
+        "44"
+      ],
+      "proposedTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA"
+    },
+    {
+      "path": "/texture-atlas-packer/",
+      "featureIds": [
+        "45"
+      ],
+      "proposedTitle": "Texture Atlas Packer – Pack Images with UV Metadata",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "atlasing textures",
+        "texture atlases"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Texture Atlas Packer – Pack Images with UV Metadata"
+    },
+    {
+      "path": "/sprite-sheet-maker/",
+      "featureIds": [
+        "46"
+      ],
+      "proposedTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata"
+    },
+    {
+      "path": "/texture-compressor/",
+      "featureIds": [
+        "47"
+      ],
+      "proposedTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes"
+    },
+    {
+      "path": "/texture-memory-calculator/",
+      "featureIds": [
+        "48"
+      ],
+      "proposedTitle": "Texture Memory Calculator – GPU Formats & Mipmaps",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Texture Memory Calculator – GPU Formats & Mipmaps"
+    },
+    {
+      "path": "/pbr-texture-generator/",
+      "featureIds": [
+        "49"
+      ],
+      "proposedTitle": "Free PBR Texture Generator – Create Material Maps Online",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [
+        "pbr generator",
+        "pbr texture generator",
+        "pbr maps",
+        "pbr map",
+        "pbr mapping"
+      ],
+      "evidenceGrade": "A/B_PENDING",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "Free PBR Texture Generator – Create Material Maps Online"
+    },
+    {
+      "path": "/3d-material-preview/",
+      "featureIds": [
+        "50"
+      ],
+      "proposedTitle": "3D Material Preview – View PBR Maps with Lighting & UVs",
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "candidateKeywords": [],
+      "evidenceGrade": "U",
+      "intentReview": "HOLD",
+      "indexable": null,
+      "reason": "Final US SERP / independent content and product acceptance pending",
+      "fallbackTitle": "3D Material Preview – View PBR Maps with Lighting & UVs"
+    }
+  ],
+  "auxiliaryPaths": [
+    {
+      "path": "/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/tools/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/textures/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/guides/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/guides/normal-maps/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/guides/seamless-textures/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/guides/pbr-maps/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/about/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/privacy/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/terms/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/licenses/",
+      "indexable": null,
+      "reason": "Review pending"
+    },
+    {
+      "path": "/contact/",
+      "indexable": null,
+      "reason": "Review pending"
+    }
+  ]
+}

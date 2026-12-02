@@ -20,10 +20,19 @@ jobs:
       - run: npm run build
       - run: node --check public/editor.mjs && node --check public/worker.mjs && node --check public/shell.mjs
       - run: node scripts/verify.mjs
+      - name: 84 recipe monthly 512px checks
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/monthly-light.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          name: monthly-material-512-evidence
+          path: monthly-results/
+          retention-days: 14
       - name: Validate release evidence and fail-closed production gate
         run: |
           node scripts/release-gate.mjs
-          if node scripts/release-gate.mjs --production; then echo 'Unexpected production approval'; exit 1; fi
+          if node scripts/build-production.mjs; then echo 'Unexpected production approval'; exit 1; fi
       - name: Validate two-origin build artifacts (test origins only)
         run: |
           ISOLATION_TEST=1 BUILD_ROLE=outer OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs

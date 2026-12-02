@@ -1,0 +1,18 @@
+// Explicit production-only command. Preview builds remain unchanged. Fail closed.
+import fs from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8')),seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
+const run=(script,args=[],env={})=>{const p=spawnSync(process.execPath,[script,...args],{stdio:'inherit',env:{...process.env,...env}});if(p.status!==0)throw Error(script+' failed')};
+run('scripts/release-gate.mjs',['--production']);
+assert.equal(seo.productionIndexApproved,true,'Explicit production index approval required');
+const apex=new URL(release.productionDomain),work=new URL(release.workspaceOrigin);
+assert.equal(apex.protocol,'https:');assert.equal(work.protocol,'https:');assert.equal(apex.pathname,'/');assert.equal(work.pathname,'/');assert.equal(work.hostname,'studio.'+apex.hostname);assert.ok(!apex.search&&!work.search&&!apex.hash&&!work.hash&&!apex.username&&!work.username&&!apex.password&&!work.password);assert.ok(!apex.hostname.endsWith('.pages.dev'));
+const entries=[...seo.productRoutes,...seo.auxiliaryPaths];assert.equal(seo.productRoutes.length,40);assert.ok(entries.every(r=>typeof r.indexable==='boolean'&&r.reason));assert.ok(entries.some(r=>r.path==='/'&&r.indexable));
+run('scripts/build.mjs',[],{SITE_URL:apex.origin});for(const role of ['outer','workspace'])run('scripts/build-isolated.mjs',[],{BUILD_ROLE:role,OUTER_ORIGIN:apex.origin,WORKSPACE_ORIGIN:work.origin,ISOLATION_TEST:'0'});
+const dir='dist-outer',indexed=entries.filter(r=>r.indexable),xml=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+for(const r of entries){const file=dir+r.path+'index.html';let html=await fs.readFile(file,'utf8');assert.ok(html.includes('rel="canonical" href="'+apex.origin+r.path+'"'));if(r.indexable)html=html.replace('content="noindex,follow"','content="index,follow"');html=html.replaceAll('DEVELOPMENT PREVIEW','MATERIAL WORKSPACE').replace('Development preview: the complete V2.3 feature and quality gates are not yet satisfied. Indexing and advertising are disabled.','Local material tools. No advertising is enabled.').replace('No uploads. Development preview.','No uploads. Ad-free.');await fs.writeFile(file,html)}
+const headers=await fs.readFile(dir+'/_headers','utf8');await fs.writeFile(dir+'/_headers',headers.replace('  X-Robots-Tag: noindex, follow\n',''));await fs.writeFile(dir+'/robots.txt','User-agent: *\nAllow: /\nSitemap: '+apex.origin+'/sitemap.xml\n');
+const images=JSON.parse(await fs.readFile(dir+'/material-previews/manifest.json','utf8'));await fs.writeFile(dir+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+indexed.map(r=>'<url><loc>'+xml(apex.origin+r.path)+'</loc>'+Object.values(images).filter(i=>i.parent===r.path).flatMap(i=>[i.flat,i.sphere]).map(p=>'<image:image><image:loc>'+xml(apex.origin+p)+'</image:loc></image:image>').join('')+'</url>').join('')+'</urlset>');
+const email=release.verifiedContact;assert.match(email,/^[^\s<>&]+@[^\s<>&]+$/);const contact=dir+'/contact/index.html';await fs.writeFile(contact,(await fs.readFile(contact,'utf8')).replace('A verified contact address has not been configured.','Contact: '+xml(email)));
+await fs.writeFile('dist-workspace/robots.txt','User-agent: *\nDisallow: /\n');await fs.rm('dist-workspace/sitemap.xml',{force:true});console.log('Ad-free production artifacts generated; not deployed. '+indexed.length+' approved index paths. Verify DNS, HTTPS and host-specific redirects separately.');

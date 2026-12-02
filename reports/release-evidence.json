@@ -75,7 +75,9 @@
       "run": 46839879165,
       "result": "FAIL",
       "reason": "Actual Phaser 3.90 rotated sprite pixels mismatched; independent upright compatibility repack implemented; retest required"
-    }
+    },
+    "seoContract": "src/seo-decisions.json",
+    "monthly512": "scripts/monthly-light.mjs"
   },
   "visualFile": "reports/visual-review-e5d69b0.json",
   "keywordFile": "data/serp-review.json"
