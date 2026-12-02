@@ -52,3 +52,5 @@ Build generates 168 original 192px procedural flat and approximate shaded-color 
 ## Shared-route advanced functions
 
 Added Sobel/Scharr/clamp or periodic gradients, bounded smoothing and de-lighting, normal normalization/Z reconstruction/detail blending/curvature/edge mask, approximate normal integration with residual, scalar remapping, roughness/smoothness, metallic presets, multiscale AO, colored emission, local lighting suppression, multi-layer and masked blend, color correction, periodic simplex/gradient Perlin and fractal modes, transformed tiling and channel splitting/ORM/RMA. This expands existing routes only. Physical calibration, perceptual quality, complete color management, engine import, and all feature contracts remain subject to release gates.
+
+Local draft storage is opt-in for the ad-free preview: IndexedDB stores bounded validated project archives, explicit recovery/clear controls and one user-selected result for cross-tool handoff. Private material data must move to an isolated origin before any ad script is enabled; this same-origin preview is not an ad-isolation acceptance. No external persistence or background service.
