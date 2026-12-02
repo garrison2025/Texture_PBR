@@ -1,5 +1,5 @@
 import {rgb,mod,clamp,noise,hash} from './engine.mjs';
-import {herringboneCell} from './material-shapes.mjs';
+import {herringboneCell,woodFiber} from './material-shapes.mjs';
 export const unitFactor={mm:1,cm:10,m:1000,in:25.4};
 export function toMM(value,unit='mm'){const n=Number(value)*unitFactor[unit];if(!Number.isFinite(n)||n<=0)throw Error('Length must be positive');return n}
 export function layoutGeometry({width=1206,height=606,bodyW=600,bodyH=300,joint=3,offset=false,fit=true}={}){
@@ -45,7 +45,7 @@ export function complexLayoutGeometry({width=1206,height=606,bodyW=600,bodyH=300
 export function complexLayoutSample(g,x,y){
  if(g.pattern==='herringbone'){
   const h=herringboneCell(x/g.pitchX,y/g.pitchY,2*g.aspect,g.aspect);
-  return {edge:h.edge*g.shortPitch-g.joint/2,col:h.index,row:0,vertical:h.vertical};
+  return {edge:h.edge*g.shortPitch-g.joint/2,col:h.index,row:0,vertical:h.vertical,short:h.short,long:h.long};
  }
  const J=g.joint;
  if(g.pattern==='basketweave'){
@@ -82,16 +82,29 @@ export function complexLayoutSample(g,x,y){
 }
 
 export function exactLayout(category,variant,w,h,seed,options){
- const pattern=(category==='tile'?[null,'herringbone','hexagonal',null,'chevron','basketweave',null,'octagon-dot']:category==='brick'?[null,'flemish',null,null,'english','header','basketweave','herringbone']:[])[variant];
- if(!['brick','tile'].includes(category)||!Number.isInteger(variant)||variant<0||variant>7)throw Error('Exact layout is available for brick and tile recipes.');
- const g=(pattern?complexLayoutGeometry:layoutGeometry)({pattern,width:options.coverage,height:options.coverageH,bodyW:options.unit,bodyH:options.unitH,joint:options.joint,fit:options.fitLayout!==false,offset:category==='tile'?variant===3:variant!==3});
+ const wood=category==='wood',pattern=(category==='tile'?[null,'herringbone','hexagonal',null,'chevron','basketweave',null,'octagon-dot']:category==='brick'?[null,'flemish',null,null,'english','header','basketweave','herringbone']:wood?{8:'herringbone',9:'chevron'}:{})[variant];
+ if(!Number.isInteger(variant)||(wood?![0,6,7,8,9,10,11].includes(variant):!['brick','tile'].includes(category)||variant<0||variant>7))throw Error('Exact layout is available for board/parquet wood recipes, brick and tile. Choose a supported paving recipe.');
+ const args={pattern,width:options.coverage,height:options.coverageH,bodyW:options.unit,bodyH:options.unitH,joint:options.joint,fit:options.fitLayout!==false,offset:wood?variant===10:category==='tile'?variant===3:variant!==3};
+ if(wood&&variant===7&&Math.abs(args.bodyW-args.bodyH)>1e-7)throw Error('Alternating square parquet requires equal body length and width.');
+ let g=(pattern?complexLayoutGeometry:layoutGeometry)(args);
+ if(wood&&variant===7){const cols=Math.max(1,Math.round(g.widthMm/(2*g.pitchX)))*2,rows=Math.max(1,Math.round(g.heightMm/(2*g.pitchY)))*2,widthMm=args.fit?cols*g.pitchX:args.width,heightMm=args.fit?rows*g.pitchY:args.height;g={...g,widthMm,heightMm,cols,rows,periodic:Math.abs(widthMm/(2*g.pitchX)-Math.round(widthMm/(2*g.pitchX)))<1e-8&&Math.abs(heightMm/(2*g.pitchY)-Math.round(heightMm/(2*g.pitchY)))<1e-8};}
+
  const fullH=options.fullHeight||h,startY=options.startY||0,out=rgb(w,h),height=new Float32Array(w*h),rough=new Float32Array(w*h),ao=new Float32Array(w*h),metallic=new Float32Array(w*h),depth=clamp(options.jointDepth??.2,0,1),bevel=Math.min(g.bodyW/4,g.bodyH/4,Math.max(0,options.bevel??2));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
  const u=(x+.5)/w,v=((g.periodic?mod(startY+y,fullH):Math.max(0,Math.min(fullH-1,startY+y)))+.5)/fullH,mmX=u*g.widthMm,mmY=v*g.heightMm,row=Math.floor(mmY/g.pitchY),sx=mmX+(g.offset&&row%2?g.pitchX/2:0),col=Math.floor(sx/g.pitchX),X=mod(sx,g.pitchX),Y=mod(mmY,g.pitchY),edge=Math.min(X-g.joint/2,g.pitchX-X-g.joint/2,Y-g.joint/2,g.pitchY-Y-g.joint/2);
  const cell=pattern?complexLayoutSample(g,mmX,mmY):{edge,col:g.periodic?mod(col,g.cols):col,row:g.periodic?mod(row,g.rows):row};
  const mask=bevel?clamp(cell.edge/bevel):+(cell.edge>=0),mix=mask*mask*(3-2*mask),fine=noise(u,v,seed+7,96),n=noise(u,v,seed,16),i=y*w+x,tint=hash(cell.col,cell.row,seed);
- const color=category==='brick'?[170,82,54]:cell.dot?[83,89,92]:category==='tile'&&variant===6&&fine>.67?[125,119,112]:[212,205,189],mortar=[112,109,101],shade=.82+.28*tint+.1*(fine-.5);
- height[i]=clamp(.65-depth*(1-mix)+mix*(category==='brick'?.1*(n-.5):.025*(fine-.5)));rough[i]=.82*(1-mix)+(category==='brick'?.76:.32)*mix;ao[i]=.6+.4*mix;
+ const color=wood?(variant===6?[121,111,94]:[176,124,75]):category==='brick'?[170,82,54]:cell.dot?[83,89,92]:category==='tile'&&variant===6&&fine>.67?[125,119,112]:[212,205,189],mortar=wood?[58,46,34]:[112,109,101];
+ let grain=.5,crack=0,shade=.82+.28*tint+.1*(fine-.5);
+ if(wood){
+ const turn=variant===7&&mod(cell.col+cell.row,2)===1;
+ let short=cell.short??(turn?X/g.pitchX:Y/g.pitchY),long=cell.long??(turn?Y/g.pitchY:X/g.pitchX);
+ grain=woodFiber(short,long,seed,variant===11?28:20,variant,Math.abs(cell.col+cell.row*4096));
+ if(variant===6)crack=Math.pow(1-noise(short,long,seed+101,13),9);
+ if(variant===11)grain=clamp(grain+.15*Math.sin(2*Math.PI*long*32));
+ shade=(.68+.42*grain+.16*tint)*(1-.32*crack);
+ }
+ height[i]=clamp(.65-depth*(1-mix)+mix*(wood?.12*(grain-.5)-.22*crack:category==='brick'?.1*(n-.5):.025*(fine-.5)));rough[i]=.82*(1-mix)+(wood?.61+.15*(1-grain):category==='brick'?.76:.32)*mix;ao[i]=.6+.4*mix;
  out.data.set([...color.map((c,j)=>clamp(c*shade*mix+mortar[j]*(1-mix),0,255)),255],i*4);
  }return {...out,heightField:height,roughnessField:rough,aoField:ao,metallicField:metallic,geometry:{...g,mmPerPixelX:g.widthMm/w,mmPerPixelY:g.heightMm/fullH}};
 }

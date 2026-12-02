@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -190,9 +190,9 @@
     "materialRevision": {
       "state": "UNDER_VALIDATION",
       "changes": [
-        "normal reference strength",
-        "stone-06 directional mineral veins",
-        "grass-04 distinct clover leaflets"
+        "stone-06 irregular crossing partial veins",
+        "carpet-04 and carpet-06 overlapping curved fiber segments",
+        "wood exact paving geometry"
       ]
     },
     "engineFixturePayload": {
@@ -217,10 +217,16 @@
       }
     },
     "tilingRepair": {
-      "state": "PASS_UNIT_AND_BROWSER_SMOKE",
-      "reason": "Floating pixel boundary rounding and canvas premultiplied alpha loss",
-      "scope": "Exact integer repetition and raw non-interlaced unmanaged RGBA8 PNG decode/encode",
-      "run": 46853591617
+      "state": "PASS_REAL_SAME_INPUT",
+      "run": 46853591661,
+      "case": "251x193 RGBA8 repeated 3x3, both tools exact 753x579 and zero mismatch in all 3 runs",
+      "ownMedianMs": 290,
+      "referenceMedianMs": 2751
+    },
+    "woodExactLayout": {
+      "state": "UNDER_VALIDATION",
+      "scope": "board/parquet, herringbone, chevron, staggered and sawn wood layouts; independent dimension and strip pixel checks. Architextures terms explicitly prohibit automated use; competitor comparison BLOCKED.",
+      "terms": "https://architextures.org/terms"
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

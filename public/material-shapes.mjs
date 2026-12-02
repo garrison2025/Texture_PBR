@@ -101,8 +101,8 @@ export function pileField(u,v,seed,n,shag=false){
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
  const a=mod(ix+i,n),b=mod(iy+j,n),dx=x-ix-i-.12-.76*hash(a,b,seed),dy=y-iy-j-.12-.76*hash(a,b,seed+9),angle=hash(a,b,seed+23)*Math.PI*2;
  const X=dx*Math.cos(angle)+dy*Math.sin(angle),Y=-dx*Math.sin(angle)+dy*Math.cos(angle),radius=.19+.13*hash(a,b,seed+31);
- const d=shag?Math.hypot(X*.55,Y*1.5):Math.abs(Math.hypot(X,Y*.8)-radius);
- const z=Math.max(0,1-d/(shag?.42:.18));
+ const bend=shag?.14*Math.sin(4*X+angle):0,d=shag?Math.hypot(Math.max(0,Math.abs(X)-.48), (Y-bend)*2.8):Math.abs(Math.hypot(X,Y*.8)-radius);
+ const z=Math.max(0,1-d/(shag?.28:.18));
  if(z>best){best=z;tone=hash(a,b,seed+51)}
  }return {height:best,tone};
 }
@@ -111,11 +111,14 @@ export function pileField(u,v,seed,n,shag=false){
 // A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
- const broad=anisotropicNoise(u,v,seed+12,3,5),fine=noise(u,v,seed+23,17),flow=u*2+v+.63*(broad-.5)+.13*Math.sin(2*Math.PI*v)+.08*(fine-.5);
- const phase=mod(flow,1),dist=Math.min(phase,1-phase),width=.013+.035*noise(u,v,seed+39,7);
- const main=Math.max(0,1-dist/width),halo=Math.max(0,1-dist/(width*3.7))*.23;
- const branch=mod(flow+.18+.16*(noise(u,v,seed+47,5)-.5)+.11*Math.sin(2*Math.PI*(v+u)),1),b=Math.min(branch,1-branch);
- const fork=Math.max(0,1-b/.015)*Math.max(0,(noise(u,v,seed+51,4)-.38)*1.6)*.6;
+ const broad=anisotropicNoise(u,v,seed+12,3,5),fine=noise(u,v,seed+23,23);
+ // An irregular single main sweep, locally interrupted by broad cloud masks.
+ const flow=u+v+.88*(broad-.5)+.23*Math.sin(2*Math.PI*v)+.14*(fine-.5);
+ const phase=mod(flow,1),dist=Math.min(phase,1-phase),width=.008+.031*noise(u,v,seed+39,7);
+ const density=.24+.76*Math.pow(noise(u,v,seed+69,3),1.2);
+ const main=Math.max(0,1-dist/width)*density,halo=Math.max(0,1-dist/(width*5))*.24*density;
+ const other=mod(u-v+.71*(noise(u,v,seed+47,5)-.5)+.22*Math.sin(2*Math.PI*(u+v)),1),b=Math.min(other,1-other);
+ const fork=Math.max(0,1-b/(.009+.018*fine))*Math.max(0,(noise(u,v,seed+51,4)-.42)*1.9)*.75;
  return {vein:Math.min(1,main+halo+fork),cloud:broad};
 }
 // Leaflets have a midrib and a shallow heart-shaped outer notch.
