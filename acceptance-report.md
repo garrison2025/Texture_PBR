@@ -27,3 +27,6 @@ See reports/release-evidence.json and docs/release-gates.md. No missing evidence
 - 2a8c3f2 verified online run 46837884767. Firefox 159.0 and WebKit 27.2 both passed in run 46837823991. Firefox uses CPU fallback; WebKit uses WebGL2. Neither is a physical device test.
 - NormalMap-Online same-input benchmark run 46837533252 succeeded: five fixtures, three deterministic runs per input and product. Ours median 602/770/631/750/907 ms, reference 4414/4671/4514/4487/5450 ms. Defaults and normal slopes/signs differ; these are observed times including automation overhead, not equivalent-quality performance certification.
 - Actual Phaser 3.90.0 import run 46837638498 passed for two pages and four frames including trim and duplicate mappings. Rotation was not tested in that run.
+
+- Forced WebGL context loss and restoration passed in run 46839879032, with the original 2D output unchanged. Software GPU, not a physical device.
+- Phaser rotated native import failed pixel comparison in run 46839879165. Phaser 3.90 Frame source marks rotation unsupported. Retain generic rotated pages and emit separate upright Phaser pages when necessary; this is a compatibility workaround, not native rotated frame support.

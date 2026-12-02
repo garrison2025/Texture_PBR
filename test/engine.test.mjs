@@ -268,3 +268,6 @@ test('four visual correction recipes retain aligned direct and strip output',asy
 });
 
 test('CPU fallback supports four surfaces, UV repeat and channel solo',()=>{const m=structuredMaps(structuredMaterial('brick',48,48,42,0));const images=[0,1,2,3].map(shape=>shadePBRSphere(m,64,64,{shape,repeat:1}));assert.equal(new Set(images.map(x=>crc32(x.data))).size,4);assert.notDeepEqual(images[0].data,shadePBRSphere(m,64,64,{shape:0,repeat:3}).data);assert.notDeepEqual(images[0].data,shadePBRSphere(m,64,64,{shape:0,solo:2,repeat:1}).data);for(const im of images)assert.equal(im.data.length,64*64*4)});
+
+import {phaserCompatiblePack} from '../public/atlas.mjs';
+test('generic rotation is preserved and Phaser receives independent upright pages',()=>{const a=rgb(400,300),b=rgb(180,380);a.data.fill(120);b.data.fill(220);const opts={max:512,rotate:true,trimAlpha:false,deduplicate:false};const generic=packAtlas([a,b],opts);assert.equal(generic.pages.length,1);assert.ok(generic.frames[1].rotated);const safe=phaserCompatiblePack([a,b],generic,opts);assert.ok(safe.repacked);assert.equal(safe.packed.pages.length,2);assert.ok(safe.packed.frames.every(f=>!f.rotated));assert.ok(generic.frames[1].rotated);assert.throws(()=>phaserAtlas({pages:[],frames:generic.frames}),/upright/);});

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "2a8c3f28399656947329fcc772b1d19c1d473aa6",
+  "validatedProductCommit": "8633b7cd98c7b75f801889da86c2f98c75368973",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -65,6 +65,16 @@
       "sourcePages": 2,
       "frames": 4,
       "rotationTested": false
+    },
+    "gpuContextRecovery": {
+      "run": 46839879032,
+      "result": "PASS",
+      "environment": "Chromium software GPU, forced WEBGL_lose_context; physical GPU not tested"
+    },
+    "phaserRotation": {
+      "run": 46839879165,
+      "result": "FAIL",
+      "reason": "Actual Phaser 3.90 rotated sprite pixels mismatched; independent upright compatibility repack implemented; retest required"
     }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",

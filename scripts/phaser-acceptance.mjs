@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {rgb} from '../public/engine.mjs';
-import {packAtlas} from '../public/atlas.mjs';
+import {packAtlas,phaserCompatiblePack} from '../public/atlas.mjs';
 import {phaserAtlas} from '../public/sprite.mjs';
 import {encodePNG} from './preview-png.mjs';
 const dir='dist/phaser-acceptance',evidence='phaser-results';await fs.mkdir(dir,{recursive:true});await fs.mkdir(evidence,{recursive:true});
@@ -12,7 +12,7 @@ const a=make(320,320,7,11,300,300,[220,35,40]),b=make(320,320,12,8,300,300,[40,1
 const wide=make(404,304,2,2,400,300,[210,120,50]),tall=make(190,390,5,5,180,380,[70,90,220]);for(let y=5;y<385;y++)for(let x=5;x<185;x++)tall.data.set([...(y<195?(x<95?[230,40,50]:[40,220,60]):(x<95?[50,70,230]:[220,200,40])),255],(y*tall.width+x)*4);
 const images=[a,b,c,c],result=packAtlas(images,{max:512,padding:2,extrude:1,trimAlpha:true,deduplicate:true,rotate:false});
 const rotation=packAtlas([wide,tall],{max:512,padding:2,extrude:1,trimAlpha:true,deduplicate:false,rotate:true});assert.equal(rotation.pages.length,1);assert.equal(rotation.frames[1].rotated,true);
-const rotatedMeta=phaserAtlas({pages:rotation.pages.map((im,i)=>({file:'rotated-'+i+'.png',width:im.width,height:im.height})),frames:rotation.frames.map((f,i)=>({...f,name:'rotated-'+i+'.png'}))});await fs.writeFile(dir+'/rotated-0.png',encodePNG(rotation.pages[0]));await fs.writeFile(dir+'/rotated.json',JSON.stringify(rotatedMeta));
+const compat=phaserCompatiblePack([wide,tall],rotation,{max:512,padding:2,extrude:1,trimAlpha:true,deduplicate:false,rotate:true});assert.ok(compat.repacked);assert.ok(compat.packed.frames.every(f=>!f.rotated));const rotatedMeta=phaserAtlas({pages:compat.packed.pages.map((im,i)=>({file:'rotated-'+i+'.png',width:im.width,height:im.height})),frames:compat.packed.frames.map((f,i)=>({...f,name:'rotated-'+i+'.png'}))});for(const [i,im] of compat.packed.pages.entries())await fs.writeFile(dir+'/rotated-'+i+'.png',encodePNG(im));await fs.writeFile(dir+'/rotated.json',JSON.stringify(rotatedMeta));
 assert.ok(result.pages.length>=2);assert.equal(result.uniqueCount,3);
 const pages=result.pages.map((im,i)=>({file:'atlas-'+i+'.png',width:im.width,height:im.height}));
 const frames=result.frames.map((f,i)=>({...f,name:'frame-'+i+'.png'})),json=phaserAtlas({pages,frames});
@@ -26,6 +26,6 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
  await p.goto('http://127.0.0.1:4173/phaser-acceptance/');await p.waitForFunction(()=>window.report!==null,{},{timeout:30000});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const report=await p.evaluate(()=>window.report);assert.equal(report.version,'3.90.0');assert.deepEqual(report.errors,[]);assert.deepEqual(errors,[]);assert.equal(report.sourcePages,pages.length);assert.equal(report.names.length,4);for(let i=0;i<4;i++){assert.equal(report.frames[i].realWidth,images[i].width);assert.equal(report.frames[i].realHeight,images[i].height);assert.equal(report.frames[i].sourceIndex,frames[i].page)}
  const pixels=await p.evaluate(async()=>{const image=new Image();image.src=document.querySelector('canvas').toDataURL();await image.decode();const copy=document.createElement('canvas');copy.width=image.width;copy.height=image.height;const ctx=copy.getContext('2d');ctx.drawImage(image,0,0);return [[20,20],[350,20],[678,10],[738,10],[1,1],[671,1],[820,20],[960,20],[820,350],[960,350]].map(([x,y])=>Array.from(ctx.getImageData(x,y,1,1).data))});
- assert.deepEqual(report.rotated,{rotated:true,realWidth:190,realHeight:390});assert.deepEqual(pixels,[[220,35,40,255],[40,180,65,255],[40,80,220,255],[40,80,220,255],[16,16,16,255],[16,16,16,255],[230,40,50,255],[40,220,60,255],[50,70,230,255],[220,200,40,255]]);
- await p.screenshot({path:evidence+'/render.png'});await fs.writeFile(evidence+'/report.json',JSON.stringify({...report,pixels,rotationTested:true,pass:true},null,2));await fs.copyFile(dir+'/atlas.json',evidence+'/atlas.json');console.log(JSON.stringify({...report,pixels,rotationTested:true,pass:true}));
+ await p.screenshot({path:evidence+'/render.png'});await fs.writeFile(evidence+'/observed.json',JSON.stringify({...report,pixels},null,2));assert.deepEqual(report.rotated,{rotated:false,realWidth:190,realHeight:390});assert.deepEqual(pixels,[[220,35,40,255],[40,180,65,255],[40,80,220,255],[40,80,220,255],[16,16,16,255],[16,16,16,255],[230,40,50,255],[40,220,60,255],[50,70,230,255],[220,200,40,255]]);
+ await p.screenshot({path:evidence+'/render.png'});await fs.writeFile(evidence+'/report.json',JSON.stringify({...report,pixels,genericRotationPreserved:true,phaserUprightRepack:true,pass:true},null,2));await fs.copyFile(dir+'/atlas.json',evidence+'/atlas.json');console.log(JSON.stringify({...report,pixels,genericRotationPreserved:true,phaserUprightRepack:true,pass:true}));
 }finally{await browser?.close();server.kill()}
