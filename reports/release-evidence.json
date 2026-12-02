@@ -28,7 +28,7 @@
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46847821130,
+    "previewOnline": 46857915624,
     "normalCompetitor": {
       "run": 46837533252,
       "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
@@ -289,23 +289,56 @@
       "scope": "336 numerical combinations and 12 4K bundles; not current material fingerprint"
     },
     "latestMaterialVisualObservation": {
-      "run": 46855608641,
-      "commit": "91b3fad509a380139e3dc47490641225143d1c58",
+      "run": 46857582594,
+      "commit": "d95bfbfd61970f86a02653c8a1a95fe2f4508d87",
       "reviewed": [
         "stone-06",
-        "carpet-04",
-        "carpet-06",
-        "wood-03",
-        "wood-04",
-        "wood-05"
+        "carpet-04"
       ],
       "state": "QUALITY_GAPS",
-      "observations": "Actual diagnostic sheets: marble still repetitive; long pile fine and flat; end grain reflected rings at tiled boundaries; pine knots overly dark; ash grain legible but regular."
+      "observations": "Actual side-by-side flat, sphere and 3x3 sheets compared to 91b3fad: marble vein line becomes more intermittent, still thin and repetitive; long pile has stronger coarse/fine layering but reads as pale scratch lines, not convincingly dense pile.",
+      "artifacts": {
+        "stone": 15591008628,
+        "carpet": 15591737334
+      }
     },
     "atlasComparison": {
-      "state": "UNDER_VALIDATION",
-      "reference": "MIT free-tex-packer-core 0.5.0",
-      "scope": "20 identical original PNGs, three runs; exact reconstruction, trimming, duplicate and area metrics; test-only dependency. Not original commercial TexturePacker."
+      "state": "PASS_EXACT_RECONSTRUCTION_BOTH",
+      "run": 46858152905,
+      "commit": "30b84f01e76b0f878cad87bbf76a038948453771",
+      "report": "reports/atlas-benchmark-30b84f0.json",
+      "reference": "https://github.com/odrick/free-tex-packer-core",
+      "version": "0.5.0",
+      "scope": "Supplementary open-source reference, not commercial TexturePacker certification. Identical original PNGs and equivalent upright trim/dedup/512px settings. Timing excludes engine installation; both paths include encode/decode and metadata verification.",
+      "fixtures": 20,
+      "repeat": 3,
+      "own": {
+        "elapsedMs": 96,
+        "pages": 2,
+        "area": 341350,
+        "uniqueRects": 18,
+        "utilization": 0.8319144573018895,
+        "exactReconstructed": 20,
+        "hashes": [
+          "0fc3963aa5fd898cde68e017233290895b65fc5e54da94169974a94594e838db",
+          "af97be8585be322199073fa0ac228b2428c99027a79fd8e2f30bd81c49fb0ab2"
+        ]
+      },
+      "referenceFirst": {
+        "elapsedMs": 116,
+        "pages": 2,
+        "area": 361418,
+        "uniqueRects": 18,
+        "utilization": 0.7857217958153717,
+        "exactReconstructed": 20,
+        "hashes": [
+          "4affa0fb73da96dd7abacec3570aefcdf9dc1bd28b9bed998fd3f67e0c44f6a6",
+          "6d336e659e0fb862237aeda74aa4202c477af47665f488153bad1538ac059f65"
+        ]
+      },
+      "ownMedianMs": 96,
+      "referenceMedianMs": 47,
+      "limitation": "Test-only open source reference; not commercial TexturePacker certification or browser performance measurement."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

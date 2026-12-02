@@ -1,0 +1,182 @@
+{
+  "reference": "https://github.com/odrick/free-tex-packer-core",
+  "version": "0.5.0",
+  "license": "MIT",
+  "scope": "Supplementary open-source reference, not commercial TexturePacker certification. Identical original PNGs and equivalent upright trim/dedup/512px settings. Timing excludes engine installation; both paths include encode/decode and metadata verification.",
+  "options": {
+    "max": 512,
+    "padding": 2,
+    "extrude": 0,
+    "trimAlpha": true,
+    "deduplicate": true,
+    "rotate": false
+  },
+  "fixtures": [
+    {
+      "name": "sprite-00.png",
+      "sha256": "c21fca385e27f10387f485d6ddd23b9e8b512c3aba94a03ab8036fd5dba64125"
+    },
+    {
+      "name": "sprite-01.png",
+      "sha256": "814b321de2381f4180c662b20a2b510b8a9e8e25978b77aa894c75e079fbd071"
+    },
+    {
+      "name": "sprite-02.png",
+      "sha256": "389a4128eaf2988cf0ecb7589e97b9eea4debbe91947235c46ea419ae7b66b53"
+    },
+    {
+      "name": "sprite-03.png",
+      "sha256": "48f9bc8228072b55957f3e72f6511dbdf7edff1c5ca00c0772c24f8c7955b652"
+    },
+    {
+      "name": "sprite-04.png",
+      "sha256": "50f467b43caa2cde9e6c621966de8b54f4cbab698c5d8352be7b50bb2f943b6b"
+    },
+    {
+      "name": "sprite-05.png",
+      "sha256": "da762c9d75abcdb10bbf5592cd0bd006230673bc8e6114a9677a41e7d3e23c8f"
+    },
+    {
+      "name": "sprite-06.png",
+      "sha256": "41598a4b2b31aab1d9c578f5863d9e5386dc394b5bd4782a38252629c2e278ca"
+    },
+    {
+      "name": "sprite-07.png",
+      "sha256": "8d0891afa2c5ad789ca83f8a1d652350116194fbb55a01d32f1ce0c0777405bc"
+    },
+    {
+      "name": "sprite-08.png",
+      "sha256": "81e4d5fdbac1a4cd3abebdeef9e4f5263220e916b3a28f9a4bf6618c6b4ea1f3"
+    },
+    {
+      "name": "sprite-09.png",
+      "sha256": "910d387ec2d8e7a3fe7e97aa5601799982c2f42d67eca2cc1fcc7a6fe954f348"
+    },
+    {
+      "name": "sprite-10.png",
+      "sha256": "d945e56fa03377b05c3aae5665be01c107bb0fa7571700a6660c40b9d2f75771"
+    },
+    {
+      "name": "sprite-11.png",
+      "sha256": "95be767493c364b0879dd0fb723f79eb2929eb043aef88e5701e0588d3f4d9eb"
+    },
+    {
+      "name": "sprite-12.png",
+      "sha256": "5f40936ea1c1d8d8792dfcf8b5363cc5e37a5c2b4446833f35ff35671b265fc2"
+    },
+    {
+      "name": "sprite-13.png",
+      "sha256": "691aee8865421ed69ed72c43f75907524ab2bb4a47f176ff5bd764668aaa7534"
+    },
+    {
+      "name": "sprite-14.png",
+      "sha256": "1904f59cb32b095eb75dc3ab85a86ea945cd2861a9ec5d24764b259bfa33d4ec"
+    },
+    {
+      "name": "sprite-15.png",
+      "sha256": "22b036ba2f0f1f069477b53d29c6da7d299a3e687e98c0348c3d8fc23e4ad1d7"
+    },
+    {
+      "name": "sprite-16.png",
+      "sha256": "229246064253433e2041c50ad24669df19097a85ec7faff48977c36b9f29bd38"
+    },
+    {
+      "name": "sprite-17.png",
+      "sha256": "d1137d53c990964f771c78572d22c858cb76cf6d8fa8602ca61e2b8f7a61aa50"
+    },
+    {
+      "name": "sprite-18.png",
+      "sha256": "389a4128eaf2988cf0ecb7589e97b9eea4debbe91947235c46ea419ae7b66b53"
+    },
+    {
+      "name": "sprite-19.png",
+      "sha256": "48f9bc8228072b55957f3e72f6511dbdf7edff1c5ca00c0772c24f8c7955b652"
+    }
+  ],
+  "runs": [
+    {
+      "rep": 0,
+      "ours": {
+        "elapsedMs": 96,
+        "pages": 2,
+        "area": 341350,
+        "uniqueRects": 18,
+        "utilization": 0.8319144573018895,
+        "exactReconstructed": 20,
+        "hashes": [
+          "0fc3963aa5fd898cde68e017233290895b65fc5e54da94169974a94594e838db",
+          "af97be8585be322199073fa0ac228b2428c99027a79fd8e2f30bd81c49fb0ab2"
+        ]
+      },
+      "reference": {
+        "elapsedMs": 116,
+        "pages": 2,
+        "area": 361418,
+        "uniqueRects": 18,
+        "utilization": 0.7857217958153717,
+        "exactReconstructed": 20,
+        "hashes": [
+          "4affa0fb73da96dd7abacec3570aefcdf9dc1bd28b9bed998fd3f67e0c44f6a6",
+          "6d336e659e0fb862237aeda74aa4202c477af47665f488153bad1538ac059f65"
+        ]
+      }
+    },
+    {
+      "rep": 1,
+      "ours": {
+        "elapsedMs": 89,
+        "pages": 2,
+        "area": 341350,
+        "uniqueRects": 18,
+        "utilization": 0.8319144573018895,
+        "exactReconstructed": 20,
+        "hashes": [
+          "0fc3963aa5fd898cde68e017233290895b65fc5e54da94169974a94594e838db",
+          "af97be8585be322199073fa0ac228b2428c99027a79fd8e2f30bd81c49fb0ab2"
+        ]
+      },
+      "reference": {
+        "elapsedMs": 47,
+        "pages": 2,
+        "area": 361418,
+        "uniqueRects": 18,
+        "utilization": 0.7857217958153717,
+        "exactReconstructed": 20,
+        "hashes": [
+          "4affa0fb73da96dd7abacec3570aefcdf9dc1bd28b9bed998fd3f67e0c44f6a6",
+          "6d336e659e0fb862237aeda74aa4202c477af47665f488153bad1538ac059f65"
+        ]
+      }
+    },
+    {
+      "rep": 2,
+      "ours": {
+        "elapsedMs": 98,
+        "pages": 2,
+        "area": 341350,
+        "uniqueRects": 18,
+        "utilization": 0.8319144573018895,
+        "exactReconstructed": 20,
+        "hashes": [
+          "0fc3963aa5fd898cde68e017233290895b65fc5e54da94169974a94594e838db",
+          "af97be8585be322199073fa0ac228b2428c99027a79fd8e2f30bd81c49fb0ab2"
+        ]
+      },
+      "reference": {
+        "elapsedMs": 43,
+        "pages": 2,
+        "area": 361418,
+        "uniqueRects": 18,
+        "utilization": 0.7857217958153717,
+        "exactReconstructed": 20,
+        "hashes": [
+          "4affa0fb73da96dd7abacec3570aefcdf9dc1bd28b9bed998fd3f67e0c44f6a6",
+          "6d336e659e0fb862237aeda74aa4202c477af47665f488153bad1538ac059f65"
+        ]
+      }
+    }
+  ],
+  "state": "PASS_EXACT_RECONSTRUCTION_BOTH",
+  "run": 46858152905,
+  "commit": "30b84f01e76b0f878cad87bbf76a038948453771"
+}

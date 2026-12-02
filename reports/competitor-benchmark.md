@@ -76,3 +76,7 @@ Run 46854392934. Three executions each. Original synthetic crops; not photo fixt
 Transparent non-square tiling: exact raw RGBA samples, zero mismatched components on all 3 runs of both tools. Earlier actual run 46853591661: own median 290 ms; reference median 2751 ms. 84-recipe visual signoff remains separate.
 
 Architextures terms (https://architextures.org/terms) prohibit automated use and competing reuse of content. Exact wood paving is independently verified, but competitor runs remain BLOCKED. TexturePacker Essential free mode is noncommercial (https://www.codeandweb.com/texturepacker/knowledgebase/is-texturepacker-free); do not use commercial CI evaluation without permission. Do not use paid license workarounds. Original fixture checks remain required.
+
+## Supplemental open-source atlas comparison (actual)
+
+Run 46858152905, 30b84f0; Free Texture Packer core 0.5.0 (MIT); 20 identical original PNGs, two repeated images, upright trim and duplicate detection, 512px maximum, padding 2, no extrusion. Three valid executions each. Both recovered all 20 originals byte-exactly on each run; 18 unique frames, two pages, stable output hashes. Own area 341350 px (83.19% utilization), reference area 361418 px (78.57%); medians 96 ms vs 47 ms. Timing is Node benchmark, not browser UI timing. No claim of commercial TexturePacker certification. Source evidence: reports/atlas-benchmark-30b84f0.json. Vextrude retry 46857254753: all three own six-map ZIP/lock tests passed, reference download event timed out, no comparable output.
