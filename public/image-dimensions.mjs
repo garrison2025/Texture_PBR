@@ -1,0 +1,9 @@
+// Inspect dimensions before browser allocates decoded bitmap. Accepted PNG/JPEG/WebP only.
+export function imageDimensions(a){
+ const d=new DataView(a.buffer,a.byteOffset,a.byteLength),n=a.length,match=(p,s)=>p+s.length<=n&&[...s].every((c,i)=>a[p+i]===c.charCodeAt(0));
+ const valid=(w,h,format)=>{if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>16777216)throw Error('Input dimensions exceed 16 MP or are invalid');return {width:w,height:h,format}};
+ if(n>=33&&a[0]===137&&match(1,'PNG')&&a[4]===13&&a[5]===10&&a[6]===26&&a[7]===10&&match(12,'IHDR'))return valid(d.getUint32(16),d.getUint32(20),'png');
+ if(n>=12&&a[0]===255&&a[1]===216){let p=2;while(p+4<=n){if(a[p++]!==255)throw Error('Malformed JPEG marker');while(a[p]===255)p++;const m=a[p++];if(m===217||m===218)break;if(m===1||m>=208&&m<=215)continue;if(p+2>n)break;const len=d.getUint16(p);if(len<2||p+len>n)throw Error('Truncated JPEG segment');if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(m)){if(len<8)throw Error('Invalid JPEG dimensions');return valid(d.getUint16(p+5),d.getUint16(p+3),'jpeg')}p+=len}throw Error('JPEG dimensions not found')}
+ if(n>=20&&match(0,'RIFF')&&match(8,'WEBP')){let p=12;const u24=k=>a[k]+(a[k+1]<<8)+(a[k+2]<<16);while(p+8<=n){let len=d.getUint32(p+4,true),q=p+8;if(q+len>n)throw Error('Truncated WebP chunk');if(match(p,'VP8X')&&len>=10)return valid(u24(q+4)+1,u24(q+7)+1,'webp');if(match(p,'VP8L')&&len>=5&&a[q]===47){const b=d.getUint32(q+1,true);return valid((b&16383)+1,((b>>>14)&16383)+1,'webp')}if(match(p,'VP8 ')&&len>=10&&a[q+3]===157&&a[q+4]===1&&a[q+5]===42)return valid(d.getUint16(q+6,true)&16383,d.getUint16(q+8,true)&16383,'webp');p=q+len+(len&1)}throw Error('WebP dimensions not found')}
+ throw Error('Unsupported or malformed image; use PNG, JPEG, WebP or supported TGA/BMP/TIFF');
+}
