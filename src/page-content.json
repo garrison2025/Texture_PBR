@@ -1,0 +1,264 @@
+{
+  "descriptions": {
+    "10": [
+      "Create a metallic mask with explicit dielectric, metal, threshold or constant modes.",
+      "Use zero for a dielectric and one for bare metal; mixed pixels can represent a coverage mask.",
+      "Threshold mode is only a brightness-based estimate. Choose a constant when you know the material.",
+      "Export linear mask data and verify the material in its renderer."
+    ],
+    "11": [
+      "Create a specular color proxy or a constant dielectric reflectance texture.",
+      "Choose a dielectric constant, metallic color proxy or brightness estimate.",
+      "Adjust tint and intensity. A specular-gloss workflow is not equivalent to metallic-roughness in every shader.",
+      "The output is an editable estimate, not a measurement of physical reflectance."
+    ],
+    "12": [
+      "Estimate ambient occlusion from local height differences.",
+      "Import a height map for the most interpretable result.",
+      "Change neighborhood radius and strength; the estimate considers multiple directions and distances.",
+      "The result approximates local cavities and is not a geometric ray-traced bake."
+    ],
+    "13": [
+      "Generate a colored emission texture from a brightness mask.",
+      "Import a texture with regions intended to emit light.",
+      "Adjust threshold, color and strength. Inspect the result before export.",
+      "The emitted appearance depends on exposure and the destination engine; it is not a measured luminance map."
+    ],
+    "14": [
+      "Reduce low-frequency illumination variation in a color texture.",
+      "Import a photo or color texture and select an illumination neighborhood radius.",
+      "Compare the source and output. Adjust strength to suppress low-frequency variation.",
+      "Shadows, clipped highlights and specular reflections cannot generally be recovered losslessly from one photograph."
+    ],
+    "27": [
+      "Repair texture repeats with local blend, graph-cut and patch candidates.",
+      "Load an image, choose overlap width and optionally search a periodic offset.",
+      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask.",
+      "Inspect repeated patterns and internal details before export. Edge score alone does not prove seamless appearance."
+    ],
+    "28": [
+      "Repeat an image horizontally and vertically with scale, offset and rotation.",
+      "Import the image and choose X and Y repetitions independently.",
+      "Adjust sampling scale, offset and rotation. Output is limited by the pixel budget.",
+      "Check the final dimensions before export. Repeating a texture does not repair its original seams."
+    ],
+    "29": [
+      "Inspect texture edges with a difference heatmap and repeated preview.",
+      "Import the texture to compare opposite edges.",
+      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences.",
+      "Adjacent periodic samples need not be identical. Inspect visible structure rather than treating the score as an absolute verdict."
+    ],
+    "30": [
+      "Blend aligned textures and apply color corrections in the browser.",
+      "Import base and layer images of equal size; for a mask, import the third image.",
+      "Adjust mix, hue, saturation, levels and gamma in the appropriate operation mode.",
+      "Color correction is intended for color textures, not encoded normal vectors or physical scalar maps."
+    ],
+    "33": [
+      "Resize and convert a bounded local queue of texture images.",
+      "Select multiple files, a target width and an output format.",
+      "The converter preserves aspect ratio; quality controls apply to lossy formats. JPEG does not preserve alpha.",
+      "For multiple files, download the resulting ZIP. Review dimensions and preserve source data separately."
+    ],
+    "35": [
+      "Generate reproducible Perlin, simplex and fractal noise textures.",
+      "Choose a noise mode, integer seed and frequency.",
+      "Fractal, ridged and turbulence modes combine octaves. The simplex mode blends periodic samples.",
+      "Download grayscale noise as a starting point for procedural materials; check repeat continuity in the tiler."
+    ],
+    "37": [
+      "Create periodic Voronoi distance and edge fields.",
+      "Select frequency, seed and distance metric.",
+      "F1 is the nearest cell distance, F2 the second nearest, and F2−F1 emphasizes cell boundaries.",
+      "Export the selected grayscale field for further material editing."
+    ],
+    "39": [
+      "Create original camouflage-like procedural patterns with a custom palette.",
+      "Choose four colors, seed, frequency and density.",
+      "Adjust the palette and spatial scale, then examine the repeat.",
+      "The result is an artistic pattern, not a reproduction of a branded or certified camouflage design."
+    ],
+    "40": [
+      "Generate repeating grid and checkerboard textures.",
+      "Select grid or checkerboard, color and frequency.",
+      "Grid mode supports line width and transparent background. Rotation may break rectangular repeat continuity.",
+      "Export PNG for alpha support. Verify the desired repeat in the tiler."
+    ],
+    "42": [
+      "Explore procedural material structures with reproducible parameters.",
+      "Choose a material family, seed, scale and resolution.",
+      "Preview the generated color texture. Use a dedicated material category for its full set of named recipes.",
+      "The output is a procedural approximation and does not represent scanned material."
+    ],
+    "43": [
+      "Pack independent scalar channels into RGBA or split a source texture.",
+      "Import grayscale images of equal dimensions in the documented AO, roughness, metallic order for ORM and RMA.",
+      "Choose a channel layout or select Split to inspect R, G, B and A independently.",
+      "Use non-color import settings for data maps. Confirm conventions in the target engine."
+    ],
+    "45": [
+      "Pack local sprites into bounded texture atlas pages.",
+      "Import images and choose a maximum page size. Transparent margins are trimmed; exact duplicates share a frame.",
+      "Optional color-sprite rotation and power-of-two pages alter packing. Padding and extrusion protect atlas borders.",
+      "Export ZIP containing PNG pages and JSON metadata with source coordinates, page and rotation. Actual engine format compatibility remains unverified."
+    ],
+    "46": [
+      "Arrange source images into a regular sprite sheet grid.",
+      "Import frames in intended sequence.",
+      "Preview the animation and adjust its frame rate. The grid uses the largest source frame dimensions.",
+      "Export the sheet and frame JSON. Engine-specific import and advanced frame ordering are not yet certified."
+    ],
+    "47": [
+      "Compare local image encodings without uploading a texture.",
+      "Choose PNG, JPEG, WebP or TGA and set applicable quality.",
+      "Inspect the encoded file size and preview. Lossy formats may damage data maps or fine features.",
+      "Disk size is not GPU texture memory; use the memory calculator for block and mip estimates."
+    ],
+    "48": [
+      "Estimate texture storage for uncompressed and block-compressed GPU formats.",
+      "Enter width, height, array layers and format.",
+      "Enable a full mip chain to include every level down to 1×1; block-compressed formats round each level to blocks.",
+      "The result is byte storage, not actual driver allocation or an encoding tool."
+    ],
+    "49": [
+      "Generate and manage a six-map PBR material project in the browser.",
+      "Import or generate a base and independently replace height, normal, roughness, metallic and AO slots.",
+      "Lock manually edited maps; upstream revisions mark dependent results stale. Explicitly recalculate as needed.",
+      "Save a project ZIP or export a consistent material bundle with an optional unverified engine channel layout."
+    ],
+    "50": [
+      "Inspect material maps under diagnostic WebGL2 lighting.",
+      "Import or replace the base, height, normal, roughness, metallic and AO maps.",
+      "Choose sphere, plane, cylinder or cube; adjust light, exposure and UV repetitions or isolate a channel.",
+      "Save a preview PNG without changing map data. The renderer is diagnostic, not a guarantee of engine appearance."
+    ],
+    "01": [
+      "Create tangent-space normal maps from color images or height data with a local gradient filter.",
+      "Import a color image or linear height map. For calibrated four-light reconstruction, select four equal-exposure images in top, right, bottom, left order.",
+      "Adjust strength, gradient kernel and smoothing. Select Repeat for tiled height fields or Clamp for non-periodic images.",
+      "Compare the source and result, inspect the confidence map when available and export a PNG. A photograph only provides an estimated surface."
+    ],
+    "04": [
+      "Convert or edit a tangent-space normal map without uploading it.",
+      "Flip the green channel to switch conventions only when you know the source and target. A double flip restores the original bytes.",
+      "Use normalization, optional positive Z reconstruction or a second detail map. Curvature and edge outputs are local derivative estimates.",
+      "Export the chosen result. A normal map alone cannot identify its original engine convention."
+    ],
+    "06": [
+      "Create a grayscale bump texture with levels, gamma and inversion.",
+      "Choose an image; a 16-bit grayscale input retains the high precision field.",
+      "Set black and white points, gamma, strength and midlevel to control surface relief.",
+      "A bump map is scalar relief, while a normal map encodes direction. Neither guarantees a measured surface."
+    ],
+    "07": [
+      "Generate a material height field and download true 16-bit grayscale PNG.",
+      "Import a grayscale height image or use a color image as a brightness proxy.",
+      "Remap levels and gamma. Export keeps 16-bit data; the on-screen display is an 8-bit preview.",
+      "This tool is intended for surface textures, not terrain DEM or geospatial elevation."
+    ],
+    "08": [
+      "Remap material height or approximately integrate a normal map.",
+      "Choose height remapping for a known scalar field, or normal integration for a tangent-space normal map.",
+      "Adjust midlevel and strength; the periodic integrator reports gradient residual and is limited to 1 MP.",
+      "Absolute displacement scale cannot be inferred from the source image. Set it explicitly in the destination renderer."
+    ],
+    "09": [
+      "Estimate or manually set roughness and derive compatible smoothness.",
+      "Roughness is linear scalar data; higher values generally produce wider highlights.",
+      "Use the manual constant mode or the brightness estimate. Smoothness is computed as one minus roughness.",
+      "Gloss is only interchangeable under a compatible shader definition. An image does not uniquely determine roughness."
+    ]
+  },
+  "materialCopy": {
+    "wood": "Straight grain, end grain, knots, planks and parquet-style layouts",
+    "brick": "Running bonds, staggered courses, worn bricks and paving layouts",
+    "stone": "Pebbles, granite-like grain, slate-like layers and mineral-vein patterns",
+    "metal": "Brushed surfaces, oxidation, hammered and cast finishes",
+    "concrete": "Cast pores, polished aggregate, board marks and cracks",
+    "fabric": "Plain weave, twill, knit, slub yarn and basket weave",
+    "grass": "Short blades, meadow, dry patches and clover-like foliage",
+    "carpet": "Loop pile, cut pile, woven rug and ribbed patterns",
+    "leather": "Fine grain, pebbled grain, creases and embossed patterns",
+    "tile": "Square, offset, hexagonal and patterned tile layouts",
+    "asphalt": "Fine and coarse aggregate, weathered and repaired surfaces",
+    "plastic": "Matte, glossy, speckled and molded surfaces"
+  },
+  "guideCopy": [
+    {
+      "id": "normal-maps",
+      "title": "Normal Maps Guide – Colors, Direction & How to Make Normal Maps",
+      "h1": "Normal Maps: Colors, Direction and Creation",
+      "sections": [
+        [
+          "What a Normal Map Does",
+          "A tangent-space normal map encodes the direction of a surface at each texel. It changes shading, not the silhouette. In 2D rendering it can also provide directional lighting when the shader supports that workflow.",
+          "/normal-map-generator/"
+        ],
+        [
+          "Normal Map Color and Vector Values",
+          "Decode RGB from [0,255] to [-1,1], then normalize the vector. Red and green represent tangent axes and blue the local surface normal. Treat this data as non-color. A base-color texture serves a different purpose.",
+          "/normal-map-converter/"
+        ],
+        [
+          "Flat and Neutral Normal Maps",
+          "A flat positive-Z normal is approximately RGB (128,128,255) in 8-bit encoding. The small quantization error at the center is expected. Smoothing and normalization should retain an upward direction.",
+          "/normal-map-converter/"
+        ],
+        [
+          "How to Make a Normal Map",
+          "Import a linear height field and choose a gradient kernel and strength. For a photograph, choose the color estimate instead; shadows can become false relief. Compare the normal output and preview.",
+          "/height-map-generator/"
+        ],
+        [
+          "Normal Maps in Unity",
+          "Use the engine's normal-map import workflow and verify the green-channel direction with a known test surface. Unity version and shader settings affect import. This site's engine import has not yet been certified.",
+          "/normal-map-converter/"
+        ]
+      ]
+    },
+    {
+      "id": "seamless-textures",
+      "title": "Seamless Textures Guide – Make and Test Tileable Images",
+      "h1": "How to Make Seamless and Tileable Textures",
+      "sections": [
+        [
+          "Create a Seamless Texture",
+          "Wrap the image and compare overlap repair candidates. A graph cut seeks a low-cost boundary between overlapping regions, while patch matching borrows nearby structure. Inspect brick lines, wood grain and weave continuity.",
+          "/seamless-texture-generator/"
+        ],
+        [
+          "Check Tiling and Edge Seams",
+          "Use a 3×3 repeat and inspect both axes. An edge difference heatmap shows large discontinuities, but smooth borders can still hide interior ghosts or distorted structures.",
+          "/seamless-texture-checker/"
+        ],
+        [
+          "Photoshop Pattern Workflow",
+          "The browser tools here export repeating image textures. Adobe Photoshop version-specific steps have not been tested; consult its documentation for the actual pattern import and offset workflow.",
+          "/texture-tiler/"
+        ]
+      ]
+    },
+    {
+      "id": "pbr-maps",
+      "title": "PBR Maps Guide – Albedo, AO and Texture Resolution",
+      "h1": "PBR Maps and Texture Resolution Explained",
+      "sections": [
+        [
+          "Albedo and Base Color",
+          "Base color describes the surface color in a material workflow. A photograph includes lighting and reflections, so de-lighting can only estimate the underlying color. Color textures normally use sRGB; scalar maps are linear data.",
+          "/albedo-map-generator/"
+        ],
+        [
+          "Ambient Occlusion",
+          "AO represents reduced ambient illumination in cavities. A height-based estimate can highlight nearby occlusion, but is not equivalent to a ray-traced geometry bake.",
+          "/ao-map-generator/"
+        ],
+        [
+          "1K and 2K Texture Sizes",
+          "A square 1K texture has 1024×1024 texels, 2K has 2048×2048. RGBA8 uses four bytes per texel before mipmaps. Block formats round each level to complete blocks; compressed file size differs from GPU storage.",
+          "/texture-memory-calculator/"
+        ]
+      ]
+    }
+  ]
+}
