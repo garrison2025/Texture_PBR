@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "d702f8c321e24a37f4a55fabb40d9672fdf618df",
+  "validatedProductCommit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -27,7 +27,7 @@
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46844372104,
+    "previewOnline": 46846669333,
     "normalCompetitor": {
       "run": 46837533252,
       "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
@@ -101,13 +101,24 @@
     },
     "coreNormalBenchmark": {
       "run": 46844769954,
-      "scope": "36 core recipe same-input height-to-normal comparisons only, not complete appearance comparison",
-      "state": "NOT_RUN until verified"
+      "sourceCommit": "4ed65b80197e6d193f2444e680acceeea75b3617",
+      "scope": "36 original core height-field fixtures, same PNG per pair, 509×521px, three runs per product, 216 successful exports. Not full material appearance comparison. Some recipe algorithms changed after this evidence; retest changed fixtures before final acceptance.",
+      "cases": 36,
+      "exports": 216,
+      "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
+      "report": "reports/core-normal-benchmark-4ed65b8.json",
+      "fasterMedianCases": 30
     },
     "exportContract": {
       "commit": "50dbe2ca37e044dad831c011a0aded7c28d66dac",
       "description": "Version, shader, linear/sRGB, normal convention, CRC and coverage",
       "state": "UNDER_VALIDATION"
+    },
+    "visualCorrectionsLatest": {
+      "commit": "d75f019c6ea6bc957916cb974d1e1db5da11cba9",
+      "run": 46846171723,
+      "state": "UNDER_REVIEW",
+      "count": 29
     }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",

@@ -1,0 +1,5267 @@
+{
+  "schema": 1,
+  "sourceCommit": "4ed65b80197e6d193f2444e680acceeea75b3617",
+  "run": 46844769954,
+  "competitor": "https://cpetry.github.io/NormalMap-Online/",
+  "scope": "36 original core height-field fixtures, same PNG per pair, 509×521px, three runs per product, 216 successful exports. Not full material appearance comparison. Some recipe algorithms changed after this evidence; retest changed fixtures before final acceptance.",
+  "limitations": "Different default parameters and concurrent CI workloads. Not quality-equivalent speed certification. All originals synthetic. Recipe changes after this commit invalidate affected input-hash comparisons for final acceptance.",
+  "cases": 36,
+  "groups": [
+    {
+      "job": 143334125676,
+      "date": "2026-12-02T08:52:26.402Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "fabric-01",
+          "inputSHA256": "f23125925320ae1617240a9ad807cb6951c7845aaa77d86376aa030a709fbe40",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 166,
+              "totalMs": 308,
+              "sha256": "1291bd6d5f6a8eae63abff821def8805f5cb74eab094e8b20112ab3d4a2d86eb",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0004581319604339225,
+                "meanY": 0.000486043593024069,
+                "meanZ": 0.9291661045358066,
+                "meanAbsX": 0.1890807236074168,
+                "maxLengthError": 0.005969373805238876
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 808,
+              "totalMs": 8417,
+              "sha256": "1291bd6d5f6a8eae63abff821def8805f5cb74eab094e8b20112ab3d4a2d86eb",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0004581319604339225,
+                "meanY": 0.000486043593024069,
+                "meanZ": 0.9291661045358066,
+                "meanAbsX": 0.1890807236074168,
+                "maxLengthError": 0.005969373805238876
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 792,
+              "totalMs": 7996,
+              "sha256": "1291bd6d5f6a8eae63abff821def8805f5cb74eab094e8b20112ab3d4a2d86eb",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0004581319604339225,
+                "meanY": 0.000486043593024069,
+                "meanZ": 0.9291661045358066,
+                "meanAbsX": 0.1890807236074168,
+                "maxLengthError": 0.005969373805238876
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3068,
+              "totalMs": 10098,
+              "sha256": "74aa9bc89ce7beaedf2e3619711c2c02a84ceca4e48cca85bf5c08c61e67b5f5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0011408958578712103,
+                "meanY": 0.0007676801566327798,
+                "meanZ": -0.43481161813805314,
+                "meanAbsX": 0.5367041355128732,
+                "maxLengthError": 0.28567058993384387
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 3277,
+              "totalMs": 8904,
+              "sha256": "74aa9bc89ce7beaedf2e3619711c2c02a84ceca4e48cca85bf5c08c61e67b5f5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0011408958578712103,
+                "meanY": 0.0007676801566327798,
+                "meanZ": -0.43481161813805314,
+                "meanAbsX": 0.5367041355128732,
+                "maxLengthError": 0.28567058993384387
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 3038,
+              "totalMs": 8316,
+              "sha256": "74aa9bc89ce7beaedf2e3619711c2c02a84ceca4e48cca85bf5c08c61e67b5f5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0011408958578712103,
+                "meanY": 0.0007676801566327798,
+                "meanZ": -0.43481161813805314,
+                "meanAbsX": 0.5367041355128732,
+                "maxLengthError": 0.28567058993384387
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7996,
+            "range": [
+              308,
+              8417
+            ]
+          },
+          "referenceTiming": {
+            "median": 8904,
+            "range": [
+              8316,
+              10098
+            ]
+          }
+        },
+        {
+          "name": "fabric-02",
+          "inputSHA256": "a626a6aeb94bc7d5a4454974e66cfc5d3086871fb1cfa7fb4224e39a14978bc1",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 788,
+              "totalMs": 7619,
+              "sha256": "d18321796d5d38f1efb4ab64441989ca968b1675e93a9a79900533b35448c735",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00038539159965404225,
+                "meanY": 0.0005671322412039465,
+                "meanZ": 0.9321015514034046,
+                "meanAbsX": 0.17648394549504348,
+                "maxLengthError": 0.005842219128255666
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 785,
+              "totalMs": 7621,
+              "sha256": "d18321796d5d38f1efb4ab64441989ca968b1675e93a9a79900533b35448c735",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00038539159965404225,
+                "meanY": 0.0005671322412039465,
+                "meanZ": 0.9321015514034046,
+                "meanAbsX": 0.17648394549504348,
+                "maxLengthError": 0.005842219128255666
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 777,
+              "totalMs": 7634,
+              "sha256": "d18321796d5d38f1efb4ab64441989ca968b1675e93a9a79900533b35448c735",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00038539159965404225,
+                "meanY": 0.0005671322412039465,
+                "meanZ": 0.9321015514034046,
+                "meanAbsX": 0.17648394549504348,
+                "maxLengthError": 0.005842219128255666
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3254,
+              "totalMs": 8269,
+              "sha256": "7ed26dceffc50f4db73066962c33dbb4ff8768b8034bc8cabd6f600992e0bf70",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0011724933381060077,
+                "meanY": 0.0008855642753154457,
+                "meanZ": -0.4100412728300723,
+                "meanAbsX": 0.5069636609285164,
+                "maxLengthError": 0.28327603640873567
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 3248,
+              "totalMs": 8276,
+              "sha256": "7ed26dceffc50f4db73066962c33dbb4ff8768b8034bc8cabd6f600992e0bf70",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0011724933381060077,
+                "meanY": 0.0008855642753154457,
+                "meanZ": -0.4100412728300723,
+                "meanAbsX": 0.5069636609285164,
+                "maxLengthError": 0.28327603640873567
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 3249,
+              "totalMs": 9374,
+              "sha256": "7ed26dceffc50f4db73066962c33dbb4ff8768b8034bc8cabd6f600992e0bf70",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0011724933381060077,
+                "meanY": 0.0008855642753154457,
+                "meanZ": -0.4100412728300723,
+                "meanAbsX": 0.5069636609285164,
+                "maxLengthError": 0.28327603640873567
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7621,
+            "range": [
+              7619,
+              7634
+            ]
+          },
+          "referenceTiming": {
+            "median": 8276,
+            "range": [
+              8269,
+              9374
+            ]
+          }
+        },
+        {
+          "name": "fabric-03",
+          "inputSHA256": "4e0745bff07bdc77c1e11ccf361a057c0f0c7d3ef6f69c63e0125405560b4057",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 792,
+              "totalMs": 7961,
+              "sha256": "59537f92441d99d571c281196b06e2fd39370d3c05d069879848a3e24c35ef95",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.000019642102618564656,
+                "meanY": 0.0004074436795785583,
+                "meanZ": 0.940812469506067,
+                "meanAbsX": 0.16099796687701748,
+                "maxLengthError": 0.006086819413139377
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 798,
+              "totalMs": 8001,
+              "sha256": "59537f92441d99d571c281196b06e2fd39370d3c05d069879848a3e24c35ef95",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.000019642102618564656,
+                "meanY": 0.0004074436795785583,
+                "meanZ": 0.940812469506067,
+                "meanAbsX": 0.16099796687701748,
+                "maxLengthError": 0.006086819413139377
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 797,
+              "totalMs": 7685,
+              "sha256": "59537f92441d99d571c281196b06e2fd39370d3c05d069879848a3e24c35ef95",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.000019642102618564656,
+                "meanY": 0.0004074436795785583,
+                "meanZ": 0.940812469506067,
+                "meanAbsX": 0.16099796687701748,
+                "maxLengthError": 0.006086819413139377
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3280,
+              "totalMs": 9245,
+              "sha256": "8c5325d96798c80999843951090c5c960a8322f951892b8b037b98c56ff00d59",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00019133329631733573,
+                "meanY": 0.0016104161424375309,
+                "meanZ": -0.36912801744293505,
+                "meanAbsX": 0.48496545108475914,
+                "maxLengthError": 0.26716435314659503
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 3304,
+              "totalMs": 9270,
+              "sha256": "8c5325d96798c80999843951090c5c960a8322f951892b8b037b98c56ff00d59",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00019133329631733573,
+                "meanY": 0.0016104161424375309,
+                "meanZ": -0.36912801744293505,
+                "meanAbsX": 0.48496545108475914,
+                "maxLengthError": 0.26716435314659503
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 3280,
+              "totalMs": 9027,
+              "sha256": "8c5325d96798c80999843951090c5c960a8322f951892b8b037b98c56ff00d59",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00019133329631733573,
+                "meanY": 0.0016104161424375309,
+                "meanZ": -0.36912801744293505,
+                "meanAbsX": 0.48496545108475914,
+                "maxLengthError": 0.26716435314659503
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7961,
+            "range": [
+              7685,
+              8001
+            ]
+          },
+          "referenceTiming": {
+            "median": 9245,
+            "range": [
+              9027,
+              9270
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126000,
+      "date": "2026-12-02T08:49:15.965Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "stone-01",
+          "inputSHA256": "d2673fb423ab739aabbe6fe30cd79e369edf7f1b515ede155fad1cf40bd4530b",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 95,
+              "totalMs": 224,
+              "sha256": "0adafbc0b629e6edb0589f2f0d27980bc09f9fdc651967d99165c0ad353dc61e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0013442160347763908,
+                "meanY": -0.0004087983073455632,
+                "meanZ": 0.9951548430115635,
+                "meanAbsX": 0.04247562949845513,
+                "maxLengthError": 0.0047942683599940805
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 440,
+              "totalMs": 7400,
+              "sha256": "0adafbc0b629e6edb0589f2f0d27980bc09f9fdc651967d99165c0ad353dc61e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0013442160347763908,
+                "meanY": -0.0004087983073455632,
+                "meanZ": 0.9951548430115635,
+                "meanAbsX": 0.04247562949845513,
+                "maxLengthError": 0.0047942683599940805
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 454,
+              "totalMs": 879,
+              "sha256": "0adafbc0b629e6edb0589f2f0d27980bc09f9fdc651967d99165c0ad353dc61e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0013442160347763908,
+                "meanY": -0.0004087983073455632,
+                "meanZ": 0.9951548430115635,
+                "meanAbsX": 0.04247562949845513,
+                "maxLengthError": 0.0047942683599940805
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2177,
+              "totalMs": 7020,
+              "sha256": "2e619ce86375c03ac20361dac26bec522efb4e13d48848de79c6f6ea4fcdd6de",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.010126204840982868,
+                "meanY": -0.004732014067651378,
+                "meanZ": 0.5564155446684834,
+                "meanAbsX": 0.2895945764482498,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2185,
+              "totalMs": 6009,
+              "sha256": "2e619ce86375c03ac20361dac26bec522efb4e13d48848de79c6f6ea4fcdd6de",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.010126204840982868,
+                "meanY": -0.004732014067651378,
+                "meanZ": 0.5564155446684834,
+                "meanAbsX": 0.2895945764482498,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2165,
+              "totalMs": 5705,
+              "sha256": "2e619ce86375c03ac20361dac26bec522efb4e13d48848de79c6f6ea4fcdd6de",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.010126204840982868,
+                "meanY": -0.004732014067651378,
+                "meanZ": 0.5564155446684834,
+                "meanAbsX": 0.2895945764482498,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 879,
+            "range": [
+              224,
+              7400
+            ]
+          },
+          "referenceTiming": {
+            "median": 6009,
+            "range": [
+              5705,
+              7020
+            ]
+          }
+        },
+        {
+          "name": "stone-02",
+          "inputSHA256": "9e5756bbed0a80d691c7fc843d2d904723fbe186b7ceda65fe732f4962c58b1e",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 452,
+              "totalMs": 739,
+              "sha256": "e95d1b6b0c9119defff656833e34bcb442f34a74307f769f677a0241bf92f83d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -5.197990267931777e-7,
+                "meanY": 0.00008154544126396344,
+                "meanZ": 0.9942947803917157,
+                "meanAbsX": 0.05630886773235015,
+                "maxLengthError": 0.0048020036369751384
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 631,
+              "totalMs": 1131,
+              "sha256": "e95d1b6b0c9119defff656833e34bcb442f34a74307f769f677a0241bf92f83d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -5.197990267931777e-7,
+                "meanY": 0.00008154544126396344,
+                "meanZ": 0.9942947803917157,
+                "meanAbsX": 0.05630886773235015,
+                "maxLengthError": 0.0048020036369751384
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 443,
+              "totalMs": 739,
+              "sha256": "e95d1b6b0c9119defff656833e34bcb442f34a74307f769f677a0241bf92f83d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -5.197990267931777e-7,
+                "meanY": 0.00008154544126396344,
+                "meanZ": 0.9942947803917157,
+                "meanAbsX": 0.05630886773235015,
+                "maxLengthError": 0.0048020036369751384
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2166,
+              "totalMs": 5832,
+              "sha256": "3e3ce5b249180b97612df1fdb691a0d4ccaaa00f950ca1f74bd7da992c90c18f",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00003397595456955667,
+                "meanY": 0.0006831891875501943,
+                "meanZ": 0.39726445523658754,
+                "meanAbsX": 0.3914537951823561,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2170,
+              "totalMs": 5395,
+              "sha256": "3e3ce5b249180b97612df1fdb691a0d4ccaaa00f950ca1f74bd7da992c90c18f",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00003397595456955667,
+                "meanY": 0.0006831891875501943,
+                "meanZ": 0.39726445523658754,
+                "meanAbsX": 0.3914537951823561,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2156,
+              "totalMs": 5791,
+              "sha256": "3e3ce5b249180b97612df1fdb691a0d4ccaaa00f950ca1f74bd7da992c90c18f",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00003397595456955667,
+                "meanY": 0.0006831891875501943,
+                "meanZ": 0.39726445523658754,
+                "meanAbsX": 0.3914537951823561,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 739,
+            "range": [
+              739,
+              1131
+            ]
+          },
+          "referenceTiming": {
+            "median": 5791,
+            "range": [
+              5395,
+              5832
+            ]
+          }
+        },
+        {
+          "name": "stone-03",
+          "inputSHA256": "6cc6c20c7e3bd781eb94c728793e590a3053452bbd0717baf97717f04eceabba",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 469,
+              "totalMs": 7285,
+              "sha256": "d3f401529f396e8914f8069db719d39fd0dec9cc4942329dab69ab9fd1e89d4e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00010287295284832062,
+                "meanY": 0.0009846096171483004,
+                "meanZ": 0.9933889754571845,
+                "meanAbsX": 0.030573995951055512,
+                "maxLengthError": 0.0049856493129016854
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 701,
+              "totalMs": 1232,
+              "sha256": "d3f401529f396e8914f8069db719d39fd0dec9cc4942329dab69ab9fd1e89d4e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00010287295284832062,
+                "meanY": 0.0009846096171483004,
+                "meanZ": 0.9933889754571845,
+                "meanAbsX": 0.030573995951055512,
+                "maxLengthError": 0.0049856493129016854
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 459,
+              "totalMs": 760,
+              "sha256": "d3f401529f396e8914f8069db719d39fd0dec9cc4942329dab69ab9fd1e89d4e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00010287295284832062,
+                "meanY": 0.0009846096171483004,
+                "meanZ": 0.9933889754571845,
+                "meanAbsX": 0.030573995951055512,
+                "maxLengthError": 0.0049856493129016854
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2327,
+              "totalMs": 6341,
+              "sha256": "5e4a6baafe944a60f75655cb61d24d159df0131342523550d9312badc60ed749",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0002085339186585563,
+                "meanY": 0.008833417406888174,
+                "meanZ": 0.3988241988496535,
+                "meanAbsX": 0.25832680631135324,
+                "maxLengthError": 0.2199734651503269
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2163,
+              "totalMs": 5861,
+              "sha256": "5e4a6baafe944a60f75655cb61d24d159df0131342523550d9312badc60ed749",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0002085339186585563,
+                "meanY": 0.008833417406888174,
+                "meanZ": 0.3988241988496535,
+                "meanAbsX": 0.25832680631135324,
+                "maxLengthError": 0.2199734651503269
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2158,
+              "totalMs": 5644,
+              "sha256": "5e4a6baafe944a60f75655cb61d24d159df0131342523550d9312badc60ed749",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0002085339186585563,
+                "meanY": 0.008833417406888174,
+                "meanZ": 0.3988241988496535,
+                "meanAbsX": 0.25832680631135324,
+                "maxLengthError": 0.2199734651503269
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 1232,
+            "range": [
+              760,
+              7285
+            ]
+          },
+          "referenceTiming": {
+            "median": 5861,
+            "range": [
+              5644,
+              6341
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126001,
+      "date": "2026-12-02T08:57:10.787Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "asphalt-01",
+          "inputSHA256": "61b6a11d5f9d650356d82ddb955138b4269c0b82701840ba1f1d5a68d55c65f6",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 165,
+              "totalMs": 284,
+              "sha256": "dc35ac51481d7d0af37aae6bb554b9d540fa4635239efb949755385834e7db99",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0000399300161492127,
+                "meanY": 0.00008371914628513065,
+                "meanZ": 0.9431909438410427,
+                "meanAbsX": 0.15635820926086744,
+                "maxLengthError": 0.006093149935492259
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 773,
+              "totalMs": 7942,
+              "sha256": "dc35ac51481d7d0af37aae6bb554b9d540fa4635239efb949755385834e7db99",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0000399300161492127,
+                "meanY": 0.00008371914628513065,
+                "meanZ": 0.9431909438410427,
+                "meanAbsX": 0.15635820926086744,
+                "maxLengthError": 0.006093149935492259
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 351,
+              "totalMs": 755,
+              "sha256": "dc35ac51481d7d0af37aae6bb554b9d540fa4635239efb949755385834e7db99",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0000399300161492127,
+                "meanY": 0.00008371914628513065,
+                "meanZ": 0.9431909438410427,
+                "meanAbsX": 0.15635820926086744,
+                "maxLengthError": 0.006093149935492259
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2651,
+              "totalMs": 7565,
+              "sha256": "b1c425b7e3514316ba1b01f08846f97e578e6b00ea59b7fd737c46e9cadb8d66",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0009036469808536719,
+                "meanY": 0.0010434571675757352,
+                "meanZ": -0.03288697560844108,
+                "meanAbsX": 0.47144998332282617,
+                "maxLengthError": 0.29220893108221
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2658,
+              "totalMs": 7566,
+              "sha256": "b1c425b7e3514316ba1b01f08846f97e578e6b00ea59b7fd737c46e9cadb8d66",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0009036469808536719,
+                "meanY": 0.0010434571675757352,
+                "meanZ": -0.03288697560844108,
+                "meanAbsX": 0.47144998332282617,
+                "maxLengthError": 0.29220893108221
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2636,
+              "totalMs": 7513,
+              "sha256": "b1c425b7e3514316ba1b01f08846f97e578e6b00ea59b7fd737c46e9cadb8d66",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0009036469808536719,
+                "meanY": 0.0010434571675757352,
+                "meanZ": -0.03288697560844108,
+                "meanAbsX": 0.47144998332282617,
+                "maxLengthError": 0.29220893108221
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 755,
+            "range": [
+              284,
+              7942
+            ]
+          },
+          "referenceTiming": {
+            "median": 7565,
+            "range": [
+              7513,
+              7566
+            ]
+          }
+        },
+        {
+          "name": "asphalt-02",
+          "inputSHA256": "1c3084c535d38d24521d5f7096a0874269915f0fbba0029ec6aab54c39320488",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 631,
+              "totalMs": 754,
+              "sha256": "03e5f4c3e06235d9789213568ea9703f0f3c53141c254ceb42299fd57b4d1faa",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0001528681683345867,
+                "meanY": -0.00016707600840039876,
+                "meanZ": 0.9655775853210431,
+                "meanAbsX": 0.10183447315040241,
+                "maxLengthError": 0.006086819413139599
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 571,
+              "totalMs": 7630,
+              "sha256": "03e5f4c3e06235d9789213568ea9703f0f3c53141c254ceb42299fd57b4d1faa",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0001528681683345867,
+                "meanY": -0.00016707600840039876,
+                "meanZ": 0.9655775853210431,
+                "meanAbsX": 0.10183447315040241,
+                "maxLengthError": 0.006086819413139599
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 575,
+              "totalMs": 7630,
+              "sha256": "03e5f4c3e06235d9789213568ea9703f0f3c53141c254ceb42299fd57b4d1faa",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0001528681683345867,
+                "meanY": -0.00016707600840039876,
+                "meanZ": 0.9655775853210431,
+                "meanAbsX": 0.10183447315040241,
+                "maxLengthError": 0.006086819413139599
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2572,
+              "totalMs": 6971,
+              "sha256": "3988d91fdb8522ccf0ae74328066d58cd3366d95fb5fd81ef58e7c4f1c13bd51",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0016090930176420833,
+                "meanY": -0.00022248973495371665,
+                "meanZ": 0.3038067009180934,
+                "meanAbsX": 0.3721767489955056,
+                "maxLengthError": 0.2862446194518442
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2392,
+              "totalMs": 7050,
+              "sha256": "3988d91fdb8522ccf0ae74328066d58cd3366d95fb5fd81ef58e7c4f1c13bd51",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0016090930176420833,
+                "meanY": -0.00022248973495371665,
+                "meanZ": 0.3038067009180934,
+                "meanAbsX": 0.3721767489955056,
+                "maxLengthError": 0.2862446194518442
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2585,
+              "totalMs": 6494,
+              "sha256": "3988d91fdb8522ccf0ae74328066d58cd3366d95fb5fd81ef58e7c4f1c13bd51",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0016090930176420833,
+                "meanY": -0.00022248973495371665,
+                "meanZ": 0.3038067009180934,
+                "meanAbsX": 0.3721767489955056,
+                "maxLengthError": 0.2862446194518442
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7630,
+            "range": [
+              754,
+              7630
+            ]
+          },
+          "referenceTiming": {
+            "median": 6971,
+            "range": [
+              6494,
+              7050
+            ]
+          }
+        },
+        {
+          "name": "asphalt-03",
+          "inputSHA256": "42fdab30eca324d2a8f8e736f42956d4422d30ed87709e4c1dbf535b81d4f12d",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 580,
+              "totalMs": 7628,
+              "sha256": "22a28d3617d291b56534aea06a23c432b58d71d4daae1bfce8cab3a883aa3527",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00005779220088818076,
+                "meanY": 0.00005763468603145086,
+                "meanZ": 0.9417951416907558,
+                "meanAbsX": 0.16108393848573124,
+                "maxLengthError": 0.006402657720362415
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 631,
+              "totalMs": 815,
+              "sha256": "22a28d3617d291b56534aea06a23c432b58d71d4daae1bfce8cab3a883aa3527",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00005779220088818076,
+                "meanY": 0.00005763468603145086,
+                "meanZ": 0.9417951416907558,
+                "meanAbsX": 0.16108393848573124,
+                "maxLengthError": 0.006402657720362415
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 644,
+              "totalMs": 1067,
+              "sha256": "22a28d3617d291b56534aea06a23c432b58d71d4daae1bfce8cab3a883aa3527",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00005779220088818076,
+                "meanY": 0.00005763468603145086,
+                "meanZ": 0.9417951416907558,
+                "meanAbsX": 0.16108393848573124,
+                "maxLengthError": 0.006402657720362415
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2472,
+              "totalMs": 6845,
+              "sha256": "60e3d4c0c519e1db8015fba7214e10ebbbf8ba6dede958f7ac4b7a37ccdf95a0",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0010899240502740583,
+                "meanY": 0.0009220132131337578,
+                "meanZ": -0.07020485988468238,
+                "meanAbsX": 0.4841380885490434,
+                "maxLengthError": 0.324277203419125
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2642,
+              "totalMs": 7566,
+              "sha256": "60e3d4c0c519e1db8015fba7214e10ebbbf8ba6dede958f7ac4b7a37ccdf95a0",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0010899240502740583,
+                "meanY": 0.0009220132131337578,
+                "meanZ": -0.07020485988468238,
+                "meanAbsX": 0.4841380885490434,
+                "maxLengthError": 0.324277203419125
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2649,
+              "totalMs": 7287,
+              "sha256": "60e3d4c0c519e1db8015fba7214e10ebbbf8ba6dede958f7ac4b7a37ccdf95a0",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0010899240502740583,
+                "meanY": 0.0009220132131337578,
+                "meanZ": -0.07020485988468238,
+                "meanAbsX": 0.4841380885490434,
+                "maxLengthError": 0.324277203419125
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 1067,
+            "range": [
+              815,
+              7628
+            ]
+          },
+          "referenceTiming": {
+            "median": 7287,
+            "range": [
+              6845,
+              7566
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126103,
+      "date": "2026-12-02T08:49:38.757Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "wood-01",
+          "inputSHA256": "b3541c1230a390b45a57b5a0ada11dbe6f883b8828046971c4a3ec7004ca6546",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 162,
+              "totalMs": 266,
+              "sha256": "84f83b23578b37b5b685c44ab6cf92520f6893396fe6803106d8e7a2e53cdaa7",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00011336344229817297,
+                "meanY": 0.0002417695534019454,
+                "meanZ": 0.9783043446945249,
+                "meanAbsX": 0.16832089556650504,
+                "maxLengthError": 0.005350724198155632
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 491,
+              "totalMs": 7286,
+              "sha256": "84f83b23578b37b5b685c44ab6cf92520f6893396fe6803106d8e7a2e53cdaa7",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00011336344229817297,
+                "meanY": 0.0002417695534019454,
+                "meanZ": 0.9783043446945249,
+                "meanAbsX": 0.16832089556650504,
+                "maxLengthError": 0.005350724198155632
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 480,
+              "totalMs": 7467,
+              "sha256": "84f83b23578b37b5b685c44ab6cf92520f6893396fe6803106d8e7a2e53cdaa7",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00011336344229817297,
+                "meanY": 0.0002417695534019454,
+                "meanZ": 0.9783043446945249,
+                "meanAbsX": 0.16832089556650504,
+                "maxLengthError": 0.005350724198155632
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3023,
+              "totalMs": 6978,
+              "sha256": "5058db7e15907d011a50e2623a93d287d5d396b23e278db1dd92a302a68c14ee",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0034853469835707126,
+                "meanY": 0.00001655481142900809,
+                "meanZ": -0.05408022152895612,
+                "meanAbsX": 0.7960385801134822,
+                "maxLengthError": 0.30311194088929816
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2537,
+              "totalMs": 6356,
+              "sha256": "5058db7e15907d011a50e2623a93d287d5d396b23e278db1dd92a302a68c14ee",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0034853469835707126,
+                "meanY": 0.00001655481142900809,
+                "meanZ": -0.05408022152895612,
+                "meanAbsX": 0.7960385801134822,
+                "maxLengthError": 0.30311194088929816
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2538,
+              "totalMs": 6083,
+              "sha256": "5058db7e15907d011a50e2623a93d287d5d396b23e278db1dd92a302a68c14ee",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0034853469835707126,
+                "meanY": 0.00001655481142900809,
+                "meanZ": -0.05408022152895612,
+                "meanAbsX": 0.7960385801134822,
+                "maxLengthError": 0.30311194088929816
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7286,
+            "range": [
+              266,
+              7467
+            ]
+          },
+          "referenceTiming": {
+            "median": 6356,
+            "range": [
+              6083,
+              6978
+            ]
+          }
+        },
+        {
+          "name": "wood-02",
+          "inputSHA256": "5b1886478891d2281f16d1b8eebcfea99457f554771183c25d9e28c495cbd5b5",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 282,
+              "totalMs": 591,
+              "sha256": "9c5ec4a493a95c8de8b0a658f0323965600ae193a077f501e498f639761c4df0",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00044452267682311815,
+                "meanY": 0.0007607810059130268,
+                "meanZ": 0.9991995094988753,
+                "meanAbsX": 0.03121350626886938,
+                "maxLengthError": 0.004618324390355033
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 470,
+              "totalMs": 566,
+              "sha256": "9c5ec4a493a95c8de8b0a658f0323965600ae193a077f501e498f639761c4df0",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00044452267682311815,
+                "meanY": 0.0007607810059130268,
+                "meanZ": 0.9991995094988753,
+                "meanAbsX": 0.03121350626886938,
+                "maxLengthError": 0.004618324390355033
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 453,
+              "totalMs": 545,
+              "sha256": "9c5ec4a493a95c8de8b0a658f0323965600ae193a077f501e498f639761c4df0",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00044452267682311815,
+                "meanY": 0.0007607810059130268,
+                "meanZ": 0.9991995094988753,
+                "meanAbsX": 0.03121350626886938,
+                "maxLengthError": 0.004618324390355033
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2492,
+              "totalMs": 6284,
+              "sha256": "17d5ea188c2db0bc1fd8c93debf6b6b91e6bc9ffbbff3b6439c4f609e9a12cea",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.008794196207593363,
+                "meanY": 0.0005884597527881517,
+                "meanZ": 0.7708524900933467,
+                "meanAbsX": 0.3156572681486717,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2469,
+              "totalMs": 5880,
+              "sha256": "17d5ea188c2db0bc1fd8c93debf6b6b91e6bc9ffbbff3b6439c4f609e9a12cea",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.008794196207593363,
+                "meanY": 0.0005884597527881517,
+                "meanZ": 0.7708524900933467,
+                "meanAbsX": 0.3156572681486717,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2449,
+              "totalMs": 6005,
+              "sha256": "17d5ea188c2db0bc1fd8c93debf6b6b91e6bc9ffbbff3b6439c4f609e9a12cea",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.008794196207593363,
+                "meanY": 0.0005884597527881517,
+                "meanZ": 0.7708524900933467,
+                "meanAbsX": 0.3156572681486717,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 566,
+            "range": [
+              545,
+              591
+            ]
+          },
+          "referenceTiming": {
+            "median": 6005,
+            "range": [
+              5880,
+              6284
+            ]
+          }
+        },
+        {
+          "name": "wood-03",
+          "inputSHA256": "85168bde163edc4fe7eca2eb761479cc06f5088f4bf37849cb432624acab23b8",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 649,
+              "totalMs": 991,
+              "sha256": "432adfd910ce81a19eb4e853257c89860e3be59a61c505f90541d7e0270576f7",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00011087470756382204,
+                "meanY": 0.00010006918840057148,
+                "meanZ": 0.997883598884019,
+                "meanAbsX": 0.03856916654564924,
+                "maxLengthError": 0.004732459138188205
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 518,
+              "totalMs": 833,
+              "sha256": "432adfd910ce81a19eb4e853257c89860e3be59a61c505f90541d7e0270576f7",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00011087470756382204,
+                "meanY": 0.00010006918840057148,
+                "meanZ": 0.997883598884019,
+                "meanAbsX": 0.03856916654564924,
+                "maxLengthError": 0.004732459138188205
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 513,
+              "totalMs": 858,
+              "sha256": "432adfd910ce81a19eb4e853257c89860e3be59a61c505f90541d7e0270576f7",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00011087470756382204,
+                "meanY": 0.00010006918840057148,
+                "meanZ": 0.997883598884019,
+                "meanAbsX": 0.03856916654564924,
+                "maxLengthError": 0.004732459138188205
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2521,
+              "totalMs": 6647,
+              "sha256": "49ecaa8651a9b5c2a633d509505291faab53c3c4d8cbe80db93a9d2105d205d8",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003954725504765922,
+                "meanY": 0.00010636978266490418,
+                "meanZ": 0.6032433884121184,
+                "meanAbsX": 0.33896735622709356,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2537,
+              "totalMs": 6463,
+              "sha256": "49ecaa8651a9b5c2a633d509505291faab53c3c4d8cbe80db93a9d2105d205d8",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003954725504765922,
+                "meanY": 0.00010636978266490418,
+                "meanZ": 0.6032433884121184,
+                "meanAbsX": 0.33896735622709356,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2545,
+              "totalMs": 6471,
+              "sha256": "49ecaa8651a9b5c2a633d509505291faab53c3c4d8cbe80db93a9d2105d205d8",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003954725504765922,
+                "meanY": 0.00010636978266490418,
+                "meanZ": 0.6032433884121184,
+                "meanAbsX": 0.33896735622709356,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 858,
+            "range": [
+              833,
+              991
+            ]
+          },
+          "referenceTiming": {
+            "median": 6471,
+            "range": [
+              6463,
+              6647
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126131,
+      "date": "2026-12-02T08:49:45.907Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "metal-01",
+          "inputSHA256": "20408fcb2a3d53dbb03e5d668af93318ba8fea142c8b55738a4ec3468b698b3d",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 162,
+              "totalMs": 250,
+              "sha256": "80dee0acca08b4a299074b78decaa99c0f701eceb2351fe45cd174afbff228f0",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0006191436468543904,
+                "meanY": -0.00012202675941165112,
+                "meanZ": 0.9999959676196719,
+                "meanAbsX": 0.0061199089721592406,
+                "maxLengthError": 0.004250865111349311
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 418,
+              "totalMs": 7221,
+              "sha256": "80dee0acca08b4a299074b78decaa99c0f701eceb2351fe45cd174afbff228f0",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0006191436468543904,
+                "meanY": -0.00012202675941165112,
+                "meanZ": 0.9999959676196719,
+                "meanAbsX": 0.0061199089721592406,
+                "maxLengthError": 0.004250865111349311
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 421,
+              "totalMs": 666,
+              "sha256": "80dee0acca08b4a299074b78decaa99c0f701eceb2351fe45cd174afbff228f0",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0006191436468543904,
+                "meanY": -0.00012202675941165112,
+                "meanZ": 0.9999959676196719,
+                "meanAbsX": 0.0061199089721592406,
+                "maxLengthError": 0.004250865111349311
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2932,
+              "totalMs": 6820,
+              "sha256": "3951d6273746a9685ec95ec499a9191a097da995832d25fddea3e8c64e6f4f54",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0000785526589885996,
+                "meanY": -0.003568199798144666,
+                "meanZ": 0.9050787436462158,
+                "meanAbsX": 0.06744060016349136,
+                "maxLengthError": 0.18791329678829471
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2515,
+              "totalMs": 5793,
+              "sha256": "3951d6273746a9685ec95ec499a9191a097da995832d25fddea3e8c64e6f4f54",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0000785526589885996,
+                "meanY": -0.003568199798144666,
+                "meanZ": 0.9050787436462158,
+                "meanAbsX": 0.06744060016349136,
+                "maxLengthError": 0.18791329678829471
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2415,
+              "totalMs": 5679,
+              "sha256": "3951d6273746a9685ec95ec499a9191a097da995832d25fddea3e8c64e6f4f54",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0000785526589885996,
+                "meanY": -0.003568199798144666,
+                "meanZ": 0.9050787436462158,
+                "meanAbsX": 0.06744060016349136,
+                "maxLengthError": 0.18791329678829471
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 666,
+            "range": [
+              250,
+              7221
+            ]
+          },
+          "referenceTiming": {
+            "median": 5793,
+            "range": [
+              5679,
+              6820
+            ]
+          }
+        },
+        {
+          "name": "metal-02",
+          "inputSHA256": "9fdfe4c33b5cd98dd6a2d5facef9cdc7d10e84daffbf235e8f86e054ec5fd791",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 409,
+              "totalMs": 652,
+              "sha256": "95885477d2ae16b5f3bff106ebe6e2564bc2c9ab42e9561f91efa8a6108ea553",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00013160366269293676,
+                "meanY": 0.00021833134273901506,
+                "meanZ": 0.9993771547541287,
+                "meanAbsX": 0.025058266714373487,
+                "maxLengthError": 0.004495852899795372
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 491,
+              "totalMs": 618,
+              "sha256": "95885477d2ae16b5f3bff106ebe6e2564bc2c9ab42e9561f91efa8a6108ea553",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00013160366269293676,
+                "meanY": 0.00021833134273901506,
+                "meanZ": 0.9993771547541287,
+                "meanAbsX": 0.025058266714373487,
+                "maxLengthError": 0.004495852899795372
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 484,
+              "totalMs": 830,
+              "sha256": "95885477d2ae16b5f3bff106ebe6e2564bc2c9ab42e9561f91efa8a6108ea553",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00013160366269293676,
+                "meanY": 0.00021833134273901506,
+                "meanZ": 0.9993771547541287,
+                "meanAbsX": 0.025058266714373487,
+                "maxLengthError": 0.004495852899795372
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2513,
+              "totalMs": 6253,
+              "sha256": "bda38f83afe04f943838ae93e483d06b3e8e0042caa17e9be47fc3e74bb78dd4",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00041812318685634686,
+                "meanY": 0.0012566062715327615,
+                "meanZ": 0.746537803762187,
+                "meanAbsX": 0.2581527838977518,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2332,
+              "totalMs": 6124,
+              "sha256": "bda38f83afe04f943838ae93e483d06b3e8e0042caa17e9be47fc3e74bb78dd4",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00041812318685634686,
+                "meanY": 0.0012566062715327615,
+                "meanZ": 0.746537803762187,
+                "meanAbsX": 0.2581527838977518,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2511,
+              "totalMs": 6284,
+              "sha256": "bda38f83afe04f943838ae93e483d06b3e8e0042caa17e9be47fc3e74bb78dd4",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00041812318685634686,
+                "meanY": 0.0012566062715327615,
+                "meanZ": 0.746537803762187,
+                "meanAbsX": 0.2581527838977518,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 652,
+            "range": [
+              618,
+              830
+            ]
+          },
+          "referenceTiming": {
+            "median": 6253,
+            "range": [
+              6124,
+              6284
+            ]
+          }
+        },
+        {
+          "name": "metal-03",
+          "inputSHA256": "5ea2c113f0b6a7222c3f252e9cad510c8d4a901eb4feb3b3925ae9a69c6d111d",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 307,
+              "totalMs": 426,
+              "sha256": "1109fc41e40955fec47af358c2f947695d735d7ffa559b8779549f16a0892ba8",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00039358237219705065,
+                "meanY": 0.0007427298033464662,
+                "meanZ": 0.999997196235553,
+                "meanAbsX": 0.028615109691353606,
+                "maxLengthError": 0.004250865111349311
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 498,
+              "totalMs": 809,
+              "sha256": "1109fc41e40955fec47af358c2f947695d735d7ffa559b8779549f16a0892ba8",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00039358237219705065,
+                "meanY": 0.0007427298033464662,
+                "meanZ": 0.999997196235553,
+                "meanAbsX": 0.028615109691353606,
+                "maxLengthError": 0.004250865111349311
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 509,
+              "totalMs": 795,
+              "sha256": "1109fc41e40955fec47af358c2f947695d735d7ffa559b8779549f16a0892ba8",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00039358237219705065,
+                "meanY": 0.0007427298033464662,
+                "meanZ": 0.999997196235553,
+                "meanAbsX": 0.028615109691353606,
+                "maxLengthError": 0.004250865111349311
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2526,
+              "totalMs": 6533,
+              "sha256": "07ad6ec96e265e98e2dcb7aa1faf5da661b0df4168fb9777c7a4f9291b0796ad",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0031402949386931766,
+                "meanY": 0.006955367771593896,
+                "meanZ": 0.7079578474488264,
+                "meanAbsX": 0.307262419357122,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2505,
+              "totalMs": 6045,
+              "sha256": "07ad6ec96e265e98e2dcb7aa1faf5da661b0df4168fb9777c7a4f9291b0796ad",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0031402949386931766,
+                "meanY": 0.006955367771593896,
+                "meanZ": 0.7079578474488264,
+                "meanAbsX": 0.307262419357122,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2523,
+              "totalMs": 6522,
+              "sha256": "07ad6ec96e265e98e2dcb7aa1faf5da661b0df4168fb9777c7a4f9291b0796ad",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0031402949386931766,
+                "meanY": 0.006955367771593896,
+                "meanZ": 0.7079578474488264,
+                "meanAbsX": 0.307262419357122,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 795,
+            "range": [
+              426,
+              809
+            ]
+          },
+          "referenceTiming": {
+            "median": 6522,
+            "range": [
+              6045,
+              6533
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126151,
+      "date": "2026-12-02T08:49:45.551Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "brick-01",
+          "inputSHA256": "893c3de3f72122bf7241eb4c0b8f8c7927fe74022f3b76c68f37cecb20c8879e",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 100,
+              "totalMs": 232,
+              "sha256": "8509950f29072b05fc7ffb6dc9805573b4073c3eb01ae418a13be7e5e956608c",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005245087210065328,
+                "meanY": 0.0004461608313316181,
+                "meanZ": 0.975716659125589,
+                "meanAbsX": 0.04024717231311732,
+                "maxLengthError": 0.005414025440696024
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 539,
+              "totalMs": 7561,
+              "sha256": "8509950f29072b05fc7ffb6dc9805573b4073c3eb01ae418a13be7e5e956608c",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005245087210065328,
+                "meanY": 0.0004461608313316181,
+                "meanZ": 0.975716659125589,
+                "meanAbsX": 0.04024717231311732,
+                "maxLengthError": 0.005414025440696024
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 545,
+              "totalMs": 879,
+              "sha256": "8509950f29072b05fc7ffb6dc9805573b4073c3eb01ae418a13be7e5e956608c",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005245087210065328,
+                "meanY": 0.0004461608313316181,
+                "meanZ": 0.975716659125589,
+                "meanAbsX": 0.04024717231311732,
+                "maxLengthError": 0.005414025440696024
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3092,
+              "totalMs": 7535,
+              "sha256": "72a3241554e45c586f7dee04c5e49f2827dfa579530930150aed844ce39454d1",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008795787107643433,
+                "meanY": 0.0005005349598315587,
+                "meanZ": 0.5282692779480186,
+                "meanAbsX": 0.21245422716697873,
+                "maxLengthError": 0.3084823672270476
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2445,
+              "totalMs": 6219,
+              "sha256": "72a3241554e45c586f7dee04c5e49f2827dfa579530930150aed844ce39454d1",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008795787107643433,
+                "meanY": 0.0005005349598315587,
+                "meanZ": 0.5282692779480186,
+                "meanAbsX": 0.21245422716697873,
+                "maxLengthError": 0.3084823672270476
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2561,
+              "totalMs": 6369,
+              "sha256": "72a3241554e45c586f7dee04c5e49f2827dfa579530930150aed844ce39454d1",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008795787107643433,
+                "meanY": 0.0005005349598315587,
+                "meanZ": 0.5282692779480186,
+                "meanAbsX": 0.21245422716697873,
+                "maxLengthError": 0.3084823672270476
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 879,
+            "range": [
+              232,
+              7561
+            ]
+          },
+          "referenceTiming": {
+            "median": 6369,
+            "range": [
+              6219,
+              7535
+            ]
+          }
+        },
+        {
+          "name": "brick-02",
+          "inputSHA256": "3a4610aea2e9f1ca0b5bf03aaaa91dc18408303c60ec1e6282e54b788075a710",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 543,
+              "totalMs": 7351,
+              "sha256": "51bbe8808ee4637e661eb9f9f8f4e1b3cb97c675cb6341c2b10269d52262c2ff",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0004408368291783413,
+                "meanY": 0.00032720561162404775,
+                "meanZ": 0.9712458204416796,
+                "meanAbsX": 0.04365078483766297,
+                "maxLengthError": 0.005660000888457972
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 304,
+              "totalMs": 7340,
+              "sha256": "51bbe8808ee4637e661eb9f9f8f4e1b3cb97c675cb6341c2b10269d52262c2ff",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0004408368291783413,
+                "meanY": 0.00032720561162404775,
+                "meanZ": 0.9712458204416796,
+                "meanAbsX": 0.04365078483766297,
+                "maxLengthError": 0.005660000888457972
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 542,
+              "totalMs": 853,
+              "sha256": "51bbe8808ee4637e661eb9f9f8f4e1b3cb97c675cb6341c2b10269d52262c2ff",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0004408368291783413,
+                "meanY": 0.00032720561162404775,
+                "meanZ": 0.9712458204416796,
+                "meanAbsX": 0.04365078483766297,
+                "maxLengthError": 0.005660000888457972
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2577,
+              "totalMs": 6830,
+              "sha256": "31422f0440ef2e2bf00af31ac9a20cd1b3107f0e539cd104f1e13596d6c4bd89",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007074149724958144,
+                "meanY": 0.000754417405707085,
+                "meanZ": 0.5281828337947253,
+                "meanAbsX": 0.20138131078338667,
+                "maxLengthError": 0.3084823672270476
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2555,
+              "totalMs": 6303,
+              "sha256": "31422f0440ef2e2bf00af31ac9a20cd1b3107f0e539cd104f1e13596d6c4bd89",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007074149724958144,
+                "meanY": 0.000754417405707085,
+                "meanZ": 0.5281828337947253,
+                "meanAbsX": 0.20138131078338667,
+                "maxLengthError": 0.3084823672270476
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2589,
+              "totalMs": 6809,
+              "sha256": "31422f0440ef2e2bf00af31ac9a20cd1b3107f0e539cd104f1e13596d6c4bd89",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007074149724958144,
+                "meanY": 0.000754417405707085,
+                "meanZ": 0.5281828337947253,
+                "meanAbsX": 0.20138131078338667,
+                "maxLengthError": 0.3084823672270476
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7340,
+            "range": [
+              853,
+              7351
+            ]
+          },
+          "referenceTiming": {
+            "median": 6809,
+            "range": [
+              6303,
+              6830
+            ]
+          }
+        },
+        {
+          "name": "brick-03",
+          "inputSHA256": "4c68cd6cd24ebdac2c7cdca45880feb140f3d266dfe6d45cceb12105b6540515",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 545,
+              "totalMs": 7361,
+              "sha256": "5ee0692ac09fa818fbac56c27de51ac1212b2ef0b0792c8aa1a8d7259be51eb2",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003742080448346144,
+                "meanY": 0.0004891938901559515,
+                "meanZ": 0.9807422651348681,
+                "meanAbsX": 0.03971452007401442,
+                "maxLengthError": 0.0052916508878742
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 535,
+              "totalMs": 623,
+              "sha256": "5ee0692ac09fa818fbac56c27de51ac1212b2ef0b0792c8aa1a8d7259be51eb2",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003742080448346144,
+                "meanY": 0.0004891938901559515,
+                "meanZ": 0.9807422651348681,
+                "meanAbsX": 0.03971452007401442,
+                "maxLengthError": 0.0052916508878742
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 548,
+              "totalMs": 7349,
+              "sha256": "5ee0692ac09fa818fbac56c27de51ac1212b2ef0b0792c8aa1a8d7259be51eb2",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003742080448346144,
+                "meanY": 0.0004891938901559515,
+                "meanZ": 0.9807422651348681,
+                "meanAbsX": 0.03971452007401442,
+                "maxLengthError": 0.0052916508878742
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2383,
+              "totalMs": 6163,
+              "sha256": "908449021b47470bf2b57eadaad6210e1a982b2eb14d32daa2eea39169ae66c4",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00160959706518299,
+                "meanY": 0.0010920977552945,
+                "meanZ": 0.46454283084909614,
+                "meanAbsX": 0.23449578509913946,
+                "maxLengthError": 0.28198111776771384
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2572,
+              "totalMs": 6834,
+              "sha256": "908449021b47470bf2b57eadaad6210e1a982b2eb14d32daa2eea39169ae66c4",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00160959706518299,
+                "meanY": 0.0010920977552945,
+                "meanZ": 0.46454283084909614,
+                "meanAbsX": 0.23449578509913946,
+                "maxLengthError": 0.28198111776771384
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2370,
+              "totalMs": 6587,
+              "sha256": "908449021b47470bf2b57eadaad6210e1a982b2eb14d32daa2eea39169ae66c4",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00160959706518299,
+                "meanY": 0.0010920977552945,
+                "meanZ": 0.46454283084909614,
+                "meanAbsX": 0.23449578509913946,
+                "maxLengthError": 0.28198111776771384
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7349,
+            "range": [
+              623,
+              7361
+            ]
+          },
+          "referenceTiming": {
+            "median": 6587,
+            "range": [
+              6163,
+              6834
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126186,
+      "date": "2026-12-02T08:53:07.220Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "carpet-01",
+          "inputSHA256": "66d2ee13287c913565538d42be342e9f9f49a3455ab3827eac724ee177ab5bd3",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 157,
+              "totalMs": 272,
+              "sha256": "13b41eab57b9e8bec5cae780dbe1fefaa7f9ce4fda49b94456a98b890803a3c2",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008936920419162766,
+                "meanY": -0.0007322708168681208,
+                "meanZ": 0.9391498056857271,
+                "meanAbsX": 0.1892063259541365,
+                "maxLengthError": 0.005907491519452468
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 646,
+              "totalMs": 7717,
+              "sha256": "13b41eab57b9e8bec5cae780dbe1fefaa7f9ce4fda49b94456a98b890803a3c2",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008936920419162766,
+                "meanY": -0.0007322708168681208,
+                "meanZ": 0.9391498056857271,
+                "meanAbsX": 0.1892063259541365,
+                "maxLengthError": 0.005907491519452468
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 660,
+              "totalMs": 7489,
+              "sha256": "13b41eab57b9e8bec5cae780dbe1fefaa7f9ce4fda49b94456a98b890803a3c2",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008936920419162766,
+                "meanY": -0.0007322708168681208,
+                "meanZ": 0.9391498056857271,
+                "meanAbsX": 0.1892063259541365,
+                "maxLengthError": 0.005907491519452468
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2711,
+              "totalMs": 8895,
+              "sha256": "a1c36bdf4ddb4d7a55f56503e491b62c05348eaa3fcffedf03870b8d5c2d40e3",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0007868969691384688,
+                "meanY": -0.0006528833291394806,
+                "meanZ": -0.33112535307922625,
+                "meanAbsX": 0.5757055070734273,
+                "maxLengthError": 0.25536143549091106
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2864,
+              "totalMs": 7894,
+              "sha256": "a1c36bdf4ddb4d7a55f56503e491b62c05348eaa3fcffedf03870b8d5c2d40e3",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0007868969691384688,
+                "meanY": -0.0006528833291394806,
+                "meanZ": -0.33112535307922625,
+                "meanAbsX": 0.5757055070734273,
+                "maxLengthError": 0.25536143549091106
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2677,
+              "totalMs": 7388,
+              "sha256": "a1c36bdf4ddb4d7a55f56503e491b62c05348eaa3fcffedf03870b8d5c2d40e3",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0007868969691384688,
+                "meanY": -0.0006528833291394806,
+                "meanZ": -0.33112535307922625,
+                "meanAbsX": 0.5757055070734273,
+                "maxLengthError": 0.25536143549091106
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7489,
+            "range": [
+              272,
+              7717
+            ]
+          },
+          "referenceTiming": {
+            "median": 7894,
+            "range": [
+              7388,
+              8895
+            ]
+          }
+        },
+        {
+          "name": "carpet-02",
+          "inputSHA256": "bf06744f26997ba592a89f4bd9288dd9854634eae16e123a4daddc7c61b4d9ff",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 357,
+              "totalMs": 752,
+              "sha256": "b23be04b8a7393fb5f5f4e66697151b037cfe3dcd3f4030d668afbcd128c8c8e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0000745202786595682,
+                "meanY": 0.00011723830777058683,
+                "meanZ": 0.9954111511862782,
+                "meanAbsX": 0.054485129219598354,
+                "maxLengthError": 0.004740780952421364
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 559,
+              "totalMs": 697,
+              "sha256": "b23be04b8a7393fb5f5f4e66697151b037cfe3dcd3f4030d668afbcd128c8c8e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0000745202786595682,
+                "meanY": 0.00011723830777058683,
+                "meanZ": 0.9954111511862782,
+                "meanAbsX": 0.054485129219598354,
+                "maxLengthError": 0.004740780952421364
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 546,
+              "totalMs": 7567,
+              "sha256": "b23be04b8a7393fb5f5f4e66697151b037cfe3dcd3f4030d668afbcd128c8c8e",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.0000745202786595682,
+                "meanY": 0.00011723830777058683,
+                "meanZ": 0.9954111511862782,
+                "meanAbsX": 0.054485129219598354,
+                "maxLengthError": 0.004740780952421364
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2598,
+              "totalMs": 7089,
+              "sha256": "c904b7fc0c222d38976ba774d2ddbbdebaeed9689e912654a9a648ef84ce955d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00009792698635093158,
+                "meanY": 0.0011120076331699383,
+                "meanZ": 0.36975974652686244,
+                "meanAbsX": 0.41955208287772244,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2595,
+              "totalMs": 6836,
+              "sha256": "c904b7fc0c222d38976ba774d2ddbbdebaeed9689e912654a9a648ef84ce955d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00009792698635093158,
+                "meanY": 0.0011120076331699383,
+                "meanZ": 0.36975974652686244,
+                "meanAbsX": 0.41955208287772244,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2600,
+              "totalMs": 6638,
+              "sha256": "c904b7fc0c222d38976ba774d2ddbbdebaeed9689e912654a9a648ef84ce955d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00009792698635093158,
+                "meanY": 0.0011120076331699383,
+                "meanZ": 0.36975974652686244,
+                "meanAbsX": 0.41955208287772244,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 752,
+            "range": [
+              697,
+              7567
+            ]
+          },
+          "referenceTiming": {
+            "median": 6836,
+            "range": [
+              6638,
+              7089
+            ]
+          }
+        },
+        {
+          "name": "carpet-03",
+          "inputSHA256": "e1abcf1714b09aca64452de9b2ee6fcb97aff77372a87d7382d18c090f1d7517",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 557,
+              "totalMs": 694,
+              "sha256": "dd76a65688c3cdefbf3623145ed6d64812155dfb210b09caf288935be39582da",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007455650707654625,
+                "meanY": -0.0007030675624536744,
+                "meanZ": 0.9540499865520944,
+                "meanAbsX": 0.188362046322756,
+                "maxLengthError": 0.005903374775555692
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 644,
+              "totalMs": 761,
+              "sha256": "dd76a65688c3cdefbf3623145ed6d64812155dfb210b09caf288935be39582da",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007455650707654625,
+                "meanY": -0.0007030675624536744,
+                "meanZ": 0.9540499865520944,
+                "meanAbsX": 0.188362046322756,
+                "maxLengthError": 0.005903374775555692
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 644,
+              "totalMs": 7726,
+              "sha256": "dd76a65688c3cdefbf3623145ed6d64812155dfb210b09caf288935be39582da",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007455650707654625,
+                "meanY": -0.0007030675624536744,
+                "meanZ": 0.9540499865520944,
+                "meanAbsX": 0.188362046322756,
+                "maxLengthError": 0.005903374775555692
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2708,
+              "totalMs": 7737,
+              "sha256": "fdee606aadd1a53c702cb5960500faa7f6d5e0fc109964ae0858a1913acaab2c",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0022553134683470978,
+                "meanY": 0.0015963028112858716,
+                "meanZ": -0.34369220336874284,
+                "meanAbsX": 0.6240613709378648,
+                "maxLengthError": 0.23081665983791577
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2715,
+              "totalMs": 7730,
+              "sha256": "fdee606aadd1a53c702cb5960500faa7f6d5e0fc109964ae0858a1913acaab2c",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0022553134683470978,
+                "meanY": 0.0015963028112858716,
+                "meanZ": -0.34369220336874284,
+                "meanAbsX": 0.6240613709378648,
+                "maxLengthError": 0.23081665983791577
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2698,
+              "totalMs": 7148,
+              "sha256": "fdee606aadd1a53c702cb5960500faa7f6d5e0fc109964ae0858a1913acaab2c",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0022553134683470978,
+                "meanY": 0.0015963028112858716,
+                "meanZ": -0.34369220336874284,
+                "meanAbsX": 0.6240613709378648,
+                "maxLengthError": 0.23081665983791577
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 761,
+            "range": [
+              694,
+              7726
+            ]
+          },
+          "referenceTiming": {
+            "median": 7730,
+            "range": [
+              7148,
+              7737
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126189,
+      "date": "2026-12-02T08:56:26.908Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "plastic-01",
+          "inputSHA256": "122639d02346bb504b195f63ebf78b7c4d289db4088e2584c5e148c6ddbea36f",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 171,
+              "totalMs": 266,
+              "sha256": "b2deda88fcb00f421e6e94a39f9497d77c1d8478bfd924fd8a9b1efab8994d8b",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003461388973876823,
+                "meanY": 0.00040555350129884554,
+                "meanZ": 1,
+                "meanAbsX": 0.011797374463603072,
+                "maxLengthError": 0.0019204934149974484
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 527,
+              "totalMs": 7341,
+              "sha256": "b2deda88fcb00f421e6e94a39f9497d77c1d8478bfd924fd8a9b1efab8994d8b",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003461388973876823,
+                "meanY": 0.00040555350129884554,
+                "meanZ": 1,
+                "meanAbsX": 0.011797374463603072,
+                "maxLengthError": 0.0019204934149974484
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 536,
+              "totalMs": 637,
+              "sha256": "b2deda88fcb00f421e6e94a39f9497d77c1d8478bfd924fd8a9b1efab8994d8b",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003461388973876823,
+                "meanY": 0.00040555350129884554,
+                "meanZ": 1,
+                "meanAbsX": 0.011797374463603072,
+                "maxLengthError": 0.0019204934149974484
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3631,
+              "totalMs": 8191,
+              "sha256": "35ea79b0d9d9a205d72ce0993e7e5c56099653c1f1b8218720abee9bad03195e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005026141559388231,
+                "meanY": 0.00027308350689491144,
+                "meanZ": 0.925674126176818,
+                "meanAbsX": 0.1430678932349248,
+                "maxLengthError": 0.16072017837154262
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 3004,
+              "totalMs": 6980,
+              "sha256": "35ea79b0d9d9a205d72ce0993e7e5c56099653c1f1b8218720abee9bad03195e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005026141559388231,
+                "meanY": 0.00027308350689491144,
+                "meanZ": 0.925674126176818,
+                "meanAbsX": 0.1430678932349248,
+                "maxLengthError": 0.16072017837154262
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2770,
+              "totalMs": 6745,
+              "sha256": "35ea79b0d9d9a205d72ce0993e7e5c56099653c1f1b8218720abee9bad03195e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005026141559388231,
+                "meanY": 0.00027308350689491144,
+                "meanZ": 0.925674126176818,
+                "meanAbsX": 0.1430678932349248,
+                "maxLengthError": 0.16072017837154262
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 637,
+            "range": [
+              266,
+              7341
+            ]
+          },
+          "referenceTiming": {
+            "median": 6980,
+            "range": [
+              6745,
+              8191
+            ]
+          }
+        },
+        {
+          "name": "plastic-02",
+          "inputSHA256": "f73f1dd1ebdeaec8c1bc0a3216439a35c2295f40a7c2e4657590b88948a6e1fd",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 524,
+              "totalMs": 799,
+              "sha256": "41048c2ca359fb2099da68ee48e95916b9a174b59e729bbfb8b15b7b5d7bdb76",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0017259690412410537,
+                "meanY": 0.0025733989697718563,
+                "meanZ": 1,
+                "meanAbsX": 0.0039469600223321355,
+                "maxLengthError": 0.00007689054642101567
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 467,
+              "totalMs": 7272,
+              "sha256": "41048c2ca359fb2099da68ee48e95916b9a174b59e729bbfb8b15b7b5d7bdb76",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0017259690412410537,
+                "meanY": 0.0025733989697718563,
+                "meanZ": 1,
+                "meanAbsX": 0.0039469600223321355,
+                "maxLengthError": 0.00007689054642101567
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 493,
+              "totalMs": 598,
+              "sha256": "41048c2ca359fb2099da68ee48e95916b9a174b59e729bbfb8b15b7b5d7bdb76",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0017259690412410537,
+                "meanY": 0.0025733989697718563,
+                "meanZ": 1,
+                "meanAbsX": 0.0039469600223321355,
+                "maxLengthError": 0.00007689054642101567
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2937,
+              "totalMs": 6351,
+              "sha256": "dd69711dbecbf030064984b9fcead934dc46d71cb9f85fb9f9d58d5a8c289b72",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0022757588967332394,
+                "meanY": 0.0015863163693757907,
+                "meanZ": 0.9972989352394542,
+                "meanAbsX": 0.03394160057934003,
+                "maxLengthError": 0.011616880026126264
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2931,
+              "totalMs": 6551,
+              "sha256": "dd69711dbecbf030064984b9fcead934dc46d71cb9f85fb9f9d58d5a8c289b72",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0022757588967332394,
+                "meanY": 0.0015863163693757907,
+                "meanZ": 0.9972989352394542,
+                "meanAbsX": 0.03394160057934003,
+                "maxLengthError": 0.011616880026126264
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2941,
+              "totalMs": 6583,
+              "sha256": "dd69711dbecbf030064984b9fcead934dc46d71cb9f85fb9f9d58d5a8c289b72",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0022757588967332394,
+                "meanY": 0.0015863163693757907,
+                "meanZ": 0.9972989352394542,
+                "meanAbsX": 0.03394160057934003,
+                "maxLengthError": 0.011616880026126264
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 799,
+            "range": [
+              598,
+              7272
+            ]
+          },
+          "referenceTiming": {
+            "median": 6551,
+            "range": [
+              6351,
+              6583
+            ]
+          }
+        },
+        {
+          "name": "plastic-03",
+          "inputSHA256": "1bef1f9314725165e7f5cd6c9338e8be6b7c5a435ab5217374586201c25024c3",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 479,
+              "totalMs": 7433,
+              "sha256": "547234e89c0d8178d58ded3881f14230998ea355d3579a8727e512ad835e01a1",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.002923113454404603,
+                "meanY": 0.0029874110188705285,
+                "meanZ": 0.9983079439076235,
+                "meanAbsX": 0.017564087872802184,
+                "maxLengthError": 0.0047942683599940805
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 517,
+              "totalMs": 829,
+              "sha256": "547234e89c0d8178d58ded3881f14230998ea355d3579a8727e512ad835e01a1",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.002923113454404603,
+                "meanY": 0.0029874110188705285,
+                "meanZ": 0.9983079439076235,
+                "meanAbsX": 0.017564087872802184,
+                "maxLengthError": 0.0047942683599940805
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 545,
+              "totalMs": 849,
+              "sha256": "547234e89c0d8178d58ded3881f14230998ea355d3579a8727e512ad835e01a1",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.002923113454404603,
+                "meanY": 0.0029874110188705285,
+                "meanZ": 0.9983079439076235,
+                "meanAbsX": 0.017564087872802184,
+                "maxLengthError": 0.0047942683599940805
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2996,
+              "totalMs": 6627,
+              "sha256": "301583ec655febcc19a890cc4af3f0cb12bcd92c16e1638b1bd958738b6fa86a",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.002503934918009122,
+                "meanY": 0.003000705272768143,
+                "meanZ": 0.8408265434585562,
+                "meanAbsX": 0.10072292231009271,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 3006,
+              "totalMs": 7059,
+              "sha256": "301583ec655febcc19a890cc4af3f0cb12bcd92c16e1638b1bd958738b6fa86a",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.002503934918009122,
+                "meanY": 0.003000705272768143,
+                "meanZ": 0.8408265434585562,
+                "meanAbsX": 0.10072292231009271,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 3022,
+              "totalMs": 6862,
+              "sha256": "301583ec655febcc19a890cc4af3f0cb12bcd92c16e1638b1bd958738b6fa86a",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.002503934918009122,
+                "meanY": 0.003000705272768143,
+                "meanZ": 0.8408265434585562,
+                "meanAbsX": 0.10072292231009271,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 849,
+            "range": [
+              829,
+              7433
+            ]
+          },
+          "referenceTiming": {
+            "median": 6862,
+            "range": [
+              6627,
+              7059
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126228,
+      "date": "2026-12-02T08:55:39.541Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "leather-01",
+          "inputSHA256": "d722f6558a67d26f549e917145f05e726dd8069ebcff163e307b9c02d9eeac86",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 162,
+              "totalMs": 280,
+              "sha256": "8e172345a684cea8104dccfa94cfaf1886dd51cbbbc98af7efe0a723ec47ab35",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00021700821794377152,
+                "meanY": 0.00014146409271635141,
+                "meanZ": 0.962993365080558,
+                "meanAbsX": 0.11571071293989824,
+                "maxLengthError": 0.005907491519452579
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 721,
+              "totalMs": 910,
+              "sha256": "8e172345a684cea8104dccfa94cfaf1886dd51cbbbc98af7efe0a723ec47ab35",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00021700821794377152,
+                "meanY": 0.00014146409271635141,
+                "meanZ": 0.962993365080558,
+                "meanAbsX": 0.11571071293989824,
+                "maxLengthError": 0.005907491519452579
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 581,
+              "totalMs": 7616,
+              "sha256": "8e172345a684cea8104dccfa94cfaf1886dd51cbbbc98af7efe0a723ec47ab35",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00021700821794377152,
+                "meanY": 0.00014146409271635141,
+                "meanZ": 0.962993365080558,
+                "meanAbsX": 0.11571071293989824,
+                "maxLengthError": 0.005907491519452579
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2691,
+              "totalMs": 7249,
+              "sha256": "19253ff867bd68b826f4f814ba9fbe23bea69bd56dd2f502f3a923784662b350",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007586388038636531,
+                "meanY": -0.00014411034230738762,
+                "meanZ": 0.19345544672578197,
+                "meanAbsX": 0.3844149602882316,
+                "maxLengthError": 0.27171941899983754
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2644,
+              "totalMs": 7137,
+              "sha256": "19253ff867bd68b826f4f814ba9fbe23bea69bd56dd2f502f3a923784662b350",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007586388038636531,
+                "meanY": -0.00014411034230738762,
+                "meanZ": 0.19345544672578197,
+                "meanAbsX": 0.3844149602882316,
+                "maxLengthError": 0.27171941899983754
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2623,
+              "totalMs": 7138,
+              "sha256": "19253ff867bd68b826f4f814ba9fbe23bea69bd56dd2f502f3a923784662b350",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007586388038636531,
+                "meanY": -0.00014411034230738762,
+                "meanZ": 0.19345544672578197,
+                "meanAbsX": 0.3844149602882316,
+                "maxLengthError": 0.27171941899983754
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 910,
+            "range": [
+              280,
+              7616
+            ]
+          },
+          "referenceTiming": {
+            "median": 7138,
+            "range": [
+              7137,
+              7249
+            ]
+          }
+        },
+        {
+          "name": "leather-02",
+          "inputSHA256": "0c8a94aa17efb407aef3ed0326e2c9680d0e7c20e4b9e35c79f38b1bcc794bf4",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 582,
+              "totalMs": 952,
+              "sha256": "84a0d8ce096a5601465e11214c7cb87a1c75a02e7cfdf24b17005019e4184052",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00014222016402801738,
+                "meanY": -8.033257688868137e-7,
+                "meanZ": 0.980576811529238,
+                "meanAbsX": 0.0832870357793516,
+                "maxLengthError": 0.005660000888458305
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 584,
+              "totalMs": 702,
+              "sha256": "84a0d8ce096a5601465e11214c7cb87a1c75a02e7cfdf24b17005019e4184052",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00014222016402801738,
+                "meanY": -8.033257688868137e-7,
+                "meanZ": 0.980576811529238,
+                "meanAbsX": 0.0832870357793516,
+                "maxLengthError": 0.005660000888458305
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 584,
+              "totalMs": 7420,
+              "sha256": "84a0d8ce096a5601465e11214c7cb87a1c75a02e7cfdf24b17005019e4184052",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00014222016402801738,
+                "meanY": -8.033257688868137e-7,
+                "meanZ": 0.980576811529238,
+                "meanAbsX": 0.0832870357793516,
+                "maxLengthError": 0.005660000888458305
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2631,
+              "totalMs": 7057,
+              "sha256": "2610c4cc38639ebe54e8b1e4a79d0209de8dce6017b47327b3d7b80de6c1f8a5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00019325497756796182,
+                "meanY": -0.0014267223166655346,
+                "meanZ": 0.32329472250396263,
+                "meanAbsX": 0.35472561502629363,
+                "maxLengthError": 0.24116872655019939
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2638,
+              "totalMs": 6994,
+              "sha256": "2610c4cc38639ebe54e8b1e4a79d0209de8dce6017b47327b3d7b80de6c1f8a5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00019325497756796182,
+                "meanY": -0.0014267223166655346,
+                "meanZ": 0.32329472250396263,
+                "meanAbsX": 0.35472561502629363,
+                "maxLengthError": 0.24116872655019939
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2605,
+              "totalMs": 7225,
+              "sha256": "2610c4cc38639ebe54e8b1e4a79d0209de8dce6017b47327b3d7b80de6c1f8a5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00019325497756796182,
+                "meanY": -0.0014267223166655346,
+                "meanZ": 0.32329472250396263,
+                "meanAbsX": 0.35472561502629363,
+                "maxLengthError": 0.24116872655019939
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 952,
+            "range": [
+              702,
+              7420
+            ]
+          },
+          "referenceTiming": {
+            "median": 7057,
+            "range": [
+              6994,
+              7225
+            ]
+          }
+        },
+        {
+          "name": "leather-03",
+          "inputSHA256": "6f53d5f81447a7fde880c40629603ffab66a7e376da62373d9f3bbf8472c5a21",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 570,
+              "totalMs": 701,
+              "sha256": "dae03d95718fec5ada690e8a4d53d69c8623cb7ec9fc5a92254f56f12fe6fcb5",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0001411805659744746,
+                "meanY": 0.00013270626668902315,
+                "meanZ": 0.9629339189736704,
+                "meanAbsX": 0.11799631651517796,
+                "maxLengthError": 0.005903374775555692
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 574,
+              "totalMs": 961,
+              "sha256": "dae03d95718fec5ada690e8a4d53d69c8623cb7ec9fc5a92254f56f12fe6fcb5",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0001411805659744746,
+                "meanY": 0.00013270626668902315,
+                "meanZ": 0.9629339189736704,
+                "meanAbsX": 0.11799631651517796,
+                "maxLengthError": 0.005903374775555692
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 327,
+              "totalMs": 7399,
+              "sha256": "dae03d95718fec5ada690e8a4d53d69c8623cb7ec9fc5a92254f56f12fe6fcb5",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0001411805659744746,
+                "meanY": 0.00013270626668902315,
+                "meanZ": 0.9629339189736704,
+                "meanAbsX": 0.11799631651517796,
+                "maxLengthError": 0.005903374775555692
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2616,
+              "totalMs": 7079,
+              "sha256": "c3d1a2386ec5532a1f93f190dc7297e2f044f2f1750bfdd32c5f1086cccb691e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00035678690169459903,
+                "meanY": -0.00025266958147909455,
+                "meanZ": 0.1790716310622805,
+                "meanAbsX": 0.40731670685234905,
+                "maxLengthError": 0.27254146648714683
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2614,
+              "totalMs": 6791,
+              "sha256": "c3d1a2386ec5532a1f93f190dc7297e2f044f2f1750bfdd32c5f1086cccb691e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00035678690169459903,
+                "meanY": -0.00025266958147909455,
+                "meanZ": 0.1790716310622805,
+                "meanAbsX": 0.40731670685234905,
+                "maxLengthError": 0.27254146648714683
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2603,
+              "totalMs": 7039,
+              "sha256": "c3d1a2386ec5532a1f93f190dc7297e2f044f2f1750bfdd32c5f1086cccb691e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00035678690169459903,
+                "meanY": -0.00025266958147909455,
+                "meanZ": 0.1790716310622805,
+                "meanAbsX": 0.40731670685234905,
+                "maxLengthError": 0.27254146648714683
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 961,
+            "range": [
+              701,
+              7399
+            ]
+          },
+          "referenceTiming": {
+            "median": 7039,
+            "range": [
+              6791,
+              7079
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126285,
+      "date": "2026-12-02T08:52:47.478Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "grass-01",
+          "inputSHA256": "98584efd35c5def1e8cfc5bd3098347bb552bb9be6aed5d931a4ea19d252f19b",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 172,
+              "totalMs": 288,
+              "sha256": "c10fe8cfda50997851201783af5adb4c0d3af420374cd2c7ec595ea29a78d25d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00012042010787404972,
+                "meanY": 0.00014407883933595757,
+                "meanZ": 0.9808758062304354,
+                "meanAbsX": 0.09171660084536423,
+                "maxLengthError": 0.005597559347107595
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 580,
+              "totalMs": 7429,
+              "sha256": "c10fe8cfda50997851201783af5adb4c0d3af420374cd2c7ec595ea29a78d25d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00012042010787404972,
+                "meanY": 0.00014407883933595757,
+                "meanZ": 0.9808758062304354,
+                "meanAbsX": 0.09171660084536423,
+                "maxLengthError": 0.005597559347107595
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 579,
+              "totalMs": 7636,
+              "sha256": "c10fe8cfda50997851201783af5adb4c0d3af420374cd2c7ec595ea29a78d25d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": -0.00012042010787404972,
+                "meanY": 0.00014407883933595757,
+                "meanZ": 0.9808758062304354,
+                "meanAbsX": 0.09171660084536423,
+                "maxLengthError": 0.005597559347107595
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2640,
+              "totalMs": 7754,
+              "sha256": "9504298e271d9ccfa4f1fe207745cc050e3f210ac999a1b00056915841b984f6",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0013013089878370918,
+                "meanY": -0.0011928442575793122,
+                "meanZ": 0.21476761636296948,
+                "meanAbsX": 0.4148703633037103,
+                "maxLengthError": 0.22525644829592073
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2640,
+              "totalMs": 7062,
+              "sha256": "9504298e271d9ccfa4f1fe207745cc050e3f210ac999a1b00056915841b984f6",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0013013089878370918,
+                "meanY": -0.0011928442575793122,
+                "meanZ": 0.21476761636296948,
+                "meanAbsX": 0.4148703633037103,
+                "maxLengthError": 0.22525644829592073
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2656,
+              "totalMs": 7053,
+              "sha256": "9504298e271d9ccfa4f1fe207745cc050e3f210ac999a1b00056915841b984f6",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0013013089878370918,
+                "meanY": -0.0011928442575793122,
+                "meanZ": 0.21476761636296948,
+                "meanAbsX": 0.4148703633037103,
+                "maxLengthError": 0.22525644829592073
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7429,
+            "range": [
+              288,
+              7636
+            ]
+          },
+          "referenceTiming": {
+            "median": 7062,
+            "range": [
+              7053,
+              7754
+            ]
+          }
+        },
+        {
+          "name": "grass-02",
+          "inputSHA256": "7ffc84274f65c3e6c93e1398e92995c07564a380783bb208a1decf45b2d767d8",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 593,
+              "totalMs": 7415,
+              "sha256": "498cc0f6cf1650cae7c8acaf4a093110eb5f8bcfea2c2a7d643f2fa50be6df27",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0000967928793831978,
+                "meanY": 0.00045668282375281295,
+                "meanZ": 0.9674721425131169,
+                "meanAbsX": 0.09294234995648316,
+                "maxLengthError": 0.006086819413139599
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 603,
+              "totalMs": 754,
+              "sha256": "498cc0f6cf1650cae7c8acaf4a093110eb5f8bcfea2c2a7d643f2fa50be6df27",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0000967928793831978,
+                "meanY": 0.00045668282375281295,
+                "meanZ": 0.9674721425131169,
+                "meanAbsX": 0.09294234995648316,
+                "maxLengthError": 0.006086819413139599
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 588,
+              "totalMs": 7410,
+              "sha256": "498cc0f6cf1650cae7c8acaf4a093110eb5f8bcfea2c2a7d643f2fa50be6df27",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0000967928793831978,
+                "meanY": 0.00045668282375281295,
+                "meanZ": 0.9674721425131169,
+                "meanAbsX": 0.09294234995648316,
+                "maxLengthError": 0.006086819413139599
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2641,
+              "totalMs": 6802,
+              "sha256": "c6987e36f6d894506ab2d60648e9886933679de8ef7eeeccef337a920d74709c",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002839205290293882,
+                "meanY": -0.000046577143097955426,
+                "meanZ": 0.38984197715779256,
+                "meanAbsX": 0.3317240355461018,
+                "maxLengthError": 0.30320634962244974
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2647,
+              "totalMs": 7070,
+              "sha256": "c6987e36f6d894506ab2d60648e9886933679de8ef7eeeccef337a920d74709c",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002839205290293882,
+                "meanY": -0.000046577143097955426,
+                "meanZ": 0.38984197715779256,
+                "meanAbsX": 0.3317240355461018,
+                "maxLengthError": 0.30320634962244974
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2457,
+              "totalMs": 6380,
+              "sha256": "c6987e36f6d894506ab2d60648e9886933679de8ef7eeeccef337a920d74709c",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002839205290293882,
+                "meanY": -0.000046577143097955426,
+                "meanZ": 0.38984197715779256,
+                "meanAbsX": 0.3317240355461018,
+                "maxLengthError": 0.30320634962244974
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 7410,
+            "range": [
+              754,
+              7415
+            ]
+          },
+          "referenceTiming": {
+            "median": 6802,
+            "range": [
+              6380,
+              7070
+            ]
+          }
+        },
+        {
+          "name": "grass-03",
+          "inputSHA256": "a9052e52ef114b20227b022ef5e4657e11372542f7dadb3fabc4350c37e14fbf",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 583,
+              "totalMs": 930,
+              "sha256": "08ccf6eaa4c71ee56c74ca454362a3b6f7ee0f48f1fc9221827f209e0ab4034d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00016896618667933185,
+                "meanY": 0.00036472565046711126,
+                "meanZ": 0.9884348181865927,
+                "meanAbsX": 0.047084923741400386,
+                "maxLengthError": 0.005969373805238987
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 520,
+              "totalMs": 819,
+              "sha256": "08ccf6eaa4c71ee56c74ca454362a3b6f7ee0f48f1fc9221827f209e0ab4034d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00016896618667933185,
+                "meanY": 0.00036472565046711126,
+                "meanZ": 0.9884348181865927,
+                "meanAbsX": 0.047084923741400386,
+                "maxLengthError": 0.005969373805238987
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 533,
+              "totalMs": 649,
+              "sha256": "08ccf6eaa4c71ee56c74ca454362a3b6f7ee0f48f1fc9221827f209e0ab4034d",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00016896618667933185,
+                "meanY": 0.00036472565046711126,
+                "meanZ": 0.9884348181865927,
+                "meanAbsX": 0.047084923741400386,
+                "maxLengthError": 0.005969373805238987
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2380,
+              "totalMs": 5979,
+              "sha256": "0807fc8f813d0d3776ea86ab24b29d54782cd579909e237124c5cbf881850d73",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003656392366357012,
+                "meanY": -0.00005908382271232551,
+                "meanZ": 0.652432253844514,
+                "meanAbsX": 0.25532054076410565,
+                "maxLengthError": 0.29173279958691256
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2577,
+              "totalMs": 6600,
+              "sha256": "0807fc8f813d0d3776ea86ab24b29d54782cd579909e237124c5cbf881850d73",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003656392366357012,
+                "meanY": -0.00005908382271232551,
+                "meanZ": 0.652432253844514,
+                "meanAbsX": 0.25532054076410565,
+                "maxLengthError": 0.29173279958691256
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2566,
+              "totalMs": 6598,
+              "sha256": "0807fc8f813d0d3776ea86ab24b29d54782cd579909e237124c5cbf881850d73",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0003656392366357012,
+                "meanY": -0.00005908382271232551,
+                "meanZ": 0.652432253844514,
+                "meanAbsX": 0.25532054076410565,
+                "maxLengthError": 0.29173279958691256
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 819,
+            "range": [
+              649,
+              930
+            ]
+          },
+          "referenceTiming": {
+            "median": 6598,
+            "range": [
+              5979,
+              6600
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126291,
+      "date": "2026-12-02T08:52:22.939Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "concrete-01",
+          "inputSHA256": "86ddf45724ac1320c363514273b98a37940be6a6277028392a37f5760183bdfe",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 96,
+              "totalMs": 225,
+              "sha256": "ff5e7f5f2e782c29e8e60f87e3c5948ad5c429e408815fc352aa8014e1aa234f",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008647093083003505,
+                "meanY": 0.0008625671062505165,
+                "meanZ": 0.9991065127275414,
+                "meanAbsX": 0.01624783072507288,
+                "maxLengthError": 0.004618324390355033
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 565,
+              "totalMs": 883,
+              "sha256": "ff5e7f5f2e782c29e8e60f87e3c5948ad5c429e408815fc352aa8014e1aa234f",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008647093083003505,
+                "meanY": 0.0008625671062505165,
+                "meanZ": 0.9991065127275414,
+                "meanAbsX": 0.01624783072507288,
+                "maxLengthError": 0.004618324390355033
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 458,
+              "totalMs": 550,
+              "sha256": "ff5e7f5f2e782c29e8e60f87e3c5948ad5c429e408815fc352aa8014e1aa234f",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008647093083003505,
+                "meanY": 0.0008625671062505165,
+                "meanZ": 0.9991065127275414,
+                "meanAbsX": 0.01624783072507288,
+                "maxLengthError": 0.004618324390355033
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2480,
+              "totalMs": 6173,
+              "sha256": "34051b411bd5d22f01c008f85282585daa5f3e1eb02f16cf66c7cf5f61cca75e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00048210572160873054,
+                "meanY": 0.0008379002797067543,
+                "meanZ": 0.849963570751915,
+                "meanAbsX": 0.14136912700936682,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2442,
+              "totalMs": 5876,
+              "sha256": "34051b411bd5d22f01c008f85282585daa5f3e1eb02f16cf66c7cf5f61cca75e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00048210572160873054,
+                "meanY": 0.0008379002797067543,
+                "meanZ": 0.849963570751915,
+                "meanAbsX": 0.14136912700936682,
+                "maxLengthError": 0.18851951551422474
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2481,
+              "totalMs": 6044,
+              "sha256": "34051b411bd5d22f01c008f85282585daa5f3e1eb02f16cf66c7cf5f61cca75e",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00048210572160873054,
+                "meanY": 0.0008379002797067543,
+                "meanZ": 0.849963570751915,
+                "meanAbsX": 0.14136912700936682,
+                "maxLengthError": 0.18851951551422474
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 550,
+            "range": [
+              225,
+              883
+            ]
+          },
+          "referenceTiming": {
+            "median": 6044,
+            "range": [
+              5876,
+              6173
+            ]
+          }
+        },
+        {
+          "name": "concrete-02",
+          "inputSHA256": "067803480e235782b9f4f3eb8e0743e36b5e17b02c957d740c8d9c6e6641fac4",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 459,
+              "totalMs": 573,
+              "sha256": "ab401504526c47f7570b6d932a88ef6cd598c5d62ec5ee590a1b0ab507f3f246",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005869476101644558,
+                "meanY": 0.0006071095118098062,
+                "meanZ": 1,
+                "meanAbsX": 0.006380186521212101,
+                "maxLengthError": 0.0006303280637580677
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 388,
+              "totalMs": 637,
+              "sha256": "ab401504526c47f7570b6d932a88ef6cd598c5d62ec5ee590a1b0ab507f3f246",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005869476101644558,
+                "meanY": 0.0006071095118098062,
+                "meanZ": 1,
+                "meanAbsX": 0.006380186521212101,
+                "maxLengthError": 0.0006303280637580677
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 391,
+              "totalMs": 474,
+              "sha256": "ab401504526c47f7570b6d932a88ef6cd598c5d62ec5ee590a1b0ab507f3f246",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0005869476101644558,
+                "meanY": 0.0006071095118098062,
+                "meanZ": 1,
+                "meanAbsX": 0.006380186521212101,
+                "maxLengthError": 0.0006303280637580677
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2389,
+              "totalMs": 5252,
+              "sha256": "1213063339a9a1dac44d88f503ebe17a0fde1ab6051c6fbe7377a22b9118933a",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002578045658041647,
+                "meanY": 0.0002532996409053625,
+                "meanZ": 0.9811728162450869,
+                "meanAbsX": 0.07441453893661963,
+                "maxLengthError": 0.0758817080834161
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2387,
+              "totalMs": 5553,
+              "sha256": "1213063339a9a1dac44d88f503ebe17a0fde1ab6051c6fbe7377a22b9118933a",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002578045658041647,
+                "meanY": 0.0002532996409053625,
+                "meanZ": 0.9811728162450869,
+                "meanAbsX": 0.07441453893661963,
+                "maxLengthError": 0.0758817080834161
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2383,
+              "totalMs": 5557,
+              "sha256": "1213063339a9a1dac44d88f503ebe17a0fde1ab6051c6fbe7377a22b9118933a",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002578045658041647,
+                "meanY": 0.0002532996409053625,
+                "meanZ": 0.9811728162450869,
+                "meanAbsX": 0.07441453893661963,
+                "maxLengthError": 0.0758817080834161
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 573,
+            "range": [
+              474,
+              637
+            ]
+          },
+          "referenceTiming": {
+            "median": 5553,
+            "range": [
+              5252,
+              5557
+            ]
+          }
+        },
+        {
+          "name": "concrete-03",
+          "inputSHA256": "af920fe6c756a30e8038ee9b8016c9b0a9b222bdf0b95718a2a96165790926b8",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 395,
+              "totalMs": 547,
+              "sha256": "23cc2b18e3e165d203f31d4eb326e57e07a3c08bd328d318855a0d0fbdd7ec7b",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00013434442119763937,
+                "meanY": -0.000028021892990083397,
+                "meanZ": 0.9654269381119782,
+                "meanAbsX": 0.09907298569035766,
+                "maxLengthError": 0.006278843038372117
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 331,
+              "totalMs": 690,
+              "sha256": "23cc2b18e3e165d203f31d4eb326e57e07a3c08bd328d318855a0d0fbdd7ec7b",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00013434442119763937,
+                "meanY": -0.000028021892990083397,
+                "meanZ": 0.9654269381119782,
+                "meanAbsX": 0.09907298569035766,
+                "maxLengthError": 0.006278843038372117
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 324,
+              "totalMs": 478,
+              "sha256": "23cc2b18e3e165d203f31d4eb326e57e07a3c08bd328d318855a0d0fbdd7ec7b",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00013434442119763937,
+                "meanY": -0.000028021892990083397,
+                "meanZ": 0.9654269381119782,
+                "meanAbsX": 0.09907298569035766,
+                "maxLengthError": 0.006278843038372117
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2578,
+              "totalMs": 7172,
+              "sha256": "6e3cbf603ba92acf72876d5b7524ae6c6cd69ef95599c1dfae2760515b43c9e3",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00008964170489354409,
+                "meanY": 0.00007871017384520945,
+                "meanZ": 0.3452880808899655,
+                "meanAbsX": 0.36177613752283233,
+                "maxLengthError": 0.29320823661643725
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2556,
+              "totalMs": 7120,
+              "sha256": "6e3cbf603ba92acf72876d5b7524ae6c6cd69ef95599c1dfae2760515b43c9e3",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00008964170489354409,
+                "meanY": 0.00007871017384520945,
+                "meanZ": 0.3452880808899655,
+                "meanAbsX": 0.36177613752283233,
+                "maxLengthError": 0.29320823661643725
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2581,
+              "totalMs": 7189,
+              "sha256": "6e3cbf603ba92acf72876d5b7524ae6c6cd69ef95599c1dfae2760515b43c9e3",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00008964170489354409,
+                "meanY": 0.00007871017384520945,
+                "meanZ": 0.3452880808899655,
+                "meanAbsX": 0.36177613752283233,
+                "maxLengthError": 0.29320823661643725
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 547,
+            "range": [
+              478,
+              690
+            ]
+          },
+          "referenceTiming": {
+            "median": 7172,
+            "range": [
+              7120,
+              7189
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": 143334126308,
+      "date": "2026-12-02T08:56:12.988Z",
+      "scope": "Core recipe height-to-normal only; not full material appearance comparison",
+      "browser": "159.0.8154.6",
+      "protocol": "Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.",
+      "cases": [
+        {
+          "name": "tile-01",
+          "inputSHA256": "45fdc43ce9e857af9138e3e1e321fea49836fdd3d905089809fdb6b975137e5b",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 170,
+              "totalMs": 256,
+              "sha256": "6fd1eb7f1e0dd62d54932f37dd3d9586af3db03e85acef7ed90c966cac8a3a27",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008349390004021862,
+                "meanY": 0.0008520451138295197,
+                "meanZ": 0.9779363269817979,
+                "meanAbsX": 0.03745370933714755,
+                "maxLengthError": 0.005781059762439034
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 475,
+              "totalMs": 734,
+              "sha256": "6fd1eb7f1e0dd62d54932f37dd3d9586af3db03e85acef7ed90c966cac8a3a27",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008349390004021862,
+                "meanY": 0.0008520451138295197,
+                "meanZ": 0.9779363269817979,
+                "meanAbsX": 0.03745370933714755,
+                "maxLengthError": 0.005781059762439034
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 315,
+              "totalMs": 543,
+              "sha256": "6fd1eb7f1e0dd62d54932f37dd3d9586af3db03e85acef7ed90c966cac8a3a27",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0008349390004021862,
+                "meanY": 0.0008520451138295197,
+                "meanZ": 0.9779363269817979,
+                "meanAbsX": 0.03745370933714755,
+                "maxLengthError": 0.005781059762439034
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 3163,
+              "totalMs": 7129,
+              "sha256": "fb051ea7af8a84a88dab312957d64e04f8b1344212d8f19eb175c85a5ddd9f4d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00043478825868484885,
+                "meanY": 0.000006631375462934965,
+                "meanZ": 0.7870982573747848,
+                "meanAbsX": 0.11356699874748022,
+                "maxLengthError": 0.3183179897823498
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2508,
+              "totalMs": 6269,
+              "sha256": "fb051ea7af8a84a88dab312957d64e04f8b1344212d8f19eb175c85a5ddd9f4d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00043478825868484885,
+                "meanY": 0.000006631375462934965,
+                "meanZ": 0.7870982573747848,
+                "meanAbsX": 0.11356699874748022,
+                "maxLengthError": 0.3183179897823498
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2523,
+              "totalMs": 6087,
+              "sha256": "fb051ea7af8a84a88dab312957d64e04f8b1344212d8f19eb175c85a5ddd9f4d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00043478825868484885,
+                "meanY": 0.000006631375462934965,
+                "meanZ": 0.7870982573747848,
+                "meanAbsX": 0.11356699874748022,
+                "maxLengthError": 0.3183179897823498
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 543,
+            "range": [
+              256,
+              734
+            ]
+          },
+          "referenceTiming": {
+            "median": 6269,
+            "range": [
+              6087,
+              7129
+            ]
+          }
+        },
+        {
+          "name": "tile-02",
+          "inputSHA256": "0cfb69044b6b3a8004c1c1503722a51f4251a9cd16ce85275da3b5ec17d3efeb",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 470,
+              "totalMs": 575,
+              "sha256": "91da95bb427d20fc914ac8bd7bb97a628800272ac57e3007cb0e15d4e662c190",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.000824669031751597,
+                "meanY": 0.000830812111159166,
+                "meanZ": 0.972820874498545,
+                "meanAbsX": 0.04097504846551317,
+                "maxLengthError": 0.005781059762439034
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 462,
+              "totalMs": 553,
+              "sha256": "91da95bb427d20fc914ac8bd7bb97a628800272ac57e3007cb0e15d4e662c190",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.000824669031751597,
+                "meanY": 0.000830812111159166,
+                "meanZ": 0.972820874498545,
+                "meanAbsX": 0.04097504846551317,
+                "maxLengthError": 0.005781059762439034
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 467,
+              "totalMs": 7428,
+              "sha256": "91da95bb427d20fc914ac8bd7bb97a628800272ac57e3007cb0e15d4e662c190",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.000824669031751597,
+                "meanY": 0.000830812111159166,
+                "meanZ": 0.972820874498545,
+                "meanAbsX": 0.04097504846551317,
+                "maxLengthError": 0.005781059762439034
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2512,
+              "totalMs": 6202,
+              "sha256": "41181861af523fb3a74dfa3379ea254eed72044e3162e02934e65d54fa729ae5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00048393289394543565,
+                "meanY": -0.000018602504565124087,
+                "meanZ": 0.7825267982003623,
+                "meanAbsX": 0.11346470859960049,
+                "maxLengthError": 0.3229294210121807
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2500,
+              "totalMs": 6006,
+              "sha256": "41181861af523fb3a74dfa3379ea254eed72044e3162e02934e65d54fa729ae5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00048393289394543565,
+                "meanY": -0.000018602504565124087,
+                "meanZ": 0.7825267982003623,
+                "meanAbsX": 0.11346470859960049,
+                "maxLengthError": 0.3229294210121807
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2329,
+              "totalMs": 5649,
+              "sha256": "41181861af523fb3a74dfa3379ea254eed72044e3162e02934e65d54fa729ae5",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.00048393289394543565,
+                "meanY": -0.000018602504565124087,
+                "meanZ": 0.7825267982003623,
+                "meanAbsX": 0.11346470859960049,
+                "maxLengthError": 0.3229294210121807
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 575,
+            "range": [
+              553,
+              7428
+            ]
+          },
+          "referenceTiming": {
+            "median": 6006,
+            "range": [
+              5649,
+              6202
+            ]
+          }
+        },
+        {
+          "name": "tile-03",
+          "inputSHA256": "3da7aa4f0ade7da28f505ddb9956fd6dbddc6a5ef090420ac1d0375d363953fc",
+          "ours": [
+            {
+              "rep": 0,
+              "readyMs": 477,
+              "totalMs": 617,
+              "sha256": "1897e38b8fee7fcabaedb307947d618c1e7a390bc4399751cef6b731e81655bc",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007691607962842409,
+                "meanY": 0.0008185889582866673,
+                "meanZ": 0.9766603621344403,
+                "meanAbsX": 0.05266346990297267,
+                "maxLengthError": 0.006402657720362304
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 504,
+              "totalMs": 784,
+              "sha256": "1897e38b8fee7fcabaedb307947d618c1e7a390bc4399751cef6b731e81655bc",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007691607962842409,
+                "meanY": 0.0008185889582866673,
+                "meanZ": 0.9766603621344403,
+                "meanAbsX": 0.05266346990297267,
+                "maxLengthError": 0.006402657720362304
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 498,
+              "totalMs": 783,
+              "sha256": "1897e38b8fee7fcabaedb307947d618c1e7a390bc4399751cef6b731e81655bc",
+              "settings": "3",
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0007691607962842409,
+                "meanY": 0.0008185889582866673,
+                "meanZ": 0.9766603621344403,
+                "meanAbsX": 0.05266346990297267,
+                "maxLengthError": 0.006402657720362304
+              }
+            }
+          ],
+          "reference": [
+            {
+              "rep": 0,
+              "readyMs": 2558,
+              "totalMs": 6201,
+              "sha256": "0fb06a45966fa9671356d1d303b97e03dfe181b3cf56056a0d8155161676ff9d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002463689872147149,
+                "meanY": -0.000041095626088190656,
+                "meanZ": 0.7630436280721435,
+                "meanAbsX": 0.1491947486121828,
+                "maxLengthError": 0.3246023247464003
+              }
+            },
+            {
+              "rep": 1,
+              "readyMs": 2561,
+              "totalMs": 5986,
+              "sha256": "0fb06a45966fa9671356d1d303b97e03dfe181b3cf56056a0d8155161676ff9d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002463689872147149,
+                "meanY": -0.000041095626088190656,
+                "meanZ": 0.7630436280721435,
+                "meanAbsX": 0.1491947486121828,
+                "maxLengthError": 0.3246023247464003
+              }
+            },
+            {
+              "rep": 2,
+              "readyMs": 2587,
+              "totalMs": 6389,
+              "sha256": "0fb06a45966fa9671356d1d303b97e03dfe181b3cf56056a0d8155161676ff9d",
+              "settings": {
+                "strength_nmb": "2.5",
+                "level_nmb": "7.0",
+                "blur_sharp_nmb": "0",
+                "normal_type": "sobel",
+                "invert_r": false,
+                "invert_g": false,
+                "invert_height": false
+              },
+              "stats": {
+                "width": 509,
+                "height": 521,
+                "meanX": 0.0002463689872147149,
+                "meanY": -0.000041095626088190656,
+                "meanZ": 0.7630436280721435,
+                "meanAbsX": 0.1491947486121828,
+                "maxLengthError": 0.3246023247464003
+              }
+            }
+          ],
+          "status": "OBSERVED",
+          "oursTiming": {
+            "median": 783,
+            "range": [
+              617,
+              784
+            ]
+          },
+          "referenceTiming": {
+            "median": 6201,
+            "range": [
+              5986,
+              6389
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

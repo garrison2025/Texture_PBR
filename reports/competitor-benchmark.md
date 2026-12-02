@@ -16,3 +16,47 @@ Official public product pages were revisited on 2026-12-02. These describe capab
 | Atlas/sprites | https://www.codeandweb.com/texturepacker/documentation/commandline/parameters | Multipack, trim, metadata documented. Equal-input comparison and Phaser runtime import NOT_RUN. |
 
 The reference screenshots and original synthetic inputs must accompany benchmark results. A public webpage inspection is not a same-input benchmark. 36 core material comparisons remain individually pending; do not convert these to PASS from the numeric material workflow.
+
+
+## Core normal comparison (36/36 observed)
+
+Run 46844769954, commit 4ed65b8. Identical original height PNG inputs on both tools; 3 valid repetitions each, 216 outputs. All per-product repeated outputs stable. Median end-to-end times include browser interaction and CI scheduling overhead; parameters and slope conventions are not equivalent. Thirty of 36 own medians were lower, six were not. Full appearance comparisons are not certified. Changed recipe inputs in d75f019 require rerun before final acceptance. Persistent raw result summaries: `reports/core-normal-benchmark-4ed65b8.json`.
+
+| Recipe | Own median (ms) | Reference median (ms) |
+|---|---:|---:|
+| asphalt-01 | 755 | 7565 |
+| asphalt-02 | 7630 | 6971 |
+| asphalt-03 | 1067 | 7287 |
+| brick-01 | 879 | 6369 |
+| brick-02 | 7340 | 6809 |
+| brick-03 | 7349 | 6587 |
+| carpet-01 | 7489 | 7894 |
+| carpet-02 | 752 | 6836 |
+| carpet-03 | 761 | 7730 |
+| concrete-01 | 550 | 6044 |
+| concrete-02 | 573 | 5553 |
+| concrete-03 | 547 | 7172 |
+| fabric-01 | 7996 | 8904 |
+| fabric-02 | 7621 | 8276 |
+| fabric-03 | 7961 | 9245 |
+| grass-01 | 7429 | 7062 |
+| grass-02 | 7410 | 6802 |
+| grass-03 | 819 | 6598 |
+| leather-01 | 910 | 7138 |
+| leather-02 | 952 | 7057 |
+| leather-03 | 961 | 7039 |
+| metal-01 | 666 | 5793 |
+| metal-02 | 652 | 6253 |
+| metal-03 | 795 | 6522 |
+| plastic-01 | 637 | 6980 |
+| plastic-02 | 799 | 6551 |
+| plastic-03 | 849 | 6862 |
+| stone-01 | 879 | 6009 |
+| stone-02 | 739 | 5791 |
+| stone-03 | 1232 | 5861 |
+| tile-01 | 543 | 6269 |
+| tile-02 | 575 | 6006 |
+| tile-03 | 783 | 6201 |
+| wood-01 | 7286 | 6356 |
+| wood-02 | 566 | 6005 |
+| wood-03 | 858 | 6471 |
