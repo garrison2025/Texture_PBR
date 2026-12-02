@@ -24,3 +24,7 @@ Advanced photometric reconstruction, true 16-bit decoding/encoding, professional
 The 364-keyword route map preserves exact words and source categories (search-volume/CPC evidence remains in the supplied V2.3 plan). All targets are pending SERP and content review. Added true grayscale 16-bit PNG codec (non-interlaced grayscale subset), four-light reconstruction under explicitly calibrated equal 45-degree illumination with confidence diagnostics, local uncompressed ZIP, bounded sequential image conversion, and single-page MaxRects. These are not full format, photometric calibration, multi-page packing, PBR, or production acceptance contracts. 
 
 A diagnostic WebGL2 GGX viewer uses base color, normal, roughness, metalness and AO with sphere/plane/cylinder controls. Full geometry and actual device validation remain open. Pinned Playwright is used only in CI for browser checks, not in production. Browser screenshots are saved as a short-lived artifact.
+
+## Increment: material project and overlap repair
+
+Added independent base/height/normal/roughness/metallic/AO slot import, locking, revision dependencies and stale-map blocking for complete ZIP export on the PBR generator. Current project is in memory; safe project restoration, undo of map edits and persistence are still pending. Added minimum-cost monotone overlap paths, gradient-weighted candidates, crop-aware results and border heatmap. These are not general graph-cut/patch synthesis. Aligned repair primitive is tested; multi-map editor UI and perceptual competitor tests remain pending.
