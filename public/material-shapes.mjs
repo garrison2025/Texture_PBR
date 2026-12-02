@@ -11,9 +11,9 @@ export function herringboneCell(u,v,count=12,L=3){
 }
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
- const salt=seed+(idx%4096)*13,warp=(noise(u,v,salt+3,4)-.5)*.055+(noise(u,v,salt+23,11)-.5)*.019;
+ const salt=seed+(idx%4096)*13,warp=(noise(u,v,salt+3,4)-.5)*(variant===1?.19:variant===5?.065:.055)+(noise(u,v,salt+23,11)-.5)*.019;
  const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
- const phase=(u+warp+growth*.08)*frequency+.17*streak;
+ const phase=(u+warp+growth*(variant===1?.38:.08))*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
  const band=.5+.5*Math.sin(2*Math.PI*phase);
  const latewood=Math.pow(band,variant===1?2.3:1.65);
  return .14+.72*latewood+.12*streak;
@@ -64,10 +64,44 @@ export function treadField(u,v,seed,cells){
 export function dryStoneCell(u,v,seed,cols,rows=cols*2){
  const x=u*cols,y=v*rows,jitterY=j=>.28*(hash(mod(j,rows),19,seed)-.5),boundaryY=j=>j+jitterY(j);
  let row=Math.floor(y);if(y<boundaryY(row))row--;else if(y>=boundaryY(row+1))row++;
- const low=boundaryY(row),high=boundaryY(row+1),phase=hash(mod(row,rows),31,seed),xx=x+phase;
+ const low=boundaryY(row),high=boundaryY(row+1),phase=hash(mod(row,rows),31,seed),xx=x+phase+.14*(noise(u,v,seed+111,cols*2)-.5);
  const jitterX=i=>.68*(hash(mod(i,cols),mod(row,rows),seed+27)-.5),boundaryX=i=>i+jitterX(i);
  let col=Math.floor(xx);if(xx<boundaryX(col))col--;else if(xx>=boundaryX(col+1))col++;
  const left=boundaryX(col),right=boundaryX(col+1),cx=(xx-left)/(right-left),cy=(y-low)/(high-low);
  const edge=Math.min((xx-left)*rows/cols,(right-xx)*rows/cols,y-low,high-y);
  return {edge,tone:hash(mod(col,cols),mod(row,rows),seed+61),cx,cy,col:mod(col,cols),row:mod(row,rows)};
+}
+
+
+export function endGrainField(u,v,seed){
+ const x=Math.sin(Math.PI*2*(u-hash(3,7,seed)))*.5,y=Math.sin(Math.PI*2*(v-hash(9,7,seed)))*.5;
+ const r=Math.hypot(x,y),a=Math.atan2(y,x),n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,17);
+ const band=.5+.5*Math.cos(Math.PI*2*(r*19+1.1*n+.32*j+.45*Math.sin(a*3)*r));
+ const split=Math.pow(Math.abs(Math.cos(a*8+.22*n)),38)*Math.max(0,Math.min(1,(r-.18)*4))*Math.pow(noise(u,v,seed+43,5),2);
+ return {grain:Math.max(0,.17+.72*band**1.5+.11*j-.42*split),split};
+}
+export function knotField(u,v,seed){
+ const n=3,m=2,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+ const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.32)continue;
+ const dx=x-ix-i-.17-.66*hash(a,b,seed+23),dy=y-iy-j-.16-.68*hash(a,b,seed+31),r=dx*dx+dy*dy*.64;
+ const size=.065+.11*hash(a,b,seed+59);eye=Math.max(eye,Math.exp(-r/(size*size)));bend+=dx*Math.exp(-r*12)*(.22+.30*hash(a,b,seed+41));
+ }return {eye,bend};
+}
+export function knitField(u,v,seed,n,rib=false){
+ const cols=Math.max(4,Math.round(n/3)*2),rows=Math.max(4,Math.round(n/2)),X=u*cols,Y=v*rows,ix=Math.floor(X),iy=Math.floor(Y),x=mod(X,1)-.5,y=mod(Y,1);
+ const wave=.24+.045*noise(u,v,seed+29,7),side=Math.abs(x),leg=Math.abs(side-wave*(.65+.35*y));
+ const top=Math.abs(Math.hypot(x,(y-.73)*.74)-wave),d=Math.min(leg+(y>.73?(y-.73)*2:0),top+(y<.73?(.73-y)*2:0));
+ const yarn=Math.max(0,1-d/.125),ribHeight=rib?(mod(ix,2)===0?.14:-.07):0;
+ return {height:.22+.57*yarn+.07*noise(u,v,seed+35,n)+ribHeight,tone:.79+.22*yarn+.13*hash(mod(ix,cols),mod(iy,rows),seed)};
+}
+export function pileField(u,v,seed,n,shag=false){
+ const x=u*n,y=v*n,ix=Math.floor(x),iy=Math.floor(y);let best=0,tone=0;
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+ const a=mod(ix+i,n),b=mod(iy+j,n),dx=x-ix-i-.12-.76*hash(a,b,seed),dy=y-iy-j-.12-.76*hash(a,b,seed+9),angle=hash(a,b,seed+23)*Math.PI*2;
+ const X=dx*Math.cos(angle)+dy*Math.sin(angle),Y=-dx*Math.sin(angle)+dy*Math.cos(angle),radius=.19+.13*hash(a,b,seed+31);
+ const d=shag?Math.hypot(X*.55,Y*1.5):Math.abs(Math.hypot(X,Y*.8)-radius);
+ const z=Math.max(0,1-d/(shag?.42:.18));
+ if(z>best){best=z;tone=hash(a,b,seed+51)}
+ }return {height:best,tone};
 }

@@ -37,3 +37,7 @@ The per-recipe review is retained in reports/visual-review-e5d69b0.json. Explici
 ## Recheck of four explicit failures
 
 Opened actual before and after flat/GGX/repeat outputs for stone-08, grass-01, grass-06 and carpet-06 from run 46835698873, commit 1fd7f03. The wall now reads as horizontal courses, both grass recipes show green ground cover with blade detail rather than sparse brown soil, and carpet has diagonal pile-height bands rather than large mechanical dots. These four visibly improved; stone remains too rectilinear for some dry stone references, and dense grass/carpet fine detail still needs close-up and scale assessment. The earlier per-recipe record is preserved and no final six-axis signoff is claimed.
+
+## 29 low-score recipe corrections
+
+Revised wood-02/03/04/05/06, brick-02/05/06, stone-03/05/06/08, concrete-04, fabric-03/04/07/08, grass-02/04/06, carpet-01/04/06, leather-04/05/06, tile-07, asphalt-03, plastic-04. Changes use independently seeded knot/ring fields, visible masonry bond contrast, warped geological bands, formwork joints, knit loops/slub/canvas/rib fields, layered blades/clover, irregular loop and shag pile, embossed/cracked leather masks, random mineral chips, weathered fissures and injection flow. No recipe names/count changed. Prior visual scores remain provisional; new contact sheets must be reviewed before acceptance.

@@ -3,7 +3,7 @@
 import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
 import {additionalMaterial} from './recipes-extra.mjs';
 import {exactLayout,normalizedPattern,normalizedPatternSample} from './geometry.mjs';
-import {herringboneCell,woodFiber} from './material-shapes.mjs';
+import {herringboneCell,woodFiber,endGrainField,knotField} from './material-shapes.mjs';
 const fract=x=>mod(x,1),pi=Math.PI;
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[188,151,105],[214,183,137],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
@@ -27,13 +27,13 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){const cell=normalizedPatternSample(layout,u,v);U=cell.short;V=cell.long;edge=cell.edge+gap/2;index=cell.col+cell.row*layout.cols*2}
    let f=[24,12,14,20,32,46,16,25,24,24,24,20][variant]||24;
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
-   let phase=U*f+warp*f,grain=woodFiber(U,V,seed,f,variant,index);
-   if(variant===2){const dx=Math.sin(pi*u),dy=Math.sin(pi*v),rr=Math.hypot(dx,dy),distortion=(noise(u,v,seed+101,5)-.5)*.08+(noise(u,v,seed+109,13)-.5)*.022;const band=.5+.5*Math.cos(2*pi*(rr+distortion)*14);grain=.18+.72*Math.pow(band,1.8)+.10*fine;let a=Math.atan2(dy,dx);grain*=1-.26*Math.pow(Math.abs(Math.sin(a*12+.3*n)),24)}
-   if(variant===3){const ix=Math.floor(u*3),iy=Math.floor(v*2),dx=fract(u*3)-(.28+.44*hash(ix,iy,seed+23)),dy=fract(v*2)-(.3+.4*hash(ix,iy,seed+31)),window=Math.sin(pi*fract(u*3))**2*Math.sin(pi*fract(v*2))**2,k=Math.exp(-28*(dx*dx+dy*dy))*window;grain=.17+.74*Math.pow(.5+.5*Math.sin(2*pi*(U*f+3*k+warp+.3*noise(u,v,seed+37,9))),1.55);}
-   let pores=variant===4?Math.pow(1-fine,7):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);
+   let grain=woodFiber(U,V,seed,f,variant,index),eye=0,radialSplit=0;
+   if(variant===2){const field=endGrainField(u,v,seed);grain=field.grain;radialSplit=field.split}
+   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;grain=woodFiber(U+k.bend,V,seed,f,variant,index)*(1-.72*eye);}
+   let pores=variant===4?Math.pow(1-noise(u,v,seed+139,144),5)*(.3+.7*grain):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);if(variant===4)grain=.73*grain+.27*noise(u,v,seed+56,19);if(variant===5)grain=.76*grain+.24*noise(u,v,seed+37,9);
    let crack=variant===6?Math.pow(Math.abs(Math.sin(2*pi*(u*9+n*.6))),30):0;
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
-   z=clamp(.48+.24*grain+.16*(n-.5)-.22*pores-.3*crack+saw);col=colors[variant]||colors[0];
+   z=clamp(.48+.24*grain+.16*(n-.5)-.22*pores-.3*crack-.24*eye-.22*radialSplit+saw);col=colors[variant]||colors[0];
    let seam=smooth(gap*.5,gap*1.4,edge);z*=.22+.78*seam;oc=.45+.55*seam;r=clamp(.53+.23*(1-grain)+.1*crack);
    const tint=(hash(mod(index,Math.max(1,count*rows*16)),1,seed)-.5)*.16;col=col.map(c=>c*(.72+.42*grain+tint+.18*(n-.5))*(.35+.65*seam));
   }else{
@@ -47,7 +47,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    let xx=fract(X),yy=fract(Y),edge=Math.min(xx,1-xx,yy,1-yy);if(mode===7){const h=herringboneCell(u,v,Math.max(12,count*2),3);edge=h.edge;X=h.index;row=0}let wear=mode===2?(.018+.035*n):0;
    const cell=layout?normalizedPatternSample(layout,u,v):null;if(cell){edge=cell.edge+gap/2;X=cell.col;row=cell.row}
    let mask=smooth(gap*.5,gap*1.4+wear,edge),brickNoise=hash(cell?cell.col:mod(Math.floor(X),mode===5?count*2:count),cell?cell.row:mod(row,rows),seed);
-   let pits=Math.pow(1-fine,6),faceNoise=noise(u,v,seed+111,Math.max(16,count*7));z=clamp(.12+mask*(.58+.22*(n-.5)+.07*(faceNoise-.5)-.19*pits));oc=.4+.6*mask;r=clamp(.76+.13*(1-mask)+.06*(faceNoise-.5));let brick=[169,83,53].map(c=>c*(.87+.25*brickNoise+.24*(n-.5)+.10*(faceNoise-.5)-.09*pits));col=brick.map((c,j)=>c*mask+[112,107,98][j]*(1-mask));
+   let pits=Math.pow(1-fine,6),faceNoise=noise(u,v,seed+111,Math.max(16,count*7));z=clamp(.12+mask*(.58+.22*(n-.5)+.07*(faceNoise-.5)-.19*pits));oc=.4+.6*mask;r=clamp(.76+.13*(1-mask)+.06*(faceNoise-.5));let brick=(cell?.header?[153,72,46]:[169,83,53]).map(c=>c*(.83+.34*brickNoise+.24*(n-.5)+.10*(faceNoise-.5)-.09*pits));col=brick.map((c,j)=>c*mask+[112,107,98][j]*(1-mask));
   }
   height[i]=z;rough[i]=r;ao[i]=oc;out.data.set([...col.map(c=>clamp(c,0,255)),255],i*4);
  }
