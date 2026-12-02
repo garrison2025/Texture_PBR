@@ -12,7 +12,7 @@ await fs.mkdir(root,{recursive:true});
 const input=rgb(w,h),recipe=structuredMaterial('brick',w,h,42,0);
 for(let i=0;i<w*h;i++){const v=Math.round(recipe.heightField[i]*255);input.data.set([v,v,v,255],i*4)}
 const bytes=encodePNG(input),filename=root+'/input.png';await fs.writeFile(filename,bytes);
-const report={date:new Date().toISOString(),reference:url,inputSHA256:hash(bytes),size:[w,h],fixture:'Original brick height, identical grayscale PNG in both tools. No personal data.',scope:'Full own six-map ZIP and common normal/height/AO comparison. Vextrude also exports specular (not equivalent to metallic or roughness). Same diagnostic renderer, fixed common roughness and metallic.',runs:[],state:'NOT_RUN'};
+const report={date:new Date().toISOString(),reference:url,inputSHA256:hash(bytes),size:[w,h],fixture:'Original brick height, identical grayscale PNG in both tools. No personal data.',scope:'Full own six-map ZIP and common normal/height/AO comparison. Vextrude actual UI offers roughness, metallic and ORM as well as specular. Specular is not equivalent to metallic or roughness. Same diagnostic renderer, fixed common roughness and metallic.',runs:[],state:'NOT_RUN'};
 function unzipStored(b){let i=0,out={};while(b.readUInt32LE(i)===0x04034b50){const method=b.readUInt16LE(i+8),size=b.readUInt32LE(i+18),n=b.readUInt16LE(i+26),e=b.readUInt16LE(i+28),name=b.toString('utf8',i+30,i+30+n),start=i+30+n+e;assert.equal(method,0);assert.ok(start+size<=b.length);const body=b.subarray(start,start+size);assert.equal(crc32(body),b.readUInt32LE(i+14));assert.ok(!out[name]);out[name]=body;i=start+size}return out}
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;
 try{
@@ -34,12 +34,13 @@ try{
      for(const name of ['base','normal','height','roughness','metallic','ao']){assert.ok(locked[name+'.png']);output[name]=locked[name+'.png']}
     }else{
      const f=page.locator('input[type=file]').first();await f.waitFor({state:'attached'});await f.setInputFiles(filename);
-     const select=page.locator('select').filter({has:page.locator('option').filter({hasText:/^Normal$/i})}).first();await select.waitFor();
-     const format=page.locator('select').filter({has:page.locator('option').filter({hasText:/^PNG$/i})}).first();await format.selectOption({label:'PNG'});
+     const trigger=page.locator('#nm-dl-trigger'),select=page.locator('#download-map'),format=page.locator('#download-format'),button=page.locator('#download-btn');
+     await page.waitForFunction(()=>[...document.querySelectorAll('canvas,img')].some(e=>(e.width===257||e.naturalWidth===257)&&(e.height===263||e.naturalHeight===263)));
+     await trigger.click();await button.waitFor({state:'visible'});await format.selectOption({label:'PNG'});
      const options=await select.locator('option').evaluateAll(os=>os.map(o=>({label:o.text.trim(),value:o.value})));stats.mapOptions=options;
-     const button=page.getByText(/Download selected/i).filter({visible:true}).first();await button.waitFor();await page.waitForFunction(()=>[...document.querySelectorAll('canvas,img')].some(e=>(e.width===257||e.naturalWidth===257)&&(e.height===263||e.naturalHeight===263)));
-     for(const [name,re] of [['normal',/^Normal/i],['height',/displacement|height/i],['ao',/^AO$|ambient/i],['specular',/specular/i]]){
-      const opt=options.find(o=>re.test(o.label));if(!opt)throw Error('Missing common map option '+name);await select.selectOption(opt.value);
+     for(const [name,re] of [['normal',/^Normal$/i],['height',/displacement|height/i],['ao',/^AO$|ambient/i],['specular',/^specular$/i],['roughness',/^roughness$/i],['metallic',/^metallic$/i],['orm',/^ORM/i]]){
+      if(!await button.isVisible()){await trigger.click();await button.waitFor({state:'visible'})}
+      await format.selectOption({label:'PNG'});const opt=options.find(o=>re.test(o.label));if(!opt)throw Error('Missing common map option '+name);await select.selectOption(opt.value);
       const [dl]=await Promise.all([page.waitForEvent('download'),button.click()]);const f=root+'/reference-'+rep+'-'+name+'.png';await dl.saveAs(f);output[name]=await fs.readFile(f);
      }
     }
