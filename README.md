@@ -36,3 +36,7 @@ Added independent base/height/normal/roughness/metallic/AO slot import, locking,
 ## Remaining recipe structures
 
 All 84 named recipes now have explicit structural branches and six derived map outputs; the 64 new variants include mineral veins, oxide masks, fabric interlacing, leaf and pile patterns, tile joints, aggregate and molded surfaces. Pixel diversity and deterministic tests are not visual or professional geometry acceptance. The physical controls are approximations; exact periodic geometry, perceptual checks and high resolution performance are still open.
+
+## Local project recovery
+
+PBR Studio can explicitly save and reopen its own bounded, uncompressed ZIP project format. It preserves map bytes, Float32 height fields, revision graph, locks and stale state; CRC and strict entry/schema/size checks reject malformed archives. No arbitrary ZIP import or script execution. This is manual file recovery, not automatic IndexedDB recovery or cross-tool persistence. Project ZIPs contain user images and are never uploaded.
