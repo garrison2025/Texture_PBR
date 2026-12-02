@@ -21,3 +21,9 @@ See reports/release-evidence.json and docs/release-gates.md. No missing evidence
 - WebKit 27.2 passed run 46837533364 job 143309574225 (16-bit, local import, WebGL2, strip export, IndexedDB). Native Firefox passed previously; latest container failed launch due to HOME ownership/sandbox. Split runners to keep native Firefox and preinstalled WebKit.
 - NormalMap-Online benchmark initial timeout was an incorrect readiness condition on scaled UI canvases. Retry checks actual source dimensions and full normal output canvas, using 257×263 original fixtures. Run 46837533252 is not yet certified.
 - Phaser actual multi-atlas acceptance added in run 46837638498, non-rotated only; not yet certified.
+
+## Verified follow-up
+
+- 2a8c3f2 verified online run 46837884767. Firefox 159.0 and WebKit 27.2 both passed in run 46837823991. Firefox uses CPU fallback; WebKit uses WebGL2. Neither is a physical device test.
+- NormalMap-Online same-input benchmark run 46837533252 succeeded: five fixtures, three deterministic runs per input and product. Ours median 602/770/631/750/907 ms, reference 4414/4671/4514/4487/5450 ms. Defaults and normal slopes/signs differ; these are observed times including automation overhead, not equivalent-quality performance certification.
+- Actual Phaser 3.90.0 import run 46837638498 passed for two pages and four frames including trim and duplicate mappings. Rotation was not tested in that run.

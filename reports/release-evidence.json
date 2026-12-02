@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
+  "validatedProductCommit": "2a8c3f28399656947329fcc772b1d19c1d473aa6",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -27,8 +27,14 @@
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46835900534,
-    "normalCompetitor": 46834901195,
+    "previewOnline": 46837884767,
+    "normalCompetitor": {
+      "run": 46837533252,
+      "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
+      "sameInputCases": 5,
+      "validRunsEach": 3,
+      "limitations": "Default parameter strength, sign and slope differ; median includes automation overhead"
+    },
     "visualCorrections": {
       "sourceCommit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
       "run": 46835698873,
@@ -41,19 +47,25 @@
       "result": "All four visibly improved; not full six-axis signoff"
     },
     "webkit": {
-      "run": 46837533364,
-      "job": 143309574225,
+      "run": 46837823991,
       "version": "27.2",
       "realDevice": false
     },
     "firefox": {
-      "run": 46832586259,
-      "job": 143293072840,
-      "latestContainerRun": 46837533364,
-      "latestContainerStatus": "Failed to launch due to HOME ownership/sandbox environment; native runner restored"
+      "run": 46837823991,
+      "version": "159.0",
+      "renderer": "CPU GGX",
+      "realDevice": false
     },
     "normalCompetitorRetry": 46837533252,
-    "phaserAttempt": 46837638498
+    "phaserAttempt": 46837638498,
+    "phaser": {
+      "run": 46837638498,
+      "version": "3.90.0",
+      "sourcePages": 2,
+      "frames": 4,
+      "rotationTested": false
+    }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",
   "keywordFile": "data/serp-review.json"
