@@ -9,7 +9,8 @@ def setup():
     scene=bpy.context.scene
     scene.render.engine='CYCLES'
     scene.cycles.device='CPU'
-    scene.cycles.samples=8
+    scene.cycles.samples=16
+    scene.cycles.use_denoising=False
     scene.render.resolution_x=160
     scene.render.resolution_y=160
     scene.render.resolution_percentage=100
