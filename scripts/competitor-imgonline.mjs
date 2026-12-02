@@ -6,6 +6,7 @@ import {spawn} from 'node:child_process';
 import {structuredMaterial} from '../public/recipes.mjs';
 import {rgb,tile,seamScore} from '../public/engine.mjs';
 import {encodePNG} from './preview-png.mjs';
+import {decodeRGBA8} from '../public/codecs.mjs';
 const category=process.argv[2],root='imgonline-results/'+category,w=251,h=193,hash=b=>createHash('sha256').update(b).digest('hex'),isTile=category==='tiling';
 await fs.mkdir(root,{recursive:true});
 const source=structuredMaterial(isTile?'brick':category,367,331,137,0),im=rgb(w,h);
@@ -46,8 +47,8 @@ try{
     const matches=links.filter(a=>/download/i.test(a.text)&&/image|texture|result|processed/i.test(a.text)&&!/tile|example/i.test(a.text));const link=matches[0]||links.find(a=>/download/i.test(a.text));if(!link)throw Error('Result download link not found; inspect evidence');
     const response=await p.request.get(link.url,{timeout:60000});assert.ok(response.ok());const bytes=await response.body();assert.deepEqual([...bytes.subarray(0,8)],[137,80,78,71,13,10,26,10]);const dest=root+'/reference-'+repeat+'.png';await fs.writeFile(dest,bytes);outputs.push({candidate:'reference-default',file:dest,bytes});
    }
-   const observations=[];for(const o of outputs){const dec=await decode(p,o.bytes);dec.data=new Uint8ClampedArray(dec.data);const stats={width:dec.width,height:dec.height,seam:seamScore(dec)};
-    if(isTile){const expected=tile(im,3,3);stats.exactDimensions=dec.width===expected.width&&dec.height===expected.height;if(stats.exactDimensions){let max=0,mismatch=0;for(let i=0;i<dec.data.length;i++){const d=Math.abs(dec.data[i]-expected.data[i]);max=Math.max(max,d);if(d>1)mismatch++}stats.maxPixelError=max;stats.mismatchedComponents=mismatch}}
+   const observations=[];for(const o of outputs){const raw=isTile?await decodeRGBA8(o.bytes):null;const dec=raw||await decode(p,o.bytes);dec.data=new Uint8ClampedArray(dec.data);const stats={width:dec.width,height:dec.height,seam:seamScore(dec)};
+    if(isTile){const expected=tile(im,3,3);stats.exactDimensions=dec.width===expected.width&&dec.height===expected.height;if(stats.exactDimensions){let max=0,mismatch=0;for(let i=0;i<dec.data.length;i++){const d=Math.abs(dec.data[i]-expected.data[i]);max=Math.max(max,d);if(d>1)mismatch++}stats.maxPixelError=max;stats.mismatchedComponents=mismatch;stats.sampleMode=raw?'raw RGBA8':'browser canvas';if(kind==='ours'){assert.equal(max,0,'Tiling changed original RGBA samples');assert.ok(raw,'Raw lossless PNG expected')}}}
     else{await fs.writeFile(root+'/'+kind+'-'+repeat+'-'+o.candidate+'-3x3.png',encodePNG(tile(dec,3,3)));stats.sameDimensions=dec.width===w&&dec.height===h;}
     observations.push({candidate:o.candidate,sha256:hash(o.bytes),...stats});}
    report[kind].push({repeat,elapsedMs:Math.round(performance.now()-start),outputs:observations});await p.screenshot({path:root+'/'+kind+'-'+repeat+'.jpg'});

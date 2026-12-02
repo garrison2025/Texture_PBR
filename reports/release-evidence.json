@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "67ed8ed215c19878e42098351aa23c83e2470915",
+  "validatedProductCommit": "d213cb3be72ec19b5756514e65314a1f1a70c96c",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "NOT_RUN",
+    "materialNumerical": "PASS",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -23,7 +23,7 @@
     "phaser": "PASS"
   },
   "evidence": {
-    "numerical": 46847565915,
+    "numerical": 46851951380,
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
@@ -183,8 +183,9 @@
       "run": 46851255587
     },
     "proceduralNormalScale": {
-      "state": "UNDER_VALIDATION",
-      "scope": "UV 512 reference strength for procedural normal only; full-image/strip consistency, not physical height calibration"
+      "state": "PASS_NUMERIC",
+      "scope": "UV 512 reference strength for procedural normal only; full-image/strip consistency, not physical height calibration",
+      "run": 46851951553
     },
     "materialRevision": {
       "state": "UNDER_VALIDATION",
@@ -193,6 +194,26 @@
         "stone-06 directional mineral veins",
         "grass-04 distinct clover leaflets"
       ]
+    },
+    "engineFixturePayload": {
+      "run": 46852375747,
+      "state": "8/8 PNG_CHANNEL_AND_ZIP_PASS_ONLY",
+      "actualUnityImport": "NOT_RUN",
+      "actualUnrealImport": "NOT_RUN",
+      "fixtureArtifact": 15589746799
+    },
+    "imgonline": {
+      "run": 46852503523,
+      "sourceCommit": "3c4bda13b5608606a9e77facebd6fa7194174daa",
+      "state": "OBSERVED_6_CASES",
+      "seamCases": 5,
+      "tiling": "FAIL: 189693 components mismatched in own first run; competitor <=1",
+      "limitations": "Synthetic cropped procedural fixtures, no real photographs. Compare equal-size outputs only; cut/structure cropped."
+    },
+    "tilingRepair": {
+      "state": "UNDER_VALIDATION",
+      "reason": "Floating pixel boundary rounding and canvas premultiplied alpha loss",
+      "scope": "Exact integer repetition and raw non-interlaced unmanaged RGBA8 PNG decode/encode"
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
