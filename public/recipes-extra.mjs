@@ -1,5 +1,6 @@
 import {rgb,mod,hash,noise,fbm,voronoi,clamp} from './engine.mjs';
 import {herringboneCell,bladeField} from './material-shapes.mjs';
+import {normalizedPattern,normalizedPatternSample} from './geometry.mjs';
 const f=x=>mod(x,1),T=2*Math.PI;
 const wave=x=>.5+.5*Math.sin(T*x);
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -12,6 +13,8 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  const defaults={stone:1000,metal:500,concrete:1000,fabric:200,grass:1000,carpet:500,leather:300,tile:1000,asphalt:1000,plastic:300};
  const coverage=clamp(options.coverage||defaults[category],100,10000),freq=Math.max(2,Math.min(48,Math.round(6*scale*coverage/defaults[category]))),density=Math.max(4,Math.min(160,freq*12)),joint=clamp((options.joint??3)/Math.max(1,coverage/freq),.004,.18);
  const base=palettes[category][k];
+ const tilePattern=category==='tile'?({2:'hexagonal',4:'chevron',5:'basketweave',7:'octagon-dot'}[k]||null):null;
+ const layout=tilePattern?normalizedPattern(tilePattern,freq,joint):null;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
  let u=x/w,v=mod(y+(options.startY||0),options.fullHeight||h)/(options.fullHeight||h),n=fbm(u,v,seed,freq),fine=noise(u,v,seed+51,density),z=.5,r=.65,m=0,o=1,c=base,shade=1;
  const [a,b]=voronoi(u,v,seed,freq),edge=b-a,grain=noise(u,v,seed+3,density*2),fracture=Math.pow(Math.abs(Math.sin(T*(u*freq+n*.8))),24);
@@ -83,11 +86,12 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  let X=u*freq,Y=v*freq,ex=f(X),ey=f(Y),e=Math.min(ex,1-ex,ey,1-ey);
  if(k===1){const h=herringboneCell(u,v,Math.max(12,freq*2),3);e=h.edge}else if(k===4){ex=f((u+v)*freq);ey=f((v-u)*freq+Math.abs(ex-.5)*2);e=Math.min(ex,1-ex,ey,1-ey)}
  if(k===2){let d=1;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){let dx=(X-Math.floor(X)-i-(mod(Math.floor(Y)+j,2)*.5)),dy=(Y-Math.floor(Y)-j)*.866;d=Math.min(d,Math.max(Math.abs(dx),Math.abs(.5*dx+.866*dy),Math.abs(.5*dx-.866*dy)))}e=.5-d}
- if(k===3){ex=f(X*.5+Math.floor(Y)%2*.5);e=Math.min(ex,1-ex,ey,1-ey)}
+ if(k===3){const n=Math.max(2,Math.round(freq/2)*2);ex=f(u*n*.5+Math.floor(v*n)%2*.5);ey=f(v*n);e=Math.min(ex,1-ex,ey,1-ey)}
  if(k===5){let swap=(Math.floor(X)+Math.floor(Y))%2;let xx=swap?f(ey*2):f(ex*2);e=Math.min(e,xx,1-xx)}
  if(k===7)e=Math.min(e,Math.abs(Math.min(ex,1-ex)+Math.min(ey,1-ey)-.25));
- const face=smooth(joint*.6,joint*1.5,e);z=.12+.72*face+.04*fine;r=.78-.48*face;o=.42+.58*face;
- c=base.map((b,j)=>b*face+[103,100,93][j]*(1-face));if(k===6)shade=1-.35*smooth(.67,.8,fine);break}
+ const cell=layout?normalizedPatternSample(layout,u,v):null;if(cell)e=cell.edge+joint/2;
+ const face=smooth(joint*.5,joint*1.5,e);z=.12+.72*face+.04*fine;r=.78-.48*face;o=.42+.58*face;
+ const tint=cell?.dot?[78,86,90]:base;c=tint.map((b,j)=>b*face+[103,100,93][j]*(1-face));if(k===6)shade=1-.35*smooth(.67,.8,fine);break}
  case 'asphalt':{
  let aggregate=smooth(k===1?.30:.48,.76,fine);z=.24+.5*aggregate+.12*grain;r=.9;
  if(k===2)z-=.28*fracture;

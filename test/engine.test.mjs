@@ -211,3 +211,24 @@ test('streamed engine bundles match ordinary export layouts including normal con
  await assert.rejects(highResMaterial({category,width,height,target:'unreal',maps:['normal']}),/complete map bundle/);
  await assert.rejects(highResMaterial({category,width,height,target:'unknown'}),/Unknown export target/);
 });
+
+import {normalizedPattern,normalizedPatternSample} from '../public/geometry.mjs';
+test('default complex patterns reuse intact periodic geometry with matching cell identity',()=>{
+ for(const pattern of ['chevron','hexagonal','basketweave','octagon-dot','flemish','english','header']){
+  const g=normalizedPattern(pattern,5,.035,13);
+  for(const [u,v] of [[.13,.27],[.67,.93],[.995,.002]]){
+   const a=normalizedPatternSample(g,u,v),b=normalizedPatternSample(g,u+1,v-1);
+   assert.ok(Math.abs(a.edge-b.edge)<1e-9);assert.equal(a.col,b.col);assert.equal(a.row,b.row);
+  }
+ }
+ const g=normalizedPattern('chevron',5,.035),a=normalizedPatternSample(g,.02,.1),b=normalizedPatternSample(g,.02+g.boardPitch/g.widthMm,.1);
+ assert.notEqual(a.vertical,b.vertical);assert.ok(a.short>=0&&a.short<1&&a.long>=0&&a.long<1);
+});
+test('corrected default recipes preserve direct and strip channel equivalence',async()=>{
+ for(const [category,variant] of [['wood',9],['brick',1],['brick',4],['brick',5],['brick',6],['tile',2],['tile',3],['tile',4],['tile',5],['tile',7]]){
+  const width=71,height=69,seed=137,scale=1.3,options={coverage:1170,joint:3};
+  const m=structuredMaps(structuredMaterial(category,width,height,seed,variant,scale,options));
+  const r=await highResMaterial({category,variant,width,height,seed,scale,options});
+  for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width,height,key,reference:m[key]});
+ }
+});

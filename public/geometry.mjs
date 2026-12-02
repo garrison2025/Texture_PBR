@@ -54,7 +54,7 @@ export function complexLayoutSample(g,x,y){
  }
  if(g.pattern==='chevron'){
   const p=g.boardPitch,c=Math.floor(x/p),X=mod(x,p),vertical=mod(c,2)===1,slope=vertical?p-X:X,Y=y-slope,r=Math.floor(Y/g.pitchY),q=mod(Y,g.pitchY);
-  return {edge:Math.min(X-J/2,p-X-J/2,q/Math.SQRT2-J/2,(g.pitchY-q)/Math.SQRT2-J/2),col:g.periodic?mod(c,2*g.cols):c,row:g.periodic?mod(r,g.rows):r,vertical};
+  return {short:q/g.pitchY,long:X/p,edge:Math.min(X-J/2,p-X-J/2,q/Math.SQRT2-J/2,(g.pitchY-q)/Math.SQRT2-J/2),col:g.periodic?mod(c,2*g.cols):c,row:g.periodic?mod(r,g.rows):r,vertical};
  }
  if(g.pattern==='octagon-dot'){
   const p=g.pitchX,c=Math.round(x/p),r=Math.round(y/p),X=Math.abs(x-c*p),Y=Math.abs(y-r*p),oct=Math.min(g.bodyW/2-X,g.bodyW/2-Y,(g.bodyW-g.cornerCut-X-Y)/Math.SQRT2);
@@ -94,4 +94,20 @@ export function exactLayout(category,variant,w,h,seed,options){
  height[i]=clamp(.65-depth*(1-mix)+mix*(category==='brick'?.1*(n-.5):.025*(fine-.5)));rough[i]=.82*(1-mix)+(category==='brick'?.76:.32)*mix;ao[i]=.6+.4*mix;
  out.data.set([...color.map((c,j)=>clamp(c*shade*mix+mortar[j]*(1-mix),0,255)),255],i*4);
  }return {...out,heightField:height,roughnessField:rough,aoField:ao,metallicField:metallic,geometry:{...g,mmPerPixelX:g.widthMm/w,mmPerPixelY:g.heightMm/fullH}};
+}
+
+// Approximate coverage mode still uses intact repeat geometry, not diagonal-grid shortcuts.
+// Units here are normalized; only exactLayout exposes millimeter claims.
+export function normalizedPattern(pattern,count,gap=.035,rows=count){
+ const n=Math.max(2,Math.round(count)),j=clamp(gap,.002,.18);
+ let bodyW=3-j,bodyH=1-j,width=3*n,height=3*n;
+ if(pattern==='basketweave'){bodyW=2-j;width=2*n;height=2*n}
+ if(pattern==='chevron'){bodyW=3;bodyH=1-j;width=3*n;height=3*n}
+ if(pattern==='octagon-dot'||pattern==='hexagonal'){bodyW=1-j;bodyH=1-j;width=n;height=n}
+ if(['flemish','english','header'].includes(pattern)){height=Math.max(2,Math.round(rows))}
+ const geometry=complexLayoutGeometry({pattern,width,height,bodyW,bodyH,joint:j,fit:true});
+ return geometry;
+}
+export function normalizedPatternSample(g,u,v){
+ return complexLayoutSample(g,mod(u,1)*g.widthMm,mod(v,1)*g.heightMm);
 }

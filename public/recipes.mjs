@@ -2,7 +2,7 @@
 // Each wood/brick recipe changes geometric or surface structure, not just its seed.
 import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
 import {additionalMaterial} from './recipes-extra.mjs';
-import {exactLayout} from './geometry.mjs';
+import {exactLayout,normalizedPattern,normalizedPatternSample} from './geometry.mjs';
 import {herringboneCell,woodFiber} from './material-shapes.mjs';
 const fract=x=>mod(x,1),pi=Math.PI;
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -16,18 +16,20 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
  const out=rgb(w,h),height=new Float32Array(w*h),rough=new Float32Array(w*h),ao=new Float32Array(w*h);
  let coverage=clamp(options.coverage||1000,100,10000),unit=clamp(options.unit|| (category==='wood'?180:215),20,1000),joint=clamp(options.joint??(category==='wood'?2:10),.1,30);
  let count=Math.max(2,Math.min(40,Math.round(coverage/unit*scale))),rows=Math.max(2,Math.min(60,Math.round(coverage/(category==='brick'?75:unit*2))));if(rows%2)rows++;const gap=clamp(joint/(coverage/count),.002,.22);
+ const pattern=category==='wood'&&variant===9?'chevron':category==='brick'?({1:'flemish',4:'english',5:'header',6:'basketweave'}[variant]||null):null;
+ const layout=pattern?normalizedPattern(pattern,count,gap,rows):null;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const u=x/w,v=mod(y+(options.startY||0),options.fullHeight||h)/(options.fullHeight||h),n=fbm(u,v,seed,5),fine=noise(u,v,seed+71,96),i=y*w+x;let z=.5,col,r=.6,oc=1;
   if(category==='wood'){
    let U=u,V=v,edge=1,index=0,grid;
    if([0,6,10,11].includes(variant)){grid=plank(u,v,count,variant===10?rows:2,variant===10?1:0);U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
    if(variant===7){grid=weave(u,v,Math.max(2,Math.round(count/2)*2));U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
-   if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){let a=(u+v)*count,b=(v-u)*count;let ia=Math.floor(a),ib=Math.floor(b),fa=fract(a),fb=fract(b);let rot=(ia+ib)%2;if(variant===8){U=rot?fb:fa;V=rot?fa:fb}else{U=fa;V=fract(b+Math.abs(fa-.5)*2);};edge=Math.min(U,1-U,V,1-V);index=mod(ia+ib,2*count)}
+   if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){const cell=normalizedPatternSample(layout,u,v);U=cell.short;V=cell.long;edge=cell.edge+gap/2;index=cell.col+cell.row*layout.cols*2}
    let f=[24,12,14,20,32,46,16,25,24,24,24,20][variant]||24;
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
    let phase=U*f+warp*f,grain=woodFiber(U,V,seed,f,variant,index);
-   if(variant===2){let dx=Math.sin(pi*u),dy=Math.sin(pi*v),rr=Math.hypot(dx,dy);grain=.5+.5*Math.cos(2*pi*rr*14);let a=Math.atan2(dy,dx);grain*=1-.3*Math.pow(Math.abs(Math.sin(a*12)),24)}
-   if(variant===3){let dx=fract(u*3)-.5,dy=fract(v*2)-.5,k=Math.exp(-22*(dx*dx+dy*dy));grain=.5+.5*Math.sin(2*pi*(U*f+4*k+warp));}
+   if(variant===2){const dx=Math.sin(pi*u),dy=Math.sin(pi*v),rr=Math.hypot(dx,dy),distortion=(noise(u,v,seed+101,5)-.5)*.08+(noise(u,v,seed+109,13)-.5)*.022;const band=.5+.5*Math.cos(2*pi*(rr+distortion)*14);grain=.18+.72*Math.pow(band,1.8)+.10*fine;let a=Math.atan2(dy,dx);grain*=1-.26*Math.pow(Math.abs(Math.sin(a*12+.3*n)),24)}
+   if(variant===3){const ix=Math.floor(u*3),iy=Math.floor(v*2),dx=fract(u*3)-(.28+.44*hash(ix,iy,seed+23)),dy=fract(v*2)-(.3+.4*hash(ix,iy,seed+31)),window=Math.sin(pi*fract(u*3))**2*Math.sin(pi*fract(v*2))**2,k=Math.exp(-28*(dx*dx+dy*dy))*window;grain=.17+.74*Math.pow(.5+.5*Math.sin(2*pi*(U*f+3*k+warp+.3*noise(u,v,seed+37,9))),1.55);}
    let pores=variant===4?Math.pow(1-fine,7):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);
    let crack=variant===6?Math.pow(Math.abs(Math.sin(2*pi*(u*9+n*.6))),30):0;
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
@@ -42,9 +44,10 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    else if(mode===5)X*=2;
    else if(mode===6){let g=weave(u,v,Math.max(2,Math.round(count/2)*2));X=g.x*2;Y=g.y;rot=g.rot}
    else if(mode===7){X=(u+v)*count;Y=(v-u)*count*2}
-   let xx=fract(X),yy=fract(Y),edge=Math.min(xx,1-xx,yy,1-yy);if(mode===7){const h=herringboneCell(u,v,Math.max(12,count*2),3);edge=h.edge;X=h.index;row=0}let wear=mode===2?(.018+.025*n):0;
-   let mask=smooth(gap*.5,gap*1.4+wear,edge),brickNoise=hash(mod(Math.floor(X),count*6),mod(row,rows),seed);
-   let pits=Math.pow(1-fine,8);z=clamp(.12+mask*(.58+.19*(n-.5)-.16*pits));oc=.4+.6*mask;r=.76+.13*(1-mask);let brick=[169,83,53].map(c=>c*(.82+.35*brickNoise+.15*(n-.5)));col=brick.map((c,j)=>c*mask+[112,107,98][j]*(1-mask));
+   let xx=fract(X),yy=fract(Y),edge=Math.min(xx,1-xx,yy,1-yy);if(mode===7){const h=herringboneCell(u,v,Math.max(12,count*2),3);edge=h.edge;X=h.index;row=0}let wear=mode===2?(.018+.035*n):0;
+   const cell=layout?normalizedPatternSample(layout,u,v):null;if(cell){edge=cell.edge+gap/2;X=cell.col;row=cell.row}
+   let mask=smooth(gap*.5,gap*1.4+wear,edge),brickNoise=hash(cell?cell.col:mod(Math.floor(X),mode===5?count*2:count),cell?cell.row:mod(row,rows),seed);
+   let pits=Math.pow(1-fine,6),faceNoise=noise(u,v,seed+111,Math.max(16,count*7));z=clamp(.12+mask*(.58+.22*(n-.5)+.07*(faceNoise-.5)-.19*pits));oc=.4+.6*mask;r=clamp(.76+.13*(1-mask)+.06*(faceNoise-.5));let brick=[169,83,53].map(c=>c*(.87+.25*brickNoise+.24*(n-.5)+.10*(faceNoise-.5)-.09*pits));col=brick.map((c,j)=>c*mask+[112,107,98][j]*(1-mask));
   }
   height[i]=z;rough[i]=r;ao[i]=oc;out.data.set([...col.map(c=>clamp(c,0,255)),255],i*4);
  }

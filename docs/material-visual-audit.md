@@ -9,3 +9,23 @@ Reviewed the 84 generated flat/shaded-color/repeat sheets from workflow 46823182
 - Metal, concrete, stone, fabric, carpet, asphalt and plastic: distinct procedural patterns are visible, but this does not establish scan-grade realism or all six PBR map alignment criteria. Some preview variants are difficult to distinguish at thumbnail scale.
 
 Current patch replaces the three incorrect herringbone approximations with a repeatable orthogonal rectangular-cell tiling, adds irregular multi-scale wood fiber variation, localized seeded blade fields and warped leather pores. These are new generated algorithms; regenerate evidence before any visual pass claim. The original 336-case/12-category evidence is for the preceding algorithm revision. Full six-criterion visual scoring remains pending.
+
+
+## Second evidence review — 2026-12-02
+
+Downloaded all 12 category artifacts from run 46830364875 (commit cf55e47), opened 84 flat / GGX sphere / 3×3 repeat sheets grouped by category. This is an actual image review of the preceding default-mode output, not a six-criterion pass or a competitor benchmark.
+
+- Wood: 01/07/11/12 show boards; 02/05/06 are still overly regular fiber waves; 03 has conspicuously repeated bull's-eye rings and 04 repeated knot centers. 08 and 09 have recognizable alternating blocks and herringbone. 10 has a slanted lattice rather than readable alternating mitres.
+- Brick: 01/03/04 and 08 show the intended main bond; 02, 05, 06 and 07 have ambiguous repeated modules, and some face colors appear mechanically uniform. Improve default geometry and face microstructure.
+- Tile: 01–04 are recognizable, but 05 resembles a diagonal lattice, 06 has simplified basketweave, 07 has regular speckles, and 08 shows lines through the small square insets. Replace shortcuts with validated layout sampling.
+- Stone: 01 and 07 are visibly close to one another; 03 and 05 have mechanical horizontal bands; 06 shows densely repeated zigzag veins.
+- Metal: rust and patina (02/06) stand out; 01/04/05/07 are similar at overview scale; 08 has periodic dimples. Further reference comparison needed.
+- Concrete: 01/02/04/05 have low distinction at overview scale; 06 shows regular crack lines.
+- Fabric: 01–08 generally read as cloth; weave detail and differences need close-up comparison.
+- Grass: 01–06 remain too uniform at overview scale; blade/leaf structure needs a closer reference-based assessment.
+- Carpet: loop and rib motifs are recognizable; 06 looks like large regular dimples rather than convincing pile.
+- Leather: 02 has large polygonal pores, 01/03/06 are close at overview scale, 04/05 distinguishable but remain procedural.
+- Asphalt: 01–03 are similar fine aggregate; 04 shows large patched areas.
+- Plastic: 03 has distinct speckles, 01/02/04 mostly distinguished by surface response rather than structure.
+
+Priority correction in this commit: default chevron wood/tile, default complex brick/tile layouts, octagon square inset coloring, odd-count subway wrapping, wood growth-ring/knot variation and brick face microstructure. Re-run the visual sheets on the new commit. Do not treat the previous review as a final six-criteria score, measured scale, or scan-grade realism.
