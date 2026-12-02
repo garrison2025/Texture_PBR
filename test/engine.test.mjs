@@ -76,3 +76,25 @@ test('batch height map set yields 4 aligned maps and high precision field',()=>{
 import {herringboneCell,bladeField} from '../public/material-shapes.mjs';
 test('herringbone covers every repeat cell with an intact orthogonal rectangle',()=>{let ids=new Map();const n=12;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const h=herringboneCell((x+.5)/n,(y+.5)/n,n,3);let a=ids.get(h.index)||[];a.push(h);ids.set(h.index,a);const b=herringboneCell((x+.5)/n+1,(y+.5)/n,n,3);assert.equal(b.index,h.index);assert.ok(Math.abs(b.edge-h.edge)<1e-8)}assert.equal(ids.size,n*n/3);for(const a of ids.values()){assert.equal(a.length,3);assert.ok(a.every(v=>v.vertical===a[0].vertical))}assert.ok([...ids.values()].some(a=>a[0].vertical)&&[...ids.values()].some(a=>!a[0].vertical))});
 test('grass blade fields wrap and have varying local density',()=>{const a=bladeField(.123,.456,42),b=bladeField(1.123,.456,42);assert.ok(Math.abs(a.blade-b.blade)<1e-8);let n=0;for(let i=0;i<64;i++)n+=bladeField(i/64,.37,42).blade>0;assert.ok(n>0&&n<64)});
+
+import {complexLayoutGeometry,complexLayoutSample} from '../public/geometry.mjs';
+test('physical herringbone uses actual millimeter pitch and rejects incompatible body dimensions',()=>{
+ const g=complexLayoutGeometry({pattern:'herringbone',width:1200,height:1200,bodyW:603,bodyH:300,joint:3});
+ assert.equal(g.pitchX,1212);assert.equal(g.pitchY,1212);assert.equal(g.periodic,true);
+ assert.throws(()=>complexLayoutGeometry({pattern:'herringbone',bodyW:600,bodyH:300,joint:3}),/long body/);
+ const a=complexLayoutSample(g,45,75),b=complexLayoutSample(g,45+g.pitchX,75+g.pitchY);
+ assert.ok(Math.abs(a.edge-b.edge)<1e-8);assert.equal(a.vertical,b.vertical);
+ assert.equal(complexLayoutGeometry({pattern:'herringbone',width:1200,height:1200,bodyW:603,bodyH:300,joint:3,fit:false}).periodic,false);
+ const m=structuredMaterial('tile',64,64,42,1,1,{exactLayout:true,coverage:1212,coverageH:1212,unit:603,unitH:300,joint:3});
+ assert.equal(m.geometry.pattern,'herringbone');assert.ok(m.heightField.every(Number.isFinite));
+});
+test('regular hexagonal physical layout has true flat-to-flat body size and joint width',()=>{
+ const g=complexLayoutGeometry({pattern:'hexagonal',width:606,height:1000,bodyW:300,bodyH:300,joint:3});
+ assert.equal(g.pitchX,303);assert.ok(Math.abs(g.bodyH-600/Math.sqrt(3))<1e-9);
+ assert.ok(Math.abs(complexLayoutSample(g,0,0).edge-150)<1e-9);
+ assert.ok(Math.abs(complexLayoutSample(g,151.5,0).edge+1.5)<1e-9);
+ const a=complexLayoutSample(g,37,55),b=complexLayoutSample(g,37+g.pitchX,55+g.pitchY);
+ assert.ok(Math.abs(a.edge-b.edge)<1e-8);
+ const m=structuredMaterial('tile',80,60,42,2,1,{exactLayout:true,coverage:606,coverageH:g.pitchY,unit:300,unitH:300,joint:3});
+ assert.equal(m.geometry.pattern,'hexagonal');assert.ok(m.heightField.every(Number.isFinite));
+});

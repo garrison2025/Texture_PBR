@@ -6,8 +6,15 @@ const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const request=async path=>{const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});assert.equal(r.status,200,path+' HTTP '+r.status);return r};
 const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs','graph-repair.mjs','presets.mjs','preview.mjs','patterns.mjs','geometry.mjs','highres.mjs','highres-worker.mjs','sprite.mjs','image-dimensions.mjs','texture-preprocess.mjs','material-shapes.mjs'];
-for(let attempt=0;;attempt++){try{const r=await request('/editor.mjs');assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(await fs.readFile('public/editor.mjs')));break}catch(e){if(attempt>=9)throw e;await new Promise(r=>setTimeout(r,15000))}}
-for(const name of assets){const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),hash(await fs.readFile('public/'+name)),name+' version mismatch');console.log('Asset matches repository:',name)}
+// Wait for the complete deployment, not only an unchanged editor entry point.
+const expected=new Map(await Promise.all(assets.map(async name=>[name,hash(await fs.readFile('public/'+name))])));
+for(let attempt=0;;attempt++){
+ try{
+  await Promise.all(assets.map(async name=>{const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),name+' version mismatch')}));
+  for(const name of assets)console.log('Asset matches repository:',name);
+  break;
+ }catch(e){if(attempt>=9)throw e;console.log('Deployment not yet consistent:',e.message);await new Promise(r=>setTimeout(r,15000))}
+}
 for(const path of ['/',...catalog.routes.map(r=>r.path)]){
  const r=await request(path),body=await r.text();assert.match(r.headers.get('content-type')||'',/text\/html/);
  assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.match(body,/name="robots" content="noindex,follow"/);
