@@ -3,3 +3,22 @@ const kw=JSON.parse(await fs.readFile('src/keyword-map.json','utf8'));assert.equ
 const previews=JSON.parse(await fs.readFile('dist/material-previews/manifest.json','utf8'));assert.equal(Object.keys(previews).length,84);const fingerprint=new Set(Object.values(previews).map(x=>x.algorithmFingerprint));assert.equal(fingerprint.size,1);assert.match([...fingerprint][0],/^[a-f0-9]{64}$/);assert.ok(Object.values(previews).every(x=>x.flatBytes<=120*1024&&x.sphereBytes<=120*1024));assert.ok(Object.values(previews).reduce((n,x)=>n+x.flatBytes+x.sphereBytes,0)<=24*1024*1024);for(const r of c.recipes){for(const key of ['flat','sphere']){const bytes=await fs.readFile('dist'+previews[r.id][key]);assert.equal(bytes.readUInt32BE(16),192);assert.equal(bytes.readUInt32BE(20),192)}}console.log('168 static procedural preview images verified.');
 const pageContent=JSON.parse(await fs.readFile('src/page-content.json','utf8'));assert.equal(pageContent.guideCopy.length,3);for(const r of c.routes){const h=await fs.readFile('dist'+r.path+'index.html','utf8');assert.ok(h.includes('id="step-1"')&&h.includes('id="step-3"'));}for(const g of pageContent.guideCopy){let h=await fs.readFile('dist/guides/'+g.id+'/index.html','utf8');for(const [title,,route] of g.sections){assert.ok(h.includes(title));await fs.access('dist'+route+'index.html')}}console.log('Independent product instructions and 3 guide outlines present; SERP gates remain pending.');
 const seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8')),routeManifest=JSON.parse(await fs.readFile('dist/routes.json','utf8'));assert.equal(routeManifest.length,40);assert.equal(seo.productRoutes.length,40);for(const r of c.routes){const d=routeManifest.find(x=>x.path===r.path);assert.ok(d&&d.previewIndexable===false);assert.deepEqual(d.featureIds,r.ids);const html=await fs.readFile('dist'+r.path+'index.html','utf8');assert.match(html,/property="og:title"/);assert.match(html,/name="twitter:card"/);if(r.group==='材质'&&d.intentReview!=='PASS')assert.ok(html.includes(d.fallbackTitle));}assert.equal(new Set(routeManifest.map(r=>r.path)).size,40);console.log('40 route-level SEO contracts, preview index safety and social metadata verified.');
+
+const {workflowLinks,validateWorkflowLinks}=await import('../src/workflow-links.mjs');
+validateWorkflowLinks(c.routes.map(r=>r.path),pageContent.guideCopy.map(g=>'/guides/'+g.id+'/'));
+const allTargets=new Set();
+for(const {path} of c.routes){
+  const html=await fs.readFile('dist'+path+'index.html','utf8');
+  const block=html.match(/<div class="toolgrid" data-related-tools>(.*?)<\/section><\/main>/s);
+  assert.ok(block,path+' missing static workflow links');
+  const actual=[...block[1].matchAll(/<a class="toolcard" href="([^"]+)"/g)].map(result=>result[1]);
+  const expected=workflowLinks.get(path);
+  assert.deepEqual(actual,expected.related,path+' wrong workflow targets');
+  for(const target of actual){await fs.access('dist'+target+'index.html');allTargets.add(target)}
+  assert.ok(html.includes('href="'+expected.guide+'">Read the related guide'),path+' missing workflow guide');
+  if(expected.guide==='/guides/normal-maps/')assert.ok(html.includes('href="/guides/pbr-maps/">Read the PBR maps guide'),path+' missing PBR context guide');
+}
+assert.ok(workflowLinks.get('/pbr-texture-generator/').related.includes('/3d-material-preview/'));
+assert.ok(workflowLinks.get('/3d-material-preview/').related.includes('/pbr-texture-generator/'));
+assert.equal(allTargets.size,40,'All products need at least one inbound workflow link');
+console.log('All 40 products have verified static workflow links, guides and incoming links.');
