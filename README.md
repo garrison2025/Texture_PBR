@@ -28,3 +28,7 @@ A diagnostic WebGL2 GGX viewer uses base color, normal, roughness, metalness and
 ## Increment: material project and overlap repair
 
 Added independent base/height/normal/roughness/metallic/AO slot import, locking, revision dependencies and stale-map blocking for complete ZIP export on the PBR generator. Current project is in memory; safe project restoration, undo of map edits and persistence are still pending. Added minimum-cost monotone overlap paths, gradient-weighted candidates, crop-aware results and border heatmap. These are not general graph-cut/patch synthesis. Aligned repair primitive is tested; multi-map editor UI and perceptual competitor tests remain pending.
+
+## Structured wood and masonry previews
+
+20 wood/brick recipe variants have dedicated structural branches, including planks, end grain, knots, parquet, chevron-style, staggered floors and brick bond variants. Nominal size and joint controls are quantized to a repeat cell; output is a procedural approximation. Distinct pixel/seed tests are not proof of realistic wood, correct professional bond geometry, or perceptual quality. The other 64 recipe contracts are still open. Imported unlocked PBR maps now survive generic regeneration unless explicitly recalculated.

@@ -1,0 +1,49 @@
+// Independent periodic material structures. Original procedural approximations.
+// Each wood/brick recipe changes geometric or surface structure, not just its seed.
+import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
+const fract=x=>mod(x,1),pi=Math.PI;
+const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[188,151,105],[214,183,137],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
+function plank(u,v,n,m,style){let x=u*n,y=v*m,row=Math.floor(y),xx=fract(x+(style===1?row%2*.5:0)),yy=fract(y);return {x:xx,y:yy,edge:Math.min(xx,1-xx,yy,1-yy),index:Math.floor(x+(style===1?row%2*.5:0))+row*n}}
+function weave(u,v,n){let i=Math.floor(u*n),j=Math.floor(v*n),x=fract(u*n),y=fract(v*n),rot=(i+j)%2;return {x:rot?y:x,y:rot?x:y,edge:Math.min(x,1-x,y,1-y),index:i+j*n,rot}}
+export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,options={}){
+ if(!['wood','brick'].includes(category))return null;
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>4194304)throw Error('Structured recipe preview limited to 4 MP');
+ const out=rgb(w,h),height=new Float32Array(w*h),rough=new Float32Array(w*h),ao=new Float32Array(w*h);
+ let coverage=clamp(options.coverage||1000,100,10000),unit=clamp(options.unit|| (category==='wood'?180:215),20,1000),joint=clamp(options.joint??(category==='wood'?2:10),.1,30);
+ let count=Math.max(2,Math.min(40,Math.round(coverage/unit*scale))),rows=Math.max(2,Math.min(60,Math.round(coverage/(category==='brick'?75:unit*2))));if(rows%2)rows++;const gap=clamp(joint/(coverage/count),.002,.22);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=x/w,v=y/h,n=fbm(u,v,seed,5),fine=noise(u,v,seed+71,96),i=y*w+x;let z=.5,col,r=.6,oc=1;
+  if(category==='wood'){
+   let U=u,V=v,edge=1,index=0,grid;
+   if([0,6,10,11].includes(variant)){grid=plank(u,v,count,variant===10?rows:2,variant===10?1:0);U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
+   if(variant===7){grid=weave(u,v,Math.max(2,Math.round(count/2)*2));U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
+   if(variant===8||variant===9){let a=(u+v)*count,b=(v-u)*count;let ia=Math.floor(a),ib=Math.floor(b),fa=fract(a),fb=fract(b);let rot=(ia+ib)%2;if(variant===8){U=rot?fb:fa;V=rot?fa:fb}else{U=fa;V=fract(b+Math.abs(fa-.5)*2);};edge=Math.min(U,1-U,V,1-V);index=mod(ia+ib,2*count)}
+   let f=[24,12,14,20,32,46,16,25,24,24,24,20][variant]||24;
+   let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
+   let phase=U*f+warp*f,grain=.5+.5*Math.sin(2*pi*phase);
+   if(variant===2){let dx=Math.sin(pi*u),dy=Math.sin(pi*v),rr=Math.hypot(dx,dy);grain=.5+.5*Math.cos(2*pi*rr*14);let a=Math.atan2(dy,dx);grain*=1-.3*Math.pow(Math.abs(Math.sin(a*12)),24)}
+   if(variant===3){let dx=fract(u*3)-.5,dy=fract(v*2)-.5,k=Math.exp(-22*(dx*dx+dy*dy));grain=.5+.5*Math.sin(2*pi*(U*f+4*k+warp));}
+   let pores=variant===4?Math.pow(1-fine,7):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);
+   let crack=variant===6?Math.pow(Math.abs(Math.sin(2*pi*(u*9+n*.6))),30):0;
+   let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
+   z=clamp(.48+.24*grain+.16*(n-.5)-.22*pores-.3*crack+saw);col=colors[variant]||colors[0];
+   let seam=smooth(gap*.5,gap*1.4,edge);z*=.22+.78*seam;oc=.45+.55*seam;r=clamp(.53+.23*(1-grain)+.1*crack);
+   const tint=(hash(index,1,seed)-.5)*.16;col=col.map(c=>c*(.72+.42*grain+tint+.18*(n-.5))*(.35+.65*seam));
+  }else{
+   let row=Math.floor(v*rows),X=u*count,Y=v*rows,rot=0;let mode=variant;
+   if(mode===0||mode===2)X+=row%2*.5;
+   else if(mode===1){X*=2;const cell=Math.floor(X),pair=mod(cell,3);X=pair===0?X:Math.floor(X/3)+fract((X-1)/2);X+=row%2*.5}
+   else if(mode===4){if(row%2)X*=2;else X+=.5}
+   else if(mode===5)X*=2;
+   else if(mode===6){let g=weave(u,v,Math.max(2,Math.round(count/2)*2));X=g.x*2;Y=g.y;rot=g.rot}
+   else if(mode===7){X=(u+v)*count;Y=(v-u)*count*2}
+   let xx=fract(X),yy=fract(Y),edge=Math.min(xx,1-xx,yy,1-yy),wear=mode===2?(.018+.025*n):0;
+   let mask=smooth(gap*.5,gap*1.4+wear,edge),brickNoise=hash(mod(Math.floor(X),count*6),mod(row,rows),seed);
+   let pits=Math.pow(1-fine,8);z=clamp(.12+mask*(.58+.19*(n-.5)-.16*pits));oc=.4+.6*mask;r=.76+.13*(1-mask);let brick=[169,83,53].map(c=>c*(.82+.35*brickNoise+.15*(n-.5)));col=brick.map((c,j)=>c*mask+[112,107,98][j]*(1-mask));
+  }
+  height[i]=z;rough[i]=r;ao[i]=oc;out.data.set([...col.map(c=>clamp(c,0,255)),255],i*4);
+ }
+ return {...out,heightField:height,roughnessField:rough,aoField:ao,coverageMm:coverage,actualUnitMm:coverage/count};
+}
+export function structuredMaps(im,strength=3){const {width:w,height:h,heightField:a}=im;return {base:im,height:{...scalar(a,w,h),heightField:a},normal:normalMap(a,w,h,strength),roughness:scalar(im.roughnessField,w,h),metallic:scalar(new Float32Array(w*h),w,h),ao:scalar(im.aoField,w,h)}}
