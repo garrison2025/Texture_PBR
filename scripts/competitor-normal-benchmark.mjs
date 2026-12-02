@@ -10,7 +10,7 @@ const dir='competitor-results',url='https://cpetry.github.io/NormalMap-Online/';
 await fs.mkdir(dir,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const manifest=[],report={date:new Date().toISOString(),competitor:url,license:'Original synthetic fixtures only; no private or competitor source assets',protocol:'Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.',cases:[],state:'NOT_RUN'};
-const w=256,h=256;
+const w=257,h=263; // deliberately differs from the reference sample and CSS preview size
 for(const name of ['constant','sine','positive-ramp','negative-ramp','brick']){
  const im=rgb(w,h),mat=name==='brick'?structuredMaterial('brick',w,h,42,0):null;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const val=name==='constant'?.5:name==='sine'?.5+.3*Math.sin(2*Math.PI*x/w*4):name==='positive-ramp'?.15+.7*x/(w-1):name==='negative-ramp'?.85-.7*x/(w-1):mat.heightField[y*w+x];const n=Math.round(val*255);im.data.set([n,n,n,255],(y*w+x)*4)}
@@ -30,19 +30,19 @@ try{
     try{
      await page.goto(kind==='ours'?'http://127.0.0.1:4173/normal-map-generator/':url,{waitUntil:'domcontentloaded',timeout:30000});
      if(kind==='ours'){await page.locator('#status').filter({hasText:'Preview ready'}).waitFor();await page.locator('#inputMode').selectOption('height');await page.locator('#status').filter({hasText:'Preview ready'}).waitFor()}
-     else{await page.locator('#normal_img').waitFor({state:'visible'});await page.waitForFunction(()=>document.querySelector('#normal_img')?.width>0&&document.querySelector('#height_canvas')?.width>0)}
+     else{await page.locator('#normal_img').waitFor({state:'visible'});await page.waitForFunction(()=>window.NMO_FileDrop?.height_image?.complete&&window.NMO_NormalMap?.normal_canvas?.width>0)}
      // Select the same original file. The reference height canvas can retain the old dimensions until decode completes.
      const start=performance.now();
      await page.locator(kind==='ours'?'#file':'#select_file_height').setInputFiles(fixture.file);
      if(kind==='ours'){await page.locator('#status').filter({hasText:'Preview ready'}).waitFor();await page.waitForFunction(()=>!document.querySelector('#download').disabled)}
-     else{await page.waitForFunction(()=>document.querySelector('#normal_img')?.width===256&&document.querySelector('#normal_img')?.height===256&&document.querySelector('#height_canvas')?.width===256);await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))}
+     else{await page.waitForFunction(({w,h})=>window.NMO_FileDrop?.height_image?.naturalWidth===w&&window.NMO_FileDrop?.height_image?.naturalHeight===h&&window.NMO_NormalMap?.normal_canvas?.width===w&&window.NMO_NormalMap?.normal_canvas?.height===h,{w,h});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))}
      const readyMs=Math.round(performance.now()-start),settings=kind==='ours'?await page.locator('#strength').inputValue():await page.evaluate(()=>Object.fromEntries(['strength_nmb','level_nmb','blur_sharp_nmb','normal_type','invert_r','invert_g','invert_height'].map(id=>{const n=document.getElementById(id);return [id,n?.type==='checkbox'?n.checked:n?.value]})));
      const dl=await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);
      const file=dir+'/'+fixture.name+'-'+kind+'-'+rep+'.png';await dl[0].saveAs(file);const bytes=await fs.readFile(file),stats=await decode(p,bytes);
      assert.equal(stats.width,w);assert.equal(stats.height,h);
      record[kind].push({rep,readyMs,totalMs:Math.round(performance.now()-start),sha256:hash(bytes),settings,stats,file});
      if(rep===0)await page.screenshot({path:dir+'/'+fixture.name+'-'+kind+'.png.screen.png'});
-    }catch(e){record[kind].push({rep,error:String(e.message).slice(0,1000)});if(kind==='reference'&&rep===0)break}
+    }catch(e){record[kind].push({rep,error:String(e.message).slice(0,1000)});if(kind==='reference'){try{await page.screenshot({path:dir+'/'+fixture.name+'-reference-error-'+rep+'.png'});record[kind].at(-1).diagnostic=await page.evaluate(()=>({input:[window.NMO_FileDrop?.height_image?.naturalWidth,window.NMO_FileDrop?.height_image?.naturalHeight],output:[window.NMO_NormalMap?.normal_canvas?.width,window.NMO_NormalMap?.normal_canvas?.height],size:document.querySelector('#size')?.value}))}catch{}}}
    }
   }
   const ok=kind=>record[kind].length===3&&record[kind].every(x=>!x.error);

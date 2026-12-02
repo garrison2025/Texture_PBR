@@ -33,3 +33,7 @@ Priority correction in this commit: default chevron wood/tile, default complex b
 ## Fourth correction — following review of e5d69b0 evidence
 
 The per-recipe review is retained in reports/visual-review-e5d69b0.json. Explicit failures: stone-08 (dry stone wall), grass-01 (short lawn), grass-06 (dense fescue), carpet-06 (geometric tufted rug). Implemented variable-width horizontal dry stone courses, two-layer blade coverage and dense base foliage, and fine pile relief over a separate diagonal geometric motif. The prior review is not upgraded to PASS by these code edits; new output requires review.
+
+## Recheck of four explicit failures
+
+Opened actual before and after flat/GGX/repeat outputs for stone-08, grass-01, grass-06 and carpet-06 from run 46835698873, commit 1fd7f03. The wall now reads as horizontal courses, both grass recipes show green ground cover with blade detail rather than sparse brown soil, and carpet has diagonal pile-height bands rather than large mechanical dots. These four visibly improved; stone remains too rectilinear for some dry stone references, and dense grass/carpet fine detail still needs close-up and scale assessment. The earlier per-recipe record is preserved and no final six-axis signoff is claimed.

@@ -47,11 +47,17 @@ export function shadePBRSphere(maps,w=192,h=192,settings={}){
  const get=(key,u,v,c,fallback)=>{const m=maps[key];return m?m.data[(Math.min(m.height-1,Math.floor(v*m.height))*m.width+Math.min(m.width-1,Math.floor(u*m.width)))*4+c]/255:fallback};
  const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const sx=(x+.5-w/2)/radius,sy=(h/2-y-.5)/radius,rr=sx*sx+sy*sy,i=(y*w+x)*4;
-  if(rr>1){const b=20+9*Math.max(0,1-Math.sqrt(rr)*.5);out.data.set([b,b+2,b+7,255],i);continue}
-  const sz=Math.sqrt(1-rr),u=mod(Math.atan2(sx,sz)/(2*pi)+.5,1),v=Math.acos(clamp(sy,-1,1))/pi,t=unit(sz,0,-sx),bt=[sy*t[2],sz*t[0]-sx*t[2],-sy*t[0]];
+  const px=(x+.5-w/2)/radius,py=(h/2-y-.5)/radius,rr=px*px+py*py,i=(y*w+x)*4,shape=settings.shape??0;
+  let sx=px,sy=py,sz=1,u=px*.5+.5,v=.5-py*.5,t=[1,0,0],bt=[0,1,0],hit=true;
+  if(shape===0){hit=rr<=1;sz=Math.sqrt(Math.max(0,1-rr));u=Math.atan2(sx,sz)/(2*pi)+.5;v=Math.acos(clamp(sy,-1,1))/pi;t=unit(sz,0,-sx);bt=[sy*t[2],sz*t[0]-sx*t[2],-sy*t[0]]}
+  else if(shape===1){hit=Math.max(Math.abs(px),Math.abs(py))<=1;sx=sy=0}
+  else if(shape===2){hit=Math.abs(px)<=.8&&Math.abs(py)<=1;sx=px/.8;sy=0;sz=Math.sqrt(Math.max(0,1-sx*sx));u=Math.atan2(sx,sz)/(2*pi)+.5;t=unit(sz,0,-sx)}
+  else {const a=.65,b=.42,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),R=q=>[ca*q[0]+sa*(sb*q[1]+cb*q[2]),cb*q[1]-sb*q[2],-sa*q[0]+ca*(sb*q[1]+cb*q[2])],RT=q=>{const X=ca*q[0]-sa*q[2],Z=sa*q[0]+ca*q[2];return [X,cb*q[1]+sb*Z,-sb*q[1]+cb*Z]};const o=RT([px,py,4]),d=RT([0,0,-1]),lo=o.map((v,j)=>Math.min((-.65-v)/d[j],(.65-v)/d[j])),hi=o.map((v,j)=>Math.max((-.65-v)/d[j],(.65-v)/d[j])),near=Math.max(...lo),far=Math.min(...hi),axis=lo.indexOf(near);hit=near<=far&&far>=0;const q=o.map((v,j)=>v+near*d[j]),sign=Math.sign(q[axis])||1,nn=[0,0,0];nn[axis]=sign;const tt=axis===0?[0,0,-sign]:axis===1?[1,0,0]:[sign,0,0],bb=axis===1?[0,0,-sign]:[0,1,0];[sx,sy,sz]=R(nn);t=R(tt);bt=R(bb);u=dot(q,tt)/1.3+.5;v=-dot(q,bb)/1.3+.5}
+  if(!hit){const b=20+9*Math.max(0,1-Math.sqrt(rr)*.5);out.data.set([b,b+2,b+7,255],i);continue}
+  u=mod(u*(settings.repeat??1)+(settings.repeat!=null?rotation*.3:0),1);v=mod(v*(settings.repeat??1),1);
   const a=[0,1,2].map(c=>lin(get('base',u,v,c,.6))),nx=get('normal',u,v,0,.5)*2-1,ny=get('normal',u,v,1,.5)*2-1,nz=get('normal',u,v,2,1)*2-1;
   const n=settings.normalOn===false?[sx,sy,sz]:unit(t[0]*nx+bt[0]*ny+sx*nz,t[1]*nx+bt[1]*ny+sy*nz,t[2]*nx+bt[2]*ny+sz*nz),r=clamp(get('roughness',u,v,0,.6)*roughScale/.6,.045,1),metal=get('metallic',u,v,0,0),ao=settings.aoOn===false?1:get('ao',u,v,0,1),nv=Math.max(n[2],.001),nl=Math.max(dot(n,L),0),nh=Math.max(dot(n,H),0),vh=Math.max(H[2],0),a2=r**4,den=nh*nh*(a2-1)+1,D=a2/(pi*den*den+.00001),k=(r+1)**2/8,G=nv/(nv*(1-k)+k)*nl/(nl*(1-k)+k);
+  if(settings.solo>0){const raw=[0,1,2].map(c=>get('base',u,v,c,.6)),s=settings.solo===1?raw:settings.solo===2?[(nx+1)/2,(ny+1)/2,(nz+1)/2]:Array(3).fill(settings.solo===3?r:settings.solo===4?metal:ao);out.data.set([...s.map(v=>Math.round(v*255)),255],i);continue}
   for(let c=0;c<3;c++){const f0=.04*(1-metal)+a[c]*metal,F=f0+(1-f0)*(1-vh)**5,value=(((1-F)*(1-metal)*a[c]/pi+D*G*F/Math.max(4*nv*nl,.001))*nl*3.2+ao*(a[c]*(1-metal)*.2+f0*.12))*exposure;out.data[i+c]=255*Math.max(0,value/(1+value))**(1/2.2)}
   out.data[i+3]=255;
  }return out;

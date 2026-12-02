@@ -266,3 +266,5 @@ test('four visual correction recipes retain aligned direct and strip output',asy
   for(const [key,blob] of Object.entries(result.maps))await inspectExportPNG(blob,{width,height,key,reference:direct[key]});
  }
 });
+
+test('CPU fallback supports four surfaces, UV repeat and channel solo',()=>{const m=structuredMaps(structuredMaterial('brick',48,48,42,0));const images=[0,1,2,3].map(shape=>shadePBRSphere(m,64,64,{shape,repeat:1}));assert.equal(new Set(images.map(x=>crc32(x.data))).size,4);assert.notDeepEqual(images[0].data,shadePBRSphere(m,64,64,{shape:0,repeat:3}).data);assert.notDeepEqual(images[0].data,shadePBRSphere(m,64,64,{shape:0,solo:2,repeat:1}).data);for(const im of images)assert.equal(im.data.length,64*64*4)});

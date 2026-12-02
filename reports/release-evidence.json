@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-02",
-  "validatedProductCommit": "e5d69b0e36e3ca8e2efabb622058367cf1144946",
+  "validatedProductCommit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -23,12 +23,23 @@
     "phaser": "NOT_RUN"
   },
   "evidence": {
-    "numerical": 46834193179,
+    "numerical": 46835698873,
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 46834389866,
-    "normalCompetitor": 46834901195
+    "previewOnline": 46835900534,
+    "normalCompetitor": 46834901195,
+    "visualCorrections": {
+      "sourceCommit": "1fd7f03b2ee12e6ed9892cd0ffda4fc4ec753e74",
+      "run": 46835698873,
+      "reviewed": [
+        "stone-08",
+        "grass-01",
+        "grass-06",
+        "carpet-06"
+      ],
+      "result": "All four visibly improved; not full six-axis signoff"
+    }
   },
   "visualFile": "reports/visual-review-e5d69b0.json",
   "keywordFile": "data/serp-review.json"
