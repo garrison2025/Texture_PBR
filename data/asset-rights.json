@@ -260,12 +260,12 @@
     {
       "path": "/material-previews/",
       "source": "public/recipes.mjs and additional procedural sources; 84 recipe IDs, 336 local PNG files",
-      "scope": "original procedural output; no scans; owner grant pending"
+      "scope": "original procedural output; no scans; conditional output policy; independent owner rights review pending"
     },
     {
       "path": "/guide-examples/",
       "source": "scripts/guide-examples.mjs",
-      "scope": "eight deterministic synthetic fixtures; owner grant pending"
+      "scope": "eight deterministic synthetic fixtures; conditional output policy; independent owner rights review pending"
     }
   ],
   "dependencies": [
@@ -340,5 +340,13 @@
       "scope": "reference only; no commercial comparison license purchased"
     }
   ],
-  "ownerApproval": null
+  "ownerApproval": null,
+  "outputPolicy": {
+    "status": "SCOPED_PERMISSION_IMPLEMENTED",
+    "scope": "Eligible original procedural output only, to the extent operator holds grantable rights; personal and commercial projects, royalty-free, no required attribution; excludes code, brand and third-party/user input.",
+    "operatorInstruction": "User requested completion of original-output commercial-use task by reference to competitors, 2026-12-03. This is an instruction to implement policy, not independent proof of source/mark ownership.",
+    "terms": "/terms/",
+    "licenses": "/licenses/",
+    "ownershipReview": "BLOCKED_PENDING_SEPARATE_OPERATOR_CONFIRMATION"
+  }
 }
