@@ -522,14 +522,33 @@
       ]
     },
     "currentAppearanceReview": {
-      "run": 46999742965,
-      "commit": "0d33edd9a10608cc8ab872915c5cc7a4b7b9c448",
-      "algorithmFingerprint": "aa8cda50c96d66ec827db348f3efb3c93aec2d64acb45f8a0a998a029146cccc",
-      "records": 84,
-      "needsFocusedImprovement": 22,
-      "state": "AI_APPEARANCE_OBSERVATION_ONLY",
-      "file": "reports/visual-appearance-review-20261203.json",
-      "limitations": "Actual 84 flat/GGX/repeat overview sheets were visually examined. All 84 appearance and 84 channel sheet SHA256 values checked against artifact reports; wood channel montage visually inspected, other channel sheets not independently visually examined. AI-assisted observations only, not six-axis or physical scale certification."
+      "state": "COMPETITOR_ASSISTED_REVIEW_COMPLETE_QUALITY_FAIL",
+      "method": "COMPETITOR_ASSISTED_AI_V1",
+      "operatorInstruction": "2026-12-04: 84种材质最终验收你直接对标竞品进行验证，不要人工验收",
+      "sourceRun": 47217581570,
+      "algorithmFingerprint": "88cee3934a548a5a4808b3b47926b26361fa3351df5c64e9938d9b70e7ae521b",
+      "imageDigest": "e7121cb9bf7f8724e7f04aedd9baaede83e4467c63126f198dedafd42a4c9802",
+      "referenceRun": 47226385994,
+      "referenceArtifact": 15784985108,
+      "referenceRows": 19,
+      "reviewed": 84,
+      "passed": 72,
+      "failed": 12,
+      "failedIds": [
+        "wood-02",
+        "wood-04",
+        "wood-05",
+        "wood-06",
+        "stone-06",
+        "metal-06",
+        "concrete-04",
+        "fabric-04",
+        "grass-02",
+        "grass-04",
+        "grass-05",
+        "carpet-04"
+      ],
+      "scope": "Same current 168 actual image hashes independently verified. Category reference preview lighting and source differ; visual comparison is not identical-input or physical measurement. User waives mandatory human signature, not the original 10/12 threshold or any other production gate."
     },
     "edgeBalanceAudit": {
       "run": 47007836142,
@@ -982,13 +1001,70 @@
       "commit": "1ccd9131b9a2361dbde11434bdf9effa874a66cb",
       "merged": "b66325f82e24ddd53a27cbbfbad90d2a213b3dc2",
       "scope": "Actual browser imports native 16-bit grayscale PNG containing 16-code seam invisible in RGB8 preview, JSON measures retained scalar samples, exports original 16-bit sample field exactly; all browser tests passed."
+    },
+    "photometricExposureExperiment20261204": {
+      "state": "REJECTED_REAL_PHOTO_REGRESSION",
+      "run": 47226017563,
+      "commit": "4e898c24565699e39333fb97df67f4acfa97dbf4",
+      "artifacts": [
+        15784086757,
+        15783912315
+      ],
+      "scope": "Candidate exposure weighted estimator worse than equal weighting on both real luma linear samples, not shipped. Original normalized residual and validity thresholds retained.",
+      "plaster": {
+        "equalCoverage": 0.7359878667149583,
+        "weightedCoverage": 0.4396,
+        "equalMean": 16.14784276719033,
+        "weightedMean": 17.85656154623706
+      },
+      "snowman": {
+        "equalCoverage": 0.0219,
+        "weightedCoverage": 0.0138,
+        "equalMean": 28.899844599612372,
+        "weightedMean": 35.709804161825815
+      }
+    },
+    "balancedRealCapture20261204": {
+      "state": "OBSERVED_BETTER_COVERAGE_NOT_SELF_CAPTURE_OR_EQUAL_INPUT_CERTIFICATION",
+      "run": 47227149916,
+      "commit": "88011ae13c10b538efb583fee20fcc468921ed59",
+      "artifacts": [
+        15785715596,
+        15784825947
+      ],
+      "method": "Metadata-only light selection, original scans and source hashes, pinned dataset revision. Different input captures; no truth-fit or threshold relaxation.",
+      "plaster": {
+        "selection": [
+          36,
+          130,
+          143,
+          45
+        ],
+        "linearLumaCoverage": 0.8738,
+        "mean": 18.704593315333597,
+        "p95": 41.836044948530734,
+        "condition": 6.178338054756364
+      },
+      "snowman": {
+        "selection": [
+          37,
+          130,
+          143,
+          44
+        ],
+        "linearLumaCoverage": 0.8543,
+        "mean": 17.423597307431088,
+        "p95": 37.43162838414729,
+        "condition": 6.588878009427096
+      }
     }
   },
-  "visualFile": "reports/visual-review-six-axis-provisional.json",
+  "visualFile": "reports/visual-review-competitor-20261204.json",
   "keywordFile": "data/serp-review.json",
   "policyAmendment": {
     "approvedOn": "2026-12-02",
     "scope": "Only Unity Standard, URP, HDRP and Unreal real-editor import/render: P1 non-blocking, retain actual status. P0 engine export contract required and freshly validated before production build. No other acceptance threshold changed.",
     "source": "User explicitly approved proposed change in project conversation"
-  }
+  },
+  "materialVisualPolicy": "COMPETITOR_ASSISTED_AI_V1"
 }

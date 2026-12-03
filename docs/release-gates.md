@@ -83,3 +83,6 @@ All 12 category jobs passed in [47217581570](https://github.com/garrison2025/Tex
 
 ## Original-output policy and scope-bound approval (2026-12-04)
 PR #73 implements the requested limited free commercial-use policy in Terms and Licenses, linked from recipe galleries and footer. This is not a source ownership or trademark attestation. `rightsApprovalFingerprint` schema 2 binds the actual legal-page build scripts and production/candidate transformations, package manifests/lock, notices, generator and public source files, provenance assertions and policy in the ledger. Only ownerApproval itself is excluded to prevent a recursive hash. Any changed grant or source claim invalidates approval. Use the latest CI rights-inventory.json fingerprint, not the previous version. No owner approval, verified contact, publication, advertising or index eligibility is asserted.
+
+## Current operator amendment (2026-12-04)
+For 84-recipe appearance acceptance, use COMPETITOR_ASSISTED_AI_V1 rather than mandatory human signature. Exact current image hashes and actual category reference evidence required, original six axes and threshold retained. Current report: 84 evaluated, 72 pass, 12 fail. Separate physical capture and domain/rights/device/SEO gates unchanged.
