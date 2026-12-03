@@ -1,0 +1,27 @@
+import {seamless,seamScore} from './engine.mjs';
+import {graphRepair,graphAligned,chooseOffset,offsetImage,patchBoth} from './graph-repair.mjs';
+import {overlapRepair} from './repair.mjs';
+import {preprocessSeam,cropAligned} from './texture-preprocess.mjs';
+export function repairCandidates(img,p={},images=[]){
+ const prepared=preprocessSeam(img,p);
+ const manual=(value,size)=>{const n=Number(value??0);if(!Number.isFinite(n)||!Number.isInteger(n)||Math.abs(n)>size)throw Error('Manual offset must be a whole pixel within the cropped dimension');return n};
+ const offset=p.autoOffset?chooseOffset(prepared):{x:manual(p.seamOffsetX,prepared.width),y:manual(p.seamOffsetY,prepared.height)};
+ const source=offsetImage(prepared,offset.x,offset.y),maps={},candidateErrors={};
+ const run=(key,fn)=>{try{maps[key]=fn()}catch(e){candidateErrors[key]=String(e.message||e)}};
+ run('blend',()=>seamless(source,p.blend));
+ let graph=null;
+ run('cut',()=>{graph=graphRepair(source,p.blend);return graph.out});
+ run('structure',()=>overlapRepair(source,p.blend,'structure').out);
+ run('patch',()=>patchBoth(source,Math.min(.12,p.blend??.15)));
+ const selected=p.repairMode||'blend';
+ if(!maps[selected])throw Error('Selected '+selected+' method unavailable: '+(candidateErrors[selected]||'unknown method')+'. Choose another method or adjust input dimensions.');
+ if(selected==='cut'&&images.length){
+  // Validate all original dimensions before any crop/offset so coordinate
+  // correspondence cannot silently be lost.
+  for(const [i,im] of images.entries()){
+   if(im.width!==img.width||im.height!==img.height)throw Error('Aligned map '+(i+1)+' must match original image dimensions');
+   maps['aligned-'+(i+1)]=graphAligned(offsetImage(cropAligned(im,p),offset.x,offset.y),graph.plan,i===0&&p.alignedNormal?'normal':'data');
+  }
+ }
+ return {out:maps[selected],extra:{maps,candidateErrors,score:seamScore(maps[selected]),originalScore:seamScore(img),offset}};
+}

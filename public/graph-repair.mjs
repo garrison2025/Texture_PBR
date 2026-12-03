@@ -9,6 +9,49 @@ export function graphRepair(im,fraction){const x=graphPlan(im,fraction),mid=appl
 export function graphAligned(im,plan,kind='data'){let out=transpose(apply(transpose(apply(im,plan.x,kind)),plan.y,kind));if(kind==='normal'){for(let i=0;i<out.data.length;i+=4){let x=out.data[i]/127.5-1,y=out.data[i+1]/127.5-1,z=out.data[i+2]/127.5-1,l=Math.hypot(x,y,z);if(l<.01){x=y=0;z=1;l=1}out.data[i]=(x/l*.5+.5)*255;out.data[i+1]=(y/l*.5+.5)*255;out.data[i+2]=(z/l*.5+.5)*255}}return out}
 export function offsetImage(im,dx,dy){let o=rgb(im.width,im.height);for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++){let i=(mod(y+dy,im.height)*im.width+mod(x+dx,im.width))*4;o.data.set(im.data.subarray(i,i+4),(y*im.width+x)*4)}return o}
 export function chooseOffset(im){const {width:w,height:h,data:a}=im;let best={x:0,y:0,score:Infinity};for(let dy=0;dy<8;dy++)for(let dx=0;dx<8;dx++){let X=Math.floor(dx*w/8),Y=Math.floor(dy*h/8),score=0;for(let k=0;k<64;k++){let y=Math.floor(k*h/64),x=Math.floor(k*w/64);for(let c=0;c<3;c++){score+=Math.abs(a[(y*w+X)*4+c]-a[(y*w+mod(X-1,w))*4+c]);score+=Math.abs(a[(Y*w+x)*4+c]-a[(mod(Y-1,h)*w+x)*4+c])}}if(score<best.score)best={x:X,y:Y,score}}return best}
-// Local patch matching near the wrapped seam, using an intact interior patch and gradient agreement.
-export function patchRepair(im,band=.08){const {width:w,height:h,data:a}=im;if(w<16||h<16||w*h>4194304)throw Error('Patch repair needs 16px minimum and up to 4 MP');let out=rgb(w,h);out.data.set(a);let r=Math.max(2,Math.min(12,Math.round(Math.min(w,h)*band))),step=r*2,patches=[];for(let y=0;y<h;y+=step){let best=null;for(let dy=-2;dy<=2;dy++)for(let k=1;k<=6;k++){let sx=Math.round(w*(.16+.11*k)),sy=mod(y+dy*r,h),score=0;for(let j=-r;j<=r;j+=Math.max(1,r>>2))for(let side of [-1,1]){let yy=mod(y+j,h),xx=mod(side*r,w),p=(yy*w+xx)*4,q=(mod(sy+j,h)*w+mod(sx+side*r,w))*4;for(let c=0;c<3;c++)score+=Math.abs(a[p+c]-a[q+c])}if(!best||score<best.score)best={sx,sy,score}}patches.push({y,...best})}for(const p of patches)for(let j=0;j<Math.min(step,h-p.y);j++)for(let dx=-r;dx<=r;dx++){let x=mod(dx,w),y=p.y+j,sx=mod(p.sx+dx,w),sy=mod(p.sy+j,h),t=1-Math.abs(dx)/r,i=(y*w+x)*4,q=(sy*w+sx)*4;for(let c=0;c<4;c++)out.data[i+c]=a[i+c]*(1-t)+a[q+c]*t}return out}
+// Bounded overlap-add seam repair. Match gradient as well as color at both
+// edges of each local donor window; interpolate neighbouring windows to avoid
+// transverse discontinuities caused by non-overlapping patch blocks.
+export function patchRepair(im,band=.08){
+ const {width:w,height:h,data:a}=im;if(w<16||h<16||w*h>4194304)throw Error('Patch repair needs 16px minimum and up to 4 MP');
+ const out=rgb(w,h);out.data.set(a);
+ const r=Math.max(2,Math.min(12,Math.floor((w-2)/4),Math.round(Math.min(w,h)*clamp(band,.02,.12))));
+ const count=Math.ceil(h/r),centres=Array.from({length:count},(_,i)=>Math.floor(i*h/count)),donors=[];
+ const idx=(x,y)=>(mod(y,h)*w+mod(x,w))*4;
+ const lum=i=>.2126*a[i]+.7152*a[i+1]+.0722*a[i+2];
+ const stride=Math.max(1,Math.floor(r/3)),left=2*r,right=w-1-2*r;
+ for(const cy of centres){
+  let best=null;
+  for(let k=0;k<9;k++)for(let dy=-2;dy<=2;dy++){
+   const sx=Math.round(left+(right-left)*k/8),sy=mod(cy+dy*r,h);let cost=0;
+   for(let j=-r;j<=r;j+=stride)for(const side of [-1,1]){
+    const x=side*r,p=idx(x,cy+j),q=idx(sx+x,sy+j);
+    const alpha=Math.min(a[p+3],a[q+3])/255;
+    for(let c=0;c<3;c++)cost+=alpha*Math.abs(a[p+c]-a[q+c]);
+    cost+=Math.abs(a[p+3]-a[q+3]);
+    cost+=alpha*(Math.abs((lum(idx(x,cy+j+1))-lum(idx(x,cy+j-1)))-(lum(idx(sx+x,sy+j+1))-lum(idx(sx+x,sy+j-1))))+.7*Math.abs((lum(idx(x+1,cy+j))-lum(idx(x-1,cy+j)))-(lum(idx(sx+x+1,sy+j))-lum(idx(sx+x-1,sy+j)))));
+   }
+   if(!best||cost<best.cost)best={sx,sy,cy,cost};
+  }
+  donors.push(best);
+ }
+ let row=0;
+ for(let y=0;y<h;y++){
+  while(row+1<count&&centres[row+1]<=y)row++;
+  const next=(row+1)%count,p=donors[row],q=donors[next],end=next===0?h:centres[next];
+  const u=(y-p.cy)/(end-p.cy),v=u*u*(3-2*u),yq=q.sy+y-end;
+  for(let dx=-r+1;dx<r;dx++){
+   const i=idx(dx,y),j=idx(p.sx+dx,p.sy+y-p.cy),k=idx(q.sx+dx,yq);
+   const t0=1-Math.abs(dx)/r,t=t0*t0*(3-2*t0);
+   const weights=[1-t,t*(1-v),t*v],indices=[i,j,k];
+   let alpha=0;for(let m=0;m<3;m++)alpha+=weights[m]*a[indices[m]+3]/255;
+   out.data[i+3]=alpha*255;
+   for(let c=0;c<3;c++){
+    let color=0;for(let m=0;m<3;m++)color+=weights[m]*a[indices[m]+3]/255*lin(a[indices[m]+c]/255);
+    out.data[i+c]=alpha>0?255*enc(clamp(color/alpha)):a[i+c];
+   }
+  }
+ }
+ return out;
+}
 export function patchBoth(im,f){return transpose(patchRepair(transpose(patchRepair(im,f)),f))}
