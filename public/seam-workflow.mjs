@@ -1,3 +1,4 @@
+import {edgeBalance} from './edge-balance.mjs';
 import {seamless,seamScore} from './engine.mjs';
 import {graphRepair,graphAligned,chooseOffset,offsetImage,patchBoth} from './graph-repair.mjs';
 import {overlapRepair} from './repair.mjs';
@@ -9,6 +10,7 @@ export function repairCandidates(img,p={},images=[]){
  const source=offsetImage(prepared,offset.x,offset.y),maps={},candidateErrors={};
  const run=(key,fn)=>{try{maps[key]=fn()}catch(e){candidateErrors[key]=String(e.message||e)}};
  run('blend',()=>seamless(source,p.blend));
+ run('edge-balance',()=>edgeBalance(source,p.blend));
  let graph=null;
  run('cut',()=>{graph=graphRepair(source,p.blend);return graph.out});
  run('structure',()=>{if(source.width<8||source.height<8||source.width*source.height>4194304)throw Error('Structure repair needs 8px minimum and up to 4 MP');return overlapRepair(source,p.blend,'structure').out});

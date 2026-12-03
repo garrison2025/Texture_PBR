@@ -33,7 +33,7 @@
     "27": [
       "Repair texture repeats with local blend, graph-cut and patch candidates.",
       "Load an image, choose overlap width and optionally search a periodic offset. Crop margins and optional low-frequency lighting equalization can prepare the source before seam repair.",
-      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask.",
+      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask. Low-frequency edge balance keeps the original pixel coordinates and adjusts only border bands; it is a separate candidate, not a guarantee of visually seamless output.",
       "Compare the source and candidates in a 3×3 repeat. Check both wrap axes and the interior join: smaller edge error does not guarantee continuous brick joints, wood fibers or woven patterns. Choose the candidate with the best structure, then export; no method guarantees perfect repair."
     ],
     "28": [
