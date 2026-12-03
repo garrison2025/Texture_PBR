@@ -60,7 +60,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Free Normal Map Generator – Image to Normal Map Online"
+      "fallbackTitle": "Free Normal Map Generator – Image to Normal Map Online",
+      "plannedPrimaryKeyword": "normal map generator",
+      "plannedSecondaryKeywords": [
+        "normal map creator",
+        "normalmap generator",
+        "generate normal map"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/normal-map-converter/",
@@ -78,7 +87,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair"
+      "fallbackTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair",
+      "plannedPrimaryKeyword": "normal map converter",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/bump-map-generator/",
@@ -104,7 +118,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Bump Map Generator – Create Grayscale Bump Textures"
+      "fallbackTitle": "Bump Map Generator – Create Grayscale Bump Textures",
+      "plannedPrimaryKeyword": "bump map generator",
+      "plannedSecondaryKeywords": [
+        "bump map maker",
+        "bump map creator",
+        "generate bump map"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/height-map-generator/",
@@ -133,7 +156,14 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Height Map Generator from Images – 16-bit PNG"
+      "fallbackTitle": "Height Map Generator from Images – 16-bit PNG",
+      "plannedPrimaryKeyword": "image to height map",
+      "plannedSecondaryKeywords": [
+        "heightmap generator from image"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Material relief from images only; do not target terrain, DEM, elevation or world generation."
     },
     {
       "path": "/displacement-map-generator/",
@@ -152,7 +182,14 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Displacement Map Generator – Height & Normal Map Conversion"
+      "fallbackTitle": "Displacement Map Generator – Height & Normal Map Conversion",
+      "plannedPrimaryKeyword": "displacement map generator",
+      "plannedSecondaryKeywords": [
+        "convert normal map to displacement map"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/roughness-map-generator/",
@@ -172,7 +209,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss"
+      "fallbackTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss",
+      "plannedPrimaryKeyword": "roughness map generator",
+      "plannedSecondaryKeywords": [
+        "create roughness map",
+        "gloss map",
+        "roughness texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/metallic-map-generator/",
@@ -189,7 +235,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Metallic Map Generator – Edit Metalness Masks"
+      "fallbackTitle": "Metallic Map Generator – Edit Metalness Masks",
+      "plannedPrimaryKeyword": "metalness map generator",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/specular-map-generator/",
@@ -208,7 +259,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Specular Map Generator – Edit Specular Color & Intensity"
+      "fallbackTitle": "Specular Map Generator – Edit Specular Color & Intensity",
+      "plannedPrimaryKeyword": "specular map generator",
+      "plannedSecondaryKeywords": [
+        "make specular map online",
+        "specular map"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/ao-map-generator/",
@@ -225,7 +284,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Ambient Occlusion Map Generator – Approximate AO from Height"
+      "fallbackTitle": "Ambient Occlusion Map Generator – Approximate AO from Height",
+      "plannedPrimaryKeyword": "ambient occlusion",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Height-based AO approximation, not a geometry baking or general educational tool."
     },
     {
       "path": "/emission-map-generator/",
@@ -242,7 +306,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Emission Map Generator – Create Emissive Texture Masks"
+      "fallbackTitle": "Emission Map Generator – Create Emissive Texture Masks",
+      "plannedPrimaryKeyword": "emission map generator",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/albedo-map-generator/",
@@ -263,7 +332,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Albedo Map Generator – Reduce Lighting in Color Textures"
+      "fallbackTitle": "Albedo Map Generator – Reduce Lighting in Color Textures",
+      "plannedPrimaryKeyword": "albedo map",
+      "plannedSecondaryKeywords": [
+        "albedo texture",
+        "diffusemap",
+        "albedo image"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Photo de-lighting task; distinguish definitions and renderer tutorials."
     },
     {
       "path": "/textures/wood/",
@@ -318,7 +396,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Wood Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Wood Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "wood texture",
+      "plannedSecondaryKeywords": [
+        "seamless wood texture",
+        "wood plank texture",
+        "wood texture pbr material"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/brick/",
@@ -351,7 +438,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Brick Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Brick Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "brick texture",
+      "plannedSecondaryKeywords": [
+        "brick wall texture",
+        "brickwork texture",
+        "brick textures"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/stone/",
@@ -383,7 +479,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Stone Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Stone Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "stone texture",
+      "plannedSecondaryKeywords": [
+        "sandstone texture",
+        "granite texture",
+        "stone wall texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/metal/",
@@ -431,7 +536,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Metal Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Metal Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "metal texture",
+      "plannedSecondaryKeywords": [
+        "metallic texture",
+        "stainless steel texture",
+        "metal textures"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/concrete/",
@@ -460,7 +574,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Concrete Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Concrete Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "concrete texture seamless",
+      "plannedSecondaryKeywords": [
+        "microtopping texture seamless",
+        "concrete wall texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/fabric/",
@@ -493,7 +615,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Fabric Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Fabric Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "fabric texture seamless",
+      "plannedSecondaryKeywords": [
+        "seamless fabric texture",
+        "linen texture",
+        "fabric textures"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/grass/",
@@ -518,7 +649,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Grass Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Grass Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "grass texture",
+      "plannedSecondaryKeywords": [
+        "seamless grass texture",
+        "grass textures"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/carpet/",
@@ -546,7 +685,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Carpet Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Carpet Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "carpet texture",
+      "plannedSecondaryKeywords": [
+        "rug texture",
+        "rug texture seamless",
+        "texture carpet"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/leather/",
@@ -565,7 +713,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Leather Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Leather Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "leather texture",
+      "plannedSecondaryKeywords": [
+        "leather texture seamless",
+        "seamless leather texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/tile/",
@@ -594,7 +750,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Tile Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Tile Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "tile floor texture",
+      "plannedSecondaryKeywords": [
+        "floor tile texture",
+        "ceramic tile texture",
+        "seamless tile texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/asphalt/",
@@ -613,7 +778,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Asphalt Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Asphalt Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "asphalt texture",
+      "plannedSecondaryKeywords": [
+        "asphalt texture seamless",
+        "asphalt seamless texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/textures/plastic/",
@@ -630,7 +803,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Plastic Texture Generator – Editable Procedural Textures"
+      "fallbackTitle": "Plastic Texture Generator – Editable Procedural Textures",
+      "plannedPrimaryKeyword": "recycled plastic texture",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
     },
     {
       "path": "/seamless-texture-generator/",
@@ -663,7 +841,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Seamless Texture Generator – Make Tileable Textures Online"
+      "fallbackTitle": "Seamless Texture Generator – Make Tileable Textures Online",
+      "plannedPrimaryKeyword": "seamless texture generator",
+      "plannedSecondaryKeywords": [
+        "seamless texture creator",
+        "seamless texture maker",
+        "make seamless texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/texture-tiler/",
@@ -690,7 +877,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Image Tiler – Tile and Repeat Textures Online"
+      "fallbackTitle": "Image Tiler – Tile and Repeat Textures Online",
+      "plannedPrimaryKeyword": "texture tiler",
+      "plannedSecondaryKeywords": [
+        "image tiler",
+        "tiling textures"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Repeat existing image, not image splitting or tile retail."
     },
     {
       "path": "/seamless-texture-checker/",
@@ -710,7 +905,15 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats"
+      "fallbackTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats",
+      "plannedPrimaryKeyword": "seamless texture checker",
+      "plannedSecondaryKeywords": [
+        "seamless pattern check",
+        "seamless file checker"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/texture-blender/",
@@ -726,7 +929,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Texture Blender – Mix Textures with Masks & Layers"
+      "fallbackTitle": "Texture Blender – Mix Textures with Masks & Layers",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     },
     {
       "path": "/batch-texture-converter/",
@@ -742,7 +950,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Batch Texture Converter – Resize, Convert & Export ZIP"
+      "fallbackTitle": "Batch Texture Converter – Resize, Convert & Export ZIP",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     },
     {
       "path": "/noise-texture-generator/",
@@ -765,7 +978,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise"
+      "fallbackTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise",
+      "plannedPrimaryKeyword": "noise texture generator",
+      "plannedSecondaryKeywords": [
+        "noise map generator",
+        "perlin noise seamless",
+        "cloud noise texture"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/voronoi-generator/",
@@ -782,7 +1004,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Voronoi Generator – Tileable Cells & Distance Fields"
+      "fallbackTitle": "Voronoi Generator – Tileable Cells & Distance Fields",
+      "plannedPrimaryKeyword": "voronoi tessellation generator",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/camouflage-pattern-generator/",
@@ -805,7 +1032,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Camouflage Pattern Generator – Custom Tileable Camo"
+      "fallbackTitle": "Camouflage Pattern Generator – Custom Tileable Camo",
+      "plannedPrimaryKeyword": "camouflage pattern generator",
+      "plannedSecondaryKeywords": [
+        "camo generator",
+        "camouflage generator",
+        "camo maker"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/pattern-generator/",
@@ -828,7 +1064,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Pattern Generator – Repeating Grids & Checkerboards"
+      "fallbackTitle": "Pattern Generator – Repeating Grids & Checkerboards",
+      "plannedPrimaryKeyword": "image pattern generator",
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Repeating grid/checkerboard only; unsupported hex and specialized pattern demand is held."
     },
     {
       "path": "/texture-generator/",
@@ -849,7 +1090,14 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Procedural Texture Generator – Create Editable Textures"
+      "fallbackTitle": "Procedural Texture Generator – Create Editable Textures",
+      "plannedPrimaryKeyword": "texture generator",
+      "plannedSecondaryKeywords": [
+        "texture maker"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Procedural editable presets, not prompt-to-image or stock retrieval."
     },
     {
       "path": "/pbr-channel-packer/",
@@ -865,7 +1113,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA"
+      "fallbackTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     },
     {
       "path": "/texture-atlas-packer/",
@@ -883,7 +1136,14 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Texture Atlas Packer – Pack Images with UV Metadata"
+      "fallbackTitle": "Texture Atlas Packer – Pack Images with UV Metadata",
+      "plannedPrimaryKeyword": "texture atlases",
+      "plannedSecondaryKeywords": [
+        "atlasing textures"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "MIXED_TASK_CONDITIONAL",
+      "planningReason": "Packing local images and exporting UV metadata; distinguish informational intent."
     },
     {
       "path": "/sprite-sheet-maker/",
@@ -898,7 +1158,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata"
+      "fallbackTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     },
     {
       "path": "/texture-compressor/",
@@ -913,7 +1178,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes"
+      "fallbackTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     },
     {
       "path": "/texture-memory-calculator/",
@@ -928,7 +1198,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Texture Memory Calculator – GPU Formats & Mipmaps"
+      "fallbackTitle": "Texture Memory Calculator – GPU Formats & Mipmaps",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     },
     {
       "path": "/pbr-texture-generator/",
@@ -949,7 +1224,16 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "Free PBR Texture Generator – Create Material Maps Online"
+      "fallbackTitle": "Free PBR Texture Generator – Create Material Maps Online",
+      "plannedPrimaryKeyword": "pbr texture generator",
+      "plannedSecondaryKeywords": [
+        "pbr generator",
+        "pbr maps",
+        "pbr map"
+      ],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "DIRECT_TASK_CANDIDATE",
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
     },
     {
       "path": "/3d-material-preview/",
@@ -964,7 +1248,12 @@
       "intentReview": "HOLD",
       "indexable": null,
       "reason": "Final US SERP / independent content and product acceptance pending",
-      "fallbackTitle": "3D Material Preview – View PBR Maps with Lighting & UVs"
+      "fallbackTitle": "3D Material Preview – View PBR Maps with Lighting & UVs",
+      "plannedPrimaryKeyword": null,
+      "plannedSecondaryKeywords": [],
+      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
+      "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics."
     }
   ],
   "auxiliaryPaths": [

@@ -13,7 +13,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "custom camouflage patterns",
@@ -29,7 +39,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_MIXED_RETAIL",
+      "reason": "Custom fabric, branded and retail intent can differ from procedural tool.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "normal map generator",
@@ -45,7 +65,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "normalmap generator",
@@ -61,7 +91,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "generate normal map",
@@ -77,7 +117,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless texture generator",
@@ -93,7 +143,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless texture creator",
@@ -109,7 +169,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless texture maker",
@@ -125,7 +195,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "make seamless texture",
@@ -141,7 +221,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "create seamless texture",
@@ -157,7 +247,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "make a seamless texture",
@@ -173,7 +273,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "DIRECT_TASK_CANDIDATE",
+      "reason": "Keep one canonical existing generator route; verify exact task, output examples and fresh device-specific organic results.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "how to create a photoshop pattern",
@@ -189,7 +299,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_SOFTWARE_TUTORIAL",
+      "reason": "Requires independently tested Photoshop steps; do not claim tested instructions.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "heightmap generator",
@@ -205,7 +325,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_TERRAIN_MIXED",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "height map generator",
@@ -221,7 +351,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_TERRAIN_MIXED",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "generate heightmap",
@@ -237,7 +377,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_TERRAIN_MIXED",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "height maps generator",
@@ -253,7 +403,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_TERRAIN_MIXED",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "generate height map",
@@ -269,7 +429,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_TERRAIN_MIXED",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "image to height map",
@@ -285,7 +455,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_TASK_CANDIDATE",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 7,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "height mapper",
@@ -301,7 +481,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_TERRAIN_MIXED",
+      "reason": "Keep image-to-material height/16-bit PNG; exclude geographic terrain/DEM and landscape demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "normal map",
@@ -317,7 +507,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "SUPPORTING_EXPLANATION",
+      "reason": "Use concise definition and guide links; avoid a duplicate route or treating concept searches as direct tool demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "map normal",
@@ -333,7 +533,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "SUPPORTING_EXPLANATION",
+      "reason": "Use concise definition and guide links; avoid a duplicate route or treating concept searches as direct tool demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "normal maps",
@@ -349,7 +559,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "SUPPORTING_EXPLANATION",
+      "reason": "Use concise definition and guide links; avoid a duplicate route or treating concept searches as direct tool demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "normalmap",
@@ -365,7 +585,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "SUPPORTING_EXPLANATION",
+      "reason": "Use concise definition and guide links; avoid a duplicate route or treating concept searches as direct tool demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "normal mapping",
@@ -381,7 +611,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "SUPPORTING_EXPLANATION",
+      "reason": "Use concise definition and guide links; avoid a duplicate route or treating concept searches as direct tool demand.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "image pattern generator",
@@ -397,7 +637,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MIXED_TASK_CONDITIONAL",
+      "reason": "Only optimize tasks the existing procedural grid/preset tool actually performs; exclude AI prompt, software and unrelated requests.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tile generator",
@@ -413,7 +663,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MIXED_TASK_CONDITIONAL",
+      "reason": "Only optimize tasks the existing procedural grid/preset tool actually performs; exclude AI prompt, software and unrelated requests.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "hex tile pattern generator",
@@ -429,7 +689,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_UNSUPPORTED_TASK",
+      "reason": "Grid/checkerboard route does not provide dedicated hex tile generator task.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless checker",
@@ -445,7 +715,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_AMBIGUOUS",
+      "reason": "High historical CPC and ambiguous checker task do not establish tool or revenue match.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture seamless",
@@ -461,7 +741,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MIXED_TASK_CONDITIONAL",
+      "reason": "Assess direct editing vs acquisition/information; do not count nonmatching volume.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture generator",
@@ -477,7 +767,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MIXED_TASK_CONDITIONAL",
+      "reason": "Only optimize tasks the existing procedural grid/preset tool actually performs; exclude AI prompt, software and unrelated requests.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture maker",
@@ -493,7 +793,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MIXED_TASK_CONDITIONAL",
+      "reason": "Only optimize tasks the existing procedural grid/preset tool actually performs; exclude AI prompt, software and unrelated requests.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "image to tiles",
@@ -509,7 +819,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tile image",
@@ -525,7 +845,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "image tiler",
@@ -541,7 +871,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tiling textures",
@@ -557,7 +897,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "image tile",
@@ -573,7 +923,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "image tile generator",
@@ -589,7 +949,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless tiling",
@@ -605,7 +975,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tile picture generator",
@@ -621,7 +1001,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tiles generator",
@@ -637,7 +1027,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "REPEAT_TASK_CONDITIONAL",
+      "reason": "Verify repeated texture/image intent; exclude image cutting, retail and other unrelated intent.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "asphalt texture",
@@ -653,7 +1053,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "brick texture",
@@ -669,7 +1079,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "brickwork texture",
@@ -685,7 +1105,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "brick textures",
@@ -701,7 +1131,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "brick wall tileable",
@@ -717,7 +1157,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "bricks texture",
@@ -733,7 +1183,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture brick",
@@ -749,7 +1209,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "carpet texture",
@@ -765,7 +1235,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "rug texture",
@@ -781,7 +1261,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture carpet",
@@ -797,7 +1287,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "carpet texture seamless",
@@ -813,7 +1313,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless rug texture",
@@ -829,7 +1339,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "concrete wall texture",
@@ -845,7 +1365,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "congrete texture",
@@ -861,7 +1391,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "NATURAL_CORRECT_SPELLING_ONLY",
+      "reason": "Use concrete texture in natural English; do not insert misspelling into titles, alt or copy.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 5,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "concrete floor texture",
@@ -877,7 +1417,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "conrete texture",
@@ -893,7 +1443,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "NATURAL_CORRECT_SPELLING_ONLY",
+      "reason": "Use concrete texture in natural English; do not insert misspelling into titles, alt or copy.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture concrete",
@@ -909,7 +1469,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "floor concrete texture",
@@ -925,7 +1495,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "fabric textures",
@@ -941,7 +1521,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "linen texture",
@@ -957,7 +1547,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "fabric texture seamless",
@@ -973,7 +1573,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless fabric texture",
@@ -989,7 +1599,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "textile texture seamless",
@@ -1005,7 +1625,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tileable fabric texture",
@@ -1021,7 +1651,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless fabric textures",
@@ -1037,7 +1677,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "grass texture",
@@ -1053,7 +1703,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "textured grass",
@@ -1069,7 +1729,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "grass textures",
@@ -1085,7 +1755,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless grass texture",
@@ -1101,7 +1781,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "grass seamless texture",
@@ -1117,7 +1807,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "repeating grass texture",
@@ -1133,7 +1833,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "metal texture",
@@ -1149,7 +1859,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "metallic texture",
@@ -1165,7 +1885,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "metal textures",
@@ -1181,7 +1911,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "stainless steel texture",
@@ -1197,7 +1937,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "metal sheet texture",
@@ -1213,7 +1963,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "metal panel texture",
@@ -1229,7 +1989,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "sheet metal texture",
@@ -1245,7 +2015,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "brass seamless texture",
@@ -1261,7 +2041,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "Original plan HOLD: no explicit brass recipe; no new route"
+    "reason": "Original plan HOLD: no explicit brass recipe; no new route",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "HOLD_UNSUPPORTED_RECIPE",
+      "reason": "No verified brass recipe; do not substitute another metal.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "stone texture",
@@ -1277,7 +2067,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "sandstone texture",
@@ -1293,7 +2093,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "stone textures",
@@ -1309,7 +2119,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture stone",
@@ -1325,7 +2145,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 8,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "sand stone texture",
@@ -1341,7 +2171,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless tile texture",
@@ -1357,7 +2197,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tile texture seamless",
@@ -1373,7 +2223,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "terrazzo texture seamless",
@@ -1389,7 +2249,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood texture",
@@ -1405,7 +2275,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wooden texture",
@@ -1421,7 +2301,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 6,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood floor texture",
@@ -1437,7 +2327,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless wood texture",
@@ -1453,7 +2353,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood flooring texture",
@@ -1469,7 +2379,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood texture seamless",
@@ -1485,7 +2405,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood textures",
@@ -1501,7 +2431,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wooden floor texture",
@@ -1517,7 +2457,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood floor textures",
@@ -1533,7 +2483,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood plank texture",
@@ -1549,7 +2509,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tileable wood texture",
@@ -1565,7 +2535,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 6,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood planks texture",
@@ -1581,7 +2561,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wood seamless texture",
@@ -1597,7 +2587,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tileable texture wood",
@@ -1613,7 +2613,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wooden plank texture",
@@ -1629,7 +2639,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "seamless wood textures",
@@ -1645,7 +2665,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "tileable wood textures",
@@ -1661,7 +2691,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wooden texture seamless",
@@ -1677,7 +2717,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "texture wood floor",
@@ -1693,7 +2743,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "wooden floorboard texture",
@@ -1709,7 +2769,17 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   },
   {
     "keyword": "timber flooring texture",
@@ -1725,6 +2795,16 @@
     "organicResults": [],
     "decision": "HOLD",
     "state": "NOT_RUN",
-    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence"
+    "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
+    "preliminaryReview": {
+      "status": "DISCOVERY_AND_PLAN_ONLY",
+      "action": "MATERIAL_CONDITIONAL",
+      "reason": "Require actual editable named recipe, free original download, repeat/PBR quality and matching acquisition intent. Never claim scan or unsupported material.",
+      "discoverySource": "reports/us-search-discovery-20261203.json",
+      "discoveryDate": "2026-12-03",
+      "resultCount": 10,
+      "searchEngine": null,
+      "device": null
+    }
   }
 ]
