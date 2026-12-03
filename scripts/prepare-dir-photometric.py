@@ -7,6 +7,7 @@ root=pathlib.Path('dir-photometric-inputs'); root.mkdir(exist_ok=True)
 source=json.loads(pathlib.Path('data/dir-photometric-source.json').read_text())
 object_key=sys.argv[1] if len(sys.argv)>1 else 'plaster'
 assert object_key in ('plaster','snowman')
+balanced='--balanced' in sys.argv
 if object_key=='snowman':
     source={**source,'object':'DIR_pms/14_SnowmanPNG','selectionRationale':'Independent second object. Initial same fixed four light indices failed the product exposure limits. Select from calibration metadata only using fixed directions, exposure ratio and conditioning; no ground-truth based selection.'}
     # Pin the previously retrieved research dataset revision and all nine
@@ -16,7 +17,10 @@ if object_key=='snowman':
 else:
     expected=json.loads(pathlib.Path('reports/dir-real-photo-summary-20261203.json').read_text())['sourceHashes']
     source['revision']='main (original nine source SHA-256 values enforced)'
-revision=source['revision'] if object_key=='snowman' else 'main'
+if balanced:
+    source['revision']='0fa9faa5d30a995edc62383c44b0d250ca766e3f'
+    source['selectionRationale']='Separate balanced capture protocol fixed before evaluating pixels: minimize directional conditioning times exposure imbalance from calibrated metadata only. No ground-truth based fitting.'
+revision=source['revision'] if object_key=='snowman' or balanced else 'main'
 base=source['source']+'/resolve/'+revision+'/'+source['object']+'/'
 files={}
 def download(name):
@@ -25,7 +29,7 @@ def download(name):
     with urllib.request.urlopen(base+name,timeout=30) as response:
         raw=response.read(32*1024*1024+1)
         assert len(raw)<=32*1024*1024 and len(raw)>0
-    if expected:
+    if expected and (not balanced or name in expected):
         assert hashlib.sha256(raw).hexdigest()==expected[name], 'Source changed: '+name
     target.write_bytes(raw)
     files[name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'url':base+name}
@@ -62,10 +66,34 @@ if object_key=='snowman':
     assert ids==[40,130,135,142], 'Pinned metadata selection changed'
     source['selection']=ids
     source['metadataSelectionScore']=best[0]
+if balanced:
+    valid=[i for i in range(144) if directions[i,2]>=math.cos(math.radians(80)) and np.isclose(np.linalg.norm(directions[i]),1,atol=.001) and intensities[i,0]>0 and np.allclose(intensities[i],intensities[i,0],atol=1e-5)]
+    targets=np.asarray([[0,.7071,.7071],[.7071,0,.7071],[0,-.7071,.7071],[-.7071,0,.7071]])
+    pools=[sorted(valid,key=lambda i:float(-directions[i]@target))[:28] for target in targets]
+    # Preserve different angles; use full calibrated metadata before downloading
+    # the truth or any newly selected capture. Search independent gain bands.
+    best=None
+    for anchor in np.quantile(intensities[valid,0],[.15,.35,.55,.75,.9]):
+        options=[sorted(valid,key=lambda i:float(1-directions[i]@target)+.45*abs(np.log(intensities[i,0]/anchor)))[:14] for target in targets]
+        combos=np.asarray(list(itertools.product(*options)),dtype=int)
+        combos=combos[np.all(np.diff(np.sort(combos,axis=1),axis=1)>0,axis=1)]
+        gv=intensities[combos,0];ratio=gv.max(axis=1)/gv.min(axis=1)
+        combos=combos[ratio<=4];ratio=ratio[ratio<=4]
+        if not len(combos):continue
+        d=directions[combos];ata=np.einsum('...ki,...kj->...ij',d,d);eigen=np.linalg.eigvalsh(ata)
+        keep=eigen[:,0]>1e-6
+        combos=combos[keep];ratio=ratio[keep];eigen=eigen[keep]
+        if not len(combos):continue
+        score=(eigen[:,2]/eigen[:,0])*ratio**1.5
+        for j in np.argsort(score)[:1]:
+            cand=(float(score[j]),tuple(int(v) for v in combos[j]))
+            if best is None or cand<best:best=cand
+    assert best is not None,'No well-conditioned, exposure-balanced four-light configuration'
+    ids=list(best[1]);source['selection']=ids;source['balancedMetadataScore']=best[0]
 light=directions[ids]; gain=intensities[ids]
 assert np.allclose(np.linalg.norm(light,axis=1),1,atol=.001)
 assert np.allclose(gain,gain[:,:1],atol=1e-5), 'Expected scalar intensity calibration'
-reference=np.sqrt(gain[:,0].min()*gain[:,0].max()) if object_key=='snowman' else np.median(gain[:,0])
+reference=np.sqrt(gain[:,0].min()*gain[:,0].max()) if object_key=='snowman' or balanced else np.median(gain[:,0])
 gain=gain[:,0]/reference
 assert min(gain)>=.25 and max(gain)<=4
 def image(path):
