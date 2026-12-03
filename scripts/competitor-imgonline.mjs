@@ -7,23 +7,36 @@ import {structuredMaterial} from '../public/recipes.mjs';
 import {rgb,tile,seamScore} from '../public/engine.mjs';
 import {encodePNG} from './preview-png.mjs';
 import {decodeRGBA8} from '../public/codecs.mjs';
-const category=process.argv[2],root='imgonline-results/'+category,w=251,h=193,hash=b=>createHash('sha256').update(b).digest('hex'),isTile=category==='tiling';
+const category=process.argv[2],photo=process.argv.includes('--photo'),root=(photo?'imgonline-photo-results/':'imgonline-results/')+category,w=251,h=193,hash=b=>createHash('sha256').update(b).digest('hex'),isTile=category==='tiling';
 await fs.mkdir(root,{recursive:true});
-const source=structuredMaterial(isTile?'brick':category,367,331,137,0),im=rgb(w,h);
-for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,j=((y+31)*source.width+x+53)*4;for(let c=0;c<3;c++)im.data[i+c]=Math.round(source.data[j+c]*(.69+.31*x/(w-1)));im.data[i+3]=isTile?Math.round(90+165*y/(h-1)):255}
-const input=encodePNG(im),file=root+'/input.png';await fs.writeFile(file,input);
+let im,input,photoEvidence=null;
+if(photo){
+ if(isTile)throw Error('Photoderived fixture mode is for the five repair categories');
+ photoEvidence=JSON.parse(await fs.readFile('photo-fixture-results/'+category+'/report.json','utf8'));
+ assert.equal(photoEvidence.state,'NUMERICAL_OUTPUTS_OBSERVED');
+ input=await fs.readFile('photo-fixture-results/'+category+'/input.png');assert.equal(hash(input),photoEvidence.inputSHA256);
+ im=await decodeRGBA8(input);assert.ok(im);assert.equal(im.width,w);assert.equal(im.height,h);
+}else{
+ const source=structuredMaterial(isTile?'brick':category,367,331,137,0);im=rgb(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,j=((y+31)*source.width+x+53)*4;for(let c=0;c<3;c++)im.data[i+c]=Math.round(source.data[j+c]*(.69+.31*x/(w-1)));im.data[i+3]=isTile?Math.round(90+165*y/(h-1)):255}
+ input=encodePNG(im);
+}
+const file=root+'/input.png';await fs.writeFile(file,input);
 const url='https://www.imgonline.com.ua/eng/'+(isTile?'check-texture-tiling':'make-seamless-texture')+'.php';
-const report={category,url,inputSHA256:hash(input),inputOrigin:'Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo',width:w,height:h,repeat:3,originalSeam:seamScore(im),ours:[],reference:[],state:'NOT_RUN'};
+const report={category,url,inputSHA256:hash(input),inputOrigin:photo?'CC0 public photo-derived map preview, nonperiodic crop; NOT raw self-made photo':'Original nonperiodic crop of procedural material, deliberate illumination mismatch; NOT a real photo',photoEvidence:photo?{source:photoEvidence.source,sourceSHA256:photoEvidence.sourceSHA256,crop:photoEvidence.crop}:null,width:w,height:h,repeat:3,originalSeam:seamScore(im),ours:[],reference:[],state:'NOT_RUN'};
 const proc=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;
 try{
  for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});report.browser=browser.version();
  const decode=async(page,b)=>page.evaluate(async b64=>{const i=new Image();i.src='data:image/png;base64,'+b64;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const ctx=c.getContext('2d');ctx.drawImage(i,0,0);return {width:c.width,height:c.height,data:Array.from(ctx.getImageData(0,0,c.width,c.height).data)}},b.toString('base64'));
  for(let repeat=0;repeat<3;repeat++)for(const kind of ['ours','reference']){
+  if(kind==='reference'&&report.referenceBlocked){report.reference.push({repeat,error:'Reference access restricted; skipped'});continue}
   const p=await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:960}});p.setDefaultTimeout(30000);
   try{
-   await p.goto(kind==='ours'?'http://127.0.0.1:4173/'+(isTile?'texture-tiler':'seamless-texture-generator')+'/':url,{waitUntil:'domcontentloaded',timeout:45000});
+   const navigation=await p.goto(kind==='ours'?'http://127.0.0.1:4173/'+(isTile?'texture-tiler':'seamless-texture-generator')+'/':url,{waitUntil:'domcontentloaded',timeout:45000});
+   if(kind==='reference'&&[403,429].includes(navigation?.status())){report.referenceBlocked=true;throw Error('Reference HTTP '+navigation.status()+'; stopped without retry')}
    const start=performance.now(),outputs=[];
+   if(kind==='reference'){const text=(await p.locator('body').innerText()).slice(0,12000);if(/verify you are human|access denied|too many requests|captcha/i.test(text)&&!(await p.locator('input[type=file]').count())){report.referenceBlocked=true;throw Error('Reference access restricted; no bypass')}}
    if(kind==='ours'){
     await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();await p.locator('#file').setInputFiles(file);await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
     for(const candidate of isTile?['tile']:['blend','cut','structure','patch','balanced-blend']){
