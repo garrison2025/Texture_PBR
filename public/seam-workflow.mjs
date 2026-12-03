@@ -71,7 +71,7 @@ export function repairWorkflow(img,p={},images=[]){
   if(bufferBytes>384*1024*1024)throw Error('Full repair exceeds the 384 MiB logical worker pixel buffer budget; reduce crop/offset or input size');
   if(w*h>4194304){
    if(!['edge-balance','blend',...professional].includes(method)||p.equalize>0)throw Error('Above 4 MP, use staged repair without lighting equalization');
-   if((images.length||cropped.heightField)&&!professional.includes(method))throw Error('Above 4 MP, aligned maps and 16-bit scalar require Graph cut, Gradient-aware overlap or Local patch');
+   if((images.length||img.heightField)&&!professional.includes(method))throw Error('Above 4 MP, aligned maps and 16-bit scalar require Graph cut, Gradient-aware overlap or Local patch');
    const cropped=needsCrop?cropAligned(img,p):img,source=x||y?offsetImage(cropped,x,y):cropped,offset={x,y};
    let result=null,out;
    if(method==='edge-balance')out=edgeBalance(source,p.blend);
