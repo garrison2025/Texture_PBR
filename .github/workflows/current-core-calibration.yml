@@ -1,0 +1,41 @@
+name: One-time current 36-core calibrated comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/current-core-calibration-20261203]
+    paths: ['scripts/core-normal-calibration.mjs','.github/workflows/current-core-calibration.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Retrieve eight unchanged and four updated comparison categories
+        run: |
+          set -euo pipefail
+          for category in brick stone metal concrete fabric carpet tile plastic; do
+            gh run download 47027910858 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
+          done
+          for category in leather asphalt; do
+            gh run download 47068252342 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
+          done
+          for category in wood grass; do
+            gh run download 47072172690 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
+          done
+      - run: node scripts/core-normal-calibration.mjs retrieved-core --current-sources
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-calibrated-core-evidence
+          path: calibrated-core-results/
+          retention-days: 14
