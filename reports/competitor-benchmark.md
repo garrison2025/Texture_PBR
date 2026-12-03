@@ -96,3 +96,12 @@ Own 76/76 valid maps each, no bad-file map; cancel/recovery passed each. Referen
 ## Vextrude actual public ZIP, partial observation
 
 Run 46862197791, original archive artifact 15593179832, source report reports/vextrude-benchmark-partial-e6b20ca.json. Own six-map ZIP + normal slot lock passed 3/3; reference all-map ZIP 1/3. Eight actual 257×263 PNGs in archive. Common normal, displacement, AO, roughness and metallic outputs viewed side-by-side. Own height 16-bit grayscale versus reference RGBA8; default parameter differences prevent calibrated equivalence. Corrected loose ORM filename selection by independently opening original archive. Reference allowance decreased 5 to 4, second UI click blocked by overlay, no third attempt. No paid or access restrictions circumvented. Original benchmark requires 3 valid reference runs; retain incomplete state. Materialize and ShaderMap original comparisons not performed; ShaderMap free license is noncommercial.
+
+## Current comparison evidence, 2026-12-03
+
+| Task | Observed | Remaining scope |
+| --- | --- | --- |
+| Height to normal | [36 originals, 216 exports](./core-calibrated-summary-20261203.json). A signed slope calibration used 12 fixtures and evaluated 24 held-out fixtures. The reference excluded 184,918 sampled pixels and the local result excluded zero. | Report both coverage and error. The test uses fitted post-processing coefficients. Matching UI settings and appearance need a separate comparison. |
+| Photograph seam repair | [Five matched photo-derived crops](./adaptive-edge-balance-20261203.json) reduced measured wrap error below the historic reference result. Alpha and central pixels were preserved. | The reference was recorded in an earlier run. Interior continuity and visible joins still need assessment. |
+| Four-light photograph reconstruction | [DIR plaster sample](./dir-real-photo-summary-20261203.json) used four licensed photographs and a scanned normal reference. Linear interpretation covered 73.6% of the valid reference, with 38.31° P95. | Additional controlled captures with measured lighting and matched reference output are still needed. |
+| PBR map bundle | [Saved Vextrude evidence](./vextrude-benchmark-partial-e6b20ca.json) contains one valid reference bundle and three local runs. | Additional permitted repetitions and appearance checks are pending. |

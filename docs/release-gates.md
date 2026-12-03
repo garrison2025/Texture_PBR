@@ -7,14 +7,14 @@ This repository is a preview release, not a claim of commercial certification.
 | 50 capabilities, 40 routes, 84 recipes, 364 keyword mappings | validate.yml + catalog | Verify current commit |
 | 336 numerical material combinations and 12 category 4K packages | material-acceptance.yml | Inspect current run; visual quality remains separate |
 | 84 recipe visual reviews (six criteria, score >=10/12 and no zero) | reports/visual-review-e5d69b0.json and latest images | AI-assisted review complete; structural FAIL and incomplete six-axis signoff |
-| 36 core recipe / mature competitor same-input benchmarks | owned fixtures, actual competitor outputs, versions, time and quality | NOT_RUN |
+| 36 core recipe / mature competitor same-input benchmarks | 36 normal-map fixtures, 216 exports, calibrated comparison and separate seam/PBR evidence | Partial task evidence. Full output comparison and independent review remain open |
 | Local origin separation and CSP | isolation-browser.mjs | local HTTP only |
 | Actual HTTPS domain / workspace and CMP | production browser / DNS / consent checks | BLOCKED: domains and ad configuration absent |
 | 8K | device capability, memory, actual outputs | Disabled |
 | P0 Engine export contract | engine-target-fixtures.mjs; actual decoded PNG, independent channel reference, OpenGL/DirectX, color space metadata, height bit depth, CRC and ZIP | Required: 8 representative bundles must pass against current code in CI and before production |
 | P1 Actual Unity/Unreal import/render | engine-tests/; optional one-time licensed editor environment | NOT_RUN, non-blocking; do not imply real editor verification |
 | Existing representative engine evidence | Blender and glTF: run 46833697628; Godot run 46834362280 | Representative imports passed; not universal compatibility |
-| US 108 keyword SERP | data/serp-review.json | Historical evidence inventoried; actual US SERP NOT_RUN/HOLD |
+| US 108 keyword SERP | data/serp-review.json | 1,062 result URLs collected for 108 US-English queries. Device-specific ranking and release decisions remain open |
 | Formal domain, contact, indexing and rollback | Cloudflare deployment history | BLOCKED: domain not provided |
 
 ## Deployment and recovery
@@ -56,3 +56,7 @@ Run 47035510425 processes nine source files from the authors' CC BY 4.0 DIR-pms 
 ## Ash and birch growth bands, 2026-12-03
 
 The ash and birch recipes now vary both the spacing and strength of growth bands. Ash retains deeper, longer vessels; birch uses shorter, finer fibres. A baseline/candidate review used the same original seeds and 384×384 working images. The share of row variation at the original growth frequency decreased for both seeds in both materials: ash 0.02477 → 0.00353 and 0.01159 → 0.00336; birch 0.00746 → 0.00174 and 0.00501 → 0.00293. Integer-period sampling and pixel wrapping were checked. This frequency check describes repetition in the two rendered recipes. The 12-category numerical audit and independent visual signoff remain separate.
+
+Separate Windows Node exports of ash and birch each produced six 4096×4096 PNGs, including 16-bit height. The observed wall times were 82.4 s and 64.4 s. These durations describe the local script and machine. Browser and physical mobile performance still need their own observations.
+
+The refreshed material acceptance [run 47050625463](https://github.com/garrison2025/Texture_PBR/actions/runs/47050625463) passed all 12 categories. The 336 numerical cases and 12 category 4K packages use the current audit input hashes recorded in the release evidence.
