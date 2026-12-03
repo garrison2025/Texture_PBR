@@ -1,0 +1,35 @@
+name: Current photo seam gradient comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/seam-gradient-preserving-20261204]
+    paths: ['public/edge-balance.mjs','scripts/compare-saved-photo-seams.mjs','.github/workflows/current-photo-seam-comparison.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Retrieve five archived real IMGonline comparison artifacts
+        run: |
+          set -euo pipefail
+          for category in wood brick fabric grass stone; do
+            gh run download 47003874568 --repo "${{ github.repository }}" --name "photoderived-$category" --dir "retrieved-seam/photoderived-$category"
+          done
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/compare-saved-photo-seams.mjs retrieved-seam --current
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-photo-seam-comparison
+          path: saved-seam-results/
+          retention-days: 14
