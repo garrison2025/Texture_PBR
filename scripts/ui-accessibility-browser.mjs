@@ -14,7 +14,7 @@ try{
  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
  p.setDefaultTimeout(15000);
  const go=async path=>{await p.goto('http://127.0.0.1:4173'+path,{waitUntil:'domcontentloaded'});if(cat.routes.some(x=>x.path===path))await p.locator('.studio').waitFor();else await p.locator('h1').waitFor();};
- const rgbLuminance=hex=>{const rgb=hex.trim().match(/^#([a-f0-9]{6})$/i);assert.ok(rgb,hex);return [0,2,4].map(i=>parseInt(rgb[1].slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)};
+ const rgbLuminance=hex=>{let color=hex.trim();if(/^#[a-f0-9]{3}$/i.test(color))color='#'+[...color.slice(1)].map(x=>x+x).join('');const rgb=color.match(/^#([a-f0-9]{6})$/i);assert.ok(rgb,hex);return [0,2,4].map(i=>parseInt(rgb[1].slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)};
  const ratio=(a,b)=>{const x=rgbLuminance(a),y=rgbLuminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
  await go('/');
  await p.keyboard.press('Tab');assert.equal(await p.locator(':focus').textContent(),'Skip to content');
