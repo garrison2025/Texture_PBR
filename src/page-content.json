@@ -33,7 +33,7 @@
     "27": [
       "Repair texture repeats with local blend, graph-cut and patch candidates.",
       "Load an image, choose overlap width and optionally search a periodic offset. Crop margins and optional low-frequency lighting equalization can prepare the source before seam repair.",
-      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask. Low-frequency edge balance keeps the original pixel coordinates and adjusts only border bands; it is a separate candidate, not a guarantee of visually seamless output.",
+      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask. Low-frequency edge balance keeps the original pixel coordinates and adjusts only border bands; it is a separate candidate, not a guarantee of visually seamless output. Use 1 × 1, 3 × 3 or 10 × 10 diagnostic repeats.",
       "Compare the source and candidates in a 3×3 repeat. Check both wrap axes and the interior join: smaller edge error does not guarantee continuous brick joints, wood fibers or woven patterns. Choose the candidate with the best structure, then export; no method guarantees perfect repair."
     ],
     "28": [
@@ -45,7 +45,7 @@
     "29": [
       "Inspect texture edges with a difference heatmap and repeated preview.",
       "Import the texture to compare opposite edges.",
-      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences.",
+      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences. Inspect 1 × 1, 3 × 3 and 10 × 10 diagnostic repeats.",
       "Adjacent periodic samples need not be identical. Inspect visible structure rather than treating the score as an absolute verdict."
     ],
     "30": [
@@ -58,7 +58,7 @@
       "Resize and convert a bounded local queue of texture images.",
       "Choose width and height, exact or power-of-two dimensions, aspect-preserving fit or crop, and an interpolation method.",
       "Choose color, linear data or normal-vector semantics. Normal vectors are renormalized after resize; 16-bit grayscale height maps retain precision when exported as 16-bit PNG.",
-      "For multiple files, download the ZIP and inspect its conversion report. JPEG does not preserve alpha; grayscale 16-bit height PNG cannot encode transparent padding."
+      "For multiple files, download the ZIP and inspect its conversion report. JPEG does not preserve alpha; grayscale 16-bit height PNG cannot encode transparent padding. A batch isolates failed inputs, retains successful files and includes a manifest of successes, failures, bit depth and checksums."
     ],
     "35": [
       "Generate reproducible Perlin, simplex and fractal noise textures.",
