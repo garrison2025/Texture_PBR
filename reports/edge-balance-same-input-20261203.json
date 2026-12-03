@@ -1,0 +1,864 @@
+{
+  "schema": 1,
+  "run": 47007836142,
+  "commit": "242b750abf6a518f57d137a5855c036c30e04ae2",
+  "state": "PASS_SAME_INPUT_NUMERIC_ONLY",
+  "limitations": "Five CC0 photoderived crops, exact same source and crop SHA256 as run 47003874568. Reference measurements are retained from that run; no new reference execution. Edge error alone does not prove visual parity.",
+  "records": [
+    {
+      "job": 143917643142,
+      "category": "brick",
+      "sourceSHA256": "81c8dfd80623552d4a5d0c298442699db067ac15e61b862cd3ad6a3020ffc9df",
+      "inputSHA256": "7ad662c478af5f32e38d7741bd85e5983e65f9ceb580a096e9f7e12398cad32c",
+      "originalSeam": 0.06145851734087028,
+      "reference": {
+        "run": 47003874568,
+        "seam": 0.010993346287463936
+      },
+      "edge": {
+        "method": "edge-balance",
+        "width": 251,
+        "height": 193,
+        "sha256": "e53168d6f4d3d8add94c20dcb40798107c66f3c377b16cc82c266553a1cddba3",
+        "seam": 0.022260495789907558,
+        "preservation": {
+          "meanAbsoluteRGBChange": 0.007303104963059476,
+          "interiorMeanAbsoluteRGBChange": 0,
+          "meanInteriorGradientChange": 0.0008321165093232914,
+          "alphaMismatch": 0,
+          "changedPixels": 20928
+        }
+      },
+      "repetitions": [
+        {
+          "repeat": 0,
+          "elapsedMs": 257,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "c05a28a02bcb67f88300655c68ae35de2dd93d5da5a47d00c2eeb02740f80553",
+              "seam": 0.020661838308897135
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "e53168d6f4d3d8add94c20dcb40798107c66f3c377b16cc82c266553a1cddba3",
+              "seam": 0.022260495789907558,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.007303104963059476,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0008321165093232914,
+                "alphaMismatch": 0,
+                "changedPixels": 20928
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "0614eb3b1b47a2f5c3b946e91c589bdf16a6c3f438e302749d33b262f2ceaeae",
+              "seam": 0.03448622596695619
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "98f46e89988693e87672afb37db22cace8149ebd1d1c6f6fa01ec95bff3c590b",
+              "seam": 0.036545829649277925
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "1033f0c0f9bc3719472916e30860194fb980bd54d8758f232c6e69e559db92ae",
+              "seam": 0.024548077489253962
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 101,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "c05a28a02bcb67f88300655c68ae35de2dd93d5da5a47d00c2eeb02740f80553",
+              "seam": 0.020661838308897135
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "e53168d6f4d3d8add94c20dcb40798107c66f3c377b16cc82c266553a1cddba3",
+              "seam": 0.022260495789907558,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.007303104963059476,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0008321165093232914,
+                "alphaMismatch": 0,
+                "changedPixels": 20928
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "0614eb3b1b47a2f5c3b946e91c589bdf16a6c3f438e302749d33b262f2ceaeae",
+              "seam": 0.03448622596695619
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "98f46e89988693e87672afb37db22cace8149ebd1d1c6f6fa01ec95bff3c590b",
+              "seam": 0.036545829649277925
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "1033f0c0f9bc3719472916e30860194fb980bd54d8758f232c6e69e559db92ae",
+              "seam": 0.024548077489253962
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 89,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "c05a28a02bcb67f88300655c68ae35de2dd93d5da5a47d00c2eeb02740f80553",
+              "seam": 0.020661838308897135
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "e53168d6f4d3d8add94c20dcb40798107c66f3c377b16cc82c266553a1cddba3",
+              "seam": 0.022260495789907558,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.007303104963059476,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0008321165093232914,
+                "alphaMismatch": 0,
+                "changedPixels": 20928
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "0614eb3b1b47a2f5c3b946e91c589bdf16a6c3f438e302749d33b262f2ceaeae",
+              "seam": 0.03448622596695619
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "98f46e89988693e87672afb37db22cace8149ebd1d1c6f6fa01ec95bff3c590b",
+              "seam": 0.036545829649277925
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "1033f0c0f9bc3719472916e30860194fb980bd54d8758f232c6e69e559db92ae",
+              "seam": 0.024548077489253962
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 143917643227,
+      "category": "wood",
+      "sourceSHA256": "e860c7dbe9cec97d06f80256fdbacdbd1565228c652a1ad2cc8a650145988a05",
+      "inputSHA256": "032f1aad3f8c347f45da63a9e08ece10224442984a28780e29a84b2e40103bd2",
+      "originalSeam": 0.04984396160866749,
+      "reference": {
+        "run": 47003874568,
+        "seam": 0.013348642760407465
+      },
+      "edge": {
+        "method": "edge-balance",
+        "width": 251,
+        "height": 193,
+        "sha256": "f8430cf02ba83985f3e15d90c246ade3d78c8c2634fa93f98fdecf22b0a54aad",
+        "seam": 0.023555908850026498,
+        "preservation": {
+          "meanAbsoluteRGBChange": 0.006651574473550817,
+          "interiorMeanAbsoluteRGBChange": 0,
+          "meanInteriorGradientChange": 0.0006555194608483571,
+          "alphaMismatch": 0,
+          "changedPixels": 20587
+        }
+      },
+      "repetitions": [
+        {
+          "repeat": 0,
+          "elapsedMs": 228,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "0640d67573af2d6b92fb5579933932e46790581bef9f35ab195800174604ffcf",
+              "seam": 0.05170464582229288
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "f8430cf02ba83985f3e15d90c246ade3d78c8c2634fa93f98fdecf22b0a54aad",
+              "seam": 0.023555908850026498,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.006651574473550817,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0006555194608483571,
+                "alphaMismatch": 0,
+                "changedPixels": 20587
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "90cfd063d8308382166575911aa3ce5519aff6b7411dade7dd81a0cec68c1814",
+              "seam": 0.01649763353617309
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "af3de00d9260078137d8a541da1eac2df547ecb23480e316fc646bf51db201bd",
+              "seam": 0.01862311679755899
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "b091bbce4ecc495df44b0138b60d2d57cff57d86ecdf9b97c4ab60a0ab833a4f",
+              "seam": 0.016807984455043275
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 92,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "0640d67573af2d6b92fb5579933932e46790581bef9f35ab195800174604ffcf",
+              "seam": 0.05170464582229288
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "f8430cf02ba83985f3e15d90c246ade3d78c8c2634fa93f98fdecf22b0a54aad",
+              "seam": 0.023555908850026498,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.006651574473550817,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0006555194608483571,
+                "alphaMismatch": 0,
+                "changedPixels": 20587
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "90cfd063d8308382166575911aa3ce5519aff6b7411dade7dd81a0cec68c1814",
+              "seam": 0.01649763353617309
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "af3de00d9260078137d8a541da1eac2df547ecb23480e316fc646bf51db201bd",
+              "seam": 0.01862311679755899
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "b091bbce4ecc495df44b0138b60d2d57cff57d86ecdf9b97c4ab60a0ab833a4f",
+              "seam": 0.016807984455043275
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 69,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "0640d67573af2d6b92fb5579933932e46790581bef9f35ab195800174604ffcf",
+              "seam": 0.05170464582229288
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "f8430cf02ba83985f3e15d90c246ade3d78c8c2634fa93f98fdecf22b0a54aad",
+              "seam": 0.023555908850026498,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.006651574473550817,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0006555194608483571,
+                "alphaMismatch": 0,
+                "changedPixels": 20587
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "90cfd063d8308382166575911aa3ce5519aff6b7411dade7dd81a0cec68c1814",
+              "seam": 0.01649763353617309
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "af3de00d9260078137d8a541da1eac2df547ecb23480e316fc646bf51db201bd",
+              "seam": 0.01862311679755899
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "b091bbce4ecc495df44b0138b60d2d57cff57d86ecdf9b97c4ab60a0ab833a4f",
+              "seam": 0.016807984455043275
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 143917643340,
+      "category": "grass",
+      "sourceSHA256": "e83560fa6e0dfd70de655640df8cda3ae9ee14e3b8a29cfc7ea541fcc6f83551",
+      "inputSHA256": "65938bae38b742ee826170417bfc4dd2f982e341bfa1ed077a8614f4d88ae732",
+      "originalSeam": 0.10162221044573985,
+      "reference": {
+        "run": 47003874568,
+        "seam": 0.03215274097627039
+      },
+      "edge": {
+        "method": "edge-balance",
+        "width": 251,
+        "height": 193,
+        "sha256": "c1919e3951fdf64a4982ae94a785ed604bf98dd4fdafa39e1b649cc8f7725863",
+        "seam": 0.058476123182005534,
+        "preservation": {
+          "meanAbsoluteRGBChange": 0.01240223163696597,
+          "interiorMeanAbsoluteRGBChange": 0,
+          "meanInteriorGradientChange": 0.0016044185451704997,
+          "alphaMismatch": 0,
+          "changedPixels": 21559
+        }
+      },
+      "repetitions": [
+        {
+          "repeat": 0,
+          "elapsedMs": 258,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "d5b65fbf34ee349139512162c23ab8189b26f39010a9cbf5b135b6509843bacd",
+              "seam": 0.05479891656362245
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "c1919e3951fdf64a4982ae94a785ed604bf98dd4fdafa39e1b649cc8f7725863",
+              "seam": 0.058476123182005534,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.01240223163696597,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0016044185451704997,
+                "alphaMismatch": 0,
+                "changedPixels": 21559
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "f1325c9b0009bcaa5af8cb9a16d98e749424377af664d01f93af7c101b2bc820",
+              "seam": 0.056555884953450875
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "a6f9087e5bba293d5184159dcaa9bd7c8aa3218727ee202dd9b870fa589ae7fd",
+              "seam": 0.059565541512803175
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "90d15afef8dcdeaf9af395b0cf39bba261daab922ad9eccc64a7bd74d9ab1998",
+              "seam": 0.04255726314549844
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 106,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "d5b65fbf34ee349139512162c23ab8189b26f39010a9cbf5b135b6509843bacd",
+              "seam": 0.05479891656362245
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "c1919e3951fdf64a4982ae94a785ed604bf98dd4fdafa39e1b649cc8f7725863",
+              "seam": 0.058476123182005534,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.01240223163696597,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0016044185451704997,
+                "alphaMismatch": 0,
+                "changedPixels": 21559
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "f1325c9b0009bcaa5af8cb9a16d98e749424377af664d01f93af7c101b2bc820",
+              "seam": 0.056555884953450875
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "a6f9087e5bba293d5184159dcaa9bd7c8aa3218727ee202dd9b870fa589ae7fd",
+              "seam": 0.059565541512803175
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "90d15afef8dcdeaf9af395b0cf39bba261daab922ad9eccc64a7bd74d9ab1998",
+              "seam": 0.04255726314549844
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 85,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "d5b65fbf34ee349139512162c23ab8189b26f39010a9cbf5b135b6509843bacd",
+              "seam": 0.05479891656362245
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "c1919e3951fdf64a4982ae94a785ed604bf98dd4fdafa39e1b649cc8f7725863",
+              "seam": 0.058476123182005534,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.01240223163696597,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0016044185451704997,
+                "alphaMismatch": 0,
+                "changedPixels": 21559
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "f1325c9b0009bcaa5af8cb9a16d98e749424377af664d01f93af7c101b2bc820",
+              "seam": 0.056555884953450875
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "a6f9087e5bba293d5184159dcaa9bd7c8aa3218727ee202dd9b870fa589ae7fd",
+              "seam": 0.059565541512803175
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "90d15afef8dcdeaf9af395b0cf39bba261daab922ad9eccc64a7bd74d9ab1998",
+              "seam": 0.04255726314549844
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 143917643379,
+      "category": "stone",
+      "sourceSHA256": "fcc6600ba7ba3332f643d83dec3826c02eaa44b51b2f041b8d1747c7b1813995",
+      "inputSHA256": "7196556cf35ce9619aef6bf0c8e0cb483dc069f4de3836eb63d5f94195452332",
+      "originalSeam": 0.04677029971147618,
+      "reference": {
+        "run": 47003874568,
+        "seam": 0.021648118706942235
+      },
+      "edge": {
+        "method": "edge-balance",
+        "width": 251,
+        "height": 193,
+        "sha256": "a6bac6ce16380da8d53f5961d7086a45d78861e1f6512d8b5d68a334ece8d9e1",
+        "seam": 0.03492021433197904,
+        "preservation": {
+          "meanAbsoluteRGBChange": 0.004613953006423963,
+          "interiorMeanAbsoluteRGBChange": 0,
+          "meanInteriorGradientChange": 0.000883635841678286,
+          "alphaMismatch": 0,
+          "changedPixels": 19085
+        }
+      },
+      "repetitions": [
+        {
+          "repeat": 0,
+          "elapsedMs": 382,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "360a28b3c82d056937d52235d28a1eebbb9ba07dfd2f0d8040e420d916eec9ef",
+              "seam": 0.03500559382912324
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "a6bac6ce16380da8d53f5961d7086a45d78861e1f6512d8b5d68a334ece8d9e1",
+              "seam": 0.03492021433197904,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.004613953006423963,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.000883635841678286,
+                "alphaMismatch": 0,
+                "changedPixels": 19085
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "b4bf58eef36bad2cd2d865b1693102ab7f7cf08383e000627167282a76618aa0",
+              "seam": 0.03591130528250204
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "695cb5308aeac586c7d267cb7f19eeed514ed99ae89adde13fc47427b721aae2",
+              "seam": 0.03562698288864617
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "6390abce039b94128c0845bf8f78575e11aae886de5f6338a889072e61d5a7c5",
+              "seam": 0.026947535771065186
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 143,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "360a28b3c82d056937d52235d28a1eebbb9ba07dfd2f0d8040e420d916eec9ef",
+              "seam": 0.03500559382912324
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "a6bac6ce16380da8d53f5961d7086a45d78861e1f6512d8b5d68a334ece8d9e1",
+              "seam": 0.03492021433197904,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.004613953006423963,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.000883635841678286,
+                "alphaMismatch": 0,
+                "changedPixels": 19085
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "b4bf58eef36bad2cd2d865b1693102ab7f7cf08383e000627167282a76618aa0",
+              "seam": 0.03591130528250204
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "695cb5308aeac586c7d267cb7f19eeed514ed99ae89adde13fc47427b721aae2",
+              "seam": 0.03562698288864617
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "6390abce039b94128c0845bf8f78575e11aae886de5f6338a889072e61d5a7c5",
+              "seam": 0.026947535771065186
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 130,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "360a28b3c82d056937d52235d28a1eebbb9ba07dfd2f0d8040e420d916eec9ef",
+              "seam": 0.03500559382912324
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "a6bac6ce16380da8d53f5961d7086a45d78861e1f6512d8b5d68a334ece8d9e1",
+              "seam": 0.03492021433197904,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.004613953006423963,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.000883635841678286,
+                "alphaMismatch": 0,
+                "changedPixels": 19085
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "b4bf58eef36bad2cd2d865b1693102ab7f7cf08383e000627167282a76618aa0",
+              "seam": 0.03591130528250204
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "695cb5308aeac586c7d267cb7f19eeed514ed99ae89adde13fc47427b721aae2",
+              "seam": 0.03562698288864617
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "6390abce039b94128c0845bf8f78575e11aae886de5f6338a889072e61d5a7c5",
+              "seam": 0.026947535771065186
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 143917643393,
+      "category": "fabric",
+      "sourceSHA256": "aa54583d06d54f7acbe3f429bbe619bd97a78a72906757cc749af8274825d7b2",
+      "inputSHA256": "c2f2967359683c38af4f6a31e5e3afbc19cac3bce01229390ee0b7eca7847e8e",
+      "originalSeam": 0.10708355414237768,
+      "reference": {
+        "run": 47003874568,
+        "seam": 0.04342872284048755
+      },
+      "edge": {
+        "method": "edge-balance",
+        "width": 251,
+        "height": 193,
+        "sha256": "98cdaa438cdc0208f14acb06f1e17f7e03b7d2b4137003e786223808b4169df9",
+        "seam": 0.11169404698816464,
+        "preservation": {
+          "meanAbsoluteRGBChange": 0.017404566434050448,
+          "interiorMeanAbsoluteRGBChange": 0,
+          "meanInteriorGradientChange": 0.0018897741105663697,
+          "alphaMismatch": 0,
+          "changedPixels": 21868
+        }
+      },
+      "repetitions": [
+        {
+          "repeat": 0,
+          "elapsedMs": 320,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "692415bfa2558d686c8edfd171084d2c2947879ea4f18713fc2371396392c044",
+              "seam": 0.07908496732026145
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "98cdaa438cdc0208f14acb06f1e17f7e03b7d2b4137003e786223808b4169df9",
+              "seam": 0.11169404698816464,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.017404566434050448,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0018897741105663697,
+                "alphaMismatch": 0,
+                "changedPixels": 21868
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "ad6f133714ff413eee2b8aa8a4e0b9b456c706e502b9151aa62178efbe2d5f5b",
+              "seam": 0.13291378443508262
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "422aeed861d219c101fb1c689c106bb9840d339da93a825712f04a1dcded1964",
+              "seam": 0.13228619476083978
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "31d17900c781adad0f62a1226e710de5b8d4abfec3f4c6ac913c70869acc2109",
+              "seam": 0.0929193899782135
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 130,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "692415bfa2558d686c8edfd171084d2c2947879ea4f18713fc2371396392c044",
+              "seam": 0.07908496732026145
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "98cdaa438cdc0208f14acb06f1e17f7e03b7d2b4137003e786223808b4169df9",
+              "seam": 0.11169404698816464,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.017404566434050448,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0018897741105663697,
+                "alphaMismatch": 0,
+                "changedPixels": 21868
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "ad6f133714ff413eee2b8aa8a4e0b9b456c706e502b9151aa62178efbe2d5f5b",
+              "seam": 0.13291378443508262
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "422aeed861d219c101fb1c689c106bb9840d339da93a825712f04a1dcded1964",
+              "seam": 0.13228619476083978
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "31d17900c781adad0f62a1226e710de5b8d4abfec3f4c6ac913c70869acc2109",
+              "seam": 0.0929193899782135
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 105,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "692415bfa2558d686c8edfd171084d2c2947879ea4f18713fc2371396392c044",
+              "seam": 0.07908496732026145
+            },
+            {
+              "method": "edge-balance",
+              "width": 251,
+              "height": 193,
+              "sha256": "98cdaa438cdc0208f14acb06f1e17f7e03b7d2b4137003e786223808b4169df9",
+              "seam": 0.11169404698816464,
+              "preservation": {
+                "meanAbsoluteRGBChange": 0.017404566434050448,
+                "interiorMeanAbsoluteRGBChange": 0,
+                "meanInteriorGradientChange": 0.0018897741105663697,
+                "alphaMismatch": 0,
+                "changedPixels": 21868
+              }
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "ad6f133714ff413eee2b8aa8a4e0b9b456c706e502b9151aa62178efbe2d5f5b",
+              "seam": 0.13291378443508262
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "422aeed861d219c101fb1c689c106bb9840d339da93a825712f04a1dcded1964",
+              "seam": 0.13228619476083978
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "31d17900c781adad0f62a1226e710de5b8d4abfec3f4c6ac913c70869acc2109",
+              "seam": 0.0929193899782135
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
