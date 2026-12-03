@@ -12,7 +12,7 @@ try{for(const [category,qs] of Object.entries(queries)){
    const a=list.find(x=>!seen.has(x.assetId)&&x.previewImage&&Object.keys(x.previewImage).length);if(!a)throw Error('No distinct public preview for query');
    const id=a.assetId;assert.match(id,/^[a-zA-Z0-9]+$/);seen.add(id);
    const img=a.previewImage['256-PNG']||a.previewImage['512-PNG']||a.previewImage['256-JPG']||Object.values(a.previewImage).find(x=>typeof x==='string'&&/^https:\/\//.test(x));
-   const u=new URL(img);assert.ok(u.protocol==='https:'&&(u.hostname==='ambientcg.com'||u.hostname.endsWith('.ambientcg.com')),'Preview host must be official');const b=await fetch(u,{signal:AbortSignal.timeout(20000)});assert.equal(b.status,200);const bytes=Buffer.from(await b.arrayBuffer());assert.ok(bytes.length>1000&&bytes.length<5*1024*1024);
+   const u=new URL(img);assert.ok(u.protocol==='https:'&&(u.hostname==='ambientcg.com'||u.hostname.endsWith('.ambientcg.com')||(['acg-media.struffelproductions.com','f003.backblazeb2.com'].includes(u.hostname)&&u.pathname.startsWith('/file/ambientCG-Web/'))),'Preview host must be official: '+u.hostname+' '+u.pathname);const b=await fetch(u,{signal:AbortSignal.timeout(20000)});assert.equal(b.status,200);const bytes=Buffer.from(await b.arrayBuffer());assert.ok(bytes.length>1000&&bytes.length<5*1024*1024);
    const ext=bytes[0]===137&&bytes[1]===80?'png':bytes[0]===255&&bytes[1]===216?'jpg':null;assert.ok(ext,'Expected PNG/JPEG');
    const name=category+'-'+id+'.'+ext;await fs.writeFile(root+'/'+name,bytes);
    report.rows.push({category,query,id,page:'https://ambientcg.com/a/'+id,preview:u.href,file:name,sha256:sha(bytes),bytes:bytes.length,dimensions:a.dimensions||a.physicalSize||null,tags:a.tags||[]});
