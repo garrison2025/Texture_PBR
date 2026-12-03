@@ -25,6 +25,10 @@ The existing GitHub monthly schedule is unchanged. Full category testing is one-
 
 Run `node scripts/release-gate.mjs` to validate the evidence inventory; `node scripts/release-gate.mjs --production` fails closed until all required signoffs exist. This is an evidence validator, not a Cloudflare deployment or publication action.
 
+### HTTPS candidate deployment verification
+
+After deploying the noindex candidate pair to the intended HTTPS origins, set `OUTER_ORIGIN` and `WORKSPACE_ORIGIN` to those origins and run `node scripts/verify-deployed.mjs --candidate` from the commit being verified. This verifies the two revisions, 40 editor routes, private assets, crawl directives and absence of a public sitemap. Run the browser isolation and Cloudflare rollback exercises separately. After approval, the production HTTP check also validates that `www` and the primary `texture-pbr.pages.dev` host redirect permanently to the apex with the path and query intact.
+
 ## User-approved engine gate amendment (2026-12-02)
 
 Only the four actual editor targets (Unity Standard, URP, HDRP, Unreal) are advisory P1; their actual results remain NOT_RUN until evidence exists. All other V2.3 gates remain unchanged. Export format correctness is P0 and fail-closed. No periodic editor tests, licensed dependency or paid services. A reported actual import failure must be accurately disclosed; a format or channel defect must still fail P0. Do not market untested editor versions as verified. The old V2.3 specification remains historical; this amendment supersedes only the listed engine-import gate.

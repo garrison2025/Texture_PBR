@@ -5,7 +5,10 @@ import {createHash} from 'node:crypto';
 import {requirePreviewRevision} from './preview-revision.mjs';
 export function approvedOrigins(release){
  assert.equal(release.publicationApproved,true);
- const outer=new URL(release.productionDomain),workspace=new URL(release.workspaceOrigin);
+ return validateOrigins(release.productionDomain,release.workspaceOrigin);
+}
+function validateOrigins(outerUrl,workspaceUrl){
+ const outer=new URL(outerUrl),workspace=new URL(workspaceUrl);
  for(const origin of [outer,workspace])assert.ok(origin.protocol==='https:'&&origin.pathname==='/'&&!origin.search&&!origin.hash&&!origin.username&&!origin.password&&!origin.hostname.endsWith('.invalid')&&!origin.hostname.endsWith('.pages.dev'),'Invalid production origin');
  assert.equal(workspace.hostname,'studio.'+outer.hostname);
  assert.notEqual(outer.origin,workspace.origin);
@@ -25,13 +28,17 @@ export function verifyRouteHTML({outerHTML,workspaceHTML,outerHeaders,workspaceH
  assert.equal(outerNoindex,!indexable,'Index directive mismatch '+route);
 }
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-export async function verifyProductionOnline(release){
- const {outer,workspace}=approvedOrigins(release);
+export async function verifyProductionOnline(release,{candidate=false}={}){
+ const {outer,workspace}=candidate
+  ?validateOrigins(process.env.OUTER_ORIGIN||release.productionDomain,process.env.WORKSPACE_ORIGIN||release.workspaceOrigin)
+  :approvedOrigins(release);
  const expected=process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  const seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
- assert.equal(seo.productionIndexApproved,true);
  const entries=[...seo.productRoutes,...seo.auxiliaryPaths];
- assert.ok(entries.every(x=>typeof x.indexable==='boolean'));
+ if(!candidate){
+  assert.equal(seo.productionIndexApproved,true);
+  assert.ok(entries.every(x=>typeof x.indexable==='boolean'));
+ }
  const get=(origin,path)=>fetch(new URL(path,origin),{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});
  const ok=async(origin,path)=>{const r=await get(origin,path);assert.equal(r.status,200,origin.origin+path+' HTTP '+r.status);return r};
  for(let attempt=0;;attempt++){
@@ -39,10 +46,17 @@ export async function verifyProductionOnline(release){
   catch(e){if(attempt>=9)throw e;console.log('Waiting for matching production builds:',e.message);await new Promise(r=>setTimeout(r,15000))}
  }
  const robots=await (await ok(outer,'/robots.txt')).text(),privateRobots=await (await ok(workspace,'/robots.txt')).text();
- assert.match(robots,/Allow: \//);assert.ok(robots.includes(outer.origin+'/sitemap.xml'));assert.match(privateRobots,/Disallow: \//);
- const sitemap=await (await ok(outer,'/sitemap.xml')).text();
- const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort();
- assert.deepEqual(urls,entries.filter(x=>x.indexable).map(x=>outer.origin+x.path).sort());
+ assert.match(privateRobots,/Disallow: \//);
+ if(candidate){
+  assert.match(robots,/Disallow: \//);
+  assert.equal((await get(outer,'/sitemap.xml')).status,404);
+ }else{
+  assert.match(robots,/Allow: \//);
+  assert.ok(robots.includes(outer.origin+'/sitemap.xml'));
+  const sitemap=await (await ok(outer,'/sitemap.xml')).text();
+  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort();
+  assert.deepEqual(urls,entries.filter(x=>x.indexable).map(x=>outer.origin+x.path).sort());
+ }
  assert.equal((await get(workspace,'/sitemap.xml')).status,404);
  assert.equal((await get(workspace,'/guide-examples/manifest.json')).status,404);
  const examples=await (await ok(outer,'/guide-examples/manifest.json')).json();assert.equal(Object.keys(examples.records).length,8);
@@ -54,10 +68,25 @@ export async function verifyProductionOnline(release){
  }
  for(const r of seo.productRoutes){
   const [o,w]=await Promise.all([ok(outer,r.path),ok(workspace,r.path)]);
-  verifyRouteHTML({outerHTML:await o.text(),workspaceHTML:await w.text(),outerHeaders:o.headers,workspaceHeaders:w.headers,route:r.path,indexable:r.indexable,outer,workspace});
+  verifyRouteHTML({outerHTML:await o.text(),workspaceHTML:await w.text(),outerHeaders:o.headers,workspaceHeaders:w.headers,route:r.path,indexable:!candidate&&r.indexable,outer,workspace});
  }
- const www=new URL('https://www.'+outer.hostname),redirect=await get(www,'/normal-map-generator/');
- assert.ok([301,308].includes(redirect.status),'www permanent redirect missing');
- assert.equal(new URL(redirect.headers.get('location')||'',www).href,outer.origin+'/normal-map-generator/');
- console.log('Current production revision, 40 dual-origin routes, sitemap, robots, private assets and www redirect verified. This is an HTTP audit, not a real-device, CMP or advertising security certification.');
+ if(candidate){
+  for(const route of seo.auxiliaryPaths){
+   const response=await ok(outer,route.path);
+   assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);
+   assert.match(await response.text(),/name="robots" content="noindex,follow"/);
+  }
+  assert.equal((await get(outer,'/ads.txt')).status,404);
+  console.log('HTTPS release candidate: matching revisions, 40 isolated routes, private assets, noindex and no sitemap verified.');
+  return;
+ }
+ const aliases=[new URL('https://www.'+outer.hostname),new URL('https://texture-pbr.pages.dev')];
+ for(const alias of aliases){
+  for(const target of ['/','/normal-map-generator/','/textures/wood/?recipe=wood-01']){
+   const response=await get(alias,target);
+   assert.ok([301,308].includes(response.status),alias.origin+target+' permanent redirect missing');
+   assert.equal(new URL(response.headers.get('location')||'',alias).href,new URL(target,outer).href);
+  }
+ }
+ console.log('Current production revision, 40 dual-origin routes, sitemap, robots, private assets and permanent host redirects verified. This is an HTTP audit, not a real-device, CMP or advertising security certification.');
 }
