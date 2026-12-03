@@ -320,3 +320,28 @@ import {shagTuftField} from '../public/material-shapes.mjs';
 test('warped mineral bands and compact-support tuft fibres are bounded and tile-periodic across scale',()=>{for(const n of [6,12,24])for(const fn of [marbleVeins,shagTuftField])for(const [u,v] of [[.003,.997],[.9999,.45],[.34,.87],[.5,.5]]){const a=fn(u,v,42,n),b=fn(u+1,v-1,42,n);for(const k of Object.keys(a)){assert.ok(a[k]>=0&&a[k]<=1,k);assert.ok(Math.abs(a[k]-b[k])<1e-8,k)}}});
 
 test('local normal mask preserves black and transparent pixels byte-exactly, blends gray and renormalizes white',()=>{const a=rgb(4,1),m=rgb(4,1),d=rgb(4,1);for(let i=0;i<4;i++){a.data.set([150,160,248,100+i*30],i*4);d.data.set([190,128,238,255],i*4)}m.data.set([0,0,0,255,255,255,255,0,128,128,128,255,255,255,255,255]);const p={strength:1.7,mix:.6,flip:true},full=editNormal(a,p,d).out,r=editNormal(a,p,d,m);assert.deepEqual(r.out.data.slice(0,8),a.data.slice(0,8));assert.deepEqual(r.out.data.slice(12,16),full.data.slice(12,16));assert.equal(r.masked,.5);const k=8;assert.equal(r.out.data[k+3],a.data[k+3]);const n=Array.from(r.out.data.slice(k,k+3),x=>x/127.5-1);assert.ok(Math.abs(Math.hypot(...n)-1)<.008);assert.notDeepEqual(r.out.data.slice(k,k+3),a.data.slice(k,k+3));assert.notDeepEqual(r.out.data.slice(k,k+3),full.data.slice(k,k+3));assert.throws(()=>editNormal(a,p,d,rgb(1,1)),/dimensions differ/)});
+
+test('knit and rib yarn profiles join continuously across stitches and UV repeats',()=>{
+ for(const n of [16,72,160])for(const rib of [false,true])for(const seed of [42,137]){
+  const cols=Math.max(4,Math.round(n/3)*2),rows=Math.max(4,Math.round(n/2));
+  for(const u of [.001,.138,.541,.999])for(const v of [.007,.23,.77,.999]){
+   const p=knitField(u,v,seed,n,rib), q=knitField(u+1,v-1,seed,n,rib);
+   assert.ok(p.height>=0&&p.height<=1&&p.tone>=0&&p.tone<=1.2);
+   assert.ok(Math.abs(p.height-q.height)<1e-8&&Math.abs(p.tone-q.tone)<1e-8);
+  }
+  for(let i=1;i<11;i++){
+   const u=i/cols,v=(i+.31)/rows,d=1e-8;
+   for(const [p,q] of [[knitField(u-d,v,seed,n,rib),knitField(u+d,v,seed,n,rib)],[knitField(u,(i/rows)-d,seed,n,rib),knitField(u,(i/rows)+d,seed,n,rib)]]){
+    assert.ok(Math.abs(p.height-q.height)<.002&&Math.abs(p.tone-q.tone)<.002,'visible stitch-cell jump');
+   }
+  }
+ }
+});
+test('knit revisions retain aligned strip exports for both existing recipes',async()=>{
+ for(const variant of [2,7]){
+  const width=101,height=139,seed=137,category='fabric';
+  const reference=structuredMaps(structuredMaterial(category,width,height,seed,variant));
+  const output=await highResMaterial({category,variant,width,height,seed});
+  for(const [key,blob] of Object.entries(output.maps))await inspectExportPNG(blob,{width,height,key,reference:reference[key]});
+ }
+});
