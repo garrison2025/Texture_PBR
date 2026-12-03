@@ -37,3 +37,26 @@ test('subpixel linear-luminance registration improves a displaced independent an
  const q=calibratedNormal(imgs,p);assert.ok(q.report.rejectionReasons.right.clipped>0);
  const strict=calibratedNormal(imgs,{...p,lightRequireFour:true});assert.equal(strict.report.counts.partial,0);assert.ok(strict.report.strictRejected>0);assert.equal(strict.report.minimumObservations,4);
 });
+
+test('original grayscale16 samples survive a four-light solve and retain sub-8-bit intensity differences',()=>{
+ const p={lightEncoding:'linear'},cal=lightCalibration(p),normal=[.018,-.015,Math.sqrt(1-.018**2-.015**2)],imgs=cal.map(q=>{
+  const im=rgb(8,4),v=.035*q.vector.reduce((s,a,j)=>s+a*normal[j],0),code=Math.round(v*65535);
+  im.heightField=new Float32Array(32).fill(code/65535);
+  const b=Math.round(code/65535*255);for(let i=0;i<32;i++)im.data.set([b,b,b,255],i*4);
+  return im
+ });
+ const r=calibratedNormal(imgs,p),old=calibratedNormal(imgs.map(({heightField,...im})=>im),p);
+ const err=q=>{const v=[0,1,2].map(i=>q.out.data[i]/127.5-1);return Math.acos(Math.max(-1,Math.min(1,v.reduce((s,x,j)=>s+x*normal[j],0)/Math.hypot(...v))))*180/Math.PI};
+ assert.equal(r.report.sourceSampleBitDepth,16);assert.equal(r.report.counts.full,32);
+ assert.ok(err(r)<.5);assert.ok(err(r)<err(old));
+ assert.throws(()=>calibratedNormal([imgs[0],...imgs.slice(1).map(({heightField,...im})=>im)],p),/Do not mix/);
+ assert.throws(()=>calibratedNormal(imgs,{...p,lightChannel:'green'}),/grayscale/);
+});
+test('fixed calibrated color channel excludes unrelated clipped channels and counts every invalid outcome',()=>{
+ const p={lightEncoding:'linear'},n=[.2,-.17,Math.sqrt(1-.2**2-.17**2)],imgs=lightCalibration(p).map(q=>{const a=rgb(3,1),g=Math.round(255*.35*q.vector.reduce((s,v,i)=>s+v*n[i],0));for(let i=0;i<3;i++)a.data.set([255,g,70,255],4*i);return a});
+ const l=calibratedNormal(imgs,p);assert.equal(l.report.counts.invalid,3);assert.equal(l.report.invalidReasons.insufficientOrIllConditioned,3);
+ const g=calibratedNormal(imgs,{...p,lightChannel:'green'});assert.equal(g.report.counts.full,3);assert.equal(g.report.intensityChannel,'green');
+ const v=[0,1,2].map(i=>g.out.data[i]/127.5-1);assert.ok(Math.acos(Math.min(1,v.reduce((s,x,i)=>s+x*n[i],0)/Math.hypot(...v)))*180/Math.PI<1.5);
+ imgs[0].data[7]=0;imgs[0].data[11]=0;imgs[1].data[11]=0;
+ const q=calibratedNormal(imgs,{...p,lightChannel:'green',lightRequireFour:true});assert.equal(q.report.counts.invalid,2);assert.equal(q.report.invalidReasons.strictFourRequired,1);assert.equal(Object.values(q.report.invalidReasons).reduce((a,b)=>a+b,0),q.report.counts.invalid);
+});
