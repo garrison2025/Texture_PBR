@@ -7,12 +7,14 @@ root=pathlib.Path('dir-photometric-inputs'); root.mkdir(exist_ok=True)
 source=json.loads(pathlib.Path('data/dir-photometric-source.json').read_text())
 base=source['source']+'/resolve/main/'+source['object']+'/'
 files={}
+expected=json.loads(pathlib.Path('reports/dir-real-photo-summary-20261203.json').read_text())['sourceHashes']
 def download(name):
     assert '/' not in name
     target=root/name
     with urllib.request.urlopen(base+name,timeout=30) as response:
         raw=response.read(32*1024*1024+1)
         assert len(raw)<=32*1024*1024 and len(raw)>0
+    assert hashlib.sha256(raw).hexdigest()==expected[name], 'Source changed: '+name
     target.write_bytes(raw)
     files[name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'url':base+name}
     return target

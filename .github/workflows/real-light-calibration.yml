@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [release/real-light-calibration-20261203]
-    paths: ['scripts/prepare-dir-photometric.py','scripts/evaluate-dir-photometric.mjs','.github/workflows/real-light-calibration.yml']
+    paths: ['scripts/prepare-dir-photometric.py','scripts/evaluate-dir-photometric.mjs','scripts/dir-photometric-browser.mjs','.github/workflows/real-light-calibration.yml']
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,10 @@ jobs:
         run: |
           "$RUNNER_TEMP/dir-venv/bin/python" scripts/prepare-dir-photometric.py
       - run: node scripts/evaluate-dir-photometric.mjs
+      - run: npm run build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/dir-photometric-browser.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
