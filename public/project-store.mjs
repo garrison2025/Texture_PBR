@@ -1,5 +1,6 @@
 import {zipStore,crc32} from './codecs.mjs';
 import {MaterialProject,SLOTS} from './project.mjs';
+import {TARGETS} from './presets.mjs';
 const LIMIT=160*1024*1024,MAX_PIXELS=4194304,td=new TextDecoder('utf-8',{fatal:true});
 const deps={base:[],height:['base'],normal:['height'],roughness:['height'],metallic:[],ao:['height']};
 function assert(ok,msg){if(!ok)throw Error(msg)}
@@ -24,7 +25,7 @@ export function readStoredProjectZip(bytes){
 }
 export function saveProject(project,settings={}){
  const manifest=project.manifest(),entries=[];
- manifest.format='texture-studio-project';manifest.formatVersion=1;manifest.settings={strength:Number.isFinite(settings.strength)?settings.strength:3};manifest.projectRevision=project.revision;
+ manifest.format='texture-studio-project';manifest.formatVersion=1;manifest.settings={strength:Number.isFinite(settings.strength)?settings.strength:3,active:SLOTS.includes(settings.active)&&project.slots[settings.active]?settings.active:'normal',engineTarget:TARGETS.includes(settings.engineTarget)?settings.engineTarget:'generic'};manifest.projectRevision=project.revision;
  for(const slot of SLOTS){const v=project.slots[slot];if(!v)continue;const im=v.image,raw=new Uint8Array(im.data);manifest.slots[slot].rgbaCRC=crc32(raw);entries.push([slot+'.rgba',raw]);
  if(im.heightField){assert(im.heightField.length===im.width*im.height,'Invalid height field');const field=new Uint8Array(im.heightField.length*4),dv=new DataView(field.buffer);for(let i=0;i<im.heightField.length;i++){assert(Number.isFinite(im.heightField[i])&&im.heightField[i]>=0&&im.heightField[i]<=1,'Invalid height sample');dv.setFloat32(i*4,im.heightField[i],true)}manifest.slots[slot].fieldCRC=crc32(field);entries.push([slot+'.f32',field])}}
  entries.unshift(['manifest.json',JSON.stringify(manifest)]);const bytes=zipStore(entries);assert(bytes.length<=LIMIT,'Project exceeds 160 MiB');return bytes;
@@ -49,5 +50,5 @@ export function restoreProject(bytes){
  p.slots[slot]={image,source:v.source,revision:v.revision,inputs:Object.fromEntries(keys.map(k=>[k,v.inputs[k]])),locked:v.locked,stale:false};
  }
  assert(used.size===files.size,'Unexpected project assets');p.revision=m.projectRevision;p.refresh();
- const strength=m.settings?.strength;return {project:p,settings:{strength:Number.isFinite(strength)?Math.max(.1,Math.min(12,strength)):3}};
+ const legacyConvention=m.importedNormalConvention===undefined&&p.slots.normal?.source==='imported';assert(m.importedNormalConvention===undefined||['OpenGL','DirectX'].includes(m.importedNormalConvention),'Invalid archived normal convention');p.normalConvention=m.importedNormalConvention||'OpenGL';assert(m.sourceNormalConvention===undefined||m.sourceNormalConvention===p.sourceNormalConvention(),'Conflicting archived normal convention');const strength=m.settings?.strength,active=SLOTS.includes(m.settings?.active)&&p.slots[m.settings.active]?m.settings.active:p.slots.normal?'normal':'base',engineTarget=TARGETS.includes(m.settings?.engineTarget)?m.settings.engineTarget:'generic';return {project:p,settings:{strength:Number.isFinite(strength)?Math.max(.1,Math.min(12,strength)):3,active,engineTarget},legacyConvention};
 }
