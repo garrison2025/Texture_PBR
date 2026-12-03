@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -543,6 +543,17 @@
       "commit": "ceb64a29b05ae1da2ad7cff538e70c84d7db3afc",
       "state": "PASS_LOCAL_REHEARSAL",
       "limitations": "Two actual revisions served on local HTTP origins; no formal Cloudflare or production HTTPS rollback"
+    },
+    "materialVisualCorrection20261203": {
+      "state": "CHANGED_REQUIRES_NEW_FULL_NUMERICAL_AND_VISUAL_EVIDENCE",
+      "recipes": [
+        "wood-02",
+        "wood-03",
+        "grass-03",
+        "grass-04",
+        "grass-05"
+      ],
+      "scope": "Original procedural corrections: uneven growth bands and checks, larger three-leaf plants and layered turf coverage. Previous numerical evidence is retained but does not certify new generator bytes."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

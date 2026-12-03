@@ -65,11 +65,11 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  else if(k===3){const slub=anisotropicNoise(u,v,seed+74,Math.max(4,N/2|0),3);z=.16+.61*(over?warp**(.45+1.6*slub):weft**(.45+1.6*slub));shade=.81+.30*slub}else if(k===6){z=.18+.58*(over?warp**.38:weft**.38)+.08*grain;shade=.82+.20*(over?warp:weft)}else z=.18+.55*(over?warp:weft);
  z+=.08*fine;r=k===4?.4:knitYarn===null?.82:.89-.13*knitYarn+.035*(fine-.5);o=.5+.5*z;break}
  case 'grass':{
- const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5||k===1||k===3,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.45,.67,patch):k===4?smooth(.29,.62,patch):1;
- const foliage=k===1?.34+.27*patch:k===3?.21+.28*patch:dense?.64+.22*patch:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
+ const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5||k===1||k===3||k===4,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.36,.62,patch):k===4?smooth(.22,.59,patch):1;
+ const foliage=k===1?.34+.27*patch:k===3?.21+.28*patch:k===4?.10+.64*cover:dense?.64+.22*patch:k===2?.12+.32*cover:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
  z=.19+.13*fine+.30*leaf+.25*blade*cover;c=soil.map((v,j)=>v*(1-leaf)+green[j]*leaf);
  if(k===1){z+=.09*leaf*n;c=c.map((v,j)=>v*(.85+.27*patch))}
- if(k===3){const clover=cloverField(u,v,seed+80,Math.max(4,Math.round(freq*1.8))),mask=clover.mask*smooth(.22,.52,noise(u,v,seed+92,5));z=Math.max(z,.28+.48*mask+.07*clover.rib);const tint=[49,111,43].map(a=>a*(.84+.24*clover.tone)+25*clover.rib);c=c.map((v,j)=>v*(1-mask)+tint[j]*mask)}
+ if(k===3){const clover=cloverField(u,v,seed+80,Math.max(4,Math.round(freq*1.25))),mask=clover.mask*smooth(.15,.38,noise(u,v,seed+92,5));z=Math.max(z,.25+.52*mask+.08*clover.rib);const tint=[45,132,43].map(a=>a*(.75+.35*clover.tone)+29*clover.rib);c=c.map((v,j)=>v*(1-mask)+tint[j]*mask)}
  if(k===5){const long=bladeField(u+.13/cells,v+.61/cells,seed+211,cells,5).blade;z+=.14*long+.07*leaf*grain;c=c.map((v,j)=>v*(.91+.18*long))}
  r=.87;o=.45+.55*clamp(z+.15);break}
  case 'carpet':{

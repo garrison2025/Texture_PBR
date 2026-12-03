@@ -13,19 +13,19 @@ export function herringboneCell(u,v,count=12,L=3){
 // a local bend that varies by group instead of evenly spaced sine stripes.
 function walnutFiber(u,v,salt,frequency){
  const tau=2*Math.PI,n=Math.max(4,Math.round(frequency));
- const sweep=(noise(u,v,salt+3,3)-.5)*.102;
- const curl=(noise(u,v,salt+31,5)-.5)*.047;
- const cross=u+sweep+curl;
+ // Tangential-sawn cathedral grain: curvature changes smoothly across the board,
+ // while nested growth bands vary in width and vessel density.
+ const arch=.044*Math.cos(tau*v)*Math.sin(tau*2*u+.7)+.023*Math.cos(tau*2*v+.4);
+ const broad=(noise(u,v,salt+3,3)-.5)*.12,local=(noise(u,v,salt+31,7)-.5)*.035;
+ const cross=u+arch+broad+local;
  const growth=anisotropicNoise(cross,v,salt+43,Math.max(5,n-3),3);
- const aged=anisotropicNoise(cross,v,salt+67,Math.max(3,Math.round(n*.5)),3);
- const fiber=anisotropicNoise(cross,v,salt+103,n*9,5);
- const vessel=anisotropicNoise(cross,v,salt+127,n*13,9);
- const saturation=anisotropicNoise(cross,v,salt+149,n*2,2);
- const phase=tau*(n*cross+.45*(growth-.5));
- const late=Math.pow(.5+.5*Math.sin(phase),4);
- const interrupted=late*(.28+.72*growth);
- const pores=Math.pow(Math.max(0,1-vessel),8);
- return Math.max(0,Math.min(1,.13+.27*aged+.22*saturation+.28*fiber+.25*interrupted-.24*pores));
+ const slow=anisotropicNoise(cross,v,salt+67,Math.max(3,Math.round(n*.5)),2);
+ const phase=tau*(n*cross+.72*(slow-.5)+.18*(growth-.5));
+ const band=.5+.5*Math.sin(phase),late=band**5,earlywood=(1-band)**2;
+ const fibre=anisotropicNoise(cross,v,salt+103,n*10,6);
+ const vessel=anisotropicNoise(cross,v,salt+127,n*17,11);
+ const pores=Math.max(0,1-vessel*2.1)**3*(.35+.65*earlywood);
+ return Math.max(0,Math.min(1,.22+.24*slow+.26*fibre+.32*late*(.48+.52*growth)-.32*pores));
 }
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
@@ -94,16 +94,22 @@ export function dryStoneCell(u,v,seed,cols,rows=cols*2){
 
 
 export function endGrainField(u,v,seed){
- const dx=mod(u-.5-.09*(hash(3,7,seed)-.5)+.5,1)-.5,dy=mod(v-.5-.09*(hash(9,7,seed)-.5)+.5,1)-.5;
- const x=dx+.035*(noise(u,v,seed+101,5)-.5),y=dy*1.13+.035*(noise(u,v,seed+113,5)-.5),r=Math.hypot(x,y),a=Math.atan2(y,x);
- const n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,29),edge=Math.min(.5-Math.abs(dx),.5-Math.abs(dy)),t=Math.max(0,Math.min(1,edge/.11)),window=t*t*(3-2*t);
- const phase=r*25+.55*noise(u,v,seed+67,4)+.27*n+.16*j+.37*r*Math.sin(a*3);
- const band=.5+.5*Math.cos(Math.PI*2*phase),late=band**8;
- const split=Math.pow(Math.abs(Math.cos(a*5+.25*n)),48)*Math.max(0,Math.min(1,(r-.06)*5))*window*(.25+.75*noise(u,v,seed+43,5));
- // Fade the outer growth-ring arcs into subtle cross-cut fibres at the
- // toroidal boundary, avoiding reflected ring centres in repeated tiles.
- const ring=.59-.34*late+.15*j+.10*n,outer=.49+.18*noise(u,v,seed+81,37)+.10*noise(u,v,seed+91,12);
- return {grain:Math.max(0,Math.min(1,outer+(ring-outer)*window-.52*split)),split};
+ const dx=mod(u-.5-.14*(hash(3,7,seed)-.5)+.5,1)-.5,dy=mod(v-.5-.14*(hash(9,7,seed)-.5)+.5,1)-.5;
+ const x=dx+.045*(noise(u,v,seed+101,5)-.5),y=dy*(.98+.24*hash(1,8,seed))+.047*(noise(u,v,seed+113,5)-.5),r=Math.hypot(x,y),a=Math.atan2(y,x);
+ const n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,29),edge=Math.min(.5-Math.abs(dx),.5-Math.abs(dy)),t=Math.max(0,Math.min(1,edge/.13)),window=t*t*(3-2*t);
+ const phase=r*23+.43*Math.sin(r*29+1.5)+.58*noise(u,v,seed+67,4)+.22*n+.12*j+.36*r*Math.sin(a*3+.8);
+ const band=.5+.5*Math.cos(Math.PI*2*phase),late=band**6;
+ // Four non-equidistant tapered radial checks rather than a regular star.
+ let split=0;
+ for(let k=0;k<4;k++){
+  const angle=(k+hash(k,13,seed)*.78)*Math.PI*.5+.4;
+  const d=Math.abs(Math.atan2(Math.sin(a-angle-.12*Math.sin(r*17+k)),Math.cos(a-angle-.12*Math.sin(r*17+k))));
+  const len=.12+.35*hash(k,17,seed),tip=Math.max(0,1-r/len),root=Math.max(0,Math.min(1,r/.065));
+  split=Math.max(split,Math.exp(-d*d/((.011+.055*tip)**2))*tip**.45*root*window);
+ }
+ const pores=Math.max(0,1-2.2*noise(u,v,seed+151,115))**3;
+ const ring=.62-.37*late+.12*j+.11*n-.18*pores,outer=.48+.20*noise(u,v,seed+81,37)+.09*noise(u,v,seed+91,12)-.12*pores;
+ return {grain:Math.max(0,Math.min(1,outer+(ring-outer)*window-.36*split)),split};
 }
 export function knotField(u,v,seed){
  const n=3,m=2,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
@@ -177,9 +183,19 @@ export function shagTuftField(u,v,seed,n){
 }
 // Leaflets have a midrib and a shallow heart-shaped outer notch.
 export function cloverField(u,v,seed,n){
- const cell=materialCell(u,v,seed,n),angle=cell.tone*Math.PI*2;let mask=0,rib=0;
- for(let j=0;j<3;j++){const t=angle+j*2*Math.PI/3,co=Math.cos(t),si=Math.sin(t),x=cell.dx*co+cell.dy*si,y=-cell.dx*si+cell.dy*co;
- const q=(x-.23)/.23,s=y/.175,outline=q*q+s*s+.38*Math.exp(-75*y*y-95*(x-.43)**2);
- const a=Math.max(0,Math.min(1,(1-outline)*8));const vein=a*Math.exp(-240*y*y)*Math.max(0,1-Math.abs(q));if(a>mask){mask=a;rib=vein}}
- return {mask,rib,tone:cell.tone};
+ const X=u*n,Y=v*n,ix=Math.floor(X),iy=Math.floor(Y);let mask=0,rib=0,tone=.5;
+ for(let cy=-1;cy<=1;cy++)for(let cx=-1;cx<=1;cx++){
+  const a=mod(ix+cx,n),b=mod(iy+cy,n),density=hash(a,b,seed+3);if(density<.28)continue;
+  const dx=X-ix-cx-.28-.44*hash(a,b,seed+7),dy=Y-iy-cy-.28-.44*hash(a,b,seed+11);
+  const scale=.82+.28*hash(a,b,seed+19);if(dx*dx+dy*dy>.25*scale*scale)continue;
+  const angle=hash(a,b,seed+29)*Math.PI*2;
+  for(let j=0;j<3;j++){
+   const t=angle+j*2*Math.PI/3,co=Math.cos(t),si=Math.sin(t),x=(dx*co+dy*si)/scale,y=(-dx*si+dy*co)/scale;
+   const q=(x-.245)/.205,s=y/.167,notch=.48*Math.exp(-105*y*y-175*(x-.43)**2);
+   const outline=q*q+s*s+notch,leaf=Math.max(0,Math.min(1,(1-outline)*9));
+   const vein=leaf*Math.exp(-420*y*y)*Math.max(0,1-Math.abs(q));
+   if(leaf>mask){mask=leaf;rib=vein;tone=hash(a,b,seed+31)}
+  }
+ }
+ return {mask,rib,tone};
 }
