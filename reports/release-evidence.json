@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -868,6 +868,10 @@
         "paired production rollback and actual consent/search submission",
         "repository rules administration"
       ]
+    },
+    "endGrainRadial20261204": {
+      "state": "PENDING",
+      "scope": "Transverse growth field replaced. Old 336-case and visual hashes retained only as historical; current full material and core wood evidence must be regenerated before numerical signoff."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

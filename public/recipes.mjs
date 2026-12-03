@@ -27,7 +27,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){const cell=normalizedPatternSample(layout,u,v);U=cell.short;V=cell.long;edge=cell.edge+gap/2;index=cell.col+cell.row*layout.cols*2}
    const f0=[24,12,18,20,32,46,16,25,24,24,24,20][variant]||24;let f=Math.max(4,Math.min(96,Math.round(f0*scale*([1,2,3,4,5].includes(variant)?coverage/1000:1))));
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
-   let grain=woodFiber(U,V,seed,f,variant,index),eye=0,radialSplit=0;
+   let grain=variant===2?0:woodFiber(U,V,seed,f,variant,index),eye=0,radialSplit=0;
    if(variant===2){const field=endGrainField(u,v,seed,f);grain=field.grain;radialSplit=field.split}
    if(variant===3){const k=knotField(u,v,seed);eye=k.eye;const streak=woodFiber(U+k.bend,V,seed,f,variant,index);grain=streak*(1-.32*eye)+.14*eye*noise(u,v,seed+97,38);}
    let pores=variant===4?Math.pow(1-woodFiber(U,V,seed+139,54,4,index),3)*(.4+.6*grain):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);if(variant===4)grain=.73*grain+.27*noise(u,v,seed+56,19);if(variant===5)grain=.76*grain+.24*noise(u,v,seed+37,9);
@@ -51,7 +51,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
   }
   height[i]=z;rough[i]=r;ao[i]=oc;out.data.set([...col.map(c=>clamp(c,0,255)),255],i*4);
  }
- return {...out,heightField:height,roughnessField:rough,aoField:ao,coverageMm:coverage,...((category==='brick'||[0,6,7,8,9,10,11].includes(variant))?{actualUnitMm:coverage/count}:{})};
+ return {...out,heightField:height,roughnessField:rough,aoField:ao,coverageMm:coverage,...((category==='brick'||[0,6,7,8,9,10,11].includes(variant))?{actualUnitMm:coverage/count}:{}),...(category==='wood'&&variant===2?{radialGrowth:{nominalCenterPitchMm:coverage/(2.35*Math.max(6,Math.min(96,Math.round(18*scale*coverage/1000)))),model:'periodic transverse growth arcs; local pitch varies'}}:{})};
 }
 // Strength is defined at a 512px reference UV tile; strips use full height, not halo height.
 export function structuredMaps(im,strength=3,fullHeight=im.height){const {width:w,height:h,heightField:a}=im;return {base:im,height:{...scalar(a,w,h),heightField:a},normal:normalMap(a,w,h,strength,false,im.geometry?.periodic===false?'clamp':'repeat',[w/512,fullHeight/512]),roughness:scalar(im.roughnessField,w,h),metallic:scalar(im.metallicField||new Float32Array(w*h),w,h),ao:scalar(im.aoField,w,h)}}

@@ -110,25 +110,41 @@ export function dryStoneCell(u,v,seed,cols,rows=cols*2){
 }
 
 
-// Cropped cross-section growth arcs rather than a single conspicuous pith per
-// repeated tile. The integer winding of the phase keeps both axes periodic.
-// Rounded vessel openings and short transverse checks distinguish end grain
-// from longitudinal face grain. These are nominal procedural features.
+// Transverse end grain: nested growth rings about an off-centre pith,
+// irregular latewood, open vessels and tapered radial checks. Use a chord
+// metric on periodic UVs instead of wrapping an ordinary Cartesian distance;
+// the latter produces discontinuous derivative at the nearest-image boundary.
+// This is an original procedural approximation, not a measured wood species.
 export function endGrainField(u,v,seed,frequency=18){
- const n=Math.max(6,Math.min(96,Math.round(frequency))),m=Math.max(2,Math.round(n*.28)),tau=2*Math.PI;
- const angle=tau*hash(3,7,seed),angle2=tau*hash(9,7,seed),V=v+.045*(noise(u,v,seed+101,4)-.5),U=u+.042*(noise(u,v,seed+113,5)-.5);
- const arc=(1.1+.6*hash(1,8,seed))*Math.cos(tau*V+angle)+.23*Math.cos(2*tau*V+angle2);
+ const n=Math.max(6,Math.min(96,Math.round(frequency))),tau=2*Math.PI;
+ const cx=.15+.16*hash(3,7,seed),cy=.20+.16*hash(9,7,seed);
+ const U=u-cx+.045*(noise(u,v,seed+101,4)-.5),V=v-cy+.045*(noise(u,v,seed+113,5)-.5);
+ const sx=Math.sin(Math.PI*U),sy=.94*Math.sin(Math.PI*V);
+ const radius=Math.sqrt(sx*sx+sy*sy+.00012)/Math.PI;
+ const gx=Math.sin(tau*U),gy=.94*.94*Math.sin(tau*V),g=Math.hypot(gx,gy),angle=Math.atan2(gy,gx);
+ // Reduce ring contrast at stationary regions opposite the pith, where a
+ // periodic radial distance necessarily bends or flattens; never add a second dark pith.
+ const support=Math.max(0,Math.min(1,g/.38)),outer=Math.max(0,Math.min(1,(.43-radius)/.09));
+ const inner=Math.max(0,Math.min(1,radius/.045)),contrast=(.28+.72*Math.max(support,.8*(1-inner)))*(.30+.70*outer);
  const broad=noise(u,v,seed+67,5),medium=noise(u,v,seed+37,Math.max(5,n)),fine=noise(u,v,seed+41,Math.max(15,n*3));
- const phase=n*U+m*V+arc+.62*(broad-.5)+.21*(medium-.5);
- const late=(.5+.5*Math.cos(tau*phase))**5;
- const vessel=warpedCell(u,v,seed+151,Math.min(240,n*6),.37),pore=(Math.max(0,1-vessel.distance/.17)**2)*(.45+.55*vessel.tone);
- const check=materialCell(u,v,seed+97,Math.max(7,Math.round(n*.65))),d=check.distance;
- // Compact tapered checks in the approximate radial (across-ring) direction;
- // never a full star or a single tile-sized signature.
- const across=check.dx*.96+check.dy*.28,along=check.dy*.96-check.dx*.28;
- const split=check.tone>.87?Math.max(0,1-Math.abs(across)/.32)**2*Math.max(0,1-Math.abs(along)/.025)**2*Math.max(0,1-d/.5):0;
- const grain=.62-(.16+.10*medium)*late+.085*(fine-.5)+.08*(broad-.5)-.23*pore-.20*split;
- return {grain:Math.max(0,Math.min(1,grain)),split};
+ const variation=.32*Math.sin(tau*(radius*6+hash(2,4,seed)))+.45*(broad-.5)+.21*(medium-.5);
+ const phase=2.35*n*radius+variation;
+ const band=.5+.5*Math.cos(tau*phase),late=band**4,earlywood=(1-band)**2;
+ const vessel=warpedCell(u,v,seed+151,Math.min(240,n*6),.37),pore=Math.max(0,1-vessel.distance/(.12+.08*earlywood))**2*(.45+.55*vessel.tone);
+ // Fine, interrupted radial rays are visible between transverse vessels.
+ const rays=Math.max(0,1-Math.abs(Math.sin(angle*Math.max(8,Math.round(n*2.1))+.22*(medium-.5)))/.13)**2*support*inner*outer*(.20+.80*fine);
+ const check=materialCell(u,v,seed+97,Math.max(7,Math.round(n*.65)));
+ const along=g>1e-8?(check.dx*gx+check.dy*gy)/g:0,across=g>1e-8?(check.dy*gx-check.dx*gy)/g:1;
+ let split=check.tone>.87?Math.max(0,1-Math.abs(along)/.39)**2*Math.max(0,1-Math.abs(across)/.035)**2*support:0;
+ // A small number of longer tapered drying checks, each ending inside the
+ // section. They never cross the periodic boundary as a discontinuity.
+ for(let k=0;k<2;k++){
+  const phi=tau*hash(5+k,19,seed),a=radius*Math.cos(angle-phi),b=radius*Math.sin(angle-phi);
+  const start=.055+.07*hash(11+k,19,seed),length=.13+.06*hash(21+k,19,seed),t=(a-start)/length;
+  if(t>0&&t<1){const taper=Math.sin(Math.PI*t)**.55,width=.0018+.004*taper,crack=Math.max(0,1-Math.abs(b+.0025*Math.sin(a*65+phi))/width)**2*taper*support*outer;split=Math.max(split,crack)}
+ }
+ const grain=.58-(.23+.15*medium)*late*contrast+.13*(fine-.5)+.115*(broad-.5)+.035*rays-.28*pore-.24*split;
+ return {grain:Math.max(0,Math.min(1,grain)),split,ringRadius:radius,ringPhase:phase};
 }
 export function knotField(u,v,seed){
  const n=4,m=3,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
