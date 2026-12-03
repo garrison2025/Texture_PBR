@@ -36,15 +36,15 @@ export function woodFiber(u,v,seed,frequency,variant,idx=0){
  const phase=(u+warp+growth*.08)*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
  const band=.5+.5*Math.sin(2*Math.PI*phase);
  const latewood=Math.pow(band,1.65);
- if([3,4,5].includes(variant)){const fiber=anisotropicNoise(u+warp,v,salt+103,frequency*3,3),long=anisotropicNoise(u+warp,v,salt+127,Math.max(4,frequency),2),pore=Math.pow(1-fiber,variant===4?4:7);return Math.max(0,Math.min(1,.20+.36*latewood+.29*fiber+.14*long-.17*pore))}return .14+.72*latewood+.12*streak;
+ if([3,4,5].includes(variant)){const fiber=anisotropicNoise(u+warp,v,salt+103,frequency*(variant===5?6:4),variant===5?7:4),long=anisotropicNoise(u+warp,v,salt+127,Math.max(4,frequency),2),vessel=anisotropicNoise(u+warp,v,salt+151,frequency*8,variant===4?11:5),pore=Math.max(0,1-vessel*(variant===4?1.9:2.6))**3;return Math.max(0,Math.min(1,.19+(variant===5?.20:.31)*latewood+.33*fiber+.19*long-(variant===4?.34:.20)*pore))}return .14+.72*latewood+.12*streak;
 }
 // A local neighborhood of deterministic curved blades; no image assets or remote scans.
 export function bladeField(u,v,seed,cells=36,variant=0){
  const x=u*cells,y=v*cells,i=Math.floor(x),j=Math.floor(y);let best=0,tone=0;
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
  const ix=i+dx,iy=j+dy,a=mod(ix,cells),b=mod(iy,cells),cx=ix+.12+.76*hash(a,b,seed),cy=iy+.12+.76*hash(a,b,seed+11),theta=hash(a,b,seed+27)*Math.PI*2,co=Math.cos(theta),si=Math.sin(theta),X=(x-cx)*co+(y-cy)*si,Y=-(x-cx)*si+(y-cy)*co;
- const length=(variant===0?.48:variant===1||variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(variant===5?.085:variant===0?.19:.15)*(.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
- if(t<0||t>1)continue;const bend=(variant===5?.68:.36)*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),z=Math.max(0,1-Math.abs(X-bend)/width)*Math.sin(Math.PI*t)**.35;
+ const length=(variant===0?.48:variant===1||variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(variant===5?.105:variant===0?.19:.15)*(.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
+ if(t<0||t>1)continue;const bend=(variant===5?.88:.36)*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),cross=Math.abs(X-bend)/width,z=Math.max(0,1-cross)*(variant===5?1-.16*Math.min(1,cross*2):1)*Math.sin(Math.PI*t)**.35;
  if(z>best){best=z;tone=hash(a,b,seed+67)}
  }return {blade:best,tone};
 }
@@ -88,7 +88,7 @@ export function dryStoneCell(u,v,seed,cols,rows=cols*2){
  const jitterX=i=>.68*(hash(mod(i,cols),mod(row,rows),seed+27)-.5),boundaryX=i=>i+jitterX(i);
  let col=Math.floor(xx);if(xx<boundaryX(col))col--;else if(xx>=boundaryX(col+1))col++;
  const left=boundaryX(col),right=boundaryX(col+1),cx=(xx-left)/(right-left),cy=(y-low)/(high-low);
- const edge=Math.min((xx-left)*rows/cols,(right-xx)*rows/cols,y-low,high-y);
+ const corner=.10+.18*hash(mod(col,cols),mod(row,rows),seed+77),a=(xx-left)*rows/cols,b=(right-xx)*rows/cols,c=y-low,d=high-y;const round=(p,q)=>Math.hypot(Math.max(0,corner-p),Math.max(0,corner-q));const edge=Math.min(a,b,c,d,corner-round(a,c),corner-round(a,d),corner-round(b,c),corner-round(b,d));
  return {edge,tone:hash(mod(col,cols),mod(row,rows),seed+61),cx,cy,col:mod(col,cols),row:mod(row,rows)};
 }
 
@@ -116,7 +116,7 @@ export function knotField(u,v,seed){
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
  const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.32)continue;
  const dx=x-ix-i-.17-.66*hash(a,b,seed+23),dy=y-iy-j-.16-.68*hash(a,b,seed+31),r=dx*dx+dy*dy*.64;
- const size=.15+.12*hash(a,b,seed+59);eye=Math.max(eye,Math.exp(-r/(size*size)));bend+=dx*Math.exp(-r*6)*(.65+.30*hash(a,b,seed+41));
+ const size=.105+.12*hash(a,b,seed+59),t=Math.sqrt(r)/size,core=Math.max(0,1-t*t),rim=Math.exp(-(((t-1.15)/.22)**2));eye=Math.max(eye,.88*core+.12*rim);bend+=dx*Math.exp(-r*5)*(.54+.26*hash(a,b,seed+41));
  }return {eye,bend};
 }
 // Tileable stockinette/Rib cross-section. Each stitch has converging legs and
@@ -160,7 +160,7 @@ export function marbleVeins(u,v,seed,freq){
  const q=Math.max(1,Math.round(freq/6)),w1=noise(u,v,seed+12,3*q),w2=noise(u,v,seed+23,4*q);
  const x=u+.36/q*(w1-.5)+.13/q*(noise(u,v,seed+33,7*q)-.5),y=v+.32/q*(w2-.5)+.09/q*(noise(u,v,seed+39,9*q)-.5);
  const a=anisotropicNoise(x+y,y,seed+47,4*q,3*q),b=anisotropicNoise(x+y,y,seed+53,8*q,5*q),c=anisotropicNoise(x,y,seed+61,19*q,17*q);
- const field=.73*a+.22*b+.05*c,level=.46+.11*(noise(u,v,seed+71,4*q)-.5),d=Math.abs(field-level),wide=.035+.045*noise(u,v,seed+73,5*q);
+ const field=.60*a+.27*b+.13*noise(x,y,seed+67,5*q),level=.46+.14*(noise(u,v,seed+71,4*q)-.5),d=Math.abs(field-level),wide=.022+.047*noise(u,v,seed+73,5*q);
  const broad=Math.exp(-((d/wide)**2))*(.25+.75*noise(u,v,seed+79,3*q));
  const core=Math.exp(-((d/(.006+.015*noise(u,v,seed+83,11*q)))**2));
  const detail=Math.exp(-((Math.abs(.63*b+.29*a+.08*c-.53)/.014)**2))*Math.max(0,Math.min(1,(broad-.15)*1.2));
@@ -173,7 +173,7 @@ export function shagTuftField(u,v,seed,n){
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
   const a=mod(ix+i,n),b=mod(iy+j,n),dx=x-ix-i-.23-.54*hash(a,b,seed),dy=y-iy-j-.23-.54*hash(a,b,seed+9);
   const angle=hash(a,b,seed+23)*Math.PI*2,co=Math.cos(angle),si=Math.sin(angle),X=dx*co+dy*si,Y=-dx*si+dy*co;
-  const long=.70+.25*hash(a,b,seed+31),wide=.27+.21*hash(a,b,seed+39),curve=Y-.16*Math.sin(2.8*X+angle),d=(X/long)**2+(curve/wide)**2;
+  const long=.76+.23*hash(a,b,seed+31),wide=.22+.25*hash(a,b,seed+39),curve=Y-(.10+.15*hash(a,b,seed+63))*Math.sin((2.4+1.4*hash(a,b,seed+65))*X+angle),d=(X/long)**2+(curve/wide)**2;
   if(d>=1)continue;
   const envelope=(1-d)**1.5,fringe=.5+.5*Math.cos(2*Math.PI*(curve*(8+4*hash(a,b,seed+47))+.10*Math.sin(X*5)));
   const strength=.65+.35*hash(a,b,seed+59);

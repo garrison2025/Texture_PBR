@@ -33,7 +33,7 @@
     "27": [
       "Repair texture repeats with local blend, graph-cut and patch candidates.",
       "Load an image, choose overlap width and optionally search a periodic offset. Crop margins and optional low-frequency lighting equalization can prepare the source before seam repair.",
-      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask. Low-frequency edge balance keeps the original pixel coordinates and adjusts only border bands; it is a separate candidate, not a guarantee of visually seamless output. Use 1 × 1, 3 × 3 or 10 × 10 diagnostic repeats.",
+      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask. Low-frequency edge balance keeps the original pixel coordinates and adjusts only border bands; it is a separate candidate, not a guarantee of visually seamless output. Use 1 × 1, 3 × 3 or 10 × 10 diagnostic repeats. Compare original and repaired detail at a shared 1×, 2× or 4× crop with independent focus controls.",
       "Compare the source and candidates in a 3×3 repeat. Check both wrap axes and the interior join: smaller edge error does not guarantee continuous brick joints, wood fibers or woven patterns. Choose the candidate with the best structure, then export; no method guarantees perfect repair."
     ],
     "28": [
@@ -45,7 +45,7 @@
     "29": [
       "Inspect texture edges with a difference heatmap and repeated preview.",
       "Import the texture to compare opposite edges.",
-      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences. Inspect 1 × 1, 3 × 3 and 10 × 10 diagnostic repeats. Set a diagnostic threshold, inspect horizontal and vertical wrap gradients and independent alpha jumps, and export the measured report as JSON. A low residual is not a guarantee of perceived seamlessness.",
+      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences. Inspect 1 × 1, 3 × 3 and 10 × 10 diagnostic repeats. Set a diagnostic threshold, inspect horizontal and vertical wrap gradients and independent alpha jumps, and export the measured report as JSON. A low residual is not a guarantee of perceived seamlessness. Inspect corresponding original and diagnostic details using shared zoom and focus.",
       "Adjacent periodic samples need not be identical. Inspect visible structure rather than treating the score as an absolute verdict."
     ],
     "30": [

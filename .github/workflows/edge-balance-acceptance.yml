@@ -2,7 +2,7 @@ name: One-time edge balance same-input preservation audit
 on:
   workflow_dispatch:
   push:
-    branches: [release/edge-balance-20261203]
+    branches: [release/edge-balance-20261203, release/adaptive-seam-diagnostics-20261203]
     paths: ['scripts/photo-fixture-audit.mjs','scripts/competitor-imgonline.mjs','data/photoderived-fixture-sources.json','.github/workflows/photoderived-seam-acceptance.yml']
 permissions:
   contents: read
