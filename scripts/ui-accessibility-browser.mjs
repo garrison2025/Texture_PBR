@@ -51,6 +51,15 @@ try{
   if(entry.state!=='PASS')await p.screenshot({path:dir+'/'+(route.replace(/[^a-z0-9]+/g,'-')||'home')+'-320-diagnostic.png'}).catch(()=>{});
   rows.push(entry);
  }
+ await go('/tools/');
+ const search=p.getByRole('searchbox',{name:'Search tools'});
+ await search.fill('normal generator');
+ assert.ok(await p.getByRole('link',{name:/Normal Map Generator/}).isVisible());
+ await search.fill('zz-no-such-texture');
+ assert.equal(await p.locator('#tool-search-status').textContent(),'No tools found. Try a shorter search.');
+ assert.equal(await p.locator('[data-tool-group]:visible').count(),0);
+ await search.fill('');
+ assert.equal(await p.locator('[data-tool-group]:visible').count(),6);
  await go('/normal-map-generator/');
  await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  const canvasPosition=()=>p.locator('#canvasarea canvas').first().evaluate(canvas=>({
