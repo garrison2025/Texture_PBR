@@ -20,7 +20,7 @@ test('minimum path repair preserves constant color, dimensions and aligned trans
 test('project preserves locked maps, marks dependents stale and refuses invalid full exports',()=>{const p=new MaterialProject();const base=material('brick',16,16);p.newBase(base);p.recalculate();p.assertComplete();p.lock('normal',true);const old=p.slots.normal.image;p.replace('height',rgb(16,16));assert.equal(p.slots.normal.stale,true);assert.throws(()=>p.assertComplete());p.recalculate(2);assert.equal(p.slots.normal.image,old);assert.equal(p.slots.normal.stale,true);p.lock('normal',false);p.recalculate(2,['normal']);p.assertComplete();assert.throws(()=>p.replace('base',rgb(32,32)));});
 
 import {structuredMaterial,structuredMaps} from '../public/recipes.mjs';
-test('wood and brick structural variants have distinct deterministic pixels',()=>{for(const [cat,count] of [['wood',12],['brick',8]]){const keys=new Set();for(let i=0;i<count;i++){const a=structuredMaterial(cat,48,48,42,i),b=structuredMaterial(cat,48,48,42,i);assert.deepEqual(a.data,b.data);keys.add(crc32(a.data));assert.equal(Object.keys(structuredMaps(a)).length,6);assert.ok(a.actualUnitMm>0)}assert.equal(keys.size,count)}});
+test('wood and brick structural variants have distinct deterministic pixels',()=>{for(const [cat,count] of [['wood',12],['brick',8]]){const keys=new Set();for(let i=0;i<count;i++){const a=structuredMaterial(cat,48,48,42,i),b=structuredMaterial(cat,48,48,42,i);assert.deepEqual(a.data,b.data);keys.add(crc32(a.data));assert.equal(Object.keys(structuredMaps(a)).length,6);if(cat==='brick'||[0,6,7,8,9,10,11].includes(i))assert.ok(a.actualUnitMm>0);else assert.equal(a.actualUnitMm,undefined)}assert.equal(keys.size,count)}});
 test('project full recalculation preserves explicitly imported unlocked maps',()=>{let p=new MaterialProject();p.newBase(material('brick',8,8));p.recalculate();let im=rgb(8,8);p.replace('height',im);p.recalculate();assert.equal(p.slots.height.image,im);assert.equal(p.slots.normal.stale,false)});
 
 import {counts} from '../public/recipes-extra.mjs';
@@ -367,5 +367,21 @@ test('ash and birch stay tileable without dominant regular growth bands',()=>{
    const first=structuredMaterial('wood',size,8,seed,variant);
    assert.deepEqual(doubled.data,first.data,'The material must wrap over a full vertical period');
   }
+ }
+});
+
+import {nominalOrganicPitch} from '../public/recipes-extra.mjs';
+test('nominal pebbled grain and weathered aggregate scale track coverage without claiming measurements',async()=>{
+ for(const [category,variant,coverage,pitch] of [['leather',1,300,3],['asphalt',2,1000,10]]){
+  const q=nominalOrganicPitch(category,variant,coverage);assert.equal(q.pitchMm,pitch);assert.equal(q.measured,false);assert.equal(nominalOrganicPitch(category,variant,coverage,2).pitchMm,pitch/2);
+  const m=structuredMaterial(category,79,65,42,variant,1,{coverage});assert.equal(m.nominalFeaturePitchMm,pitch);assert.equal(m.featureScale.measured,false);
+  const r=await highResMaterial({category,variant,width:79,height:65,seed:42,options:{coverage}});assert.equal(r.manifest.coverage.nominalFeaturePitchMm,pitch);assert.equal(r.manifest.coverage.featureScale.measured,false);
+  for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width:79,height:65,key,reference:structuredMaps(m)[key]});
+ }
+});
+test('eight material refinements retain exact same-coordinate strip outputs for both seeds',async()=>{
+ for(const [category,variant] of [['wood',2],['wood',3],['stone',5],['grass',4],['grass',5],['carpet',3],['leather',1],['asphalt',2]])for(const seed of [42,137]){
+  const width=73,height=65,m=structuredMaps(structuredMaterial(category,width,height,seed,variant));const r=await highResMaterial({category,variant,width,height,seed});
+  for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width,height,key,reference:m[key]});
  }
 });

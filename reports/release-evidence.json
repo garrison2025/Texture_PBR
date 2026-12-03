@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -748,6 +748,20 @@
       "nativeD3D11HardwareDevice": true,
       "featureLevel": "11_1",
       "browserOutcome": "The headless Edge test did not reach the local preview harness. No website WebGL or mobile result was observed."
+    },
+    "materialStructureScale20261203": {
+      "state": "NOT_RUN",
+      "scope": "Revised eight flagged materials; new full material run and independent six-axis visual review required. Prior successful run retained as historical evidence, not current certification.",
+      "recipes": [
+        "wood-03",
+        "wood-04",
+        "stone-06",
+        "grass-05",
+        "grass-06",
+        "carpet-04",
+        "leather-02",
+        "asphalt-03"
+      ]
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
