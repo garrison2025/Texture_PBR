@@ -2,7 +2,7 @@ name: One-time current 36-core calibrated comparison
 on:
   workflow_dispatch:
   push:
-    branches: [release/current-core-calibration-20261203]
+    branches: [release/current-material-and-core-20261204]
     paths: ['scripts/core-normal-calibration.mjs','.github/workflows/current-core-calibration.yml']
 permissions:
   contents: read
@@ -29,9 +29,10 @@ jobs:
           for category in leather asphalt; do
             gh run download 47068252342 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
           done
-          for category in wood grass; do
+          for category in grass; do
             gh run download 47072172690 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
           done
+          gh run download 47217713406 --repo "${{ github.repository }}" --name core-normal-wood --dir retrieved-core/core-normal-wood
       - run: node scripts/core-normal-calibration.mjs retrieved-core --current-sources
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

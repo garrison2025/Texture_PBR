@@ -2,7 +2,7 @@ name: One-time current 84 material alignment evidence
 on:
   workflow_dispatch:
   push:
-    branches: [release/final-alignment-evidence-20261203]
+    branches: [release/current-material-and-core-20261204]
     paths: ['scripts/current-material-alignment.mjs','.github/workflows/current-material-alignment.yml']
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           for category in wood brick stone metal concrete fabric grass carpet leather tile asphalt plastic; do
-            gh run download 47070386216 --repo "${{ github.repository }}" --name "material-evidence-$category" --dir "retrieved-material/material-evidence-$category"
+            gh run download 47217581570 --repo "${{ github.repository }}" --name "material-evidence-$category" --dir "retrieved-material/material-evidence-$category"
           done
       - run: node scripts/current-material-alignment.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
