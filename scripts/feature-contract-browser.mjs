@@ -39,7 +39,7 @@ const cfg={
 };
 for(let i=15;i<=26;i++)cfg[String(i)]={change:{seed:137,recipe:1}};
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});let browser;
-const records=[],screenshots=new Set();
+const records=[],screenshots=new Set(),monthly=process.argv.includes('--monthly');
 try{
  for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
@@ -67,7 +67,7 @@ try{
     else if(c.change.selectedMap){await p.getByRole('button',{name:c.change.selectedMap,exact:true}).click();record.after=await exportMap();assert.notEqual(record.after.sha256,before.sha256)}
     else{await set(c.change);await generate();record.after=await exportMap();assert.notEqual(record.after.sha256,before.sha256,'Selected parameter did not change the actual exported result')}
     record.checks.parameter=true;record.checks.output=true;
-    if(!screenshots.has(feature.path)){const stem=id+'-'+feature.path.replaceAll('/','-').replace(/^-|-$/g,'');await p.screenshot({path:dir+'/'+stem+'-desktop.png'});await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:dir+'/'+stem+'-mobile.png'});await p.setViewportSize({width:1440,height:960});screenshots.add(feature.path)}
+    if(!screenshots.has(feature.path)){const stem=id+'-'+feature.path.replaceAll('/','-').replace(/^-|-$/g,'');if(!monthly)await p.screenshot({path:dir+'/'+stem+'-desktop.png'});await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(!monthly)await p.screenshot({path:dir+'/'+stem+'-mobile.png'});await p.setViewportSize({width:1440,height:960});screenshots.add(feature.path)}
     // A rejected selection must disable the real download and must not restore the previous input on Generate.
     await p.locator('#file').setInputFiles(F('bad'));await p.locator('#status.error').waitFor();assert.ok(await p.locator('#download').isDisabled());await p.locator('#generate').click();await p.locator('#status.error').waitFor();assert.ok(await p.locator('#download').isDisabled());record.checks.invalid=true;
     // Explicit recovery using the valid fixture, then reset. Layer blending retains its two inputs.
@@ -75,10 +75,10 @@ try{
     // Quick/Advanced toggle must retain settings and the output bytes.
     await p.locator('#advanced').click();await p.locator('#advanced').click();assert.equal((await exportMap()).sha256,record.reset.sha256);record.checks.modePreserved=true;
    }
-   if(id==='48'&&!screenshots.has(feature.path)){await p.screenshot({path:dir+'/48-desktop.png'});await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:dir+'/48-mobile.png'});screenshots.add(feature.path)}
+   if(id==='48'&&!screenshots.has(feature.path)){if(!monthly)await p.screenshot({path:dir+'/48-desktop.png'});await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(!monthly)await p.screenshot({path:dir+'/48-mobile.png'});screenshots.add(feature.path)}
    record.state='REPRESENTATIVE_CONTRACT_PASS';
   }catch(e){record.state='FAIL';record.error=String(e.message).slice(0,1800);record.statusText=await p.locator('#status').textContent({timeout:1000}).catch(()=>null);await p.screenshot({path:dir+'/'+id+'-failure.png'}).catch(()=>{});}
-  await fs.writeFile(dir+'/report.json',JSON.stringify({schema:1,commit:process.env.GITHUB_SHA||null,browser:browser.version(),scope:'Representative input, selected parameter, actual export, malformed file rejection/recovery and reset per feature; not every submode, physical device or visual/competitor certification',fixtureSHA256:Object.fromEntries(Object.entries(fixtures).map(([k,v])=>[k,hash(v)])),screenshots:[...screenshots],records},null,2));console.log(id,record.state,record.error||'');
+  await fs.writeFile(dir+'/report.json',JSON.stringify({schema:1,commit:process.env.GITHUB_SHA||null,browser:browser.version(),scope:'Representative input, selected parameter, actual export, malformed file rejection/recovery and reset per feature; not every submode, physical device or visual/competitor certification',fixtureSHA256:Object.fromEntries(Object.entries(fixtures).map(([k,v])=>[k,hash(v)])),viewportCheckedRoutes:[...screenshots],screenshots:monthly?[]:[...screenshots],monthly,records},null,2));console.log(id,record.state,record.error||'');
  }
  assert.equal(records.length,50);assert.equal(screenshots.size,40);assert.equal(records.filter(x=>x.state==='REPRESENTATIVE_CONTRACT_PASS').length,50);
 }finally{await browser?.close();server.kill()}

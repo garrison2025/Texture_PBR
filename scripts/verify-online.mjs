@@ -8,7 +8,7 @@ const base=new URL('https://texture-pbr.pages.dev/');
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const request=async path=>{const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});assert.equal(r.status,200,path+' HTTP '+r.status);return r};
-const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs','graph-repair.mjs','presets.mjs','preview.mjs','patterns.mjs','geometry.mjs','highres.mjs','highres-worker.mjs','sprite.mjs','image-dimensions.mjs','texture-preprocess.mjs','material-shapes.mjs','seam-workflow.mjs','repair.mjs','codecs.mjs','shell.mjs','project.mjs','resize.mjs','resize-worker.mjs','channel-custom.mjs','display-image.mjs','edge-balance.mjs','seam-samples.mjs','scalar-controls.mjs','view-settings.mjs','preview-cpu.mjs','photometric.mjs','normal-diagnostics.mjs','workflow-conversion.mjs','encoding-policy.mjs'];
+const assets=(await fs.readdir('public')).filter(name=>/\.(mjs|css|svg)$/.test(name)).sort();
 // Wait for the complete deployment, not only an unchanged editor entry point.
 const expected=new Map(await Promise.all(assets.map(async name=>[name,hash(await fs.readFile('public/'+name))])));
 const verifyMissing=async path=>{
@@ -25,11 +25,28 @@ for(let attempt=0;;attempt++){
   break;
  }catch(e){if(attempt>=9)throw e;console.log('Deployment not yet consistent:',e.message);await new Promise(r=>setTimeout(r,15000))}
 }
-for(const path of ['/',...catalog.routes.map(r=>r.path)]){
+const seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
+const allPaths=[...new Set([...seo.auxiliaryPaths.map(r=>r.path),...catalog.routes.map(r=>r.path)])];
+for(const path of allPaths){
  const r=await request(path),body=await r.text();assert.match(r.headers.get('content-type')||'',/text\/html/);
  assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.match(body,/name="robots" content="noindex,follow"/);
- if(path!=='/')assert.ok(body.includes('data-route="'+path+'"')&&body.includes('id="editor"'),path+' route mismatch');
+ if(catalog.routes.some(r=>r.path===path))assert.ok(body.includes('data-route="'+path+'"')&&body.includes('id="editor"'),path+' route mismatch');
  assert.match(r.headers.get('content-security-policy')||'',/connect-src 'self'/);console.log('HTTP 200, preview headers:',path)
 }
 const robots=await request('/robots.txt');assert.match(await robots.text(),/Disallow: \//);
-console.log('Live preview HTTP and asset checks passed: 40 product routes plus home. No browser rendering or production release claim.');
+const gm=await (await request('/guide-examples/manifest.json')).json();
+assert.equal(Object.keys(gm.records).length,8);
+for(const r of Object.values(gm.records)){
+ assert.match(r.url,/^\/guide-examples\/[a-z0-9-]+\.png$/);
+ const response=await request(r.url),bytes=Buffer.from(await response.arrayBuffer());
+ assert.match(response.headers.get('content-type')||'',/image\/png/);
+ assert.equal(hash(bytes),r.sha256);assert.equal(bytes.readUInt32BE(16),r.width);assert.equal(bytes.readUInt32BE(20),r.height);assert.equal(bytes[24],r.bitDepth);
+}
+const pm=await (await request('/material-previews/manifest.json')).json();
+assert.equal(Object.keys(pm).length,84);
+for(const [id,r] of Object.entries(pm)){
+ assert.ok(catalog.recipes.some(x=>x.id===id));assert.match(r.algorithmFingerprint,/^[a-f0-9]{64}$/);
+ assert.ok(r.license&&r.source);
+ for(const key of ['flat','sphere','flatSmall','sphereSmall'])assert.match(r[key],/^\/material-previews\/[a-z0-9-]+\.png$/);
+}
+console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide PNG payloads, 84 material manifest records and index safety. No browser or production certification.');

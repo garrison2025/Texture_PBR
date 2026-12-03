@@ -85,6 +85,16 @@ jobs:
           retention-days: 14
       - run: npx playwright install --with-deps chromium
       - run: node scripts/browser-smoke.mjs
+      - run: node scripts/ui-accessibility-browser.mjs
+      - name: Monthly representative contracts for all 50 features (no screenshots)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/feature-contract-browser.mjs --monthly
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        with:
+          name: monthly-feature-contracts
+          path: feature-acceptance-results/report.json
+          retention-days: 14
       - name: Build isolated origins and test browser security
         run: |
           ISOLATION_TEST=1 BUILD_ROLE=outer OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs

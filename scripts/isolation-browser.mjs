@@ -12,6 +12,8 @@ try{
  const f=p.frameLocator('iframe.private-frame');await f.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  assert.equal(await p.evaluate(()=>{try{return !!document.querySelector('iframe').contentWindow.document.querySelector('#editor')}catch{return false}}),false);
  const frame=p.frames().find(f=>f.url().startsWith('http://127.0.0.1:4174'));assert.ok(frame);
+ await f.locator('#theme').click();assert.equal(await frame.evaluate(()=>document.documentElement.dataset.theme),'light');assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),'dark','Private theme must not change outer theme');assert.equal(await f.locator('#theme').getAttribute('aria-pressed'),'true');await f.locator('#theme').click();
+ assert.equal((await fetch('http://127.0.0.1:4174/guide-examples/manifest.json')).status,404);
  assert.equal(await frame.evaluate(async()=>{try{await fetch('/studio.css');return true}catch{return false}}),false,'CSP must block fetch to workspace itself');
  assert.equal(await frame.evaluate(async()=>{try{await fetch('http://127.0.0.1:4173/');return true}catch{return false}}),false,'CSP must block outer fetch');
  const dl=await Promise.all([p.waitForEvent('download'),f.locator('#download').click()]);assert.ok(dl[0].suggestedFilename().endsWith('.png'));

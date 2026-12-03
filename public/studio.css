@@ -22,3 +22,13 @@
 .surface-ab{display:grid;gap:8px;margin:12px 0}.surface-ab-actions{display:flex;flex-wrap:wrap;gap:8px}.surface-ab-actions button{flex:1;min-height:44px}.surface-current-b{position:relative}.surface-current-b:before,.surface-tag{position:absolute;top:8px;left:8px;color:#fff;background:#20242d;padding:4px 8px;border-radius:4px;font-size:11px;z-index:1}.surface-current-b:before{content:'B · current'}.surface-ab .renderbox{position:relative}.surface-ab .renderbox[hidden]{display:none}.surface-ab #snapshot-ab{min-height:44px}
 
 .guide-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.guide-examples figure{margin:0;padding:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;min-width:0}.guide-examples img{display:block;width:100%;height:128px;object-fit:contain;background:var(--bg)}.guide-examples figcaption{font-size:13px;line-height:1.5;margin-top:8px}.guide-examples a,.details .workflow-section li a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}.guide-examples a{display:block;padding:8px 0;min-height:44px}@media(max-width:420px){.guide-examples{grid-template-columns:1fr}}
+
+/* Accessible theme/error states and narrow-screen resilience. */
+:root{--error:#ff9e9e}html[data-theme=light]{--error:#982929}.error{color:var(--error)}
+#theme{min-width:44px;min-height:44px;flex-shrink:0}
+#main:focus{outline:none}
+.private-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.private-toolbar .eyebrow{margin:0}
+.guide-examples figure,.details,.fieldrow>*{min-width:0}
+@media(max-width:420px){header{gap:8px}.brand{font-size:15px;gap:6px}.mark{font-size:24px}.brand small{letter-spacing:.8px}.local{font-size:10px;margin-left:auto}header nav{gap:8px;flex-wrap:wrap}header nav a{min-height:44px;display:flex;align-items:center}.hero h1{font-size:clamp(36px,12vw,52px)}.hero-visual{min-width:0}.visual-top,.visual-bottom{flex-wrap:wrap;overflow-wrap:anywhere}.studio-grid .inspector{padding:12px}.toolbar{padding:10px}.toolbar button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.mobile-tabs{margin-left:0}.statusbar{overflow-wrap:anywhere}.stat{font-size:clamp(22px,7vw,40px);overflow-wrap:anywhere}.guide-examples figure{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
