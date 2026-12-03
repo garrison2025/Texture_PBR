@@ -693,6 +693,12 @@
       "report": "reports/serp-google-access-attempt-20261203.json",
       "state": "BLOCKED",
       "verifiedOrganicResults": 0
+    },
+    "calibratedCoreNormal": {
+      "run": 47033447926,
+      "sourceRun": 47027910858,
+      "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION",
+      "report": "reports/core-calibrated-summary-20261203.json"
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
