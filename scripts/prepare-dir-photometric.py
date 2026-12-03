@@ -1,20 +1,37 @@
 # Bounded one-time test preparation. No production asset or runtime dependency.
-import hashlib, json, pathlib, urllib.request, math
+import hashlib, json, pathlib, urllib.request, math, sys
 import numpy as np
 import png
 from scipy.io import loadmat
 root=pathlib.Path('dir-photometric-inputs'); root.mkdir(exist_ok=True)
 source=json.loads(pathlib.Path('data/dir-photometric-source.json').read_text())
-base=source['source']+'/resolve/main/'+source['object']+'/'
+object_key=sys.argv[1] if len(sys.argv)>1 else 'plaster'
+assert object_key in ('plaster','snowman')
+if object_key=='snowman':
+    source={**source,'object':'DIR_pms/14_SnowmanPNG','selectionRationale':'Independent second object. Same fixed four light indices as Plaster; no ground-truth based selection. No fit to scan.'}
+    # Resolve the dataset revision once before retrieving bounded files, then
+    # record full content hashes. No arbitrary paths or private data.
+    endpoint='https://huggingface.co/api/datasets/SeokjunChoi/display-inverse-rendering-dataset/revision/main'
+    with urllib.request.urlopen(endpoint,timeout=30) as response:
+        meta=json.loads(response.read(1024*1024))
+    revision=meta['sha']
+    assert len(revision)==40 and all(c in '0123456789abcdef' for c in revision)
+    source['revision']=revision
+    expected={}
+else:
+    expected=json.loads(pathlib.Path('reports/dir-real-photo-summary-20261203.json').read_text())['sourceHashes']
+    source['revision']='main (original nine source SHA-256 values enforced)'
+revision=source['revision'] if object_key=='snowman' else 'main'
+base=source['source']+'/resolve/'+revision+'/'+source['object']+'/'
 files={}
-expected=json.loads(pathlib.Path('reports/dir-real-photo-summary-20261203.json').read_text())['sourceHashes']
 def download(name):
     assert '/' not in name
     target=root/name
     with urllib.request.urlopen(base+name,timeout=30) as response:
         raw=response.read(32*1024*1024+1)
         assert len(raw)<=32*1024*1024 and len(raw)>0
-    assert hashlib.sha256(raw).hexdigest()==expected[name], 'Source changed: '+name
+    if expected:
+        assert hashlib.sha256(raw).hexdigest()==expected[name], 'Source changed: '+name
     target.write_bytes(raw)
     files[name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'url':base+name}
     return target
