@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -648,6 +648,29 @@
       "remainingWorkers": 0,
       "remainingURLs": 0,
       "physicalDevice": false
+    },
+    "remainingVisualRefinement": {
+      "state": "CHANGED_REQUIRES_NEW_FULL_NUMERICAL_AND_VISUAL_EVIDENCE",
+      "recipes": [
+        "wood-04",
+        "wood-05",
+        "wood-06",
+        "stone-03",
+        "stone-05",
+        "stone-06",
+        "stone-08",
+        "concrete-04",
+        "concrete-05",
+        "fabric-06",
+        "grass-06",
+        "carpet-04",
+        "leather-02",
+        "leather-04",
+        "asphalt-03",
+        "asphalt-04",
+        "plastic-04"
+      ],
+      "scope": "Seeded geometry, grain, banding, coverage, roughness and relief refinements, no independent visual pass."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
