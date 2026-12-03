@@ -833,6 +833,41 @@
       "state": "OBSERVED_REAL_PHOTOS_CHANNELS_NO_FINAL_PHYSICAL_CERTIFICATION",
       "input16BitRegression": "PASS",
       "report": "reports/photometric-channel-evidence-20261203.md"
+    },
+    "currentCoordinateAlignment20261203": {
+      "state": "PASS_CURRENT_COORDINATE_AND_ENCODING_CONTRACT",
+      "run": 47079251509,
+      "commit": "aa23cfd92740b47f0c30ffc63f99749c11070789",
+      "artifact": 15705607711,
+      "sourceRun": 47070386216,
+      "algorithmFingerprint": "7a6a5caaac02e523c10b48b0df9cfa44c2a1f324f70657628a19c51b75296e2d",
+      "imageDigest": "3b7e81d9671e91a85d8343527865d718d36225a9d6cd55f664d45aa6460b630c",
+      "recipes": 84,
+      "scalarPixelsChecked": 88080384,
+      "maxScalarLSB": 0,
+      "normalSamples": 322392,
+      "maxNormalDegrees": 0.3789123342832545,
+      "scope": "One 512px seed-42 case per recipe, every scalar pixel, independent normal directions including wrapped edges, all archived current evidence PNGs verified. Perceptual and physical signoff still open."
+    },
+    "bundleSnapshotAndBudget20261203": {
+      "state": "PASS_BRANCH_CI",
+      "run": 47079465922,
+      "commit": "242b9a4b4e919d6b6314d2dcee9244793418951d",
+      "merged": "0eee5db1a5fa1c03b00f8b0e2bb642d3594802cf",
+      "scope": "Stale settings rejection, snapshot-bound ZIP, reduced archive copying, preflight before full repair crop. Actual physical-device memory remains unmeasured."
+    },
+    "externalAccess20261203": {
+      "state": "BLOCKED",
+      "scope": "Public repository main reports protected=false; read-only branch protection administration in available connector. US SERP browser request not started due exhausted automation service balance; direct Bing page access also unavailable. No paid service purchased; no verified new SERP results, domain or signed owner approval inferred.",
+      "remaining": [
+        "84 human visual signoffs",
+        "actual US device-specific SERP evidence and final 40 route decisions",
+        "rights owner authorization",
+        "physical device and self-made near-planar four-light capture",
+        "formal HTTPS origins and contact",
+        "paired production rollback and actual consent/search submission",
+        "repository rules administration"
+      ]
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

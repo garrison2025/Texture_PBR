@@ -213,16 +213,22 @@ jobs:
           else
             echo "::warning::Unable to measure runner time; account usage not verified."
           fi
+          # Read actual branch protection state; no administrative mutation or account token required.
+          protection=$(gh api "repos/$GH_REPO/branches/main" --jq '.protected' 2>/dev/null || true)
+          case "$protection" in true) protection_state=PROTECTED;; false) protection_state=UNPROTECTED;; *) protection_state=UNVERIFIED;; esac
+          jq --arg state "$protection_state" '. + {mainProtection:$state,requiredRules:"NOT_INSPECTED",accountWideUsage:"UNVERIFIED"}' monthly-status/report.json > monthly-status/tmp.json
+          mv monthly-status/tmp.json monthly-status/report.json
+          if [[ "$protection_state" != PROTECTED ]]; then echo "::warning::main protection $protection_state; administrator must verify rules."; fi
           cat monthly-status/report.json >> "$GITHUB_STEP_SUMMARY"
           title='Monthly texture audit requires attention'
           issue=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Monthly texture audit requires attention")][0].number // empty')
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success && ( "$REPAIR" == success || "$REPAIR" == skipped ) ]]; then
+          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success && ( "$REPAIR" == success || "$REPAIR" == skipped ) && "$protection_state" == PROTECTED ]]; then
             if [[ -n "$issue" ]]; then gh issue close "$issue" --comment "Monthly audit recovered: $url"; fi
           elif [[ -n "$issue" ]]; then
-            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR. $url"
+            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state. $url"
           else
-            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR. $url"
+            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state. $url"
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
