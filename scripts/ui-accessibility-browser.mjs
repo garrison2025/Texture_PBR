@@ -38,17 +38,27 @@ try{
  for(const route of paths){
   await go(route);
   const entry={route,viewports:[],state:'PASS'};
-  for(const width of [390,320]){
-   await p.setViewportSize({width,height:844});
+  assert.equal(await p.locator('h1').count(),1,route+' requires one H1');
+  assert.equal(await p.locator('main').count(),1,route+' requires one main landmark');
+  for(const width of [1440,768,390,320]){
+   await p.setViewportSize({width,height:width===1440?960:844});
    const sizes=await p.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,theme:getComputedStyle(document.querySelector('#theme')).minHeight}));
    entry.viewports.push(sizes);
    // 390px is the supported mobile acceptance width. 320px is a diagnostic;
    // record any additional overflow as a remaining narrow-device issue.
-   if(width===390)assert.ok(sizes.document<=width+1,route+' horizontal overflow '+sizes.document);
-   else if(sizes.document>width+1)entry.state='NARROW_320_OVERFLOW';
+   if(width!==320)assert.ok(sizes.document<=width+1,route+' '+width+' horizontal overflow '+sizes.document);
+   else if(sizes.document>width+1){entry.state='NARROW_320_OVERFLOW';await p.screenshot({path:dir+'/'+(route.replace(/[^a-z0-9]+/g,'-')||'home')+'-320-diagnostic.png'});}
   }
   await p.setViewportSize({width:390,height:844});
-  if(entry.state!=='PASS')await p.screenshot({path:dir+'/'+(route.replace(/[^a-z0-9]+/g,'-')||'home')+'-320-diagnostic.png'}).catch(()=>{});
+  const panels=p.getByRole('navigation',{name:'Workspace panels'});
+  if(await panels.count()){
+   for(const [label,target] of [['Settings','input-settings-panel'],['Canvas','texture-canvas-panel'],['Preview & export','surface-preview-panel']]){
+    const button=panels.getByRole('button',{name:label,exact:true});
+    assert.equal(await button.getAttribute('aria-controls'),target,route);
+    await button.focus();await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.id),target,route+' keyboard panel focus');
+   }
+   entry.panelKeyboardFocus='PASS';
+  }
   rows.push(entry);
  }
  await go('/tools/');
@@ -85,11 +95,11 @@ try{
  await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  assert.ok((await canvasPosition()).top<520,'Long inspectors must not push the desktop result below the fold');
  await p.getByRole('button',{name:'Compare',exact:true}).click();
- assert.equal(await p.locator('#canvasarea canvas').count(),2);
+ assert.equal(await p.locator('#canvasarea canvas').count(),2);assert.equal(await p.getByRole('img',{name:'Original texture comparison',exact:true}).count(),1);assert.equal(await p.getByRole('img',{name:'Processed texture comparison',exact:true}).count(),1);
  await p.locator('.seam-tools summary').click();
  assert.equal(await p.locator('#diagZoom').isVisible(),false);
  await p.locator('.seam-tools summary').click();
  assert.equal(await p.locator('#diagZoom').isVisible(),true);
- const result={commit:process.env.GITHUB_SHA||null,browser:browser.version(),scope:'Chromium virtual viewport, CSS token contrast and representative keyboard navigation. Not manual accessibility, physical device, real user Web Vitals or visual acceptance.',themes,routes:rows,narrowOverflow:rows.filter(x=>x.state!=='PASS').map(x=>x.route),keyboard:'PASS',reducedMotion:'PASS'};
- await fs.writeFile(dir+'/report.json',JSON.stringify(result,null,2));console.log('UI audit: '+rows.length+' paths at 390px, 320px diagnostic '+result.narrowOverflow.length+' overflow paths; contrast and representative keyboard passed.');
+ const result={commit:process.env.GITHUB_SHA||null,browser:browser.version(),scope:'Chromium virtual viewport at 1440/768/390/320 widths, headings and main landmarks, CSS token contrast and all editor panel keyboard navigation, representative control and comparison labels. Not manual accessibility, physical device, real user Web Vitals or visual acceptance.',themes,routes:rows,narrowOverflow:rows.filter(x=>x.state!=='PASS').map(x=>x.route),keyboard:'PASS',reducedMotion:'PASS'};
+ await fs.writeFile(dir+'/report.json',JSON.stringify(result,null,2));console.log('UI audit: '+rows.length+' paths at 1440/768/390px, 320px diagnostic '+result.narrowOverflow.length+' overflow paths; contrast and representative keyboard passed.');
 }finally{await browser?.close();server.kill()}

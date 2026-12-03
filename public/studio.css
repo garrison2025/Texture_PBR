@@ -109,3 +109,8 @@
     padding-inline: 8px;
   }
 }
+
+/* Explicit panel focus and resilient narrow-layout controls. */
+.studio-grid [tabindex="-1"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media(max-width:800px){.studio-grid [tabindex="-1"] { scroll-margin-top: 68px; }}
+@media(max-width:360px){.studio .control,.studio .fieldrow,.studio fieldset,.studio .renderbox,.studio .viewbar,.studio .maplist { min-width:0; max-width:100%; }.studio fieldset {margin-inline:0;padding-inline:8px}.studio .maplist button,.studio .viewbar button {max-width:100%;white-space:normal;overflow-wrap:anywhere}.sectionhead {flex-wrap:wrap}.hero-cta{flex-wrap:wrap}.recipe-gallery .materialgrid {grid-template-columns:repeat(2,minmax(0,1fr));}.recipe-card strong,.recipe-card small {overflow-wrap:anywhere;}}
