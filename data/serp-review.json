@@ -692,13 +692,15 @@
     "reason": "US-specific dated organic results unavailable; historical metrics are not fresh SERP evidence",
     "preliminaryReview": {
       "status": "DISCOVERY_AND_PLAN_ONLY",
-      "action": "HOLD_UNSUPPORTED_TASK",
-      "reason": "Grid/checkerboard route does not provide dedicated hex tile generator task.",
+      "action": "ALTERNATIVE_EXISTING_ROUTE_CONDITIONAL",
+      "reason": "Generic grid/checkerboard route does not implement hex tessellation. The existing tile-03 hexagonal recipe and exact tile layout on /textures/tile/ cover material-oriented hex floor designs; generic SVG/PNG graphic pattern intent is still unsupported. Do not modify original baseline route or approve indexing until device-specific review.",
       "discoverySource": "reports/us-search-discovery-20261203.json",
       "discoveryDate": "2026-12-03",
       "resultCount": 10,
       "searchEngine": null,
-      "device": null
+      "device": null,
+      "alternativeRoute": "/textures/tile/",
+      "alternativeRecipe": "tile-03"
     }
   },
   {

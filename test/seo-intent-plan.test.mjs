@@ -10,5 +10,6 @@ test('provisional SEO plans cover frozen 40 routes and 108 terms without promoti
  assert.equal(seo.productRoutes.filter(r=>r.plannedPrimaryKeyword!==null).length,33);
  for(const r of serp){const q=lookup.get(r.keyword),p=r.preliminaryReview;assert.ok(q&&p?.action&&p.reason);assert.equal(q.route,r.route);assert.equal(p.resultCount,q.results.length);assert.equal(p.device,discovery.source.device);assert.equal(p.searchEngine,discovery.source.searchEngine);}
  assert.equal(serp.find(r=>r.keyword==='brass seamless texture').preliminaryReview.action,'HOLD_UNSUPPORTED_RECIPE');
+ const hex=serp.find(r=>r.keyword==='hex tile pattern generator');assert.equal(hex.route,'/pattern-generator/');assert.equal(hex.preliminaryReview.alternativeRoute,'/textures/tile/');assert.equal(hex.decision,'HOLD');assert.ok(catalog.recipes.some(r=>r.id===hex.preliminaryReview.alternativeRecipe&&r.category==='tile'));
  assert.equal(serp.find(r=>r.keyword==='height map generator').preliminaryReview.action,'HOLD_TERRAIN_MIXED');
 });

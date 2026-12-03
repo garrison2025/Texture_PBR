@@ -1069,7 +1069,15 @@
       "plannedSecondaryKeywords": [],
       "planningStatus": "PROVISIONAL_NOT_APPROVED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Repeating grid/checkerboard only; unsupported hex and specialized pattern demand is held."
+      "planningReason": "Repeating grid/checkerboard only; generic hex SVG/graphic pattern demand remains held. Material-oriented hex floor intent has an existing alternative route /textures/tile/ with recipe tile-03.",
+      "alternativeIntents": [
+        {
+          "keyword": "hex tile pattern generator",
+          "path": "/textures/tile/",
+          "recipe": "tile-03",
+          "status": "CONDITIONAL_NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "/texture-generator/",

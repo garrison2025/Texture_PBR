@@ -1,0 +1,29 @@
+name: One-time high-resolution seam browser acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/current-highres-and-core-20261203]
+    paths: ['scripts/highres-seam-browser.mjs','.github/workflows/highres-seam-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/highres-seam-browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: highres-seam-browser-evidence
+          path: |
+            highres-seam-results/report.json
+            highres-seam-results/*.png
+          retention-days: 7
