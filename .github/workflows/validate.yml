@@ -12,6 +12,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 jobs:
   validate:
+    outputs:
+      inventory_drift: ${{ steps.inventory.outputs.drift }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -38,6 +40,10 @@ jobs:
           path: seo-results/route-audit.json
           retention-days: 7
       - run: node scripts/verify-keyword-baseline.mjs
+      - name: Check derived route documentation
+        id: inventory
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then node scripts/route-inventory.mjs --monthly; else node scripts/route-inventory.mjs --check; fi
       - name: Mandatory current engine export contract (no editor or license required)
         run: node scripts/engine-target-fixtures.mjs "$RUNNER_TEMP/texture-engine-export"
       - name: 84 recipe monthly 512px checks
@@ -138,9 +144,46 @@ jobs:
           retention-days: 7
 
 
+  monthly-repair:
+    if: github.event_name == 'schedule' && needs.validate.result == 'success' && needs.browser-smoke.result == 'success' && needs.online-preview.result == 'success' && needs.validate.outputs.inventory_drift == 'true'
+    needs: [validate, browser-smoke, online-preview]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Propose deterministic documentation-only repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [[ "$current" != "$GITHUB_SHA" ]]; then echo "::error::Main changed during audit; do not repair stale base"; exit 1; fi
+          node scripts/route-inventory.mjs --write
+          node scripts/route-inventory.mjs --check
+          node --test test/route-inventory.test.mjs
+          if [[ -z "$(git status --porcelain)" ]]; then exit 0; fi
+          test "$(git status --porcelain | awk '{print $2}')" = docs/generated-route-inventory.json
+          branch="automation/route-inventory-${GITHUB_SHA:0:12}"
+          if [[ -n "$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')" ]]; then echo "Existing repair PR; no duplicate"; exit 0; fi
+          if [[ -n "$(git ls-remote origin "refs/heads/$branch")" ]]; then echo "::error::Repair branch already exists without open PR; manual review required"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/generated-route-inventory.json
+          git commit -m "Regenerate derived route documentation"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title "Repair generated route documentation" --body "Monthly audit passed before this deterministic documentation-only change. No product, keyword, permission, license, ads or algorithm changes. Base: $GITHUB_SHA. Review required; bot-token PRs may not trigger checks. Never auto-merge without required checks and repository protection."
+
   monthly-report:
     if: always() && github.event_name == 'schedule'
-    needs: [validate, browser-smoke, online-preview]
+    needs: [validate, browser-smoke, online-preview, monthly-repair]
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -153,12 +196,13 @@ jobs:
       VALIDATE: ${{ needs.validate.result }}
       BROWSER: ${{ needs.browser-smoke.result }}
       ONLINE: ${{ needs.online-preview.result }}
+      REPAIR: ${{ needs.monthly-repair.result }}
     steps:
       - name: Record monthly status and deduplicate failure notice
         shell: bash
         run: |
           mkdir -p monthly-status
-          jq -n --arg at "$(date -u +%FT%TZ)" --arg commit "$GITHUB_SHA" --arg v "$VALIDATE" --arg b "$BROWSER" --arg o "$ONLINE" '{checkedAt:$at,commit:$commit,validate:$v,browser:$b,online:$o}' > monthly-status/report.json
+          jq -n --arg at "$(date -u +%FT%TZ)" --arg commit "$GITHUB_SHA" --arg v "$VALIDATE" --arg b "$BROWSER" --arg o "$ONLINE" --arg r "$REPAIR" '{checkedAt:$at,commit:$commit,validate:$v,browser:$b,online:$o,repair:$r}' > monthly-status/report.json
           # Sum completed runner wall time; excludes this report job and account-wide usage.
           if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > monthly-status/jobs.json; then
             seconds=$(jq '[.jobs[] | select(.started_at != null and .completed_at != null) | ((.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601))] | add // 0' monthly-status/jobs.json)
@@ -173,12 +217,12 @@ jobs:
           title='Monthly texture audit requires attention'
           issue=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Monthly texture audit requires attention")][0].number // empty')
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success ]]; then
+          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success && ( "$REPAIR" == success || "$REPAIR" == skipped ) ]]; then
             if [[ -n "$issue" ]]; then gh issue close "$issue" --comment "Monthly audit recovered: $url"; fi
           elif [[ -n "$issue" ]]; then
-            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE. $url"
+            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR. $url"
           else
-            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE. $url"
+            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR. $url"
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
