@@ -2,7 +2,7 @@ name: One-time 50 feature representative contracts
 on:
   workflow_dispatch:
   push:
-    branches: [release/all-feature-contracts-20261203]
+    branches: [release/all-feature-contracts-20261203, release/ui-monthly-isolation-20261203]
     paths: ['scripts/feature-contract-browser.mjs','.github/workflows/feature-contract-acceptance.yml','public/editor.mjs']
 permissions:
   contents: read
@@ -18,10 +18,13 @@ jobs:
       - run: npm run build
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/feature-contract-browser.mjs
+      - run: npm audit --audit-level=high --json > feature-dependency-audit.json
+      - run: node scripts/feature-contract-browser.mjs --monthly
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: feature-contract-evidence
-          path: feature-acceptance-results/
+          path: |
+            feature-acceptance-results/
+            feature-dependency-audit.json
           retention-days: 14
