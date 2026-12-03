@@ -1,0 +1,1489 @@
+{
+  "schema": 1,
+  "run": 47003874568,
+  "commit": "f37e1a505d30436ee65c3bace06d8049ed5d44e3",
+  "runURL": "https://github.com/garrison2025/Texture_PBR/actions/runs/47003874568",
+  "checkedDate": "2026-12-03",
+  "license": "CC0",
+  "sourceKind": "Official public photo-derived map previews, not raw self-made photographs",
+  "protocol": "5 equal input 251x193 crops; 3 repetitions each, own 5 candidates and IMGonline default. Compare same-dimension outputs separately from cropped graph/structure outputs.",
+  "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+  "limitations": [
+    "Boundary error is not perceptual equivalence or a measure of interior ghosting",
+    "All five lowest own same-size edge scores remain above reference in observed first run",
+    "Real raw self-made photo, NormalMap AI and independent human visual acceptance remain open",
+    "Do not assume elapsed times are equivalent quality workloads"
+  ],
+  "records": [
+    {
+      "category": "grass",
+      "job": 143903570046,
+      "source": {
+        "assetPage": "https://polyhaven.com/a/grass_path_2",
+        "previewURL": "https://cdn.polyhaven.com/asset_img/map_previews/grass_path_2/grass_path_2_diff_1k.jpg?height=512&quality=95&width=512",
+        "sourceType": "official diffuse/color-map preview",
+        "sourceLicense": "CC0"
+      },
+      "sourceSHA256": "e83560fa6e0dfd70de655640df8cda3ae9ee14e3b8a29cfc7ea541fcc6f83551",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "crop": {
+        "x": 80,
+        "y": 130,
+        "width": 251,
+        "height": 193
+      },
+      "inputSHA256": "65938bae38b742ee826170417bfc4dd2f982e341bfa1ed077a8614f4d88ae732",
+      "originalSeam": 0.10162221044573985,
+      "localRuns": [
+        {
+          "repeat": 0,
+          "elapsedMs": 212,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "d5b65fbf34ee349139512162c23ab8189b26f39010a9cbf5b135b6509843bacd",
+              "seam": 0.05479891656362245
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "f1325c9b0009bcaa5af8cb9a16d98e749424377af664d01f93af7c101b2bc820",
+              "seam": 0.056555884953450875
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "a6f9087e5bba293d5184159dcaa9bd7c8aa3218727ee202dd9b870fa589ae7fd",
+              "seam": 0.059565541512803175
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "90d15afef8dcdeaf9af395b0cf39bba261daab922ad9eccc64a7bd74d9ab1998",
+              "seam": 0.04255726314549844
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 86,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "d5b65fbf34ee349139512162c23ab8189b26f39010a9cbf5b135b6509843bacd",
+              "seam": 0.05479891656362245
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "f1325c9b0009bcaa5af8cb9a16d98e749424377af664d01f93af7c101b2bc820",
+              "seam": 0.056555884953450875
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "a6f9087e5bba293d5184159dcaa9bd7c8aa3218727ee202dd9b870fa589ae7fd",
+              "seam": 0.059565541512803175
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "90d15afef8dcdeaf9af395b0cf39bba261daab922ad9eccc64a7bd74d9ab1998",
+              "seam": 0.04255726314549844
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 73,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "d5b65fbf34ee349139512162c23ab8189b26f39010a9cbf5b135b6509843bacd",
+              "seam": 0.05479891656362245
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "f1325c9b0009bcaa5af8cb9a16d98e749424377af664d01f93af7c101b2bc820",
+              "seam": 0.056555884953450875
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "a6f9087e5bba293d5184159dcaa9bd7c8aa3218727ee202dd9b870fa589ae7fd",
+              "seam": 0.059565541512803175
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "90d15afef8dcdeaf9af395b0cf39bba261daab922ad9eccc64a7bd74d9ab1998",
+              "seam": 0.04255726314549844
+            }
+          ]
+        }
+      ],
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3712,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "2f49ab39b1b2cd3b4945330e53d1e466f13ac272e092fb9ef3aed174594e2056",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05479891656362245
+            },
+            {
+              "candidate": "cut",
+              "sha256": "d49919c46193bf8c1375e5aaa16da72a777f7020e94638cdd74c400177689bc3",
+              "width": 213,
+              "height": 164,
+              "seam": 0.056555884953450875
+            },
+            {
+              "candidate": "structure",
+              "sha256": "5f3fc700d63bd8a5f7b9ed1169dae88e443cc3c0e19b30c5fdc7780ce0c9da64",
+              "width": 213,
+              "height": 164,
+              "seam": 0.059565541512803175
+            },
+            {
+              "candidate": "patch",
+              "sha256": "ea96414e0f241ad9f65a96066f6fb3c5859db86fb2eb329f76b11f5e40760b6c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04255726314549844
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "73fd53f2de5fa5c164d1057aa78d796990dd46c4a09d832344974eb56d563c53",
+              "width": 251,
+              "height": 193,
+              "seam": 0.0547194253076606
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3593,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "2f49ab39b1b2cd3b4945330e53d1e466f13ac272e092fb9ef3aed174594e2056",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05479891656362245
+            },
+            {
+              "candidate": "cut",
+              "sha256": "d49919c46193bf8c1375e5aaa16da72a777f7020e94638cdd74c400177689bc3",
+              "width": 213,
+              "height": 164,
+              "seam": 0.056555884953450875
+            },
+            {
+              "candidate": "structure",
+              "sha256": "5f3fc700d63bd8a5f7b9ed1169dae88e443cc3c0e19b30c5fdc7780ce0c9da64",
+              "width": 213,
+              "height": 164,
+              "seam": 0.059565541512803175
+            },
+            {
+              "candidate": "patch",
+              "sha256": "ea96414e0f241ad9f65a96066f6fb3c5859db86fb2eb329f76b11f5e40760b6c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04255726314549844
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "73fd53f2de5fa5c164d1057aa78d796990dd46c4a09d832344974eb56d563c53",
+              "width": 251,
+              "height": 193,
+              "seam": 0.0547194253076606
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3597,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "2f49ab39b1b2cd3b4945330e53d1e466f13ac272e092fb9ef3aed174594e2056",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05479891656362245
+            },
+            {
+              "candidate": "cut",
+              "sha256": "d49919c46193bf8c1375e5aaa16da72a777f7020e94638cdd74c400177689bc3",
+              "width": 213,
+              "height": 164,
+              "seam": 0.056555884953450875
+            },
+            {
+              "candidate": "structure",
+              "sha256": "5f3fc700d63bd8a5f7b9ed1169dae88e443cc3c0e19b30c5fdc7780ce0c9da64",
+              "width": 213,
+              "height": 164,
+              "seam": 0.059565541512803175
+            },
+            {
+              "candidate": "patch",
+              "sha256": "ea96414e0f241ad9f65a96066f6fb3c5859db86fb2eb329f76b11f5e40760b6c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04255726314549844
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "73fd53f2de5fa5c164d1057aa78d796990dd46c4a09d832344974eb56d563c53",
+              "width": 251,
+              "height": 193,
+              "seam": 0.0547194253076606
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3572,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "259743f3209140e6e89b60373ae48b6c95654e75c42ba3e53b380bd0f95ee82c",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03215274097627039
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3764,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "26bf0a6c01bf46ffa27349e85f105becdd867e4cee1c69315b88889ffe1deeee",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03215274097627039
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3397,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "5317f920a9bd71b1e0423cd289e940ca5a472d5beedd093d056f6df16ae65105",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03215274097627039
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED"
+    },
+    {
+      "category": "stone",
+      "job": 143903570249,
+      "source": {
+        "assetPage": "https://polyhaven.com/a/rock_01",
+        "previewURL": "https://cdn.polyhaven.com/asset_img/map_previews/rock_01/rock_01_diff_1k.jpg?height=512&quality=95&width=512",
+        "sourceType": "official diffuse/color-map preview",
+        "sourceLicense": "CC0"
+      },
+      "sourceSHA256": "fcc6600ba7ba3332f643d83dec3826c02eaa44b51b2f041b8d1747c7b1813995",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "crop": {
+        "x": 80,
+        "y": 130,
+        "width": 251,
+        "height": 193
+      },
+      "inputSHA256": "7196556cf35ce9619aef6bf0c8e0cb483dc069f4de3836eb63d5f94195452332",
+      "originalSeam": 0.04677029971147618,
+      "localRuns": [
+        {
+          "repeat": 0,
+          "elapsedMs": 223,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "360a28b3c82d056937d52235d28a1eebbb9ba07dfd2f0d8040e420d916eec9ef",
+              "seam": 0.03500559382912324
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "b4bf58eef36bad2cd2d865b1693102ab7f7cf08383e000627167282a76618aa0",
+              "seam": 0.03591130528250204
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "695cb5308aeac586c7d267cb7f19eeed514ed99ae89adde13fc47427b721aae2",
+              "seam": 0.03562698288864617
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "6390abce039b94128c0845bf8f78575e11aae886de5f6338a889072e61d5a7c5",
+              "seam": 0.026947535771065186
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 93,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "360a28b3c82d056937d52235d28a1eebbb9ba07dfd2f0d8040e420d916eec9ef",
+              "seam": 0.03500559382912324
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "b4bf58eef36bad2cd2d865b1693102ab7f7cf08383e000627167282a76618aa0",
+              "seam": 0.03591130528250204
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "695cb5308aeac586c7d267cb7f19eeed514ed99ae89adde13fc47427b721aae2",
+              "seam": 0.03562698288864617
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "6390abce039b94128c0845bf8f78575e11aae886de5f6338a889072e61d5a7c5",
+              "seam": 0.026947535771065186
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 82,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "360a28b3c82d056937d52235d28a1eebbb9ba07dfd2f0d8040e420d916eec9ef",
+              "seam": 0.03500559382912324
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "b4bf58eef36bad2cd2d865b1693102ab7f7cf08383e000627167282a76618aa0",
+              "seam": 0.03591130528250204
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "695cb5308aeac586c7d267cb7f19eeed514ed99ae89adde13fc47427b721aae2",
+              "seam": 0.03562698288864617
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "6390abce039b94128c0845bf8f78575e11aae886de5f6338a889072e61d5a7c5",
+              "seam": 0.026947535771065186
+            }
+          ]
+        }
+      ],
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3641,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "56f50cde9610dc4389c14e6002cd966992cf4c943ded5af50c6541e9087149d0",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03500559382912324
+            },
+            {
+              "candidate": "cut",
+              "sha256": "e57fd10e9dbd7c94a646343e4b4a7c9e9c6afac476007ebea445976f727f1b20",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03591130528250204
+            },
+            {
+              "candidate": "structure",
+              "sha256": "fa8a9094bd559b15fb790a4e1dd4753f52dec04a9b505e8cc773c5333364affd",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03562698288864617
+            },
+            {
+              "candidate": "patch",
+              "sha256": "fa431466ef5dfc56824daa82fdc826f517878f67453219deb5256ecc800cfd85",
+              "width": 251,
+              "height": 193,
+              "seam": 0.026947535771065186
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "81c7ccbfd02f2088fc3361a8d09f09e17f4b60a1bc034cf706c68f72eca6f74e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03500559382912324
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3583,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "56f50cde9610dc4389c14e6002cd966992cf4c943ded5af50c6541e9087149d0",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03500559382912324
+            },
+            {
+              "candidate": "cut",
+              "sha256": "e57fd10e9dbd7c94a646343e4b4a7c9e9c6afac476007ebea445976f727f1b20",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03591130528250204
+            },
+            {
+              "candidate": "structure",
+              "sha256": "fa8a9094bd559b15fb790a4e1dd4753f52dec04a9b505e8cc773c5333364affd",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03562698288864617
+            },
+            {
+              "candidate": "patch",
+              "sha256": "fa431466ef5dfc56824daa82fdc826f517878f67453219deb5256ecc800cfd85",
+              "width": 251,
+              "height": 193,
+              "seam": 0.026947535771065186
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "81c7ccbfd02f2088fc3361a8d09f09e17f4b60a1bc034cf706c68f72eca6f74e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03500559382912324
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3557,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "56f50cde9610dc4389c14e6002cd966992cf4c943ded5af50c6541e9087149d0",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03500559382912324
+            },
+            {
+              "candidate": "cut",
+              "sha256": "e57fd10e9dbd7c94a646343e4b4a7c9e9c6afac476007ebea445976f727f1b20",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03591130528250204
+            },
+            {
+              "candidate": "structure",
+              "sha256": "fa8a9094bd559b15fb790a4e1dd4753f52dec04a9b505e8cc773c5333364affd",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03562698288864617
+            },
+            {
+              "candidate": "patch",
+              "sha256": "fa431466ef5dfc56824daa82fdc826f517878f67453219deb5256ecc800cfd85",
+              "width": 251,
+              "height": 193,
+              "seam": 0.026947535771065186
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "81c7ccbfd02f2088fc3361a8d09f09e17f4b60a1bc034cf706c68f72eca6f74e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.03500559382912324
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2519,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "44e728b0d288cbe12d68aab12465535f83638b2d923441e7712f06867f912f37",
+              "width": 251,
+              "height": 193,
+              "seam": 0.021648118706942235
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2282,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "c65b4b238859d3e2a3aadacdd82b306983c049875c82c2d9e754c9d4e07262f6",
+              "width": 251,
+              "height": 193,
+              "seam": 0.021648118706942235
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2262,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "c204eb1ad1e0a499df4f5f7b7af9364ee73d5318a5c293cfe67a3b3f13a62ae7",
+              "width": 251,
+              "height": 193,
+              "seam": 0.021648118706942235
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED"
+    },
+    {
+      "category": "fabric",
+      "job": 143903570294,
+      "source": {
+        "assetPage": "https://polyhaven.com/a/fabric_pattern_07",
+        "previewURL": "https://cdn.polyhaven.com/asset_img/map_previews/fabric_pattern_07/fabric_pattern_07_col_03_1k.jpg?height=512&quality=95&width=512",
+        "sourceType": "official diffuse/color-map preview",
+        "sourceLicense": "CC0"
+      },
+      "sourceSHA256": "aa54583d06d54f7acbe3f429bbe619bd97a78a72906757cc749af8274825d7b2",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "crop": {
+        "x": 80,
+        "y": 130,
+        "width": 251,
+        "height": 193
+      },
+      "inputSHA256": "c2f2967359683c38af4f6a31e5e3afbc19cac3bce01229390ee0b7eca7847e8e",
+      "originalSeam": 0.10708355414237768,
+      "localRuns": [
+        {
+          "repeat": 0,
+          "elapsedMs": 199,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "692415bfa2558d686c8edfd171084d2c2947879ea4f18713fc2371396392c044",
+              "seam": 0.07908496732026145
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "ad6f133714ff413eee2b8aa8a4e0b9b456c706e502b9151aa62178efbe2d5f5b",
+              "seam": 0.13291378443508262
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "422aeed861d219c101fb1c689c106bb9840d339da93a825712f04a1dcded1964",
+              "seam": 0.13228619476083978
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "31d17900c781adad0f62a1226e710de5b8d4abfec3f4c6ac913c70869acc2109",
+              "seam": 0.0929193899782135
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 93,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "692415bfa2558d686c8edfd171084d2c2947879ea4f18713fc2371396392c044",
+              "seam": 0.07908496732026145
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "ad6f133714ff413eee2b8aa8a4e0b9b456c706e502b9151aa62178efbe2d5f5b",
+              "seam": 0.13291378443508262
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "422aeed861d219c101fb1c689c106bb9840d339da93a825712f04a1dcded1964",
+              "seam": 0.13228619476083978
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "31d17900c781adad0f62a1226e710de5b8d4abfec3f4c6ac913c70869acc2109",
+              "seam": 0.0929193899782135
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 75,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "692415bfa2558d686c8edfd171084d2c2947879ea4f18713fc2371396392c044",
+              "seam": 0.07908496732026145
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "ad6f133714ff413eee2b8aa8a4e0b9b456c706e502b9151aa62178efbe2d5f5b",
+              "seam": 0.13291378443508262
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "422aeed861d219c101fb1c689c106bb9840d339da93a825712f04a1dcded1964",
+              "seam": 0.13228619476083978
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "31d17900c781adad0f62a1226e710de5b8d4abfec3f4c6ac913c70869acc2109",
+              "seam": 0.0929193899782135
+            }
+          ]
+        }
+      ],
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3978,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "cf528480026e9ff0ed6bda429345879a8a7291ed0d59c3e132c9435a32834f74",
+              "width": 251,
+              "height": 193,
+              "seam": 0.07908496732026145
+            },
+            {
+              "candidate": "cut",
+              "sha256": "7be2e223dfca0bbce7d7dbc889dd23b45ae64c40eeced0bf3971cfeba7c5b36b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.13291378443508262
+            },
+            {
+              "candidate": "structure",
+              "sha256": "f8d77771df5b8f8d1bf0a3afd62831a5ba19774f7731e6ca0cb82f9c5b4ebb9b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.13228619476083978
+            },
+            {
+              "candidate": "patch",
+              "sha256": "ad356c01491d537de359b977a791c9996c54e7789bbe786f2e3a1d6e8b77100d",
+              "width": 251,
+              "height": 193,
+              "seam": 0.0929193899782135
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "d4b3d353ad512f37332739155ba11d7e171e7dbe52d7c2c3b4e2921445f8519e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.07945298239415886
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3785,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "cf528480026e9ff0ed6bda429345879a8a7291ed0d59c3e132c9435a32834f74",
+              "width": 251,
+              "height": 193,
+              "seam": 0.07908496732026145
+            },
+            {
+              "candidate": "cut",
+              "sha256": "7be2e223dfca0bbce7d7dbc889dd23b45ae64c40eeced0bf3971cfeba7c5b36b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.13291378443508262
+            },
+            {
+              "candidate": "structure",
+              "sha256": "f8d77771df5b8f8d1bf0a3afd62831a5ba19774f7731e6ca0cb82f9c5b4ebb9b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.13228619476083978
+            },
+            {
+              "candidate": "patch",
+              "sha256": "ad356c01491d537de359b977a791c9996c54e7789bbe786f2e3a1d6e8b77100d",
+              "width": 251,
+              "height": 193,
+              "seam": 0.0929193899782135
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "d4b3d353ad512f37332739155ba11d7e171e7dbe52d7c2c3b4e2921445f8519e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.07945298239415886
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3977,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "cf528480026e9ff0ed6bda429345879a8a7291ed0d59c3e132c9435a32834f74",
+              "width": 251,
+              "height": 193,
+              "seam": 0.07908496732026145
+            },
+            {
+              "candidate": "cut",
+              "sha256": "7be2e223dfca0bbce7d7dbc889dd23b45ae64c40eeced0bf3971cfeba7c5b36b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.13291378443508262
+            },
+            {
+              "candidate": "structure",
+              "sha256": "f8d77771df5b8f8d1bf0a3afd62831a5ba19774f7731e6ca0cb82f9c5b4ebb9b",
+              "width": 213,
+              "height": 164,
+              "seam": 0.13228619476083978
+            },
+            {
+              "candidate": "patch",
+              "sha256": "ad356c01491d537de359b977a791c9996c54e7789bbe786f2e3a1d6e8b77100d",
+              "width": 251,
+              "height": 193,
+              "seam": 0.0929193899782135
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "d4b3d353ad512f37332739155ba11d7e171e7dbe52d7c2c3b4e2921445f8519e",
+              "width": 251,
+              "height": 193,
+              "seam": 0.07945298239415886
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2532,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "d6e830110eb20b7490e23fa97d152d3dff3e4f8caae7574901cd0ab7715e0216",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04342872284048755
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2666,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "ba506553ab561b7e0e635900465cb32daafca5ad9cf84fc63af4df09685be134",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04342872284048755
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2671,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "94294a41e32e9e5e791a17a73a2cbcfa4e0b63bc3aca49eba961b2cd86888744",
+              "width": 251,
+              "height": 193,
+              "seam": 0.04342872284048755
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED"
+    },
+    {
+      "category": "brick",
+      "job": 143903570312,
+      "source": {
+        "assetPage": "https://polyhaven.com/a/brick_wall_09",
+        "previewURL": "https://cdn.polyhaven.com/asset_img/map_previews/brick_wall_09/brick_wall_09_diff_1k.jpg?height=512&quality=95&width=512",
+        "sourceType": "official diffuse/color-map preview",
+        "sourceLicense": "CC0"
+      },
+      "sourceSHA256": "81c8dfd80623552d4a5d0c298442699db067ac15e61b862cd3ad6a3020ffc9df",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "crop": {
+        "x": 80,
+        "y": 130,
+        "width": 251,
+        "height": 193
+      },
+      "inputSHA256": "7ad662c478af5f32e38d7741bd85e5983e65f9ceb580a096e9f7e12398cad32c",
+      "originalSeam": 0.06145851734087028,
+      "localRuns": [
+        {
+          "repeat": 0,
+          "elapsedMs": 255,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "c05a28a02bcb67f88300655c68ae35de2dd93d5da5a47d00c2eeb02740f80553",
+              "seam": 0.020661838308897135
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "0614eb3b1b47a2f5c3b946e91c589bdf16a6c3f438e302749d33b262f2ceaeae",
+              "seam": 0.03448622596695619
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "98f46e89988693e87672afb37db22cace8149ebd1d1c6f6fa01ec95bff3c590b",
+              "seam": 0.036545829649277925
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "1033f0c0f9bc3719472916e30860194fb980bd54d8758f232c6e69e559db92ae",
+              "seam": 0.024548077489253962
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 123,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "c05a28a02bcb67f88300655c68ae35de2dd93d5da5a47d00c2eeb02740f80553",
+              "seam": 0.020661838308897135
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "0614eb3b1b47a2f5c3b946e91c589bdf16a6c3f438e302749d33b262f2ceaeae",
+              "seam": 0.03448622596695619
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "98f46e89988693e87672afb37db22cace8149ebd1d1c6f6fa01ec95bff3c590b",
+              "seam": 0.036545829649277925
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "1033f0c0f9bc3719472916e30860194fb980bd54d8758f232c6e69e559db92ae",
+              "seam": 0.024548077489253962
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 92,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "c05a28a02bcb67f88300655c68ae35de2dd93d5da5a47d00c2eeb02740f80553",
+              "seam": 0.020661838308897135
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "0614eb3b1b47a2f5c3b946e91c589bdf16a6c3f438e302749d33b262f2ceaeae",
+              "seam": 0.03448622596695619
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "98f46e89988693e87672afb37db22cace8149ebd1d1c6f6fa01ec95bff3c590b",
+              "seam": 0.036545829649277925
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "1033f0c0f9bc3719472916e30860194fb980bd54d8758f232c6e69e559db92ae",
+              "seam": 0.024548077489253962
+            }
+          ]
+        }
+      ],
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 4788,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "e2e1083a45be65cdd8e3f83c383458ff02c8210db1c69221270558cb6fa03e83",
+              "width": 251,
+              "height": 193,
+              "seam": 0.020661838308897135
+            },
+            {
+              "candidate": "cut",
+              "sha256": "11e064b1763148a1681c756af51daec9484a2bbe10e64ed3fc0718cef9475b43",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03448622596695619
+            },
+            {
+              "candidate": "structure",
+              "sha256": "92837d6cb86688fe7b5a0955b43b71452c7fcd15f7085fafd32379f4318f513f",
+              "width": 213,
+              "height": 164,
+              "seam": 0.036545829649277925
+            },
+            {
+              "candidate": "patch",
+              "sha256": "e8a713fedbc581f149a8d3e22ce3139a916a8176d16b6628eabb9f4fed87bcb5",
+              "width": 251,
+              "height": 193,
+              "seam": 0.024548077489253962
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "340102bb0572f88129eec43e0b921e58a99c1d16f3074ef445346f40c427f518",
+              "width": 251,
+              "height": 193,
+              "seam": 0.020494023435199904
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 4636,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "e2e1083a45be65cdd8e3f83c383458ff02c8210db1c69221270558cb6fa03e83",
+              "width": 251,
+              "height": 193,
+              "seam": 0.020661838308897135
+            },
+            {
+              "candidate": "cut",
+              "sha256": "11e064b1763148a1681c756af51daec9484a2bbe10e64ed3fc0718cef9475b43",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03448622596695619
+            },
+            {
+              "candidate": "structure",
+              "sha256": "92837d6cb86688fe7b5a0955b43b71452c7fcd15f7085fafd32379f4318f513f",
+              "width": 213,
+              "height": 164,
+              "seam": 0.036545829649277925
+            },
+            {
+              "candidate": "patch",
+              "sha256": "e8a713fedbc581f149a8d3e22ce3139a916a8176d16b6628eabb9f4fed87bcb5",
+              "width": 251,
+              "height": 193,
+              "seam": 0.024548077489253962
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "340102bb0572f88129eec43e0b921e58a99c1d16f3074ef445346f40c427f518",
+              "width": 251,
+              "height": 193,
+              "seam": 0.020494023435199904
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 5135,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "e2e1083a45be65cdd8e3f83c383458ff02c8210db1c69221270558cb6fa03e83",
+              "width": 251,
+              "height": 193,
+              "seam": 0.020661838308897135
+            },
+            {
+              "candidate": "cut",
+              "sha256": "11e064b1763148a1681c756af51daec9484a2bbe10e64ed3fc0718cef9475b43",
+              "width": 213,
+              "height": 164,
+              "seam": 0.03448622596695619
+            },
+            {
+              "candidate": "structure",
+              "sha256": "92837d6cb86688fe7b5a0955b43b71452c7fcd15f7085fafd32379f4318f513f",
+              "width": 213,
+              "height": 164,
+              "seam": 0.036545829649277925
+            },
+            {
+              "candidate": "patch",
+              "sha256": "e8a713fedbc581f149a8d3e22ce3139a916a8176d16b6628eabb9f4fed87bcb5",
+              "width": 251,
+              "height": 193,
+              "seam": 0.024548077489253962
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "340102bb0572f88129eec43e0b921e58a99c1d16f3074ef445346f40c427f518",
+              "width": 251,
+              "height": 193,
+              "seam": 0.020494023435199904
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3106,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "de49e7781715c147eda96306bdd75189eecc01a6a231aeca2733419fb486c40a",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010993346287463936
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2812,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "e74252f472efde07a17e25841142107a7ba8f754166cfc887ec34726d79f86ae",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010993346287463936
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2794,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "f8022fb4f60e97d9d8c6c72b262c2d139e3a8b82420bb545e566bcd892ca75f0",
+              "width": 251,
+              "height": 193,
+              "seam": 0.010993346287463936
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED"
+    },
+    {
+      "category": "wood",
+      "job": 143903570319,
+      "source": {
+        "assetPage": "https://polyhaven.com/a/wood_planks_grey",
+        "previewURL": "https://cdn.polyhaven.com/asset_img/map_previews/wood_planks_grey/wood_planks_grey_diff_1k.jpg?height=512&quality=95&width=512",
+        "sourceType": "official diffuse/color-map preview",
+        "sourceLicense": "CC0"
+      },
+      "sourceSHA256": "e860c7dbe9cec97d06f80256fdbacdbd1565228c652a1ad2cc8a650145988a05",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "crop": {
+        "x": 80,
+        "y": 130,
+        "width": 251,
+        "height": 193
+      },
+      "inputSHA256": "032f1aad3f8c347f45da63a9e08ece10224442984a28780e29a84b2e40103bd2",
+      "originalSeam": 0.04984396160866749,
+      "localRuns": [
+        {
+          "repeat": 0,
+          "elapsedMs": 212,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "0640d67573af2d6b92fb5579933932e46790581bef9f35ab195800174604ffcf",
+              "seam": 0.05170464582229288
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "90cfd063d8308382166575911aa3ce5519aff6b7411dade7dd81a0cec68c1814",
+              "seam": 0.01649763353617309
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "af3de00d9260078137d8a541da1eac2df547ecb23480e316fc646bf51db201bd",
+              "seam": 0.01862311679755899
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "b091bbce4ecc495df44b0138b60d2d57cff57d86ecdf9b97c4ab60a0ab833a4f",
+              "seam": 0.016807984455043275
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 89,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "0640d67573af2d6b92fb5579933932e46790581bef9f35ab195800174604ffcf",
+              "seam": 0.05170464582229288
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "90cfd063d8308382166575911aa3ce5519aff6b7411dade7dd81a0cec68c1814",
+              "seam": 0.01649763353617309
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "af3de00d9260078137d8a541da1eac2df547ecb23480e316fc646bf51db201bd",
+              "seam": 0.01862311679755899
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "b091bbce4ecc495df44b0138b60d2d57cff57d86ecdf9b97c4ab60a0ab833a4f",
+              "seam": 0.016807984455043275
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 77,
+          "rows": [
+            {
+              "method": "blend",
+              "width": 251,
+              "height": 193,
+              "sha256": "0640d67573af2d6b92fb5579933932e46790581bef9f35ab195800174604ffcf",
+              "seam": 0.05170464582229288
+            },
+            {
+              "method": "cut",
+              "width": 213,
+              "height": 164,
+              "sha256": "90cfd063d8308382166575911aa3ce5519aff6b7411dade7dd81a0cec68c1814",
+              "seam": 0.01649763353617309
+            },
+            {
+              "method": "structure",
+              "width": 213,
+              "height": 164,
+              "sha256": "af3de00d9260078137d8a541da1eac2df547ecb23480e316fc646bf51db201bd",
+              "seam": 0.01862311679755899
+            },
+            {
+              "method": "patch",
+              "width": 251,
+              "height": 193,
+              "sha256": "b091bbce4ecc495df44b0138b60d2d57cff57d86ecdf9b97c4ab60a0ab833a4f",
+              "seam": 0.016807984455043275
+            }
+          ]
+        }
+      ],
+      "ours": [
+        {
+          "repeat": 0,
+          "elapsedMs": 3733,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "4815adca931618fca5af8fbefa470833ff2dddf4f124cbcde3a37edf502b045b",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05170464582229288
+            },
+            {
+              "candidate": "cut",
+              "sha256": "421676e3be64db31b6fa7737d4fe020fea9db03c51217476657122d3a1163ef3",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01649763353617309
+            },
+            {
+              "candidate": "structure",
+              "sha256": "2038a7edc61ffebd666e5f090a492a5f71cfdea7bbd9ecffc5239567fc514ffb",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01862311679755899
+            },
+            {
+              "candidate": "patch",
+              "sha256": "296bffc5f9c7d810af2f581473b1460595f5f8c8a76eee90b77d96e83e7d12ca",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016807984455043275
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "df1a0ef3a8a33756b0eae9c7e82ec18bc039c595ffc30dde523c21483c3aa61f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05176941647529883
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 3621,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "4815adca931618fca5af8fbefa470833ff2dddf4f124cbcde3a37edf502b045b",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05170464582229288
+            },
+            {
+              "candidate": "cut",
+              "sha256": "421676e3be64db31b6fa7737d4fe020fea9db03c51217476657122d3a1163ef3",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01649763353617309
+            },
+            {
+              "candidate": "structure",
+              "sha256": "2038a7edc61ffebd666e5f090a492a5f71cfdea7bbd9ecffc5239567fc514ffb",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01862311679755899
+            },
+            {
+              "candidate": "patch",
+              "sha256": "296bffc5f9c7d810af2f581473b1460595f5f8c8a76eee90b77d96e83e7d12ca",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016807984455043275
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "df1a0ef3a8a33756b0eae9c7e82ec18bc039c595ffc30dde523c21483c3aa61f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05176941647529883
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 3672,
+          "outputs": [
+            {
+              "candidate": "blend",
+              "sha256": "4815adca931618fca5af8fbefa470833ff2dddf4f124cbcde3a37edf502b045b",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05170464582229288
+            },
+            {
+              "candidate": "cut",
+              "sha256": "421676e3be64db31b6fa7737d4fe020fea9db03c51217476657122d3a1163ef3",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01649763353617309
+            },
+            {
+              "candidate": "structure",
+              "sha256": "2038a7edc61ffebd666e5f090a492a5f71cfdea7bbd9ecffc5239567fc514ffb",
+              "width": 213,
+              "height": 164,
+              "seam": 0.01862311679755899
+            },
+            {
+              "candidate": "patch",
+              "sha256": "296bffc5f9c7d810af2f581473b1460595f5f8c8a76eee90b77d96e83e7d12ca",
+              "width": 251,
+              "height": 193,
+              "seam": 0.016807984455043275
+            },
+            {
+              "candidate": "balanced-blend",
+              "sha256": "df1a0ef3a8a33756b0eae9c7e82ec18bc039c595ffc30dde523c21483c3aa61f",
+              "width": 251,
+              "height": 193,
+              "seam": 0.05176941647529883
+            }
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "repeat": 0,
+          "elapsedMs": 2503,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "55ddc05747ae78272783f8bb8e09327d66043b1e621a970c4bb4fa54d6bb1b61",
+              "width": 251,
+              "height": 193,
+              "seam": 0.013348642760407465
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "elapsedMs": 2525,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "b91b62f5407160a28a338b6544aa3c336220b29251c66f801a0dd3e3eaae5fc2",
+              "width": 251,
+              "height": 193,
+              "seam": 0.013348642760407465
+            }
+          ]
+        },
+        {
+          "repeat": 2,
+          "elapsedMs": 2355,
+          "outputs": [
+            {
+              "candidate": "reference-default",
+              "sha256": "db55d1d22d165fc658cee7e6f9ba2b74bc534195d075c815424e3b959cdec9dd",
+              "width": 251,
+              "height": 193,
+              "seam": 0.013348642760407465
+            }
+          ]
+        }
+      ],
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED"
+    }
+  ]
+}

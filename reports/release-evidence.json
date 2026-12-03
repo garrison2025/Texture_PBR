@@ -490,6 +490,21 @@
       "state": "PASS_UNIT_AND_BROWSER_SMOKE",
       "scope": "User-provided aligned grayscale/alpha mask, normalized vector blend, exact black/transparent preservation, raw RGBA8 PNG. ShaderMap Basic license noncommercial; actual ShaderMap comparison BLOCKED; independent mathematical truth tests, no commercial license purchased.",
       "run": 46863287426
+    },
+    "photoderivedSeamComparison": {
+      "run": 47003874568,
+      "commit": "f37e1a505d30436ee65c3bace06d8049ed5d44e3",
+      "state": "OBSERVED_NOT_VISUALLY_CERTIFIED",
+      "sourceLicense": "CC0",
+      "categories": 5,
+      "threeRunsEach": true,
+      "report": "reports/photoderived-imgonline-20261203.json",
+      "limitations": [
+        "Boundary error is not perceptual equivalence or a measure of interior ghosting",
+        "All five lowest own same-size edge scores remain above reference in observed first run",
+        "Real raw self-made photo, NormalMap AI and independent human visual acceptance remain open",
+        "Do not assume elapsed times are equivalent quality workloads"
+      ]
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
