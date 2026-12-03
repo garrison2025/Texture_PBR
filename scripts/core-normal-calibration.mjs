@@ -6,7 +6,10 @@ import {chromium} from 'playwright';
 import {structuredMaterial} from '../public/recipes.mjs';
 import {rgb} from '../public/engine.mjs';
 import {encodePNG} from './preview-png.mjs';
-const root=process.argv[2]||'retrieved-core',out='calibrated-core-results',sourceRun=47027910858,sourceCommit='233937c2722507b7de4923f02c541e89d1618b1a';
+const root=process.argv[2]||'retrieved-core',out='calibrated-core-results';
+const sourceRun=47027910858,sourceCommit='233937c2722507b7de4923f02c541e89d1618b1a';
+const current=process.argv.includes('--current-sources');
+const sourceFor=c=>!current?{run:sourceRun,commit:sourceCommit}:['wood','grass'].includes(c)?{run:47072172690,commit:'9ceab5f981ddf80f9a2e27be775ebdbfdaa76cdc'}:['leather','asphalt'].includes(c)?{run:47068252342,commit:'0dc7ef5ba07b7628c1e3f21ec3692b9b9fad91eb'}:{run:sourceRun,commit:sourceCommit};
 const cat=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const wanted=cat.recipes.filter(x=>x.tier==='核心基准');assert.equal(wanted.length,36);
@@ -24,7 +27,7 @@ try{
  const training=new Set(categories.map(c=>wanted.filter(r=>r.category===c).sort((a,b)=>a.id.localeCompare(b.id))[0].id));
  const inputs=[];
  for(const c of categories){
-  const dir=path.join(root,'core-normal-'+c,c),report=JSON.parse(await fs.readFile(path.join(dir,'report.json'),'utf8'));assert.equal(report.commit,sourceCommit);assert.equal(report.state,'OBSERVED_NOT_QUALITY_CERTIFIED');
+  const dir=path.join(root,'core-normal-'+c,c),report=JSON.parse(await fs.readFile(path.join(dir,'report.json'),'utf8'));assert.equal(report.commit,sourceFor(c).commit);assert.equal(report.state,'OBSERVED_NOT_QUALITY_CERTIFIED');
   assert.equal(report.cases.length,3);
   for(const rec of report.cases){
    const recipe=wanted.find(x=>x.id===rec.name);assert.ok(recipe&&recipe.category===c);assert.equal(rec.status,'OBSERVED');
@@ -53,7 +56,7 @@ try{
      const sx=x/z,sy=y/z;fit[k].xx+=sx*sx;fit[k].xy+=sx*t.x;fit[k].yy+=sy*sy;fit[k].yx+=sy*t.y;
     }
    }return r});
-   inputs.push({id:rec.name,training:training.has(rec.name),inputSHA256:rec.inputSHA256,points,settings:{ours:rec.ours[0].settings,reference:rec.reference[0].settings},hashes:{ours:rec.ours[0].sha256,reference:rec.reference[0].sha256}});
+   inputs.push({id:rec.name,source:sourceFor(c),training:training.has(rec.name),inputSHA256:rec.inputSHA256,points,settings:{ours:rec.ours[0].settings,reference:rec.reference[0].settings},hashes:{ours:rec.ours[0].sha256,reference:rec.reference[0].sha256}});
   }
  }
  assert.equal(inputs.length,36);assert.equal(new Set(inputs.map(r=>r.id)).size,36);
@@ -62,7 +65,7 @@ try{
  const percentile=(a,q)=>{a.sort((x,y)=>x-y);return a.length?a[Math.min(a.length-1,Math.floor(a.length*q))]:null};
  const angle=(a,b)=>Math.acos(Math.max(-1,Math.min(1,a.reduce((s,x,i)=>s+x*b[i],0))))*180/Math.PI;
  for(const item of inputs){
-  const row={id:item.id,split:item.training?'calibration':'held-out',inputSHA256:item.inputSHA256,settings:item.settings,hashes:item.hashes,metrics:{}};
+  const row={id:item.id,source:item.source,split:item.training?'calibration':'held-out',inputSHA256:item.inputSHA256,settings:item.settings,hashes:item.hashes,metrics:{}};
   for(const k of ['ours','reference']){
    const raw=[],scaled=[],length=[],coeff=coefficients[k];let excluded=0,signCorrect=0,signTotal=0;
    for(const p of item.points){
@@ -78,6 +81,6 @@ try{
  }
  const held=rows.filter(r=>r.split==='held-out');assert.equal(held.length,24);
  const summary={heldOutCases:held.length,oursLowerCalibratedP95Cases:held.filter(r=>r.metrics.ours.calibratedP95Degrees!==null&&r.metrics.reference.calibratedP95Degrees!==null&&r.metrics.ours.calibratedP95Degrees<r.metrics.reference.calibratedP95Degrees).length,oursExcluded:held.reduce((a,r)=>a+r.metrics.ours.excluded,0),referenceExcluded:held.reduce((a,r)=>a+r.metrics.reference.excluded,0),sampleCountPerProduct:held.reduce((a,r)=>a+r.metrics.ours.sampleCount,0),oursMedianCaseP95:percentile(held.map(r=>r.metrics.ours.calibratedP95Degrees).filter(v=>v!==null),.5),referenceMedianCaseP95:percentile(held.map(r=>r.metrics.reference.calibratedP95Degrees).filter(v=>v!==null),.5)};
- const result={schema:1,commit:process.env.GITHUB_SHA||null,sourceRun,sourceCommit,browser:browser.version(),state:'OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION',scope:'Retrospective evaluation of 36 original matched-input cases, 216 hash-verified actual exported PNGs. Current original input PNG hashes verified. First recipe per category fits a single global signed coefficient per axis/product; remaining 24 are held out. Independent central-difference height gradients at nominal slope scale 3, interior stride 3. Calibration postprocess is not a changed reference UI setting. Nonpositive/near-zero Z and nonopaque pixels excluded and counted. No new speed, physical-scale, six-map visual or full competitor pass claim.',coefficients,summary,rows};
+ const result={schema:1,commit:process.env.GITHUB_SHA||null,sourceRun,sourceCommit,browser:browser.version(),state:'OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION',sourcesByCategory:Object.fromEntries(categories.map(c=>[c,sourceFor(c)])),scope:'Retrospective evaluation of 36 matched-input cases, 216 hash-verified actual exported PNGs. The current-sources option selects the most recent applicable evidence per category and verifies all 36 regenerated current input PNG hashes before analysis. Current original input PNG hashes verified. First recipe per category fits a single global signed coefficient per axis/product; remaining 24 are held out. Independent central-difference height gradients at nominal slope scale 3, interior stride 3. Calibration postprocess is not a changed reference UI setting. Nonpositive/near-zero Z and nonopaque pixels excluded and counted. No new speed, physical-scale, six-map visual or full competitor pass claim.',coefficients,summary,rows};
  await fs.writeFile(out+'/report.json',JSON.stringify(result,null,2));console.log('CALIBRATED_CORE_SUMMARY '+JSON.stringify(summary));console.log('CALIBRATED_COEFFICIENTS '+JSON.stringify(coefficients));
 }finally{await browser?.close()}
