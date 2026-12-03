@@ -1,7 +1,7 @@
 import {rgb,scalar,clamp} from './engine.mjs';
 import {heightInput,normalAdvanced,ambient,delightImage} from './advanced.mjs';
 import {specularImage} from './patterns.mjs';
-export function cropAligned(im,p={}){const [l,t,r,b]=['cropLeft','cropTop','cropRight','cropBottom'].map(k=>Number(p[k]??0));if(![l,t,r,b].every(n=>Number.isInteger(n)&&n>=0))throw Error('Crop margins must be non-negative whole pixels');let w=im.width-l-r,h=im.height-t-b;if(w<1||h<1)throw Error('Crop removes entire image');const o=rgb(w,h);for(let y=0;y<h;y++)o.data.set(im.data.subarray(((y+t)*im.width+l)*4,((y+t)*im.width+l+w)*4),y*w*4);return o}
+export function cropAligned(im,p={}){const [l,t,r,b]=['cropLeft','cropTop','cropRight','cropBottom'].map(k=>Number(p[k]??0));if(![l,t,r,b].every(n=>Number.isInteger(n)&&n>=0))throw Error('Crop margins must be non-negative whole pixels');let w=im.width-l-r,h=im.height-t-b;if(w<1||h<1)throw Error('Crop removes entire image');const o=rgb(w,h);if(im.heightField)o.heightField=new Float32Array(w*h);for(let y=0;y<h;y++){o.data.set(im.data.subarray(((y+t)*im.width+l)*4,((y+t)*im.width+l+w)*4),y*w*4);if(o.heightField)o.heightField.set(im.heightField.subarray((y+t)*im.width+l,(y+t)*im.width+l+w),y*w)}return o}
 // Robust plane fit in log luminance; remove smooth directional illumination without
 // blurring the weave / masonry detail or imposing wraparound illumination.
 export function equalizePlane(im,amount=1){
