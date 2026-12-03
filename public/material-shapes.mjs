@@ -15,15 +15,15 @@ function walnutFiber(u,v,salt,frequency){
  const tau=2*Math.PI,n=Math.max(4,Math.round(frequency));
  // Tangential-sawn cathedral grain: curvature changes smoothly across the board,
  // while nested growth bands vary in width and vessel density.
- const arch=.044*Math.cos(tau*v)*Math.sin(tau*2*u+.7)+.023*Math.cos(tau*2*v+.4);
- const broad=(noise(u,v,salt+3,3)-.5)*.12,local=(noise(u,v,salt+31,7)-.5)*.035;
+ const arch=.024*Math.cos(tau*v)*Math.sin(tau*2*u+.7)+.012*Math.cos(tau*2*v+.4);
+ const broad=(noise(u,v,salt+3,3)-.5)*.075,local=(noise(u,v,salt+31,7)-.5)*.015;
  const cross=u+arch+broad+local;
  const growth=anisotropicNoise(cross,v,salt+43,Math.max(5,n-3),3);
  const slow=anisotropicNoise(cross,v,salt+67,Math.max(3,Math.round(n*.5)),2);
  const phase=tau*(n*cross+.72*(slow-.5)+.18*(growth-.5));
  const band=.5+.5*Math.sin(phase),late=band**5,earlywood=(1-band)**2;
- const fibre=anisotropicNoise(cross,v,salt+103,n*10,6);
- const vessel=anisotropicNoise(cross,v,salt+127,n*17,11);
+ const fibre=anisotropicNoise(cross,v,salt+103,n*10,4);
+ const vessel=anisotropicNoise(cross,v,salt+127,n*17,7);
  const pores=Math.max(0,1-vessel*2.1)**3*(.35+.65*earlywood);
  return Math.max(0,Math.min(1,.22+.24*slow+.26*fibre+.32*late*(.48+.52*growth)-.32*pores));
 }
