@@ -24,3 +24,16 @@ test('independently measured black levels correct additive camera pedestal befor
  assert.throws(()=>lightCalibration({topBlack:.21}),/black level/);
  const example=syntheticFourLights(20,16);assert.deepEqual(calibratedNormal(example).out.data,calibratedNormal(example,{topBlack:0,rightBlack:0,bottomBlack:0,leftBlack:0}).out.data);
 });
+
+test('subpixel linear-luminance registration improves a displaced independent analytic surface without inventing edge samples',()=>{
+ const w=64,h=48,p={lightEncoding:'linear',rightDX:2.35,bottomDY:-1.6,leftDX:-.75,leftDY:.55},cal=lightCalibration(p);
+ const truth=(x,y)=>{const nx=.24*Math.sin(x*.19),ny=.21*Math.cos(y*.23);return [nx,ny,Math.sqrt(1-nx*nx-ny*ny)]};
+ const imgs=cal.map(q=>{const im=rgb(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const xx=x-q.offset[0],yy=y-q.offset[1],n=truth(xx,yy),z=Math.round(255*(.39+.06*Math.sin(xx*.15+yy*.12))*q.vector.reduce((a,v,i)=>a+v*n[i],0));im.data.set([z,z,z,255],(y*w+x)*4)}return im});
+ const r=calibratedNormal(imgs,p),bad=calibratedNormal(imgs,{...p,rightDX:0,bottomDY:0,leftDX:0,leftDY:0});assert.deepEqual(r.report.crop,{x:1,y:2,width:60,height:45});assert.equal(r.report.registration.fractional,true);assert.equal(r.report.counts.full,60*45);
+ function error(q){let total=0,N=0;const {x,y,width,height}=q.report.crop;for(let j=0;j<height;j++)for(let i=0;i<width;i++){const k=(j*width+i)*4;if(!q.out.data[k+3])continue;const n=truth(x+i,y+j),v=[0,1,2].map(c=>q.out.data[k+c]/127.5-1);total+=Math.acos(Math.max(-1,Math.min(1,n.reduce((a,z,c)=>a+z*v[c],0)/Math.hypot(...v))))*180/Math.PI;N++}return total/N}
+ assert.ok(error(r)<1.2);assert.ok(error(r)<error(bad)*.5);
+ // A contributing clipped texel must not become valid through averaging.
+ imgs[1].data.set([255,255,255,255],((12)*w+12)*4);
+ const q=calibratedNormal(imgs,p);assert.ok(q.report.rejectionReasons.right.clipped>0);
+ const strict=calibratedNormal(imgs,{...p,lightRequireFour:true});assert.equal(strict.report.counts.partial,0);assert.ok(strict.report.strictRejected>0);assert.equal(strict.report.minimumObservations,4);
+});

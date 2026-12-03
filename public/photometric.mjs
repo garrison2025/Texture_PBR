@@ -6,7 +6,7 @@ function num(x,min,max,label,integer=false){if(!Number.isFinite(x)||x<min||x>max
 export function lightCalibration(p={}){
  const indices=DIRECTIONS.map((d,i)=>num(p[d+'Index']??i+1,1,4,d+' image number',true)-1);
  if(new Set(indices).size!==4)throw Error('Choose four distinct image numbers');
- return DIRECTIONS.map((d,i)=>{const angle=num(p[d+'Angle']??45,0,80,d+' angle'),azimuth=num(p[d+'Azimuth']??DEFAULT_AZIMUTHS[i],0,360,d+' azimuth'),gain=num(p[d+'Gain']??1,.25,4,d+' exposure'),black=num(p[d+'Black']??0,0,.2,d+' measured linear black level'),dx=num(p[d+'DX']??0,-128,128,d+' X offset',true),dy=num(p[d+'DY']??0,-128,128,d+' Y offset',true),s=Math.sin(angle*Math.PI/180),c=Math.cos(angle*Math.PI/180);const phi=azimuth*Math.PI/180,cos=Math.abs(Math.cos(phi))<1e-14?0:Math.cos(phi),sin=Math.abs(Math.sin(phi))<1e-14?0:Math.sin(phi);return {direction:d,index:indices[i],angleFromNormal:angle,azimuthDegrees:azimuth,relativeExposure:gain,linearBlackLevel:black,offset:[dx,dy],vector:[s*cos,s*sin,c]}});
+ return DIRECTIONS.map((d,i)=>{const angle=num(p[d+'Angle']??45,0,80,d+' angle'),azimuth=num(p[d+'Azimuth']??DEFAULT_AZIMUTHS[i],0,360,d+' azimuth'),gain=num(p[d+'Gain']??1,.25,4,d+' exposure'),black=num(p[d+'Black']??0,0,.2,d+' measured linear black level'),dx=num(p[d+'DX']??0,-128,128,d+' X offset'),dy=num(p[d+'DY']??0,-128,128,d+' Y offset'),s=Math.sin(angle*Math.PI/180),c=Math.cos(angle*Math.PI/180);const phi=azimuth*Math.PI/180,cos=Math.abs(Math.cos(phi))<1e-14?0:Math.cos(phi),sin=Math.abs(Math.sin(phi))<1e-14?0:Math.sin(phi);return {direction:d,index:indices[i],angleFromNormal:angle,azimuthDegrees:azimuth,relativeExposure:gain,linearBlackLevel:black,offset:[dx,dy],vector:[s*cos,s*sin,c]}});
 }
 function inverse3(a){
  const m=a.map((row,i)=>[...row,...[0,1,2].map(j=>i===j?1:0)]);
@@ -17,23 +17,45 @@ export function calibratedNormal(images,p={}){
  if(!Array.isArray(images)||images.length!==4)throw Error('Select exactly four calibrated photos');
  const {width:w,height:h}=images[0];if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h*4>16777216||images.some(im=>im.width!==w||im.height!==h||im.data?.length!==w*h*4))throw Error('Four photos must share dimensions and combined 16 MP limit');
  const encoding=p.lightEncoding??'srgb';if(!['srgb','linear'].includes(encoding))throw Error('Invalid photo intensity encoding');
- const decode=encoding==='linear'?x=>x:lin;
- const cal=lightCalibration(p),x0=Math.max(0,...cal.map(q=>-q.offset[0])),y0=Math.max(0,...cal.map(q=>-q.offset[1])),x1=Math.min(w,...cal.map(q=>w-q.offset[0])),y1=Math.min(h,...cal.map(q=>h-q.offset[1])),W=x1-x0,H=y1-y0;
+ const decode=encoding==='linear'?x=>x:lin,table=Float64Array.from({length:256},(_,i)=>decode(i/255));
+ const cal=lightCalibration(p),x0=Math.ceil(Math.max(0,...cal.map(q=>-q.offset[0]))),y0=Math.ceil(Math.max(0,...cal.map(q=>-q.offset[1]))),x1=Math.floor(Math.min(w,...cal.map(q=>w-q.offset[0]))),y1=Math.floor(Math.min(h,...cal.map(q=>h-q.offset[1]))),W=x1-x0,H=y1-y0;
+ // Integer paths keep exactly the original sample and math. Fractional offsets
+ // interpolate decoded linear luminance, never gamma-encoded intensities.
+ const samplers=cal.map(q=>{
+  const dx=Math.floor(q.offset[0]),dy=Math.floor(q.offset[1]),fx=q.offset[0]-dx,fy=q.offset[1]-dy;
+  const taps=[[0,(1-fx)*(1-fy)],[4,fx*(1-fy)],[w*4,(1-fx)*fy],[w*4+4,fx*fy]].filter(t=>t[1]>0);
+  return {data:images[q.index].data,offset:(dy*w+dx)*4,taps};
+ });
+ const minObservations=p.lightRequireFour?4:3,rejectionReasons=Object.fromEntries(DIRECTIONS.map(d=>[d,{transparent:0,clipped:0,lowSignal:0}]));
  if(W<1||H<1||W*H<w*h*.25)throw Error('Manual offsets leave insufficient shared image area');
  const solvers=new Map();for(let mask=0;mask<16;mask++){const ids=[0,1,2,3].filter(i=>mask&(1<<i));if(ids.length<3)continue;const ata=[0,1,2].map(i=>[0,1,2].map(j=>ids.reduce((s,k)=>s+cal[k].vector[i]*cal[k].vector[j],0))),inv=inverse3(ata);if(inv){const norm=a=>Math.max(...a.map(row=>row.reduce((s,v)=>s+Math.abs(v),0))),condition=norm(ata)*norm(inv);if(condition<=400)solvers.set(mask,{ids,condition,coeff:inv.map(row=>ids.map(k=>row.reduce((s,v,j)=>s+v*cal[k].vector[j],0)))})}}
  if(!solvers.has(15))throw Error('Light directions are degenerate or too poorly conditioned; use more widely separated lights');
- const out=rgb(W,H),confidence=rgb(W,H),counts={full:0,partial:0,invalid:0},rejected=[0,0,0,0];let residualSum=0,maxResidual=0;
+ const out=rgb(W,H),confidence=rgb(W,H),counts={full:0,partial:0,invalid:0},rejected=[0,0,0,0],obs=new Float64Array(4);let residualSum=0,maxResidual=0,strictRejected=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  let mask=0;const obs=[0,0,0,0];for(let k=0;k<4;k++){const q=cal[k],a=images[q.index].data,i=((y+y0+q.offset[1])*w+x+x0+q.offset[0])*4,lum=.2126*decode(a[i]/255)+.7152*decode(a[i+1]/255)+.0722*decode(a[i+2]/255);const signal=lum-q.linearBlackLevel;if(a[i+3]<250||signal<=.002||Math.max(a[i],a[i+1],a[i+2])>=254){rejected[k]++;continue}obs[k]=signal/q.relativeExposure;mask|=1<<k}
+  let mask=0;obs.fill(0);const origin=((y+y0)*w+x+x0)*4;
+  for(let k=0;k<4;k++){
+   const q=cal[k],s=samplers[k],a=s.data,i=origin+s.offset;let lum=0,reason=null;
+   for(const [delta,weight] of s.taps){
+    const j=i+delta;
+    if(a[j+3]<250){reason='transparent';break}
+    if(Math.max(a[j],a[j+1],a[j+2])>=254){reason='clipped';break}
+    lum+=weight*(.2126*table[a[j]]+.7152*table[a[j+1]]+.0722*table[a[j+2]]);
+   }
+   const signal=lum-q.linearBlackLevel;
+   if(!reason&&signal<=.002)reason='lowSignal';
+   if(reason){rejected[k]++;rejectionReasons[q.direction][reason]++;continue}
+   obs[k]=signal/q.relativeExposure;mask|=1<<k;
+  }
   const solver=solvers.get(mask),i=(y*W+x)*4;let n=null,c=0;
-  if(solver){const {ids,coeff}=solver,g=coeff.map(row=>row.reduce((s,v,j)=>s+v*obs[ids[j]],0)),len=Math.hypot(...g),r=Math.sqrt(ids.reduce((s,k)=>s+(cal[k].vector.reduce((a,v,j)=>a+v*g[j],0)-obs[k])**2,0)/ids.length)/Math.max(.001,ids.reduce((s,k)=>s+obs[k],0)/ids.length);
+  if(solver&&solver.ids.length<minObservations)strictRejected++;
+  if(solver&&solver.ids.length>=minObservations){const {ids,coeff}=solver,g=coeff.map(row=>row.reduce((s,v,j)=>s+v*obs[ids[j]],0)),len=Math.hypot(...g),r=Math.sqrt(ids.reduce((s,k)=>s+(cal[k].vector.reduce((a,v,j)=>a+v*g[j],0)-obs[k])**2,0)/ids.length)/Math.max(.001,ids.reduce((s,k)=>s+obs[k],0)/ids.length);
    if(len>.015&&g[2]>0&&r<=.20){n=g.map(v=>v/len);c=ids.length===4?255:128;residualSum+=r;maxResidual=Math.max(maxResidual,r)}}
   if(c===255)counts.full++;else if(c===128)counts.partial++;else counts.invalid++;
   // No inferred normal when insufficient observations; neutral RGB is only a transparent sentinel.
   out.data.set(n?[...n.map(v=>(v*.5+.5)*255),255]:[128,128,255,0],i);confidence.data.set([c,c,c,255],i);
  }
  const pixels=W*H,valid=counts.full+counts.partial;
- return {out,confidence,low:(counts.partial+counts.invalid)/pixels,report:{schema:1,model:'calibrated linear Lambertian least squares with optional measured black level subtraction before exposure normalization; partial three-direction solution lacks redundancy; invalid normals transparent',synthetic:!!p.lightSynthetic,intensityEncoding:encoding,normalEquationCondition:solvers.get(15).condition,sourceDimensions:[w,h],crop:{x:x0,y:y0,width:W,height:H},calibration:cal,counts,rejectedByDirection:Object.fromEntries(DIRECTIONS.map((d,i)=>[d,rejected[i]])),meanRelativeResidual:valid?residualSum/valid:null,maxRelativeResidual:valid?maxResidual:null,limitations:'Fixed camera, known relative exposures, diffuse near-planar sample. Optional uniform black level must be independently measured in linear intensity; cannot correct spatially varying ambient lighting or specular reflections. Integer translations only; no automatic registration or physical measurement.'}};
+ return {out,confidence,low:(counts.partial+counts.invalid)/pixels,report:{schema:1,model:'calibrated linear Lambertian least squares with optional measured black level subtraction before exposure normalization; partial three-direction solution lacks redundancy; invalid normals transparent',synthetic:!!p.lightSynthetic,intensityEncoding:encoding,normalEquationCondition:solvers.get(15).condition,sourceDimensions:[w,h],crop:{x:x0,y:y0,width:W,height:H},calibration:cal,registration:{method:'manual subpixel translation; bilinear interpolation of decoded linear luminance; clipped or transparent contributing samples rejected',fractional:cal.some(q=>q.offset.some(v=>!Number.isInteger(v)))},minimumObservations:minObservations,strictRejected,rejectionReasons,counts,rejectedByDirection:Object.fromEntries(DIRECTIONS.map((d,i)=>[d,rejected[i]])),meanRelativeResidual:valid?residualSum/valid:null,maxRelativeResidual:valid?maxResidual:null,limitations:'Fixed camera, known relative exposures, diffuse near-planar sample. Optional uniform black level must be independently measured in linear intensity; cannot correct spatially varying ambient lighting or specular reflections. Manual subpixel translations only; no automatic registration, rotation/perspective correction or physical measurement.'}};
 }
 export function syntheticFourLights(w=96,h=64){
  const cal=lightCalibration(),images=Array.from({length:4},()=>rgb(w,h));
