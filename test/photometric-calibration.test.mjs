@@ -60,3 +60,10 @@ test('fixed calibrated color channel excludes unrelated clipped channels and cou
  imgs[0].data[7]=0;imgs[0].data[11]=0;imgs[1].data[11]=0;
  const q=calibratedNormal(imgs,{...p,lightChannel:'green',lightRequireFour:true});assert.equal(q.report.counts.invalid,2);assert.equal(q.report.invalidReasons.strictFourRequired,1);assert.equal(Object.values(q.report.invalidReasons).reduce((a,b)=>a+b,0),q.report.counts.invalid);
 });
+
+test('real-capture diagnostics report actual exposure span and invalid coverage without altering normal output',()=>{
+ const images=syntheticFourLights(16,12),base=calibratedNormal(images);
+ assert.equal(base.report.captureDiagnostics.exposureRatio,1);assert.equal(base.report.captureDiagnostics.validFraction,1);assert.equal(base.report.captureDiagnostics.advisories.length,0);
+ const q=calibratedNormal(images,{topGain:.4,rightGain:1.6});assert.equal(q.report.captureDiagnostics.exposureRatio,4);assert.ok(q.report.captureDiagnostics.advisories.some(x=>x.includes('2:1')));assert.equal(q.report.captureDiagnostics.validFraction,(q.report.counts.full+q.report.counts.partial)/(16*12));
+ assert.deepEqual(calibratedNormal(images).out.data,base.out.data);
+});
