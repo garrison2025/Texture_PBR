@@ -3,7 +3,7 @@
     "10": [
       "Create a metallic mask with explicit dielectric, metal, threshold or constant modes.",
       "Use zero for a dielectric and one for bare metal; mixed pixels can represent a coverage mask.",
-      "Threshold mode is only a brightness-based estimate. Choose a constant when you know the material.",
+      "Threshold mode is only a brightness-based estimate. Choose a constant when you know the material. Optional second-image mask applies a manually selected metallic value without altering unselected regions.",
       "Export linear mask data and verify the material in its renderer."
     ],
     "11": [
@@ -21,7 +21,7 @@
     "13": [
       "Generate a colored emission texture from a brightness mask.",
       "Import a texture with regions intended to emit light.",
-      "Adjust threshold, color and strength. Inspect the result before export.",
+      "Adjust threshold, color and strength. Inspect the result before export. Select either brightness or a circular hue range with a minimum saturation threshold.",
       "The emitted appearance depends on exposure and the destination engine; it is not a measured luminance map."
     ],
     "14": [
@@ -51,7 +51,7 @@
     "30": [
       "Blend aligned textures and apply color corrections in the browser.",
       "Import base and layer images of equal size; for a mask, import the third image.",
-      "Adjust mix, hue, saturation, levels and gamma in the appropriate operation mode.",
+      "Adjust mix, hue, saturation, levels and gamma in the appropriate operation mode. Layer compositing uses linear-light premultiplied source-over and respects mask alpha.",
       "Color correction is intended for color textures, not encoded normal vectors or physical scalar maps."
     ],
     "33": [
@@ -165,7 +165,7 @@
     "09": [
       "Estimate or manually set roughness and derive compatible smoothness.",
       "Roughness is linear scalar data; higher values generally produce wider highlights.",
-      "Use the manual constant mode or the brightness estimate. Smoothness is computed as one minus roughness.",
+      "Use the manual constant mode or the brightness estimate. Smoothness is computed as one minus roughness. Import a same-size grayscale mask as the second file for regional roughness overrides; smoothness remains its compatible complement.",
       "Gloss is only interchangeable under a compatible shader definition. An image does not uniquely determine roughness."
     ]
   },
