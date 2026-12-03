@@ -345,3 +345,27 @@ test('knit revisions retain aligned strip exports for both existing recipes',asy
   for(const [key,blob] of Object.entries(output.maps))await inspectExportPNG(blob,{width,height,key,reference:reference[key]});
  }
 });
+
+test('ash and birch stay tileable without dominant regular growth bands',()=>{
+ for(const [variant,frequency] of [[4,32],[5,46]]){
+  for(const seed of [42,177]){
+   const size=384,material=structuredMaterial('wood',size,size,seed,variant);
+   let frequencyEnergy=0;
+   for(let y=0;y<size;y++){
+    let sum=0,squares=0,real=0,imaginary=0;
+    for(let x=0;x<size;x++){
+     const red=material.data[4*(y*size+x)],phase=2*Math.PI*frequency*x/size;
+     sum+=red;
+     squares+=red*red;
+     real+=red*Math.cos(phase);
+     imaginary+=red*Math.sin(phase);
+    }
+    frequencyEnergy+=(real*real+imaginary*imaginary)/Math.max(1,size*squares-sum*sum);
+   }
+   assert.ok(frequencyEnergy/size<.0045,'A regular dominant growth band should not return');
+   const doubled=structuredMaterial('wood',size,8,seed,variant,1,{startY:8,fullHeight:8});
+   const first=structuredMaterial('wood',size,8,seed,variant);
+   assert.deepEqual(doubled.data,first.data,'The material must wrap over a full vertical period');
+  }
+ }
+});

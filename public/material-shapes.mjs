@@ -31,12 +31,29 @@ function walnutFiber(u,v,salt,frequency){
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
  const salt=seed+(idx%4096)*13;
  if(variant===1)return walnutFiber(u,v,salt,frequency);
- const warp=(noise(u,v,salt+3,4)-.5)*(variant===5?.065:.055)+(noise(u,v,salt+23,11)-.5)*.019;
+ const warp=(noise(u,v,salt+3,4)-.5)*.055+(noise(u,v,salt+23,11)-.5)*.019;
+ const cross=u+warp;
+ if(variant===4||variant===5){
+  const ash=variant===4;
+  const bands=anisotropicNoise(cross,v,salt+43,Math.round(frequency*.56),ash?3:5);
+  const groups=anisotropicNoise(cross,v,salt+87,Math.round(frequency*.24),ash?2:4);
+  const phase=frequency*cross+1.35*(bands-.5)+1.15*(groups-.5);
+  const latewood=(.5+.5*Math.cos(2*Math.PI*phase))**(ash?4:2);
+  const fibers=anisotropicNoise(cross,v,salt+103,frequency*(ash?5:6),ash?9:17);
+  const vessels=anisotropicNoise(cross,v,salt+151,frequency*(ash?8:7),ash?13:24);
+  const pores=Math.max(0,1-vessels*(ash?2.15:2.75))**3;
+  return Math.max(0,Math.min(1,.23+.22*groups+.20*bands+.27*fibers
+   +latewood*(ash?.22:.12)*(.28+.72*bands)-pores*(ash?.37:.14)));
+ }
  const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
- const phase=(u+warp+growth*.08)*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
- const band=.5+.5*Math.sin(2*Math.PI*phase);
- const latewood=Math.pow(band,1.65);
- if([3,4,5].includes(variant)){const fiber=anisotropicNoise(u+warp,v,salt+103,frequency*(variant===5?6:4),variant===5?7:4),long=anisotropicNoise(u+warp,v,salt+127,Math.max(4,frequency),2),vessel=anisotropicNoise(u+warp,v,salt+151,frequency*8,variant===4?11:5),pore=Math.max(0,1-vessel*(variant===4?1.9:2.6))**3;return Math.max(0,Math.min(1,.19+(variant===5?.20:.31)*latewood+.33*fiber+.19*long-(variant===4?.34:.20)*pore))}return .14+.72*latewood+.12*streak;
+ const phase=(cross+growth*.08)*frequency+.17*streak;
+ const latewood=(.5+.5*Math.sin(2*Math.PI*phase))**1.65;
+ if(variant===3){
+  const fiber=anisotropicNoise(cross,v,salt+103,frequency*4,4),long=anisotropicNoise(cross,v,salt+127,Math.max(4,frequency),2);
+  const vessel=anisotropicNoise(cross,v,salt+151,frequency*8,5),pore=Math.max(0,1-vessel*2.6)**3;
+  return Math.max(0,Math.min(1,.19+.31*latewood+.33*fiber+.19*long-.20*pore));
+ }
+ return .14+.72*latewood+.12*streak;
 }
 // A local neighborhood of deterministic curved blades; no image assets or remote scans.
 export function bladeField(u,v,seed,cells=36,variant=0){
