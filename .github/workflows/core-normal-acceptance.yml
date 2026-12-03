@@ -2,7 +2,7 @@ name: One-time 36 core recipe normal comparison
 on:
   workflow_dispatch:
   push:
-    branches: [build/release-audit, release/current-core-and-seo-20261203]
+    branches: [build/release-audit, release/current-core-and-seo-20261203, release/all-feature-contracts-20261203]
     paths: ['.github/workflows/core-normal-acceptance.yml']
 permissions:
   contents: read
