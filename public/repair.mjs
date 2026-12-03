@@ -7,8 +7,8 @@ export function planOverlap(im,fraction=.15,method='cut',vertical=false){
  const k=Math.max(2,Math.min(Math.floor(w/3),Math.round(w*clamp(fraction,.03,.33)))),W=w-k;
  if(k*h>6000000)throw Error('Overlap search exceeds its working budget; resize input or reduce overlap');
  const parents=new Int8Array(k*h),prev=new Float64Array(k),next=new Float64Array(k);
- const lum=(x,y)=>{let i=at(x,mod(y,h));return .2126*a[i]+.7152*a[i+1]+.0722*a[i+2]};
- const cost=(x,y)=>{let i=at(x,y),j=at(x+W,y),d=0;for(let c=0;c<4;c++)d+=Math.abs(a[i+c]-a[j+c]);let g=Math.abs((lum(x,y+1)-lum(x,y-1))-(lum(x+W,y+1)-lum(x+W,y-1)));return d+(method==='structure'?2.5*g:.3*g)+.05*Math.abs(x-k/2)};
+ const lum=(x,y)=>{let i=at(x,mod(y,h));return im.heightField?255*im.heightField[i/4]:.2126*a[i]+.7152*a[i+1]+.0722*a[i+2]};
+ const cost=(x,y)=>{let i=at(x,y),j=at(x+W,y),d=0;if(im.heightField)d=765*Math.abs(im.heightField[i/4]-im.heightField[j/4])+Math.abs(a[i+3]-a[j+3]);else for(let c=0;c<4;c++)d+=Math.abs(a[i+c]-a[j+c]);let g=Math.abs((lum(x,y+1)-lum(x,y-1))-(lum(x+W,y+1)-lum(x+W,y-1)));return d+(method==='structure'?2.5*g:.3*g)+.05*Math.abs(x-k/2)};
  for(let y=0;y<h;y++){for(let x=0;x<k;x++){let best=prev[x],step=0;if(x>0&&prev[x-1]+1<best){best=prev[x-1]+1;step=-1}if(x+1<k&&prev[x+1]+1<best){best=prev[x+1]+1;step=1}next[x]=cost(x,y)+best;parents[y*k+x]=step}prev.set(next)}
  let end=0;for(let x=1;x<k;x++)if(prev[x]<prev[end])end=x;
  const path=new Int32Array(h);for(let y=h-1;y>=0;y--){path[y]=end;end+=parents[y*k+end]}

@@ -2,7 +2,7 @@ import {rgb,clamp,mod} from './engine.mjs';
 import {alignedImage,copySample,mixSamples,axisView,normalizeAligned} from './seam-samples.mjs';
 // Bounded s-t min-cut of a downsampled periodic overlap. Edges carry color/gradient disagreement.
 function minCut(gw,gh,cost){let N=gw*gh,S=N,T=N+1,g=Array.from({length:N+2},()=>[]);const link=(u,v,c)=>{let a={v,c,rev:g[v].length},b={v:u,c:0,rev:g[u].length};g[u].push(a);g[v].push(b)};for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let i=y*gw+x;if(x===0)link(S,i,1e9);if(x===gw-1)link(i,T,1e9);for(const j of [...(x+1<gw?[i+1]:[]),...((y+1<gh||gh>2)?[((y+1)%gh)*gw+x]:[])]){let c=1+(cost[i]+cost[j])*.5;link(i,j,c);link(j,i,c)}}const level=new Int32Array(N+2),ptr=new Int32Array(N+2),queue=new Int32Array(N+2);function bfs(){level.fill(-1);level[S]=0;let r=0,n=1;queue[0]=S;while(r<n){let u=queue[r++];for(const e of g[u])if(e.c>1e-7&&level[e.v]<0){level[e.v]=level[u]+1;queue[n++]=e.v}}return level[T]>=0}function dfs(u,f){if(u===T)return f;while(ptr[u]<g[u].length){let e=g[u][ptr[u]];if(e.c>1e-7&&level[e.v]===level[u]+1){let v=dfs(e.v,Math.min(f,e.c));if(v>1e-7){e.c-=v;g[e.v][e.rev].c+=v;return v}}ptr[u]++}return 0}let rounds=0;while(bfs()){if(++rounds>2048)throw Error('Graph cut exceeded iteration budget');ptr.fill(0);while(dfs(S,1e9)>1e-7){}}return Uint8Array.from({length:N},(_,i)=>level[i]>=0?0:1)}
-export function graphPlan(im,fraction=.15,vertical=false){const {w,h,at}=axisView(im,vertical),a=im.data;if(w<8||h<8||w*h>16777216||im.heightField&&w*h>4194304)throw Error('Graph cut needs 8px minimum, up to 4096² RGBA8 pixels or 4 MP scalar');const k=Math.max(2,Math.min(Math.floor(w/3),Math.round(w*clamp(fraction,.03,.33)))),W=w-k,gw=Math.min(32,k),gh=Math.min(48,h),cost=new Float64Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let xx=Math.round(x*(k-1)/(gw-1)),yy=Math.round(y*(h-1)/(gh-1)),p=at(xx,yy),q=at(xx+W,yy),d=0;for(let c=0;c<4;c++){d+=Math.abs(a[p+c]-a[q+c]);const pn=at(xx,mod(yy+1,h)),qn=at(xx+W,mod(yy+1,h));d+=.5*Math.abs(a[pn+c]-a[p+c]-a[qn+c]+a[q+c])}cost[y*gw+x]=d}return {width:w,height:h,vertical,k,gw,gh,mask:minCut(gw,gh,cost)}}
+export function graphPlan(im,fraction=.15,vertical=false){const {w,h,at}=axisView(im,vertical),a=im.data;if(w<8||h<8||w*h>16777216)throw Error('Graph cut needs 8px minimum, up to 4096² pixels');const k=Math.max(2,Math.min(Math.floor(w/3),Math.round(w*clamp(fraction,.03,.33)))),W=w-k,gw=Math.min(32,k),gh=Math.min(48,h),cost=new Float64Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let xx=Math.round(x*(k-1)/(gw-1)),yy=Math.round(y*(h-1)/(gh-1)),p=at(xx,yy),q=at(xx+W,yy),d=0;for(let c=0;c<4;c++){const pn=at(xx,mod(yy+1,h)),qn=at(xx+W,mod(yy+1,h));if(im.heightField&&c<3){const f=im.heightField;d+=255*(Math.abs(f[p/4]-f[q/4])+.5*Math.abs(f[pn/4]-f[p/4]-f[qn/4]+f[q/4]))}else{d+=Math.abs(a[p+c]-a[q+c]);d+=.5*Math.abs(a[pn+c]-a[p+c]-a[qn+c]+a[q+c])}}cost[y*gw+x]=d}return {width:w,height:h,vertical,k,gw,gh,mask:minCut(gw,gh,cost)}}
 function apply(im,p,kind='color'){const {w,h,at,allocate}=axisView(im,p.vertical);if(w!==p.width||h!==p.height)throw Error('Aligned texture dimensions differ');const W=w-p.k,o=allocate(W,h),dest=axisView(o,p.vertical).at;for(let y=0;y<h;y++)for(let x=0;x<W;x++){const i=at(x,y),j=dest(x,y);if(x>=p.k){copySample(im,o,i,j);continue}const q=at(x+W,y),X=Math.round(x*(p.gw-1)/(p.k-1)),Y=Math.round(y*(p.gh-1)/(h-1));let t=p.mask[Y*p.gw+X];if(x===0)t=0;if(x===p.k-1)t=1;mixSamples(im,o,j,[q,i],[1-t,t],kind)}return o}
 export function graphRepair(im,fraction){const x=graphPlan(im,fraction),mid=apply(im,x),y=graphPlan(mid,fraction,true);return {out:apply(mid,y),plan:{x,y}}}
 export function graphAligned(im,plan,kind='data'){return normalizeAligned(apply(apply(im,plan.x,kind),plan.y,kind),kind)}
@@ -12,11 +12,11 @@ export function chooseOffset(im){const {width:w,height:h,data:a}=im;let best={x:
 // edges of each local donor window; interpolate neighbouring windows to avoid
 // transverse discontinuities caused by non-overlapping patch blocks.
 export function patchPlan(im,band=.08,vertical=false){
- const {w,h,at}=axisView(im,vertical),a=im.data;if(w<16||h<16||w*h>16777216||im.heightField&&w*h>4194304)throw Error('Patch repair needs 16px minimum, up to 4096² RGBA8 pixels or 4 MP scalar');
+ const {w,h,at}=axisView(im,vertical),a=im.data;if(w<16||h<16||w*h>16777216)throw Error('Patch repair needs 16px minimum, up to 4096² pixels');
  const r=Math.max(2,Math.min(12,Math.floor((w-2)/4),Math.round(Math.min(w,h)*clamp(band,.02,.12))));
  const count=Math.ceil(h/r),centres=Array.from({length:count},(_,i)=>Math.floor(i*h/count)),donors=[];
  const idx=(x,y)=>at(mod(x,w),mod(y,h));
- const lum=i=>.2126*a[i]+.7152*a[i+1]+.0722*a[i+2];
+ const lum=i=>im.heightField?255*im.heightField[i/4]:.2126*a[i]+.7152*a[i+1]+.0722*a[i+2];
  const stride=Math.max(1,Math.floor(r/3)),left=2*r,right=w-1-2*r;
  for(const cy of centres){
   let best=null;
@@ -25,7 +25,7 @@ export function patchPlan(im,band=.08,vertical=false){
    for(let j=-r;j<=r;j+=stride)for(const side of [-1,1]){
     const x=side*r,p=idx(x,cy+j),q=idx(sx+x,sy+j);
     const alpha=Math.min(a[p+3],a[q+3])/255;
-    for(let c=0;c<3;c++)cost+=alpha*Math.abs(a[p+c]-a[q+c]);
+    if(im.heightField)cost+=alpha*765*Math.abs(im.heightField[p/4]-im.heightField[q/4]);else for(let c=0;c<3;c++)cost+=alpha*Math.abs(a[p+c]-a[q+c]);
     cost+=Math.abs(a[p+3]-a[q+3]);
     cost+=alpha*(Math.abs((lum(idx(x,cy+j+1))-lum(idx(x,cy+j-1)))-(lum(idx(sx+x,sy+j+1))-lum(idx(sx+x,sy+j-1))))+.7*Math.abs((lum(idx(x+1,cy+j))-lum(idx(x-1,cy+j)))-(lum(idx(sx+x+1,sy+j))-lum(idx(sx+x-1,sy+j)))));
    }
