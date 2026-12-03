@@ -60,3 +60,11 @@ test('fixed calibrated color channel excludes unrelated clipped channels and cou
  imgs[0].data[7]=0;imgs[0].data[11]=0;imgs[1].data[11]=0;
  const q=calibratedNormal(imgs,{...p,lightChannel:'green',lightRequireFour:true});assert.equal(q.report.counts.invalid,2);assert.equal(q.report.invalidReasons.strictFourRequired,1);assert.equal(Object.values(q.report.invalidReasons).reduce((a,b)=>a+b,0),q.report.counts.invalid);
 });
+
+test('exposure-weighted solve matches independently known additive-noise model and does not relax rejection',()=>{
+ const p={lightEncoding:'linear',topGain:.28,rightGain:1.8,bottomGain:1.8,leftGain:1.8},n=[.12,.23,Math.sqrt(1-.12**2-.23**2)],cal=lightCalibration(p),imgs=cal.map((q,k)=>{const im=rgb(1,1),v=Math.round(255*(.35*q.relativeExposure*q.vector.reduce((s,x,j)=>s+x*n[j],0)+(k===0?.01:0)));im.data.set([v,v,v,255]);return im});
+ const a=calibratedNormal(imgs,p),b=calibratedNormal(imgs,{...p,lightWeighting:'measured'}),err=r=>{assert.equal(r.out.data[3],255);const v=[0,1,2].map(i=>r.out.data[i]/127.5-1);return Math.acos(Math.max(-1,Math.min(1,v.reduce((s,x,j)=>s+x*n[j],0)/Math.hypot(...v))))};
+ assert.ok(err(b)<err(a));assert.equal(b.report.lightWeighting,'measured');assert.ok(b.report.meanRelativeResidual<=.20);
+ assert.throws(()=>calibratedNormal(imgs,{...p,lightWeighting:'auto-fit'}),/weighting/);
+ const equal=syntheticFourLights(32,24);assert.deepEqual(calibratedNormal(equal).out.data,calibratedNormal(equal,{lightWeighting:'measured'}).out.data);
+});

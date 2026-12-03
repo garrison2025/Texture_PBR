@@ -2,7 +2,7 @@ name: One-time current real photograph and registration acceptance
 on:
   workflow_dispatch:
   push:
-    branches: [release/real-photography-recheck-20261203, fix/photometric-precision-diagnostics]
+    branches: [release/real-photography-recheck-20261203, fix/photometric-precision-diagnostics, fix/photometric-exposure-weighted-20261204]
     paths: ['scripts/prepare-dir-photometric.py','scripts/dir-registration-stress.mjs','public/photometric.mjs','scripts/evaluate-dir-photometric.mjs','.github/workflows/real-photo-registration-acceptance.yml']
 permissions:
   contents: read
