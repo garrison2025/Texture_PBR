@@ -918,17 +918,41 @@
       "scope": "Both products actual 3 repeats on each pinned real photo set. Local uses actual calibrated directions/gains; reference fixed cardinal defaults. Same input bytes, unequal models; validity coverage and absolute scan error must be reported. No physical capture approval; poor Snowman coverage remains."
     },
     "currentCoordinateAlignment20261204": {
-      "state": "NOT_RUN",
-      "sourceRun": 47217581570
+      "state": "PASS_CURRENT_COORDINATE_AND_ENCODING_CONTRACT",
+      "run": 47219492950,
+      "commit": "086c5b8cf8fb6a819dec794ee84c25625193eafe",
+      "artifact": 15782011051,
+      "sourceRun": 47217581570,
+      "algorithmFingerprint": "88cee3934a548a5a4808b3b47926b26361fa3351df5c64e9938d9b70e7ae521b",
+      "imageDigest": "e7121cb9bf7f8724e7f04aedd9baaede83e4467c63126f198dedafd42a4c9802",
+      "recipes": 84,
+      "scalarPixelsChecked": 88080384,
+      "normalSamples": 322392,
+      "maxNormalDegrees": 0.3789123342832545,
+      "maxScalarLSB": 0,
+      "scope": "All 168 archived current sheets rehashed, exact source CRCs for 84 seed-42 512px recipes, independent interior and wrapped Scharr direction and all scalar positions. Not visual/physical signoff."
     },
     "currentCalibratedCoreNormal20261204": {
-      "state": "NOT_RUN",
+      "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION",
+      "run": 47219492918,
+      "commit": "086c5b8cf8fb6a819dec794ee84c25625193eafe",
+      "artifact": 15780816594,
       "sourceRuns": [
         47027910858,
         47068252342,
         47072172690,
         47217713406
-      ]
+      ],
+      "recipes": 36,
+      "actualExports": 216,
+      "heldOutCases": 24,
+      "oursLowerCalibratedP95Cases": 17,
+      "oursExcluded": 0,
+      "referenceExcluded": 198893,
+      "sampleCountPerProduct": 669240,
+      "oursMedianCaseP95": 2.123785538449218,
+      "referenceMedianCaseP95": 3.7849147902265976,
+      "scope": "All current 36 regenerated input hashes and 216 saved real PNG hashes verified. Fit signed slope coefficients from 12 training recipes, evaluate 24 held-out. Reference has large exclusion count and unequal UI settings; only normal task, not whole PBR appearance."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

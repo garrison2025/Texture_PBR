@@ -37,16 +37,34 @@ export function visualEvidenceDigest(records){
  if(!Array.isArray(records)||!records.every(r=>/^[a-z]+-\d\d$/.test(r.id||'')&&/^[a-f0-9]{64}$/.test(r.evidenceSHA256||'')&&/^[a-f0-9]{64}$/.test(r.channelEvidenceSHA256||'')))return null;
  return createHash('sha256').update([...records].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).map(r=>r.id+' '+r.evidenceSHA256+' '+r.channelEvidenceSHA256+'\n').join('')).digest('hex');
 }
-export function visualEvidenceProblems(doc,manifest,currentFingerprint,recipeIds,auditRun){
- const rows=doc?.records,issues=[],fields=['structure','seams','apparentProportion','color','normalDirection','alignment'];
- if(!manifest||manifest.state!=='VERIFIED_IMAGE_DIGESTS'||manifest.sourceRun!==auditRun||manifest.algorithmFingerprint!==currentFingerprint||manifest.recipeCount!==recipeIds.length||!/^[a-f0-9]{64}$/.test(manifest.imageDigest||''))return ['Current material visual evidence manifest missing or stale'];
- if(!Array.isArray(rows)||rows.length!==recipeIds.length||new Set(rows.map(r=>r.id)).size!==recipeIds.length||!recipeIds.every(id=>rows.some(r=>r.id===id)))return ['Visual review recipe set does not match catalog'];
+export const visualFields=Object.freeze(['structure','seams','apparentProportion','color','normalDirection','alignment']);
+const nonempty=s=>typeof s==='string'&&s.trim().length>0;
+function validReviewDate(s){
+ if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+ const t=Date.parse(s);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s;
+}
+// Identity and structure validation are separate from signoff. An incomplete,
+// authentic review can be stored and resumed, but cannot authorize release.
+export function validateVisualReview(doc,manifest,currentFingerprint,recipeIds,auditRun){
+ const rows=doc?.records,issues=[];
+ if(!manifest||manifest.state!=='VERIFIED_IMAGE_DIGESTS'||manifest.sourceRun!==auditRun||manifest.algorithmFingerprint!==currentFingerprint||manifest.recipeCount!==recipeIds.length||!/^[a-f0-9]{64}$/.test(manifest.imageDigest||''))return {issues:['Current material visual evidence manifest missing or stale'],reviewed:0,passed:0,failed:0};
+ if(!Array.isArray(rows)||rows.length!==recipeIds.length||new Set(rows.map(r=>r.id)).size!==recipeIds.length||!recipeIds.every(id=>rows.some(r=>r.id===id)))return {issues:['Visual review recipe set does not match catalog'],reviewed:0,passed:0,failed:0};
  if(doc.sourceRun!==manifest.sourceRun||doc.algorithmFingerprint!==currentFingerprint||visualEvidenceDigest(rows)!==manifest.imageDigest)issues.push('Visual review is not bound to the verified current 168 image hashes');
- const nonempty=s=>typeof s==='string'&&s.trim().length>0;
- if(rows.some(r=>{
-  const scores=fields.map(k=>r.scores?.[k]),total=scores.reduce((a,b)=>a+(Number.isInteger(b)?b:0),0);
-  return r.status!=='PASS'||r.algorithmFingerprint!==currentFingerprint||!scores.every(v=>v===1||v===2)||total<10||r.total!==total||
-   !nonempty(r.reviewer)||!/^\d{4}-\d{2}-\d{2}$/.test(r.checkedAt||'')||!nonempty(r.physicalScaleEvidence)||!nonempty(r.visualEvidence)||!nonempty(r.normalAndAlignmentEvidence);
- }))issues.push('Final six-axis human signoff incomplete, stale or internally inconsistent');
- return issues;
+ let reviewed=0,passed=0,failed=0;
+ for(const r of rows){
+  if(r.algorithmFingerprint!==currentFingerprint){issues.push(r.id+': stale algorithm fingerprint');continue}
+  if(r.status==='NOT_REVIEWED'){if(r.scores!=null||r.total!=null)issues.push(r.id+': unreviewed entry contains a score');continue}
+  const values=visualFields.map(k=>r.scores?.[k]),total=values.reduce((a,b)=>a+(Number.isInteger(b)?b:0),0);
+  if(!['PASS','FAIL'].includes(r.status)||Object.keys(r.scores||{}).length!==6||!values.every(v=>[0,1,2].includes(v))||r.total!==total||!nonempty(r.reviewer)||!validReviewDate(r.checkedAt)){issues.push(r.id+': malformed six-axis review');continue}
+  const meets=values.every(v=>v>0)&&total>=10;
+  if((r.status==='PASS')!==meets||meets&&![r.physicalScaleEvidence,r.visualEvidence,r.normalAndAlignmentEvidence].every(nonempty)){issues.push(r.id+': status/score/evidence contradiction');continue}
+  reviewed++;if(meets)passed++;else failed++;
+ }
+ return {issues,reviewed,passed,failed};
+}
+export function visualEvidenceProblems(doc,manifest,currentFingerprint,recipeIds,auditRun){
+ const r=validateVisualReview(doc,manifest,currentFingerprint,recipeIds,auditRun);
+ if(r.issues.length)return r.issues;
+ if(r.passed!==recipeIds.length)return ['Final six-axis human signoff incomplete: '+r.passed+'/'+recipeIds.length+' pass, '+r.failed+' fail'];
+ return [];
 }
