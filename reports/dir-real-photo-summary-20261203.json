@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "run": 47035510425,
+  "artifact": 15685279842,
+  "commit": "46976a2cf317563f1c9704bac19d69a22d494ed9",
+  "state": "REAL_PHOTO_OBSERVATION_NOT_CARDINAL_CERTIFICATION",
+  "dataset": "data/dir-photometric-source.json",
+  "sourceHashes": {
+    "light_directions.txt": "4cc992edb1569fb151732e15950f0f1cf87870319a4072035b417667dbedb35d",
+    "light_intensities.txt": "c33594caa4036405b4dc9cfa198db76b6bec5a718ae26c28d17c3277e643cf52",
+    "filenames.txt": "eb00f98b461aad01573ee19823634d8e14e401390245056cfbeb58aac46b2c9d",
+    "mask.png": "4385ed582d966d87d4611c301220dba02db40987644084c7bc1bde39dd828f19",
+    "Normal_gt.mat": "e857c3eec816d4ce24481a23e6792347d0167d8460611cbcb816c78e71a25f0f",
+    "008.png": "8e8b21ae15d8445cb8683b3034418151205888ccdb1ee0cc1f3eebedfe6a4959",
+    "112.png": "8a944dd10e9894907b970114b02945fab30989f5ddae411e09723860386c9ffd",
+    "136.png": "12273351a6fcb79fd8f86cf256d180a4b990189ec6fe4e566f48bb85fe86c3d9",
+    "127.png": "dbf3562a44cd433f0a01e0eed5664d8d552b49276fc1443e4dfb7a50735e512f"
+  },
+  "width": 612,
+  "height": 512,
+  "bitDepth": 8,
+  "channels": 3,
+  "truthVariable": "Normal_gt",
+  "validTruthPixels": 44176,
+  "selection": [
+    8,
+    112,
+    136,
+    127
+  ],
+  "params": {
+    "topAngle": 54.88173753419583,
+    "topAzimuth": 90.62328709645702,
+    "topGain": 0.6577073964213951,
+    "rightAngle": 52.56550557676006,
+    "rightAzimuth": 1.4146271471879894,
+    "rightGain": 0.7762678212611233,
+    "bottomAngle": 1.3534737266090513,
+    "bottomAzimuth": 205.0444350162045,
+    "bottomGain": 2.675430580805664,
+    "leftAngle": 50.44943136173012,
+    "leftAzimuth": 177.49042556474836,
+    "leftGain": 1.2237321787388766
+  },
+  "metrics": [
+    {
+      "encoding": "linear",
+      "validPredictions": 32513,
+      "invalid": 11663,
+      "coverage": 0.7359878667149583,
+      "fullConfidence": 32513,
+      "partialConfidence": 0,
+      "meanDegrees": 16.14784276719033,
+      "p95Degrees": 38.311890117584035,
+      "condition": 5.898456439296391
+    },
+    {
+      "encoding": "srgb",
+      "validPredictions": 13879,
+      "invalid": 30297,
+      "coverage": 0.3141751177109743,
+      "fullConfidence": 9605,
+      "partialConfidence": 4274,
+      "meanDegrees": 25.109438011727214,
+      "p95Degrees": 58.48737290214559,
+      "condition": 5.898456439296391
+    }
+  ],
+  "limitations": "Raw 8-bit RGB files, no spatial resampling or gamma conversion. No fitted ground-truth sign or threshold. Display near-field lighting is approximate directional model; one sample, non-cardinal four lights, unknown transfer encoding independently. Original self-made cardinal photo and complete competitor certification remain open."
+}

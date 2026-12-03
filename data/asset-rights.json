@@ -305,6 +305,13 @@
       "sourceManifest": "data/photoderived-fixture-sources.json",
       "url": "https://polyhaven.com/license",
       "scope": "development-only; no copies in public distribution"
+    },
+    {
+      "name": "Display Inverse Rendering (DIR-pms) PlasterPNG test inputs",
+      "license": "CC BY 4.0 dataset card",
+      "url": "https://huggingface.co/datasets/SeokjunChoi/display-inverse-rendering-dataset",
+      "sourceManifest": "data/dir-photometric-source.json",
+      "scope": "One-time development benchmark; not site assets, not self-made photography; no upstream implementation copied"
     }
   ],
   "references": [

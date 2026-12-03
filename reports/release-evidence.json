@@ -699,6 +699,13 @@
       "sourceRun": 47027910858,
       "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION",
       "report": "reports/core-calibrated-summary-20261203.json"
+    },
+    "realPhotographyDIR": {
+      "run": 47035510425,
+      "artifact": 15685279842,
+      "state": "REAL_PHOTO_OBSERVATION_NOT_CARDINAL_CERTIFICATION",
+      "report": "reports/dir-real-photo-summary-20261203.json",
+      "scope": "Actual licensed photographs and scan normal ground truth; not original controlled cardinal capture or competitor quality certification."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

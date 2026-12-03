@@ -13,3 +13,7 @@ Checked 2026-12-03. This is a distribution/source inventory, not a legal ownersh
 | Architextures | Reference only; automated use restricted | [Terms](https://architextures.org/terms) |
 
 No third-party material packs, fonts, externally hosted runtime libraries, competitor UI, or benchmark artifacts are intentionally shipped in dist. The automated distribution inventory checks source/asset membership and the lock; it cannot prove historical authorship or absence of all source-code similarity. One-time reference tool transitive packages and browser/engine binaries are not certified by the recurring npm lock. Preserve their upstream notices if they are distributed separately. Trademarks remain their owners' property; compatibility references do not imply endorsement.
+
+### One-time real photography evaluation
+
+Seokjun Choi, Hoon-Gyu Chung, Yujin Jeon, Giljoo Nam and Seung-Hwan Baek, *A Real-world Display Inverse Rendering Dataset*, ICCV 2025. [Project](https://michaelcsj.github.io/DIR/); [dataset card, CC BY 4.0](https://huggingface.co/datasets/SeokjunChoi/display-inverse-rendering-dataset); [license](https://creativecommons.org/licenses/by/4.0/). DIR-pms PlasterPNG used only in a bounded development experiment. Selected images are decoded/quantized to 8-bit grayscale or RGB without spatial resampling, and tested against supplied scan normals. No photo inputs or ground-truth maps are shipped in the website. This is not the original authors' 144-light benchmark or an own calibrated four-cardinal-light capture.

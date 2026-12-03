@@ -1,0 +1,57 @@
+# Bounded one-time test preparation. No production asset or runtime dependency.
+import hashlib, json, pathlib, urllib.request, math
+import numpy as np
+import png
+from scipy.io import loadmat
+root=pathlib.Path('dir-photometric-inputs'); root.mkdir(exist_ok=True)
+source=json.loads(pathlib.Path('data/dir-photometric-source.json').read_text())
+base=source['source']+'/resolve/main/'+source['object']+'/'
+files={}
+expected=json.loads(pathlib.Path('reports/dir-real-photo-summary-20261203.json').read_text())['sourceHashes']
+def download(name):
+    assert '/' not in name
+    target=root/name
+    with urllib.request.urlopen(base+name,timeout=30) as response:
+        raw=response.read(32*1024*1024+1)
+        assert len(raw)<=32*1024*1024 and len(raw)>0
+    assert hashlib.sha256(raw).hexdigest()==expected[name], 'Source changed: '+name
+    target.write_bytes(raw)
+    files[name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'url':base+name}
+    return target
+directions=np.loadtxt(download('light_directions.txt'))
+intensities=np.loadtxt(download('light_intensities.txt'))
+names=download('filenames.txt').read_text().split()
+assert directions.shape==(144,3) and intensities.shape==(144,3) and len(names)==144
+ids=source['selection']; light=directions[ids]; gain=intensities[ids]
+assert np.allclose(np.linalg.norm(light,axis=1),1,atol=.001)
+assert np.allclose(gain,gain[:,:1],atol=1e-5), 'Expected scalar intensity calibration'
+gain=gain[:,0]/np.median(gain[:,0])
+assert min(gain)>=.25 and max(gain)<=4
+def image(path):
+    w,h,rows,info=png.Reader(filename=str(path)).asDirect()
+    data=np.vstack([np.asarray(row,dtype=np.uint16) for row in rows]).reshape(h,w,info['planes'])
+    return data,info
+mask,mi=image(download('mask.png')); mask=mask[:,:,0]>0
+mat=loadmat(download('Normal_gt.mat'))
+candidates=[(k,v) for k,v in mat.items() if isinstance(v,np.ndarray) and v.ndim==3 and v.shape[-1]==3]
+assert len(candidates)==1,[(k,getattr(v,'shape',None)) for k,v in mat.items()]
+name,truth=candidates[0]; assert truth.shape[:2]==mask.shape
+h,w=mask.shape;assert w*h<=4194304
+truth=np.asarray(truth,dtype='<f4'); norm=np.linalg.norm(truth,axis=2)
+valid=mask & np.isfinite(truth).all(axis=2) & (norm>.9) & (norm<1.1) & (truth[:,:,2]>0)
+assert valid.sum()>1000
+truth.tofile(root/'truth.f32');valid.astype('uint8').tofile(root/'mask.u8')
+params={}; decoded=[]
+for i,idx in enumerate(ids):
+    d=light[i]; inclination=math.degrees(math.acos(float(d[2])));azimuth=math.degrees(math.atan2(float(d[1]),float(d[0])))%360
+    key=['top','right','bottom','left'][i]
+    params.update({key+'Angle':inclination,key+'Azimuth':azimuth,key+'Gain':float(gain[i])})
+    data,info=image(download(names[idx]));assert data.shape[:2]==(h,w)
+    maxv=(1<<info['bitdepth'])-1
+    channels=data[:,:,:3] if data.shape[2]>=3 else np.repeat(data[:,:,:1],3,axis=2)
+    rgba=np.zeros((h,w,4),np.uint8);rgba[:,:,:3]=np.rint(channels.astype('float64')*255/maxv).astype('uint8');rgba[:,:,3]=255
+    rgba.tofile(root/('light'+str(i)+'.rgba'))
+    decoded.append({'file':names[idx],'originalBitDepth':info['bitdepth'],'planes':info['planes'],'width':w,'height':h,'conversion':'round(sample * 255 / source_max), no resize/gamma conversion'})
+result={'source':source,'files':files,'width':w,'height':h,'truthVariable':name,'truthCoordinates':'Dataset supplied XYZ, evaluated without fitting axis signs. +Z valid mask.', 'validTruthPixels':int(valid.sum()),'params':params,'decoded':decoded,'selectedVectors':light.tolist(),'relativeGains':gain.tolist()}
+(root/'manifest.json').write_text(json.dumps(result,indent=2))
+print('DIR_INPUT_SUMMARY '+json.dumps({'width':w,'height':h,'validTruthPixels':int(valid.sum()),'files':len(files),'selection':ids,'params':params,'truthVariable':name}))

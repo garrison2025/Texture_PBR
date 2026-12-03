@@ -1,0 +1,35 @@
+name: One-time real photography calibration evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/real-light-calibration-20261203]
+    paths: ['scripts/prepare-dir-photometric.py','scripts/evaluate-dir-photometric.mjs','scripts/dir-photometric-browser.mjs','.github/workflows/real-light-calibration.yml']
+permissions:
+  contents: read
+jobs:
+  real-photo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Temporary test-only Python environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/dir-venv"
+          "$RUNNER_TEMP/dir-venv/bin/pip" install --only-binary=:all: --disable-pip-version-check numpy==2.2.6 scipy==1.15.3 pypng==0.20220715.0
+      - name: Retrieve and decode the nine bounded source files
+        run: |
+          "$RUNNER_TEMP/dir-venv/bin/python" scripts/prepare-dir-photometric.py
+      - run: node scripts/evaluate-dir-photometric.mjs
+      - run: npm run build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/dir-photometric-browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-dir-photo-report
+          path: dir-photometric-results/
+          retention-days: 14
