@@ -48,5 +48,6 @@ await p.setViewportSize({width:390,height:844});await go('/normal-map-generator/
 const cat=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const {verifyDefaultRouteOutputs}=await import('./route-output-browser.mjs');
 await verifyDefaultRouteOutputs(p,go,cat);
+const {verifyScalarFeatureOutputs}=await import('./scalar-feature-browser.mjs');await verifyScalarFeatureOutputs(p,go);
 assert.deepEqual(errors,[]);console.log('Browser flows passed; not full real-device acceptance.');
 }finally{await browser?.close();proc.kill()}

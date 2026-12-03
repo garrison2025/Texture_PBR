@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {rgb} from '../public/engine.mjs';import {encodePNG} from './preview-png.mjs';import {decodeRGBA8} from '../public/codecs.mjs';
+export async function verifyScalarFeatureOutputs(p,go){
+ const create=(name,pixels)=>{const im=rgb(pixels.length,1);pixels.forEach((v,i)=>im.data.set(v,i*4));return {name,mimeType:'image/png',buffer:encodePNG(im)}};
+ const input=create('source.png',[[0,0,0,255],[128,128,128,180],[255,255,255,0]]),mask=create('mask.png',[[0,0,0,255],[255,255,255,255],[255,255,255,0]]),records=[];
+ const ready=()=>p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ const control=async(id,value)=>p.locator('#'+id).evaluate((e,v)=>{if(e.type==='checkbox')e.checked=v;else e.value=String(v)},value);
+ const run=async()=>{await p.locator('#generate').click();await ready()};
+ const download=async()=>{const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#download').click()]);const im=await decodeRGBA8(await fs.readFile(await d.path()));assert.ok(im);return im};
+ const pixels=im=>Array.from(im.data);
+ await go('/roughness-map-generator/');await ready();await p.locator('#file').setInputFiles([input,mask]);await ready();await control('roughMode','manual');await control('threshold',.2);await control('useScalarMask',true);await control('maskValue',.8);await run();
+ const rough=pixels(await download());assert.deepEqual(rough,[51,51,51,255,204,204,204,180,51,51,51,0]);await p.locator('#maplist button').filter({hasText:/^smoothness$/}).click();const smooth=pixels(await download());assert.ok(rough.every((v,i)=>i%4===3?v===smooth[i]:Math.abs(v+smooth[i]-255)<=1));records.push({id:'09',rough,smooth,mask:true});
+ await p.locator('#file').setInputFiles([input]);await p.locator('#status').filter({hasText:'second image'}).waitFor();assert.ok(await p.locator('#download').isDisabled());await control('useScalarMask',false);await run();
+ await go('/metallic-map-generator/');await ready();await p.locator('#file').setInputFiles([input,mask]);await ready();await control('metalMode','dielectric');await control('useScalarMask',true);await control('maskValue',.75);await run();const metallic=pixels(await download());assert.deepEqual(metallic,[0,0,0,255,191,191,191,180,0,0,0,0]);records.push({id:'10',metallic,mask:true});
+ await go('/emission-map-generator/');await ready();await p.locator('#file').setInputFiles(create('hues.png',[[255,0,20,255],[0,255,0,255],[128,128,128,255]]));await ready();await control('emissionMode','hue');await control('emissionHue',0);await control('hueTolerance',10);await run();const emission=pixels(await download());assert.ok(emission[0]>0);assert.equal(emission[4],0);assert.equal(emission[8],0);records.push({id:'13',emission,hue:true});
+ await go('/texture-blender/');await p.locator('#file').setInputFiles([create('base.png',[[255,0,0,0],[0,0,255,255]]),create('layer.png',[[0,255,0,128],[255,0,0,255]]),create('mask.png',[[255,255,255,255],[255,255,255,0]])]);await ready();await control('blendMode','masked');await control('threshold',1);await run();const blend=pixels(await download());assert.deepEqual(blend,[0,255,0,128,0,0,255,255]);records.push({id:'30',blend,alpha:true});
+ await fs.writeFile('test-results/scalar-feature-evidence.json',JSON.stringify({schema:1,commit:process.env.GITHUB_SHA||null,records,scope:'Dedicated representative mask, hue, alpha and invalid-input browser cases; not complete 50 feature acceptance'},null,2));console.log('Four dedicated feature output contracts passed');
+}
