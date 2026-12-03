@@ -44,7 +44,8 @@ export async function verifyProductionOnline(release){
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort();
  assert.deepEqual(urls,entries.filter(x=>x.indexable).map(x=>outer.origin+x.path).sort());
  assert.equal((await get(workspace,'/sitemap.xml')).status,404);
- for(const name of ['editor.mjs','local-store.mjs','project-store.mjs','worker.mjs','catalog.mjs']){
+ const publicModules=(await fs.readdir('public')).filter(x=>x.endsWith('.mjs')&&!['shell.mjs','engine.mjs'].includes(x));
+ for(const name of [...publicModules,'catalog.mjs']){
   assert.equal((await get(outer,'/'+name)).status,404,'Private source leaked: '+name);
   if(name!=='catalog.mjs')assert.equal(sha(Buffer.from(await (await ok(workspace,'/'+name)).arrayBuffer())),sha(await fs.readFile('public/'+name)));
  }

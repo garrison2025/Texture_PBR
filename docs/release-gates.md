@@ -28,3 +28,7 @@ Run `node scripts/release-gate.mjs` to validate the evidence inventory; `node sc
 ## User-approved engine gate amendment (2026-12-02)
 
 Only the four actual editor targets (Unity Standard, URP, HDRP, Unreal) are advisory P1; their actual results remain NOT_RUN until evidence exists. All other V2.3 gates remain unchanged. Export format correctness is P0 and fail-closed. No periodic editor tests, licensed dependency or paid services. A reported actual import failure must be accurately disclosed; a format or channel defect must still fail P0. Do not market untested editor versions as verified. The old V2.3 specification remains historical; this amendment supersedes only the listed engine-import gate.
+
+## Current technical SEO and core comparison evidence
+
+The static route audit checks the actual 40 build pages for unique title, H1 and description, three meaningful workflow sections, image alt/dimensions, and preserved noindex. It records real build hashes and distinguishes technical checks from actual indexability. Production HTTP checks enumerate every private runtime module, not just the original five. The dedicated current-core branch triggers a one-time rerun of 36 height-to-normal comparisons. It does not certify full six-map appearance or external publication and does not add a schedule. HTTP 403/429 reference access stops rather than retries or bypasses.

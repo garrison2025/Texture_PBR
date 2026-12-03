@@ -10,7 +10,7 @@ const category=process.argv[2]||null,catalog=JSON.parse(await fs.readFile('src/c
 const dir=category?'core-normal-results/'+category:'competitor-results',url='https://cpetry.github.io/NormalMap-Online/';
 await fs.mkdir(dir,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const manifest=[],report={date:new Date().toISOString(),competitor:url,license:'Original synthetic fixtures only; no private or competitor source assets',protocol:'Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.',cases:[],state:'NOT_RUN'};
+const manifest=[],report={date:new Date().toISOString(),commit:process.env.GITHUB_SHA||null,competitor:url,license:'Original synthetic fixtures only; no private or competitor source assets',protocol:'Same PNG, same Chromium runner, default parameter values recorded; strength units not assumed equivalent. Three valid runs per input required.',cases:[],state:'NOT_RUN'};
 const w=category?509:257,h=category?521:263;
 report.scope=category?'Core recipe height-to-normal only; not full material appearance comparison':'Analytic and brick normal fixtures';
 for(const name of category?core.map(r=>r.id):['constant','sine','positive-ramp','negative-ramp','brick']){
@@ -29,8 +29,10 @@ try{
   const record={name:fixture.name,inputSHA256:fixture.sha256,ours:[],reference:[],status:'NOT_RUN'};report.cases.push(record);
   for(let rep=0;rep<3;rep++){
    for(const [page,kind] of [[p,'ours'],[c,'reference']]){
+    if(kind==='reference'&&report.referenceRestricted){record[kind].push({rep,error:'Reference restricted; skipped'});continue}
     try{
-     await page.goto(kind==='ours'?'http://127.0.0.1:4173/normal-map-generator/':url,{waitUntil:'domcontentloaded',timeout:30000});
+     const response=await page.goto(kind==='ours'?'http://127.0.0.1:4173/normal-map-generator/':url,{waitUntil:'domcontentloaded',timeout:30000});
+     if(kind==='reference'&&[403,429].includes(response?.status())){report.referenceRestricted=true;throw Error('Reference HTTP '+response.status()+'; stopped without bypass')}
      if(kind==='ours'){await page.locator('#status').filter({hasText:'Preview ready'}).waitFor();await page.locator('#inputMode').selectOption('height');await page.locator('#status').filter({hasText:'Preview ready'}).waitFor()}
      else{await page.locator('#normal_img').waitFor({state:'visible'});await page.waitForFunction(()=>window.NMO_FileDrop?.height_image?.complete&&window.NMO_NormalMap?.normal_canvas?.width>0)}
      // Select the same original file. The reference height canvas can retain the old dimensions until decode completes.
