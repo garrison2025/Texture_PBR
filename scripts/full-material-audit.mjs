@@ -27,7 +27,7 @@ for(const r of selected){
   for(const field of [im.heightField,im.roughnessField,im.aoField,im.metallicField].filter(Boolean)){assert.equal(field.length,size*size);assert.ok(field.every(v=>Number.isFinite(v)&&v>=0&&v<=1))}
   let maxNormalError=0;const n=maps.normal.data;for(let i=0;i<n.length;i+=4){let length=Math.hypot(n[i]/127.5-1,n[i+1]/127.5-1,n[i+2]/127.5-1);maxNormalError=Math.max(maxNormalError,Math.abs(length-1));assert.ok(n[i+2]>=127)}
   assert.ok(maxNormalError<=.008,'Normal quantization exceeded');
-  records.push({id:r.id,seed,size,hashes:Object.fromEntries(Object.entries(maps).map(([k,m])=>[k,crc32(m.data)])),maxNormalError,edgeDifference:seamScore(im),elapsedMs:Math.round(performance.now()-start)});
+  records.push({id:r.id,seed,size,nominalFeatureScale:im.featureScale||null,hashes:Object.fromEntries(Object.entries(maps).map(([k,m])=>[k,crc32(m.data)])),maxNormalError,edgeDifference:seamScore(im),elapsedMs:Math.round(performance.now()-start)});
   if(seed===42&&size===512){
    const small=rgb(192,192);for(let y=0;y<192;y++)for(let x=0;x<192;x++){let i=(Math.floor(y*size/192)*size+Math.floor(x*size/192))*4;small.data.set(im.data.subarray(i,i+4),(y*192+x)*4)}
    const sheet=rgb(576,384);const sphere=shadePBRSphere(maps,192,192);

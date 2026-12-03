@@ -51,7 +51,7 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
   }
   height[i]=z;rough[i]=r;ao[i]=oc;out.data.set([...col.map(c=>clamp(c,0,255)),255],i*4);
  }
- return {...out,heightField:height,roughnessField:rough,aoField:ao,coverageMm:coverage,actualUnitMm:coverage/count};
+ return {...out,heightField:height,roughnessField:rough,aoField:ao,coverageMm:coverage,...((category==='brick'||[0,6,7,8,9,10,11].includes(variant))?{actualUnitMm:coverage/count}:{})};
 }
 // Strength is defined at a 512px reference UV tile; strips use full height, not halo height.
 export function structuredMaps(im,strength=3,fullHeight=im.height){const {width:w,height:h,heightField:a}=im;return {base:im,height:{...scalar(a,w,h),heightField:a},normal:normalMap(a,w,h,strength,false,im.geometry?.periodic===false?'clamp':'repeat',[w/512,fullHeight/512]),roughness:scalar(im.roughnessField,w,h),metallic:scalar(im.metallicField||new Float32Array(w*h),w,h),ao:scalar(im.aoField,w,h)}}
