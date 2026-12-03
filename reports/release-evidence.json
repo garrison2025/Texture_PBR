@@ -505,6 +505,20 @@
         "Real raw self-made photo, NormalMap AI and independent human visual acceptance remain open",
         "Do not assume elapsed times are equivalent quality workloads"
       ]
+    },
+    "currentCoreNormalBenchmark": {
+      "run": 47006405796,
+      "commit": "773e5f7a6cfd49a74519b70c02fae66b8ba43495",
+      "cases": 36,
+      "exports": 216,
+      "fasterMedianCases": 31,
+      "ownMaxUnitLengthError": 0.006402657720362304,
+      "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
+      "report": "reports/core-normal-benchmark-773e5f7.json",
+      "limitations": [
+        "Default strength, slope and sign not matched; timings include browser automation overhead",
+        "Full six-map appearance, measured scale and independent visual certification remain open"
+      ]
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
