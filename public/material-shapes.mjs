@@ -12,16 +12,21 @@ export function herringboneCell(u,v,count=12,L=3){
 // Walnut face grain: broad growth groups, finer longitudinal vessels and
 // a local bend that varies by group instead of evenly spaced sine stripes.
 function walnutFiber(u,v,salt,frequency){
- const n=Math.max(4,Math.round(frequency)),tau=2*Math.PI;
- const bend=.21*(noise(u,v,salt+3,3)-.5)+.07*(noise(u,v,salt+31,7)-.5);
- const x=u+bend+.028*Math.cos(tau*v)*Math.sin(tau*u);
- const groups=anisotropicNoise(x,v,salt+43,Math.max(3,Math.round(n*.55)),3);
- const drift=anisotropicNoise(x,v,salt+67,Math.max(3,Math.round(n*.35)),2);
- const phase=n*x+1.45*(groups-.5)+.75*(drift-.5);
- const band=.5+.5*Math.cos(tau*phase),late=band**4;
- const strands=anisotropicNoise(x,v,salt+103,n*9,5),vessels=anisotropicNoise(x,v,salt+127,n*16,9);
- const pores=Math.max(0,1-vessels*2.35)**2*(.4+.6*(1-band));
- return Math.max(0,Math.min(1,.22+.32*drift+.22*strands+.33*late*(.2+.8*groups)-.27*pores));
+ const tau=2*Math.PI,n=Math.max(4,Math.round(frequency));
+ // Tangential-sawn cathedral grain: curvature changes smoothly across the board,
+ // while nested growth bands vary in width and vessel density.
+ const arch=.024*Math.cos(tau*v)*Math.sin(tau*2*u+.7)+.012*Math.cos(tau*2*v+.4);
+ const broad=(noise(u,v,salt+3,3)-.5)*.075,local=(noise(u,v,salt+31,7)-.5)*.015;
+ const cross=u+arch+broad+local;
+ const growth=anisotropicNoise(cross,v,salt+43,Math.max(5,n-3),3);
+ const slow=anisotropicNoise(cross,v,salt+67,Math.max(3,Math.round(n*.5)),2);
+ const phase=tau*(n*cross+.72*(slow-.5)+.18*(growth-.5));
+ const band=.5+.5*Math.sin(phase),late=band**5,earlywood=(1-band)**2;
+ const fibre=anisotropicNoise(cross,v,salt+103,n*10,4);
+ const density=anisotropicNoise(cross,v,salt+181,Math.max(3,Math.round(n*.7)),2);
+ const vessel=anisotropicNoise(cross,v,salt+127,n*17,7);
+ const pores=Math.max(0,1-vessel*2.1)**3*(.35+.65*earlywood);
+ return Math.max(0,Math.min(1,.22+.24*slow+.26*fibre+.32*late*(.43+.47*growth+.10*density)-.32*pores));
 }
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
@@ -33,14 +38,14 @@ export function woodFiber(u,v,seed,frequency,variant,idx=0){
   const ash=variant===4;
   const bands=anisotropicNoise(cross,v,salt+43,Math.round(frequency*.56),ash?3:5);
   const groups=anisotropicNoise(cross,v,salt+87,Math.round(frequency*.24),ash?2:4);
-  const x=cross+(noise(u,v,salt+91,3)-.5)*(ash?.045:.025);
-  const phase=frequency*x+1.8*(bands-.5)+.65*(groups-.5);
-  const ring=.5+.5*Math.cos(2*Math.PI*phase),latewood=ring**(ash?4:2);
-  const fibers=anisotropicNoise(x,v,salt+103,frequency*(ash?5:7),ash?7:13);
-  const vessels=anisotropicNoise(x,v,salt+151,frequency*(ash?8:9),ash?12:20);
-  const pores=Math.max(0,1-vessels*(ash?2.05:2.65))**2*(ash?.25+.75*(1-ring):.35+.65*bands);
-  return Math.max(0,Math.min(1,.20+.23*groups+.12*bands+.25*fibers
-   +latewood*(ash?.36:.28)*(.55+.45*bands)-pores*(ash?.46:.17)));
+  const phase=frequency*cross+1.35*(bands-.5)+1.15*(groups-.5);
+  const latewood=(.5+.5*Math.cos(2*Math.PI*phase))**(ash?4:2);
+  const fibers=anisotropicNoise(cross,v,salt+103,frequency*(ash?5:6),ash?9:17);
+  const vessels=anisotropicNoise(cross,v,salt+151,frequency*(ash?8:7),ash?13:24);
+  const pores=Math.max(0,1-vessels*(ash?2.15:2.75))**3;
+  const irregular=anisotropicNoise(cross,v,salt+171,Math.round(frequency*.83),ash?4:7);
+  return Math.max(0,Math.min(1,.23+.22*groups+.20*bands+.23*fibers+.04*irregular
+   +latewood*(ash?.22:.12)*(.28+.72*bands)-pores*(ash?.40:.15)));
  }
  const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
  const phase=(cross+growth*.08)*frequency+.17*streak;
