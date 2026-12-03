@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "run": 47016628932,
+  "commit": "f29ba615da58c5a54a43ade12d9886ac852f4bde",
+  "baselineRun": 46999742965,
+  "algorithmFingerprint": "41e614d17185600ec8e2c7f3ba39731becf41b514926bb65e931fc865598e66c",
+  "state": "AI_VISUAL_OBSERVATION_ONLY",
+  "scope": "17 target flat, sphere and repeat images visually compared with original reference run. Available nine changed category artifacts checked against per-image hashes. Not independent human six-axis or calibrated physical-scale acceptance.",
+  "records": [
+    {
+      "id": "wood-04",
+      "observation": "Smaller, better-defined knot centers; repeated knot layout remains obvious.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "wood-05",
+      "observation": "Slightly less uniform grain; longitudinal repetitive streaks remain.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "wood-06",
+      "observation": "Finer and subtler grain with mottling; repetitive vertical waves remain.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "stone-03",
+      "observation": "Layer contours more varied; visibly repeated corrugation persists.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "stone-05",
+      "observation": "More irregular and stronger strata; visible repeating large-scale undulations.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "stone-06",
+      "observation": "Veining density varied, but large repeated motif remains.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "stone-08",
+      "observation": "Less perfectly squared corners; masonry still visibly rectilinear.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "concrete-04",
+      "observation": "Finer board imprint and relief; strong regular linear form pattern.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "concrete-05",
+      "observation": "Less unidirectional mottling; repeating macro patches visible.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "fabric-06",
+      "observation": "More identifiable woven bundles; regular repeated cells and possible thumbnail moire.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "grass-06",
+      "observation": "Denser and brighter visible blades; ground remains quite homogeneous.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "carpet-04",
+      "observation": "Longer and more irregular tufts; improvement modest in flat overview.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "leather-02",
+      "observation": "Rounder raised relief; polygonal cell borders still noticeable.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "leather-04",
+      "observation": "Less uniform nap direction, more varied fine texture.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "asphalt-03",
+      "observation": "Fissures are substantially more visible; network remains procedural.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "asphalt-04",
+      "observation": "Patch forms and relief less uniform, but repeating dark shapes remain.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    },
+    {
+      "id": "plastic-04",
+      "observation": "Reduced obvious sinusoidal flow repetition; subtle marks remain.",
+      "status": "NOT_REVIEWED_BY_INDEPENDENT_HUMAN"
+    }
+  ]
+}
