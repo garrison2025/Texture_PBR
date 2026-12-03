@@ -1,8 +1,13 @@
 name: One-time current 84 material alignment evidence
 on:
   workflow_dispatch:
+    inputs:
+      source_run:
+        description: Completed or active material acceptance run ID
+        required: true
+        type: string
   push:
-    branches: [release/current-material-and-core-20261204]
+    branches: [release/organic-material-refinement-20261204]
     paths: ['scripts/current-material-alignment.mjs','.github/workflows/current-material-alignment.yml']
 permissions:
   contents: read
@@ -10,20 +15,44 @@ permissions:
 jobs:
   alignment:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
+      REQUESTED_RUN: ${{ inputs.source_run }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Retrieve current evidence without regenerating reference assets
+      - name: Resolve and verify same-input material audit
+        shell: bash
         run: |
           set -euo pipefail
+          run="$REQUESTED_RUN"
+          if [[ -z "$run" ]]; then
+            run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow material-acceptance.yml --branch "$GITHUB_REF_NAME" --event push --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          [[ "$run" =~ ^[0-9]+$ ]]
+          gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+          details="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
+          test "$(jq -r .conclusion <<< "$details")" = success
+          test "$(jq -r .path <<< "$details" | cut -d@ -f1)" = .github/workflows/material-acceptance.yml
+          commit="$(jq -r .head_sha <<< "$details")"
+          [[ "$commit" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$commit^{commit}"
+          node --input-type=module -e "import {auditInputs} from './scripts/material-evidence.mjs'; console.log(auditInputs.join('\n'))" > /tmp/audit-inputs
+          while IFS= read -r path; do
+            test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "HEAD:$path")"
+          done < /tmp/audit-inputs
+          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100")"
           for category in wood brick stone metal concrete fabric grass carpet leather tile asphalt plastic; do
-            gh run download 47217581570 --repo "${{ github.repository }}" --name "material-evidence-$category" --dir "retrieved-material/material-evidence-$category"
+            jq -e --arg name "category ($category)" 'any(.jobs[]; .name == $name and .conclusion == "success")' <<< "$jobs" > /dev/null
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "material-evidence-$category" --dir "retrieved-material/material-evidence-$category"
           done
+          echo "MATERIAL_SOURCE_RUN=$run" >> "$GITHUB_ENV"
+          echo "MATERIAL_AUDIT_COMMIT=$commit" >> "$GITHUB_ENV"
       - run: node scripts/current-material-alignment.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
