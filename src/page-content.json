@@ -9,7 +9,7 @@
     "11": [
       "Create a specular color proxy or a constant dielectric reflectance texture.",
       "Choose a dielectric constant, metallic color proxy or brightness estimate.",
-      "Adjust tint and intensity. A specular-gloss workflow is not equivalent to metallic-roughness in every shader.",
+      "Adjust tint and intensity. A specular-gloss workflow is not equivalent to metallic-roughness in every shader. Explicit Metal/Rough and Spec/Gloss conversion uses a declared dielectric F0 and linear arithmetic with sRGB color encoding. Export derived and retained source maps with ambiguity and residual diagnostics; mixed metal inversion is approximate.",
       "The output is an editable estimate, not a measurement of physical reflectance."
     ],
     "12": [
