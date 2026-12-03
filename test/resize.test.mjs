@@ -15,4 +15,5 @@ test('height resampling retains genuine precision and refuses transparent graysc
  const result=resizeTexture(im,{width:514,height:4,fit:'stretch'}).image;
  const decoded=await decodeGray16(await png16(result.heightField,result.width,result.height));assert.equal(decoded.width,514);assert.equal(decoded.height,4);assert.ok(new Set(decoded.heightField).size>256);
  assert.throws(()=>resizeTexture(im,{width:512,height:512}),/cannot encode transparent padding/);
+ assert.equal(resizeTexture(im,{width:301}).image.width,301);
 });

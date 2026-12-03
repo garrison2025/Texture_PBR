@@ -8,7 +8,9 @@ export function resizePlan(w,h,{width=0,height=0,power='exact',fit='contain'}={}
  if(!width&&!height){W=w;H=h}
  if(power!=='exact'){const snap=n=>2**(power==='up'?Math.ceil(Math.log2(n)):Math.floor(Math.log2(n)));W=snap(W);H=snap(H)}
  if(W<1||H<1||W*H>LIMIT||((width||height||power!=='exact')&&(W>4096||H>4096)))throw Error('Resize exceeds 4096px axis or 16 MP budget');
- let sx=W/w,sy=H/h;if(fit!=='stretch')sx=sy=fit==='crop'?Math.max(sx,sy):Math.min(sx,sy);
+ // A derived axis is rounded to whole pixels, not treated as transparent padding.
+ const derivedAxis=power==='exact'&&Boolean(width)!==Boolean(height);
+ let sx=W/w,sy=H/h;if(fit!=='stretch'&&!derivedAxis)sx=sy=fit==='crop'?Math.max(sx,sy):Math.min(sx,sy);
  return {width:W,height:H,scaleX:sx,scaleY:sy,offsetX:(W-w*sx)/2,offsetY:(H-h*sy)/2,fit,power,padded:fit==='contain'&&(Math.abs(W-w*sx)>.00001||Math.abs(H-h*sy)>.00001)};
 }
 const lin=Array.from({length:256},(_,i)=>{const x=i/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});
