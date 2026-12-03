@@ -1,8 +1,8 @@
 import {resizeTexture} from './resize.mjs';
 import {edgeBalance} from './edge-balance.mjs';
-import {seamless,seamScore} from './engine.mjs';
+import {seamless} from './engine.mjs';
 import {graphRepair,graphAligned,chooseOffset,offsetImage,patchBothPlanned,patchAligned} from './graph-repair.mjs';
-import {overlapRepair,applyAlignedRepair} from './repair.mjs';
+import {overlapRepair,applyAlignedRepair,seamSampleScore} from './repair.mjs';
 import {preprocessSeam,cropAligned,cropBounds} from './texture-preprocess.mjs';
 const professional=['cut','structure','patch'];
 const bytes=im=>im.data.byteLength+(im.heightField?.byteLength||0);
@@ -55,7 +55,7 @@ export function repairCandidates(img,p={},images=[]){
    maps['aligned-'+(i+1)]=selected==='cut'?graphAligned(aligned,graph.plan,kind):selected==='structure'?applyAlignedRepair(aligned,structure.plan,kind):patchAligned(aligned,patch.plan,kind);
   }
  }
- return {out:maps[selected],extra:{maps,candidateErrors,score:seamScore(maps[selected]),originalScore:seamScore(img),offset,alignedMethod}};
+ return {out:maps[selected],extra:{maps,candidateErrors,score:seamSampleScore(maps[selected]),originalScore:seamSampleScore(img),offset,alignedMethod}};
 }
 
 export function repairWorkflow(img,p={},images=[]){
@@ -82,7 +82,7 @@ export function repairWorkflow(img,p={},images=[]){
     const c=w===im.width&&h===im.height?im:cropAligned(im,p),a=x||y?offsetImage(c,x,y):c,kind=i===0&&p.alignedNormal?'normal':'data';
     maps['aligned-'+(i+1)]=method==='cut'?graphAligned(a,result.plan,kind):method==='structure'?applyAlignedRepair(a,result.plan,kind):patchAligned(a,result.plan,kind);
    }
-   return {out,extra:{maps,candidateErrors:{},score:seamScore(out),originalScore:seamScore(img),offset,alignedMethod:images.length?method:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true,logicalWorkerRGBABytes:bufferBytes,logicalWorkerPixelBytes:bufferBytes,scalarCount:[img,...images].filter(v=>v.heightField).length,alignedCount:images.length}}};
+   return {out,extra:{maps,candidateErrors:{},score:seamSampleScore(out),originalScore:seamSampleScore(img),offset,alignedMethod:images.length?method:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true,logicalWorkerRGBABytes:bufferBytes,logicalWorkerPixelBytes:bufferBytes,scalarCount:[img,...images].filter(v=>v.heightField).length,alignedCount:images.length}}};
   }
   const q=repairCandidates(img,{...p,autoOffset:false,seamOffsetX:x,seamOffsetY:y,seamOnlySelected:true},images);
   q.extra.seamFull={method,crop:[w,h],output:[q.out.width,q.out.height],offset:{x,y},elapsedMs:performance.now()-started,sourcePixels:true,logicalWorkerPixelBytes:bufferBytes,scalarCount:[img,...images].filter(v=>v.heightField).length,alignedCount:images.length};return q;
