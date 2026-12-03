@@ -92,9 +92,9 @@
     ],
     "43": [
       "Pack independent scalar channels into RGBA or split a source texture.",
-      "Import grayscale images of equal dimensions in the documented AO, roughness, metallic order for ORM and RMA.",
-      "Choose a channel layout or select Split to inspect R, G, B and A independently.",
-      "Use non-color import settings for data maps. Confirm conventions in the target engine."
+      "Import up to four equal-size images; ORM uses AO, roughness and metallic order, while RMA reorders these values.",
+      "Choose a preset or Custom to map each output channel to any imported R, G, B or A component or an explicit 0–255 constant.",
+      "Split an image into independent grayscale channel PNGs. For unmanaged RGBA8 PNG the raw byte path preserves transparent pixel data. Use non-color import settings for data maps."
     ],
     "45": [
       "Pack local sprites into bounded texture atlas pages.",

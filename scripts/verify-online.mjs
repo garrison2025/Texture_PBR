@@ -8,7 +8,7 @@ const base=new URL('https://texture-pbr.pages.dev/');
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const request=async path=>{const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});assert.equal(r.status,200,path+' HTTP '+r.status);return r};
-const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs','graph-repair.mjs','presets.mjs','preview.mjs','patterns.mjs','geometry.mjs','highres.mjs','highres-worker.mjs','sprite.mjs','image-dimensions.mjs','texture-preprocess.mjs','material-shapes.mjs','seam-workflow.mjs','repair.mjs','codecs.mjs','shell.mjs','project.mjs','resize.mjs','resize-worker.mjs'];
+const assets=['editor.mjs','engine.mjs','worker.mjs','recipes.mjs','recipes-extra.mjs','project-store.mjs','desktop-codecs.mjs','studio.css','atlas.mjs','advanced.mjs','local-store.mjs','graph-repair.mjs','presets.mjs','preview.mjs','patterns.mjs','geometry.mjs','highres.mjs','highres-worker.mjs','sprite.mjs','image-dimensions.mjs','texture-preprocess.mjs','material-shapes.mjs','seam-workflow.mjs','repair.mjs','codecs.mjs','shell.mjs','project.mjs','resize.mjs','resize-worker.mjs','channel-custom.mjs'];
 // Wait for the complete deployment, not only an unchanged editor entry point.
 const expected=new Map(await Promise.all(assets.map(async name=>[name,hash(await fs.readFile('public/'+name))])));
 const verifyMissing=async path=>{
