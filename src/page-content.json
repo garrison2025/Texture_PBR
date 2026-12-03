@@ -99,7 +99,7 @@
     "45": [
       "Pack local sprites into bounded texture atlas pages.",
       "Import images and choose a maximum page size. Transparent margins are trimmed; exact duplicates share a frame.",
-      "Optional color-sprite rotation and power-of-two pages alter packing. Padding and extrusion protect atlas borders.",
+      "Optional color-sprite rotation and power-of-two pages alter packing. Padding and extrusion protect atlas borders. Adjustable padding, extrusion, transparent-black trim and deduplication; preserve hidden RGB, explicit data mode disables trim/rotation; failed inputs retain original indexes and reasons.",
       "Export a ZIP with PNG pages and JSON metadata recording source coordinates, page and rotation. Phaser 3.90 representative imports have passed using a separate upright compatibility atlas for rotated source frames; other engine formats are not universally certified."
     ],
     "46": [
