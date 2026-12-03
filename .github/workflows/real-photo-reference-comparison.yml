@@ -1,0 +1,36 @@
+name: One-time real photo reference comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/real-photo-reference-20261204]
+    paths: ['scripts/compare-real-photometric-reference.mjs','scripts/prepare-dir-photometric.py','.github/workflows/real-photo-reference-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        object: [plaster,snowman]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Retrieve pinned CC BY 4.0 research inputs in temporary environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/dir-venv"
+          "$RUNNER_TEMP/dir-venv/bin/pip" install --only-binary=:all: --disable-pip-version-check numpy==2.2.6 scipy==1.15.3 pypng==0.20220715.0
+          "$RUNNER_TEMP/dir-venv/bin/python" scripts/prepare-dir-photometric.py ${{ matrix.object }}
+      - run: npm run build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/compare-real-photometric-reference.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-photo-reference-${{ matrix.object }}
+          path: real-photo-reference-results/
+          retention-days: 7

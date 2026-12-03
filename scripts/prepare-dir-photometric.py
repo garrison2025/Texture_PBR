@@ -9,15 +9,10 @@ object_key=sys.argv[1] if len(sys.argv)>1 else 'plaster'
 assert object_key in ('plaster','snowman')
 if object_key=='snowman':
     source={**source,'object':'DIR_pms/14_SnowmanPNG','selectionRationale':'Independent second object. Initial same fixed four light indices failed the product exposure limits. Select from calibration metadata only using fixed directions, exposure ratio and conditioning; no ground-truth based selection.'}
-    # Resolve the dataset revision once before retrieving bounded files, then
-    # record full content hashes. No arbitrary paths or private data.
-    endpoint='https://huggingface.co/api/datasets/SeokjunChoi/display-inverse-rendering-dataset/revision/main'
-    with urllib.request.urlopen(endpoint,timeout=30) as response:
-        meta=json.loads(response.read(1024*1024))
-    revision=meta['sha']
-    assert len(revision)==40 and all(c in '0123456789abcdef' for c in revision)
-    source['revision']=revision
-    expected={}
+    # Pin the previously retrieved research dataset revision and all nine
+    # exact source files. Do not select a more favourable capture after scoring.
+    source['revision']='0fa9faa5d30a995edc62383c44b0d250ca766e3f'
+    expected={'light_directions.txt':'d20868536f1e1ea92c0d6c1f10e04912c830f1222614d9f576e46e14ef5269a8','light_intensities.txt':'00d8fd1f34e00fc7484b3762ebd3e9a6aeebd0c46a8b5cd74aef67f80d369b6d','filenames.txt':'eb00f98b461aad01573ee19823634d8e14e401390245056cfbeb58aac46b2c9d','mask.png':'b30b8d3b183dcf66a7d2bcc456a203a44b41adfa811f899986bf1543d3abf7eb','Normal_gt.mat':'c42cd6fef08ef2c51072f57423ffb07dd86c0200683fa67118c9f52d66408de4','040.png':'9345c4376e2c78cf51d061087f39f640eed531af89ffbb36ea22c4793b8c76a3','130.png':'d8744b8c37cd0b9c1e7a537bbab5e32127c1ca16a85c44a152708e825eaa212a','135.png':'be825f1269e6ad4ccb93ddea0258c6b4c5fdb4df6b33b1028cddf4f9eee5402a','142.png':'79fbc95ce09f5b18435e7cad4c30b6777ed3069fa614d4f44cdfbbd2c657ec44'}
 else:
     expected=json.loads(pathlib.Path('reports/dir-real-photo-summary-20261203.json').read_text())['sourceHashes']
     source['revision']='main (original nine source SHA-256 values enforced)'
@@ -64,6 +59,7 @@ if object_key=='snowman':
         if best is None or score<best: best=score
     assert best is not None, 'No well-conditioned exposure-compatible four-light selection'
     ids=list(best[1])
+    assert ids==[40,130,135,142], 'Pinned metadata selection changed'
     source['selection']=ids
     source['metadataSelectionScore']=best[0]
 light=directions[ids]; gain=intensities[ids]
