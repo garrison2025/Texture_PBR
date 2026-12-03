@@ -2,8 +2,8 @@ name: One-time material acceptance
 on:
   workflow_dispatch:
   push:
-    branches: [build/release-audit]
-    paths: ['scripts/full-material-audit.mjs', 'public/recipes*.mjs', 'public/geometry.mjs', 'public/highres.mjs']
+    branches: [build/release-audit, release/wood-grass-visual-20261203]
+    paths: ['scripts/full-material-audit.mjs', 'public/recipes*.mjs', 'public/material-shapes.mjs', 'public/geometry.mjs', 'public/highres.mjs']
 permissions:
   contents: read
 jobs:
