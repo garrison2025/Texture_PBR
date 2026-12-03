@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-03",
+  "scope": "Source inventory and test dependency/source notices. No legal ownership or trademark certification.",
+  "publicSourceFiles": [
+    {
+      "path": "404.html",
+      "origin": "Repository error page",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "advanced.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "atlas.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "channel-custom.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "codecs.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "desktop-codecs.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "display-image.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "edge-balance.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "editor.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "encoding-policy.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "engine.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "geometry.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "graph-repair.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "highres-worker.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "highres.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "icon.svg",
+      "origin": "Repository vector mark",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "image-dimensions.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "local-store.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "material-shapes.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "normal-diagnostics.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "patterns.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "photometric.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "presets.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "preview-cpu.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "preview.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "project-store.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "project.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "recipes-extra.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "recipes.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "repair.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "resize-worker.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "resize.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "scalar-controls.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "seam-samples.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "seam-workflow.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "shell.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "sprite.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "studio.css",
+      "origin": "Repository styles; system font fallback",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "texture-preprocess.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "view-settings.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "worker.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
+      "path": "workflow-conversion.mjs",
+      "origin": "Repository runtime JavaScript",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    }
+  ],
+  "generated": [
+    {
+      "path": "/material-previews/",
+      "source": "public/recipes.mjs and additional procedural sources; 84 recipe IDs, 336 local PNG files",
+      "scope": "original procedural output; no scans; owner grant pending"
+    },
+    {
+      "path": "/guide-examples/",
+      "source": "scripts/guide-examples.mjs",
+      "scope": "eight deterministic synthetic fixtures; owner grant pending"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "playwright",
+      "version": "1.65.1",
+      "license": "Apache-2.0",
+      "scope": "development-only",
+      "url": "https://github.com/microsoft/playwright/blob/main/LICENSE"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.65.1",
+      "license": "Apache-2.0",
+      "scope": "development-only",
+      "url": "https://github.com/microsoft/playwright/blob/main/LICENSE"
+    },
+    {
+      "name": "phaser",
+      "version": "3.90.0",
+      "license": "MIT",
+      "scope": "one-time compatibility testing; no production bundle",
+      "url": "https://phaser.io/download/license"
+    },
+    {
+      "name": "free-tex-packer-core",
+      "version": "0.5.0",
+      "license": "MIT",
+      "scope": "one-time comparison only; transitive dependencies not certified",
+      "url": "https://github.com/odrick/free-tex-packer-core/blob/master/LICENSE.md"
+    }
+  ],
+  "testAssets": [
+    {
+      "name": "Poly Haven diffuse-map previews",
+      "license": "CC0 asset license; website/preview terms apply independently",
+      "sourceManifest": "data/photoderived-fixture-sources.json",
+      "url": "https://polyhaven.com/license",
+      "scope": "development-only; no copies in public distribution"
+    }
+  ],
+  "references": [
+    {
+      "name": "NormalMap-Online",
+      "license": "MIT",
+      "url": "https://github.com/cpetry/NormalMap-Online",
+      "scope": "public reference comparison; no grant to copy unrelated assets"
+    },
+    {
+      "name": "Materialize",
+      "license": "GPL-3.0",
+      "url": "https://github.com/BoundingBoxSoftware/Materialize",
+      "scope": "reference only, no port or vendored code authorized"
+    },
+    {
+      "name": "Architextures",
+      "license": "site terms; automated use restricted",
+      "url": "https://architextures.org/terms",
+      "scope": "reference only; no automated comparison or assets copied"
+    },
+    {
+      "name": "ShaderMap Basic",
+      "license": "noncommercial; prior comparison blocked",
+      "url": "https://shadermap.com/",
+      "scope": "reference only; no commercial comparison license purchased"
+    }
+  ],
+  "ownerApproval": null
+}

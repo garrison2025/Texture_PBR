@@ -44,6 +44,9 @@ export async function verifyProductionOnline(release){
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort();
  assert.deepEqual(urls,entries.filter(x=>x.indexable).map(x=>outer.origin+x.path).sort());
  assert.equal((await get(workspace,'/sitemap.xml')).status,404);
+ assert.equal((await get(workspace,'/guide-examples/manifest.json')).status,404);
+ const examples=await (await ok(outer,'/guide-examples/manifest.json')).json();assert.equal(Object.keys(examples.records).length,8);
+ for(const r of Object.values(examples.records))assert.equal(sha(Buffer.from(await (await ok(outer,r.url)).arrayBuffer())),r.sha256);
  const publicModules=(await fs.readdir('public')).filter(x=>x.endsWith('.mjs')&&!['shell.mjs','engine.mjs'].includes(x));
  for(const name of [...publicModules,'catalog.mjs']){
   assert.equal((await get(outer,'/'+name)).status,404,'Private source leaked: '+name);

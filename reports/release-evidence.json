@@ -21,7 +21,8 @@
     "unreal": "NOT_RUN",
     "webkit": "PASS",
     "phaser": "PASS",
-    "engineExportContract": "PASS"
+    "engineExportContract": "PASS",
+    "rightsReview": "BLOCKED"
   },
   "evidence": {
     "numerical": 46862686952,
@@ -681,6 +682,17 @@
       "allLowerThanHistoricalReference": true,
       "report": "reports/adaptive-edge-balance-20261203.json",
       "limitations": "Five CC0 photo-derived crops, original input hash and dimensions matched to previous same-input measurements. Historical IMGonline reference run 47003874568 not re-executed. Raw wrap error is lower than reference in all five; central pixels and alpha unchanged. Gradient changes and perceptual structure still require independent review."
+    },
+    "distributionRights": {
+      "ledger": "data/asset-rights.json",
+      "notices": "THIRD_PARTY_NOTICES.md",
+      "proposedOutputGrant": "docs/output-license-approval.md",
+      "state": "TECHNICAL_INVENTORY_OWNER_APPROVAL_PENDING"
+    },
+    "serpDirectAccess": {
+      "report": "reports/serp-google-access-attempt-20261203.json",
+      "state": "BLOCKED",
+      "verifiedOrganicResults": 0
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
