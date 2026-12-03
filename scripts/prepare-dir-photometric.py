@@ -1,5 +1,5 @@
 # Bounded one-time test preparation. No production asset or runtime dependency.
-import hashlib, json, pathlib, urllib.request, math, sys
+import hashlib, json, pathlib, urllib.request, math, sys, itertools
 import numpy as np
 import png
 from scipy.io import loadmat
@@ -8,7 +8,7 @@ source=json.loads(pathlib.Path('data/dir-photometric-source.json').read_text())
 object_key=sys.argv[1] if len(sys.argv)>1 else 'plaster'
 assert object_key in ('plaster','snowman')
 if object_key=='snowman':
-    source={**source,'object':'DIR_pms/14_SnowmanPNG','selectionRationale':'Independent second object. Same fixed four light indices as Plaster; no ground-truth based selection. No fit to scan.'}
+    source={**source,'object':'DIR_pms/14_SnowmanPNG','selectionRationale':'Independent second object. Initial same fixed four light indices failed the product exposure limits. Select from calibration metadata only using fixed directions, exposure ratio and conditioning; no ground-truth based selection.'}
     # Resolve the dataset revision once before retrieving bounded files, then
     # record full content hashes. No arbitrary paths or private data.
     endpoint='https://huggingface.co/api/datasets/SeokjunChoi/display-inverse-rendering-dataset/revision/main'
@@ -39,10 +39,38 @@ directions=np.loadtxt(download('light_directions.txt'))
 intensities=np.loadtxt(download('light_intensities.txt'))
 names=download('filenames.txt').read_text().split()
 assert directions.shape==(144,3) and intensities.shape==(144,3) and len(names)==144
-ids=source['selection']; light=directions[ids]; gain=intensities[ids]
+ids=source['selection']
+if object_key=='snowman':
+    # The original fixed indices exceeded the product's gain range. Choose
+    # only from metadata before downloading truth or image pixels.
+    valid=[i for i in range(144) if directions[i,2]>=math.cos(math.radians(80))
+           and np.isclose(np.linalg.norm(directions[i]),1,atol=.001)
+           and intensities[i,0]>0 and np.allclose(intensities[i],intensities[i,0],atol=1e-5)]
+    assert len(valid)>=4
+    targets=np.asarray([[0,.7071,.7071],[.7071,0,.7071],[0,-.7071,.7071],[-.7071,0,.7071]])
+    pools=[sorted(valid,key=lambda i:float(-directions[i]@target))[:16] for target in targets]
+    best=None
+    for combo in itertools.product(*pools):
+        if len(set(combo))!=4: continue
+        g=intensities[list(combo),0]
+        if g.max()/g.min()>15.95: continue
+        a=directions[list(combo)]
+        ata=a.T@a
+        if np.linalg.det(ata)<1e-7: continue
+        condition=np.linalg.cond(ata,np.inf)
+        if condition>100: continue
+        loss=float(np.sum(1-np.sum(a*targets,axis=1))+.03*np.log(g.max()/g.min())+.002*condition)
+        score=(loss,combo)
+        if best is None or score<best: best=score
+    assert best is not None, 'No well-conditioned exposure-compatible four-light selection'
+    ids=list(best[1])
+    source['selection']=ids
+    source['metadataSelectionScore']=best[0]
+light=directions[ids]; gain=intensities[ids]
 assert np.allclose(np.linalg.norm(light,axis=1),1,atol=.001)
 assert np.allclose(gain,gain[:,:1],atol=1e-5), 'Expected scalar intensity calibration'
-gain=gain[:,0]/np.median(gain[:,0])
+reference=np.sqrt(gain[:,0].min()*gain[:,0].max()) if object_key=='snowman' else np.median(gain[:,0])
+gain=gain[:,0]/reference
 assert min(gain)>=.25 and max(gain)<=4
 def image(path):
     w,h,rows,info=png.Reader(filename=str(path)).asDirect()
