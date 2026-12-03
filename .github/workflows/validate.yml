@@ -23,6 +23,11 @@ jobs:
       - run: npm run build
       - run: node --check public/editor.mjs && node --check public/worker.mjs && node --check public/shell.mjs
       - run: node scripts/verify.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: route-seo-technical-evidence
+          path: seo-results/route-audit.json
+          retention-days: 7
       - run: node scripts/verify-keyword-baseline.mjs
       - name: Mandatory current engine export contract (no editor or license required)
         run: node scripts/engine-target-fixtures.mjs "$RUNNER_TEMP/texture-engine-export"
