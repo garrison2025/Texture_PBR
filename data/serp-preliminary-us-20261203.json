@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-12-03",
+  "countryRequested": "US",
+  "language": "en",
+  "source": "TinyFish public web search, geo-targeted",
+  "device": null,
+  "searchEngine": null,
+  "state": "PRELIMINARY_ONLY",
+  "limitation": "Rank order as returned by provider. Not a directly verified Google desktop/mobile SERP; no final index eligibility or historical metrics changed. Intent is a provisional classification based on search titles/snippets; no direct competitor quality claims. image to height map returned seven results only.",
+  "records": [
+    {
+      "keyword": "normal map generator",
+      "provisionalIntent": "DIRECT_TOOL",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://normalmaponline.com/"
+        },
+        {
+          "position": 2,
+          "url": "https://normalmap.dev"
+        },
+        {
+          "position": 3,
+          "url": "https://normalmap.io"
+        },
+        {
+          "position": 4,
+          "url": "https://vextrude.com/normal_map"
+        },
+        {
+          "position": 5,
+          "url": "https://normalmap.ai/"
+        },
+        {
+          "position": 6,
+          "url": "https://shadermap.com/"
+        },
+        {
+          "position": 7,
+          "url": "https://github.com/xiaoyanng/normal-map-generator"
+        },
+        {
+          "position": 8,
+          "url": "https://the3dai.com/normal-map-generator"
+        },
+        {
+          "position": 9,
+          "url": "https://getnormalmap.com"
+        },
+        {
+          "position": 10,
+          "url": "https://normalforge.com/normal-map-generator"
+        }
+      ]
+    },
+    {
+      "keyword": "seamless texture generator",
+      "provisionalIntent": "MIXED_REPAIR_AND_AI",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://www.youtube.com/watch?v=yp2pL2YaP-s"
+        },
+        {
+          "position": 2,
+          "url": "https://meshy.ai/3d-tools/seamless-texture-generator"
+        },
+        {
+          "position": 3,
+          "url": "https://mint.gg/seamless-texture-generator"
+        },
+        {
+          "position": 4,
+          "url": "https://meshshift.app/ai-texture-generator"
+        },
+        {
+          "position": 5,
+          "url": "https://getnormalmap.com/seamless-texture-generator"
+        },
+        {
+          "position": 6,
+          "url": "https://zsky.ai/ai-texture-generator-free"
+        },
+        {
+          "position": 7,
+          "url": "https://3djungle.net/tools/seamless-texture"
+        },
+        {
+          "position": 8,
+          "url": "https://patternweaver.ai/seamless-texture-generator"
+        },
+        {
+          "position": 9,
+          "url": "https://normalforge.com/seamless-texture-generator"
+        },
+        {
+          "position": 10,
+          "url": "https://huefold.com/features/textures"
+        }
+      ]
+    },
+    {
+      "keyword": "height map generator",
+      "provisionalIntent": "MIXED_MATERIAL_TERRAIN",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://texturemap.app/height-map-generator"
+        },
+        {
+          "position": 2,
+          "url": "https://craftpbr.com/tools/height-map-generator"
+        },
+        {
+          "position": 3,
+          "url": "https://github.com/jice-nospam/wgen"
+        },
+        {
+          "position": 4,
+          "url": "https://github.com/ergin3d/heightmap-generator"
+        },
+        {
+          "position": 5,
+          "url": "https://github.com/manticorp/unrealheightmap"
+        },
+        {
+          "position": 6,
+          "url": "https://normalmap.io/height-map-generator"
+        },
+        {
+          "position": 7,
+          "url": "https://the3dai.com/heightmap-generator"
+        },
+        {
+          "position": 8,
+          "url": "https://github.com/nonta1234/terraining-heightmap-generator"
+        },
+        {
+          "position": 9,
+          "url": "https://3d-map-generator.com/free-heightmap-generator/"
+        },
+        {
+          "position": 10,
+          "url": "https://3dtexel.com/heightmap-generator/"
+        }
+      ]
+    },
+    {
+      "keyword": "image to height map",
+      "provisionalIntent": "MIXED_MATERIAL_RELIEF_MAPS",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://texturemap.app/height-map-generator"
+        },
+        {
+          "position": 2,
+          "url": "https://imagetostl.com/create-3d-heightmap"
+        },
+        {
+          "position": 3,
+          "url": "https://www.reddit.com/r/proceduralgeneration/comments/80eacx/fantasy_map_generator_image_to_heightmap_converter/"
+        },
+        {
+          "position": 4,
+          "url": "https://www.laserburnai.com/tools/image-to-heightmap"
+        },
+        {
+          "position": 5,
+          "url": "https://theartsquirrel.com/3787/2d-image-to-height-map-for-bas-relief/"
+        },
+        {
+          "position": 6,
+          "url": "https://cpetry.github.io/NormalMap-Online/"
+        },
+        {
+          "position": 7,
+          "url": "https://azgaar.wordpress.com/2018/02/26/image-converter/"
+        }
+      ]
+    },
+    {
+      "keyword": "wood texture",
+      "provisionalIntent": "ASSET_ACQUISITION",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://madegooddesigns.com/tools/wood-texture"
+        },
+        {
+          "position": 2,
+          "url": "https://polyhaven.com/textures/wood"
+        },
+        {
+          "position": 3,
+          "url": "https://aitextured.com/textures/wood"
+        },
+        {
+          "position": 4,
+          "url": "https://texturelabs.org/textures/wood_198"
+        },
+        {
+          "position": 5,
+          "url": "https://architextures.org/textures/category/wood"
+        },
+        {
+          "position": 6,
+          "url": "https://texturelabs.org/textures/wood_189"
+        },
+        {
+          "position": 7,
+          "url": "https://poliigon.com/textures/wood"
+        },
+        {
+          "position": 8,
+          "url": "https://everytexture.com/textures/wood"
+        },
+        {
+          "position": 9,
+          "url": "https://www.sketchuptextureclub.com/textures/architecture/wood"
+        },
+        {
+          "position": 10,
+          "url": "https://gettyimages.com/photos/wood-textures"
+        }
+      ]
+    },
+    {
+      "keyword": "wood planks texture",
+      "provisionalIntent": "ASSET_ACQUISITION",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://aitextured.com/textures/wood/wood-seamless-pbr-light-pine-wood-planks-texture-19.html"
+        },
+        {
+          "position": 2,
+          "url": "https://aitextured.com/textures/wood/wood-seamless-pbr-light-natural-knotty-wood-planks-texture.html"
+        },
+        {
+          "position": 3,
+          "url": "https://aitextured.com/textures/wood/wood-seamless-pbr-light-natural-wood-planks-texture.html"
+        },
+        {
+          "position": 4,
+          "url": "https://aitextured.com/textures/wood/wood-seamless-pbr-light-rustic-wood-planks-texture-2.html"
+        },
+        {
+          "position": 5,
+          "url": "https://aitextured.com/textures/wood/wood-weathered-wood-planks-pbr-texture-4k-for-3d-design.html"
+        },
+        {
+          "position": 6,
+          "url": "https://polyhaven.com/a/wood_planks_grey"
+        },
+        {
+          "position": 7,
+          "url": "https://everytexture.com/everytexture-com-stock-wood-texture-00225"
+        },
+        {
+          "position": 8,
+          "url": "https://www.sketchuptextureclub.com/textures/architecture/wood-planks"
+        },
+        {
+          "position": 9,
+          "url": "https://aitextured.com/textures/wood/wood-seamless-pbr-light-knotty-wood-planks-texture.html"
+        },
+        {
+          "position": 10,
+          "url": "https://polyhaven.com/textures/wood"
+        }
+      ]
+    },
+    {
+      "keyword": "fabric texture seamless",
+      "provisionalIntent": "ASSET_ACQUISITION",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://architextures.org/textures/category/fabric/page/20"
+        },
+        {
+          "position": 2,
+          "url": "https://aitextured.com/textures/fabric/high-quality-seamless-fabric-pbr-texture.html"
+        },
+        {
+          "position": 3,
+          "url": "https://aitextured.com/textures/basic-materials/patterned-fabric-seamless-texture.html"
+        },
+        {
+          "position": 4,
+          "url": "https://creativemarket.com/EnthDesign/26052-24-Seamless-Fabric-Textures"
+        },
+        {
+          "position": 5,
+          "url": "https://www.pinterest.com/pin/plain-natural-texture-seamless-texture--808185095664304566/"
+        },
+        {
+          "position": 6,
+          "url": "https://wayfoldstudio.itch.io/seamless-fabric-textures-vol-1"
+        },
+        {
+          "position": 7,
+          "url": "https://mixos.io/free-textures/fabric/Fabric039"
+        },
+        {
+          "position": 8,
+          "url": "https://aitextured.com/textures/fabric/comprehensive-seamless-fabric-textures.html"
+        },
+        {
+          "position": 9,
+          "url": "https://aitextured.com/textures/fabric/fabric-seamless-pbr-wool-fabric-texture-4k-for-3d-projects.html"
+        },
+        {
+          "position": 10,
+          "url": "https://www.pinterest.com/pin/24-seamless-fabric-textures--799037158865235030/"
+        }
+      ]
+    },
+    {
+      "keyword": "normalmap generator",
+      "provisionalIntent": "DIRECT_TOOL",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://normalmap.dev"
+        },
+        {
+          "position": 2,
+          "url": "https://normalmaponline.com/"
+        },
+        {
+          "position": 3,
+          "url": "https://normalmap.ai/"
+        },
+        {
+          "position": 4,
+          "url": "https://normalmap.io"
+        },
+        {
+          "position": 5,
+          "url": "https://normalmap.ai/learn/how-to-use-normal-map-generator"
+        },
+        {
+          "position": 6,
+          "url": "https://vextrude.com/normal_map"
+        },
+        {
+          "position": 7,
+          "url": "https://github.com/xiaoyanng/normal-map-generator"
+        },
+        {
+          "position": 8,
+          "url": "https://normalforge.com/normal-map-generator"
+        },
+        {
+          "position": 9,
+          "url": "https://3djungle.net/tools/normal-map-generator"
+        },
+        {
+          "position": 10,
+          "url": "https://getnormalmap.com"
+        }
+      ]
+    },
+    {
+      "keyword": "generate normal map",
+      "provisionalIntent": "DIRECT_TOOL",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://normalmap.dev"
+        },
+        {
+          "position": 2,
+          "url": "https://normalmapstudio.com/normal-map-generator"
+        },
+        {
+          "position": 3,
+          "url": "https://getnormalmap.com"
+        },
+        {
+          "position": 4,
+          "url": "https://normalforge.com/normal-map-generator"
+        },
+        {
+          "position": 5,
+          "url": "https://texturemap.app/normal-map-generator"
+        },
+        {
+          "position": 6,
+          "url": "https://normalmap.ai/learn/how-to-use-normal-map-generator"
+        },
+        {
+          "position": 7,
+          "url": "https://github.com/xiaoyanng/normal-map-generator"
+        },
+        {
+          "position": 8,
+          "url": "https://www.youtube.com/watch?v=Cpng8kX9n1s"
+        },
+        {
+          "position": 9,
+          "url": "https://shot3d.co.uk/tools/normal-map-generator"
+        },
+        {
+          "position": 10,
+          "url": "https://tools.atlyxenstudios.com/normal_map_generator/"
+        }
+      ]
+    },
+    {
+      "keyword": "seamless texture creator",
+      "provisionalIntent": "MIXED_REPAIR_AND_AI",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://patternweaver.ai/seamless-texture-generator"
+        },
+        {
+          "position": 2,
+          "url": "https://www.youtube.com/watch?v=ZAUIg_qTPw0"
+        },
+        {
+          "position": 3,
+          "url": "https://madegooddesigns.com/tools/seamless-texture-generator"
+        },
+        {
+          "position": 4,
+          "url": "https://meshy.ai/3d-tools/seamless-texture-generator"
+        },
+        {
+          "position": 5,
+          "url": "https://wavespeed.ai/free-tools/seamless-texture-maker"
+        },
+        {
+          "position": 6,
+          "url": "https://layer.ai/tools/layer--seamless-texture-generator"
+        },
+        {
+          "position": 7,
+          "url": "https://iliad.ai/seamless-texture-generator"
+        },
+        {
+          "position": 8,
+          "url": "https://meshshift.app/seamless-texture-generator"
+        },
+        {
+          "position": 9,
+          "url": "https://www.sloyd.ai/apps/tileable-texture"
+        },
+        {
+          "position": 10,
+          "url": "https://normalforge.com/seamless-texture-generator"
+        }
+      ]
+    }
+  ]
+}

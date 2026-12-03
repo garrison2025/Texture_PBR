@@ -34,7 +34,7 @@
       "Repair texture repeats with local blend, graph-cut and patch candidates.",
       "Load an image, choose overlap width and optionally search a periodic offset. Crop margins and optional low-frequency lighting equalization can prepare the source before seam repair.",
       "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask.",
-      "Inspect repeated patterns and internal details before export. Edge score alone does not prove seamless appearance."
+      "Compare the source and candidates in a 3×3 repeat. Check both wrap axes and the interior join: smaller edge error does not guarantee continuous brick joints, wood fibers or woven patterns. Choose the candidate with the best structure, then export; no method guarantees perfect repair."
     ],
     "28": [
       "Repeat an image horizontally and vertically with scale, offset and rotation.",
@@ -100,7 +100,7 @@
       "Pack local sprites into bounded texture atlas pages.",
       "Import images and choose a maximum page size. Transparent margins are trimmed; exact duplicates share a frame.",
       "Optional color-sprite rotation and power-of-two pages alter packing. Padding and extrusion protect atlas borders.",
-      "Export ZIP containing PNG pages and JSON metadata with source coordinates, page and rotation. Actual engine format compatibility remains unverified."
+      "Export a ZIP with PNG pages and JSON metadata recording source coordinates, page and rotation. Phaser 3.90 representative imports have passed using a separate upright compatibility atlas for rotated source frames; other engine formats are not universally certified."
     ],
     "46": [
       "Arrange source images into a regular sprite sheet grid.",
@@ -135,7 +135,7 @@
     "01": [
       "Create tangent-space normal maps from color images or height data with a local gradient filter.",
       "Import a color image or linear height map. For calibrated four-light reconstruction, select four equal-exposure images in top, right, bottom, left order. Batch height-map mode creates normal, height, AO and specular sets for up to 16 inputs.",
-      "Adjust strength, gradient kernel and smoothing. Select Repeat for tiled height fields or Clamp for non-periodic images.",
+      "Adjust strength, Sobel or Scharr gradient kernel and smoothing. Use Repeat for tiled height fields or Clamp for non-periodic images. For a known OpenGL/DirectX convention change, use the Normal Map Converter to flip the green channel rather than inverting the height field.",
       "Compare the source and result, inspect the confidence map when available and export a PNG. A photograph only provides an estimated surface."
     ],
     "04": [
@@ -153,7 +153,7 @@
     "07": [
       "Generate a material height field and download true 16-bit grayscale PNG.",
       "Import a grayscale height image or use a color image as a brightness proxy.",
-      "Remap levels and gamma. Export keeps 16-bit data; the on-screen display is an 8-bit preview.",
+      "Remap levels and gamma. True 16-bit grayscale PNG can represent 65,536 integer levels, versus 256 for 8-bit grayscale. Export preserves the high-precision field; the on-screen display is an 8-bit preview. A brightness-based estimate cannot recover absolute physical surface depth.",
       "This tool is intended for surface textures, not terrain DEM or geospatial elevation."
     ],
     "08": [
@@ -260,5 +260,19 @@
         ]
       ]
     }
-  ]
+  ],
+  "materialNotes": {
+    "wood": "Compare board direction, end-grain rings, knot structure and staggered joints separately. For floor layouts, nominal physical coverage is distinct from the output pixel dimensions; preview multiple repeats rather than stretching the grain.",
+    "brick": "Check mortar alignment across both repeat axes and compare running, stack and patterned bonds. A repeat cell must preserve the intended brick arrangement.",
+    "stone": "Compare mineral grains, veins, layered surfaces and irregular joints in the flat and lit previews. Repetition can remain visible on large surfaces even when edges align.",
+    "metal": "Inspect the direction of brushed marks and the difference between metallic substrate and oxidized regions. Metallic and roughness maps are separate linear data textures.",
+    "concrete": "Compare pore size, aggregate and cracks at the intended material scale. Inspect the roughness map as well as the visible color.",
+    "fabric": "Compare warp/weft patterns and knitted loop continuity under a grazing light and in a tiled preview. Yarn structure and perceived weave scale vary by recipe.",
+    "grass": "Check blade direction, foliage coverage and soil patches in a multi-repeat preview. This is a surface approximation, not individual 3D grass geometry.",
+    "carpet": "Compare cut pile, loop pile and woven structure under changing light. Inspect the repeated motif and fiber-scale relief at the intended viewing distance.",
+    "leather": "Compare fine and pebbled grains, creases and surface finish. Review height and roughness separately before applying a material to a model.",
+    "tile": "Compare square, offset, hexagonal and patterned joints. The physical repeat cell and pixel dimensions need not be square; inspect grout alignment before export.",
+    "asphalt": "Compare coarse and fine aggregate, weathering and repaired patches. Check apparent particle scale and the repeated cracks.",
+    "plastic": "Compare matte, glossy, recycled-speckle and molded finishes. Roughness and subtle surface relief affect the rendered finish independently of base color."
+  }
 }
