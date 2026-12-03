@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-12-03",
+  "dataset": "A Real-world Display Inverse Rendering Dataset",
+  "authors": [
+    "Seokjun Choi",
+    "Hoon-Gyu Chung",
+    "Yujin Jeon",
+    "Giljoo Nam",
+    "Seung-Hwan Baek"
+  ],
+  "year": 2025,
+  "license": "CC BY 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://huggingface.co/datasets/SeokjunChoi/display-inverse-rendering-dataset",
+  "project": "https://michaelcsj.github.io/DIR/",
+  "object": "DIR_pms/15_PlasterPNG",
+  "selection": [
+    8,
+    112,
+    136,
+    127
+  ],
+  "selectionRationale": "Wide separation available in actual display illumination: positive Y, positive X, near frontal, negative X. No ground truth based selection. Not canonical four cardinal lights; no negative-Y high-angle lamp in data.",
+  "testOnly": true,
+  "distribution": false
+}
