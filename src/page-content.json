@@ -45,7 +45,7 @@
     "29": [
       "Inspect texture edges with a difference heatmap and repeated preview.",
       "Import the texture to compare opposite edges.",
-      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences. Inspect 1 × 1, 3 × 3 and 10 × 10 diagnostic repeats. Set a diagnostic threshold, inspect horizontal and vertical wrap gradients and independent alpha jumps, and export the measured report as JSON. A low residual is not a guarantee of perceived seamlessness. Inspect corresponding original and diagnostic details using shared zoom and focus.",
+      "Switch between heatmap, original and 3×3 repeat. Strong red marks indicate large channel differences. Inspect 1 × 1, 3 × 3 and 10 × 10 diagnostic repeats. Set a diagnostic threshold, inspect horizontal and vertical wrap gradients and independent alpha jumps, and export the measured report as JSON. A low residual is not a guarantee of perceived seamlessness. Inspect corresponding original and diagnostic details using shared zoom and focus. Original imported scalar fields are measured at their retained precision; the color heatmap is an 8-bit diagnostic, not a replacement for the original height map. The original 16-bit grayscale PNG can be exported without reducing its sample depth.",
       "Adjacent periodic samples need not be identical. Inspect visible structure rather than treating the score as an absolute verdict."
     ],
     "30": [
