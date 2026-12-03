@@ -11,7 +11,7 @@ export function repairCandidates(img,p={},images=[]){
  run('blend',()=>seamless(source,p.blend));
  let graph=null;
  run('cut',()=>{graph=graphRepair(source,p.blend);return graph.out});
- run('structure',()=>overlapRepair(source,p.blend,'structure').out);
+ run('structure',()=>{if(source.width<8||source.height<8||source.width*source.height>4194304)throw Error('Structure repair needs 8px minimum and up to 4 MP');return overlapRepair(source,p.blend,'structure').out});
  run('patch',()=>patchBoth(source,Math.min(.12,p.blend??.15)));
  const selected=p.repairMode||'blend';
  if(!maps[selected])throw Error('Selected '+selected+' method unavailable: '+(candidateErrors[selected]||'unknown method')+'. Choose another method or adjust input dimensions.');
