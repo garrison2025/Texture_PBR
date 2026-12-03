@@ -127,10 +127,10 @@
       "Save a project ZIP or export a consistent material bundle with an optional unverified engine channel layout."
     ],
     "50": [
-      "Inspect material maps under diagnostic WebGL2 lighting.",
-      "Import or replace the base, height, normal, roughness, metallic and AO maps.",
-      "Choose sphere, plane, cylinder or cube; adjust light, exposure and UV repetitions or isolate a channel.",
-      "Save a preview PNG without changing map data. The renderer is diagnostic, not a guarantee of engine appearance."
+      "Preview a local PBR material on a sphere, plane, cylinder or cube.",
+      "Adjust shared diagnostic lighting, roughness, exposure, UV repetition and individual map display. The preview is not a measured physical simulation.",
+      "Set A from the current material, then edit B; compare under the same lighting. A is an independent bounded reference held in memory, not a second saved project.",
+      "Save an individual preview PNG or labeled A/B comparison PNG. The diagnostic comparison does not change full-resolution map exports."
     ],
     "01": [
       "Create tangent-space normal maps from color images or height data with a local gradient filter.",
