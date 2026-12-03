@@ -1,0 +1,31 @@
+name: One-time calibrated core output evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/core-calibrated-evidence-20261203]
+    paths: ['scripts/core-normal-calibration.mjs','.github/workflows/core-calibrated-evidence.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Retrieve previous same-input actual export artifacts
+        run: gh run download 47027910858 --repo "${{ github.repository }}" --pattern 'core-normal-*' --dir retrieved-core
+      - run: node scripts/core-normal-calibration.mjs retrieved-core
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: calibrated-core-evidence
+          path: calibrated-core-results/
+          retention-days: 14
