@@ -113,12 +113,26 @@ export function knotField(u,v,seed){
  const size=.15+.12*hash(a,b,seed+59);eye=Math.max(eye,Math.exp(-r/(size*size)));bend+=dx*Math.exp(-r*6)*(.65+.30*hash(a,b,seed+41));
  }return {eye,bend};
 }
+// Tileable stockinette/Rib cross-section. Each stitch has converging legs and
+// a rounded head, with continuous yarn tone and a smooth rib between columns.
 export function knitField(u,v,seed,n,rib=false){
- const cols=Math.max(4,Math.round(n/3)*2),rows=Math.max(4,Math.round(n/2)),X=u*cols,Y=v*rows,ix=Math.floor(X),iy=Math.floor(Y),x=mod(X,1)-.5,y=mod(Y,1);
- const wave=.24+.045*noise(u,v,seed+29,7),side=Math.abs(x),leg=Math.abs(side-wave*(.65+.35*y));
- const top=Math.abs(Math.hypot(x,(y-.73)*.74)-wave),d=Math.min(leg+(y>.73?(y-.73)*2:0),top+(y<.73?(.73-y)*2:0));
- const yarn=Math.max(0,1-d/.125),ribHeight=rib?(mod(ix,2)===0?.14:-.07):0;
- return {height:.22+.57*yarn+.07*noise(u,v,seed+35,n)+ribHeight,tone:.79+.22*yarn+.13*hash(mod(ix,cols),mod(iy,rows),seed)};
+ const cols=Math.max(4,Math.round(n/3)*2),rows=Math.max(4,Math.round(n/2)),X=u*cols,Y=v*rows;
+ const wave=noise(u,v,seed+29,7),x=mod(X+.075*(wave-.5),1)-.5,y=mod(Y,1);
+ const sn=Math.sin(2*Math.PI*y),cs=Math.cos(2*Math.PI*y);
+ const spread=.067+.169*(.5-.5*cs),scale=Math.hypot(1,.169*Math.PI*sn*rows/cols);
+ const leg=Math.abs(Math.abs(x)-spread)/scale;
+ const headY=mod(y+.5,1)-.5;
+ const head=.128*Math.abs(Math.hypot(x/.135,headY/.176)-1);
+ const mask=.5+.5*cs;
+ const headGate=Math.min(1,Math.max(0,(mask-.81)/.19));
+ const radius=.092+.018*wave;
+ const legMask=Math.max(0,1-(leg/radius)**2),headMask=Math.max(0,1-(head/(radius*.82))**2)*headGate;
+ const yarn=Math.sqrt(Math.max(legMask,headMask));
+ const micro=anisotropicNoise(u,v,seed+35,Math.max(8,cols*3),rows),back=anisotropicNoise(u,v,seed+71,Math.max(3,cols),Math.max(3,rows));
+ const ribMix=rib?.5+.5*Math.cos(Math.PI*(X-.5)):.5;
+ const height=.18+.545*yarn+.048*micro+(rib?.17*(ribMix-.5):0);
+ const tone=.76+.215*yarn+.105*(micro-.5)+.12*(back-.5)+(rib?.13*(ribMix-.5):0);
+ return {height,tone,yarn};
 }
 export function pileField(u,v,seed,n,shag=false){
  const x=u*n,y=v*n,ix=Math.floor(x),iy=Math.floor(y);let best=0,tone=0;
