@@ -20,3 +20,5 @@ The user's instruction authorizes implementing the scoped output policy, not sig
 - NormalMap-Online: https://github.com/cpetry/NormalMap-Online/blob/b806a793581cd42e31c857a28eeea8079ee583f8/LICENSE — MIT source software, separate input/output rights.
 
 The chosen project-specific conditional permission is not a claim that any competitor grants identical rights. Do not copy their branding, material files or code into the product.
+
+The exact approval fingerprint now also binds the legal page builders, source notices, dependency metadata, and the ledger's complete provenance and policy assertions excluding only ownerApproval. Use the current schema 2 rights-inventory.json from the tested commit. A prior source-only digest cannot authorize modified terms. The final approval must be a genuine operator record, not a generated signature.
