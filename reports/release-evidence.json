@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "NOT_RUN",
+    "materialNumerical": "PASS",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -300,10 +300,87 @@
       "currentRun": 46856706438
     },
     "lastCompleteMaterialAudit": {
-      "run": 46862686952,
-      "commit": "ac5877cd99589c0479317eeb9bc728c08d01b2f9",
+      "run": 46999742965,
+      "commit": "0d33edd9a10608cc8ab872915c5cc7a4b7b9c448",
       "state": "PASS",
-      "scope": "336 numeric combinations and 12 4K bundles; all 12 jobs successful. Visual signoff remains open."
+      "scope": "12/12 successful category jobs: 336 numerical cases, 12 category 4K six-map packages. Audit inputs match main 13bf3691 exactly; visual signoff remains open.",
+      "verifiedAgainst": "13bf369151a2afac5997c70484703e0ae0b84027",
+      "inputGitBlobs": {
+        "public/codecs.mjs": "68dadd1d2c088170abbb5ec30f00c2a2fb4c0175",
+        "public/engine.mjs": "5dbd7ab64c2222cf90a0abe59293f38ff9d35673",
+        "public/geometry.mjs": "8667d05b33045051f9c28e893e7d1290429142dd",
+        "public/highres.mjs": "79e8f2a42d35644d3a1305eb72523b855bd3428e",
+        "public/material-shapes.mjs": "e9f19727ef47d24ee887e2731bef5d986ca0f941",
+        "public/presets.mjs": "1700d276ded0e846d64ddffc218fcc7156ac4464",
+        "public/recipes-extra.mjs": "a9f7c0fecdbd8749aa4be19406bc4cbdefd301b3",
+        "public/recipes.mjs": "caffa5794cc280463d1d1cc806bacf605bc0d29f",
+        "scripts/export-integrity.mjs": "46734ae6e30c93d5b1a3efb4cefe838a41c82b8d",
+        "scripts/full-material-audit.mjs": "e62f89c8d301cd54de9594f117b02331df0405fb",
+        "scripts/preview-png.mjs": "6a1965431e4e41da8c67c8fc64ce53504f77f946",
+        "src/catalog.json": "69043e0cdfa610c002dc40fd996cbf77da43b6e2"
+      },
+      "categoryJobs": [
+        {
+          "name": "category (stone)",
+          "id": 143888749276,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (grass)",
+          "id": 143888749627,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (leather)",
+          "id": 143888749694,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (brick)",
+          "id": 143888749784,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (plastic)",
+          "id": 143888749805,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (tile)",
+          "id": 143888749813,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (wood)",
+          "id": 143888749817,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (carpet)",
+          "id": 143888749860,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (asphalt)",
+          "id": 143888749880,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (metal)",
+          "id": 143888749894,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (concrete)",
+          "id": 143888749906,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (fabric)",
+          "id": 143888749957,
+          "conclusion": "success"
+        }
+      ]
     },
     "latestMaterialVisualObservation": {
       "run": 46862686952,
