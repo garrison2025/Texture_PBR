@@ -2,8 +2,9 @@ import {rgb,clamp,mod,seamScore} from './engine.mjs';
 // Low-frequency seam compensation in original coordinates. Unlike mirror blending,
 // this adds a smooth, bounded correction and does not copy or flip image detail.
 // Aim for the local continuation gradient, not identical opposing edge pixels.
-function balanceAxis(im,band,vertical,adaptive=false){
- const {width:w,height:h,data:a}=im,n=vertical?h:w,m=vertical?w:h,o=rgb(w,h);o.data.set(a);
+function balanceAxis(im,band,vertical,adaptive=false,inPlace=false){
+ const {width:w,height:h,data:a}=im,n=vertical?h:w,m=vertical?w:h,o=inPlace?im:rgb(w,h);if(!inPlace)o.data.set(a);
+ // All edge corrections are calculated before writing. Opposite bands never overlap.
  if(n<8||m<2)return o;
  const k=Math.max(2,Math.min(Math.floor(n/3),Math.round(n*clamp(band,.03,.33)))),radius=Math.min(4,Math.floor(m/8));
  const at=(x,y)=>vertical?(x*w+y)*4:(y*w+x)*4;
@@ -36,7 +37,17 @@ function boundaryResidual(im){
  }return d/(n*255);
 }
 export function edgeBalance(im,band=.15){
- if(im.width<8||im.height<8||im.width*im.height>4194304)throw Error('Edge balance needs 8px minimum and up to 4 MP');
+ if(!Number.isInteger(im.width)||!Number.isInteger(im.height)||im.width<8||im.height<8||im.width*im.height>16777216||im.data?.length!==im.width*im.height*4)throw Error('Edge balance needs valid RGBA pixels, 8px minimum and up to 4096² pixels');
+ if(im.width*im.height>4194304){
+  // For full-size inputs reuse one scratch buffer for both candidates. Never retain
+  // both full-resolution candidates or mutate the supplied image. No preview upscale.
+  const scratch=rgb(im.width,im.height),start=seamScore(im),residual=boundaryResidual(im);
+  let best=null,objective=start+.6*residual;
+  const run=adaptive=>{scratch.data.set(im.data);balanceAxis(scratch,band,false,adaptive,true);balanceAxis(scratch,band,true,adaptive,true);return scratch};
+  for(const adaptive of [false,true]){const c=run(adaptive),jump=seamScore(c),score=jump+.6*boundaryResidual(c);if(jump<=start&&score<objective){best=adaptive;objective=score}}
+  if(best===null)return im;
+  return best?scratch:run(false);
+ }
  // Keep the prior smooth candidate as an option. A more local correction
  // better handles high-frequency fabric; choose only a candidate that lowers
  // BOTH wrap difference and the combined diagnostic objective.
