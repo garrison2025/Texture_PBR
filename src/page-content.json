@@ -57,7 +57,7 @@
     "33": [
       "Resize and convert a bounded local queue of texture images.",
       "Choose width and height, exact or power-of-two dimensions, aspect-preserving fit or crop, and an interpolation method.",
-      "Choose color, linear data or normal-vector semantics. Normal vectors are renormalized after resize; 16-bit grayscale height maps retain precision when exported as 16-bit PNG.",
+      "Choose color, linear data or normal-vector semantics. Normal vectors are renormalized after resize; 16-bit grayscale height maps retain precision when exported as 16-bit PNG. Explicit JPEG matte and data-loss permission, actual WebP encoding detection, decoded lossy preview and opaque-color/alpha error metrics.",
       "For multiple files, download the ZIP and inspect its conversion report. JPEG does not preserve alpha; grayscale 16-bit height PNG cannot encode transparent padding. A batch isolates failed inputs, retains successful files and includes a manifest of successes, failures, bit depth and checksums."
     ],
     "35": [
@@ -111,7 +111,7 @@
     "47": [
       "Compare local image encodings without uploading a texture.",
       "Choose PNG, JPEG, WebP or TGA and set applicable quality.",
-      "Inspect the encoded file size and preview. Lossy formats may damage data maps or fine features.",
+      "Inspect the encoded file size and preview. Lossy formats may damage data maps or fine features. Explicit JPEG matte and data-loss permission, actual WebP encoding detection, decoded lossy preview and opaque-color/alpha error metrics.",
       "Disk size is not GPU texture memory; use the memory calculator for block and mip estimates."
     ],
     "48": [
