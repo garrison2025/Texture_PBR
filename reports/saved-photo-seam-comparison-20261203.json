@@ -1,0 +1,326 @@
+{
+  "auditRun": 47052756987,
+  "commit": "d7e89802a802eb57de6881300b519b58fda46f03",
+  "referenceRun": 47003874568,
+  "referenceMode": "Archived real IMGonline exports; the reference site was not called by this run.",
+  "browser": "159.0.8154.6",
+  "inputKind": "Official public photo-derived map previews, not raw self-made photographs",
+  "scope": "Identical photo-derived input bytes. Measures on decoded output coordinates. Crop, translation or texture changes can influence same-coordinate differences. Visual equivalence is ungraded.",
+  "repeatColumnOrder": [
+    "Source crop",
+    "Texture PBR edge balance",
+    "IMGonline first export"
+  ],
+  "rows": [
+    {
+      "category": "grass",
+      "inputSHA256": "65938bae38b742ee826170417bfc4dd2f982e341bfa1ed077a8614f4d88ae732",
+      "inputSize": [
+        251,
+        193
+      ],
+      "source": {
+        "wrapDifference": 0.10162221044573985,
+        "joinResidualP95": 0.3137254901960784,
+        "meanAbsoluteRGBChange": 0,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0,
+        "alphaMismatch": 0,
+        "changedPixels": 0
+      },
+      "texturePBR": {
+        "exportSHA256": "6d606aeba34c53721e43a09e5b5649542c4a1d6bf75374b868aeeb31db694964",
+        "wrapDifference": 0.017231937820173116,
+        "joinResidualP95": 0.09607843137254903,
+        "meanAbsoluteRGBChange": 0.014999152025444903,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0.005936393345832972,
+        "alphaMismatch": 0,
+        "changedPixels": 21681
+      },
+      "references": [
+        {
+          "repeat": 0,
+          "exportSHA256": "259743f3209140e6e89b60373ae48b6c95654e75c42ba3e53b380bd0f95ee82c",
+          "wrapDifference": 0.03215274097627039,
+          "joinResidualP95": 0.14901960784313725,
+          "meanAbsoluteRGBChange": 0.018122180923095522,
+          "interiorMeanAbsoluteRGBChange": 0.01179508247743542,
+          "meanInteriorGradientChange": 0.0020330143905788883,
+          "alphaMismatch": 0,
+          "changedPixels": 47902
+        },
+        {
+          "repeat": 1,
+          "exportSHA256": "26bf0a6c01bf46ffa27349e85f105becdd867e4cee1c69315b88889ffe1deeee",
+          "wrapDifference": 0.03215274097627039,
+          "joinResidualP95": 0.14901960784313725,
+          "meanAbsoluteRGBChange": 0.018122180923095522,
+          "interiorMeanAbsoluteRGBChange": 0.01179508247743542,
+          "meanInteriorGradientChange": 0.0020330143905788883,
+          "alphaMismatch": 0,
+          "changedPixels": 47902
+        },
+        {
+          "repeat": 2,
+          "exportSHA256": "5317f920a9bd71b1e0423cd289e940ca5a472d5beedd093d056f6df16ae65105",
+          "wrapDifference": 0.03215274097627039,
+          "joinResidualP95": 0.14901960784313725,
+          "meanAbsoluteRGBChange": 0.018122180923095522,
+          "interiorMeanAbsoluteRGBChange": 0.01179508247743542,
+          "meanInteriorGradientChange": 0.0020330143905788883,
+          "alphaMismatch": 0,
+          "changedPixels": 47902
+        }
+      ]
+    },
+    {
+      "category": "stone",
+      "inputSHA256": "7196556cf35ce9619aef6bf0c8e0cb483dc069f4de3836eb63d5f94195452332",
+      "inputSize": [
+        251,
+        193
+      ],
+      "source": {
+        "wrapDifference": 0.04677029971147618,
+        "joinResidualP95": 0.1784313725490196,
+        "meanAbsoluteRGBChange": 0,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0,
+        "alphaMismatch": 0,
+        "changedPixels": 0
+      },
+      "texturePBR": {
+        "exportSHA256": "5343b937e2d34b7a7369763397300c7607e727d97c8d9b92a976d96f625602d5",
+        "wrapDifference": 0.009344638756403461,
+        "joinResidualP95": 0.06470588235294118,
+        "meanAbsoluteRGBChange": 0.006905980332117296,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0.004093164193779376,
+        "alphaMismatch": 0,
+        "changedPixels": 19459
+      },
+      "references": [
+        {
+          "repeat": 0,
+          "exportSHA256": "44e728b0d288cbe12d68aab12465535f83638b2d923441e7712f06867f912f37",
+          "wrapDifference": 0.021648118706942235,
+          "joinResidualP95": 0.1,
+          "meanAbsoluteRGBChange": 0.007700877211800298,
+          "interiorMeanAbsoluteRGBChange": 0.0059953660476536295,
+          "meanInteriorGradientChange": 0.0020175762112701963,
+          "alphaMismatch": 0,
+          "changedPixels": 48180
+        },
+        {
+          "repeat": 1,
+          "exportSHA256": "c65b4b238859d3e2a3aadacdd82b306983c049875c82c2d9e754c9d4e07262f6",
+          "wrapDifference": 0.021648118706942235,
+          "joinResidualP95": 0.1,
+          "meanAbsoluteRGBChange": 0.007700877211800298,
+          "interiorMeanAbsoluteRGBChange": 0.0059953660476536295,
+          "meanInteriorGradientChange": 0.0020175762112701963,
+          "alphaMismatch": 0,
+          "changedPixels": 48180
+        },
+        {
+          "repeat": 2,
+          "exportSHA256": "c204eb1ad1e0a499df4f5f7b7af9364ee73d5318a5c293cfe67a3b3f13a62ae7",
+          "wrapDifference": 0.021648118706942235,
+          "joinResidualP95": 0.1,
+          "meanAbsoluteRGBChange": 0.007700877211800298,
+          "interiorMeanAbsoluteRGBChange": 0.0059953660476536295,
+          "meanInteriorGradientChange": 0.0020175762112701963,
+          "alphaMismatch": 0,
+          "changedPixels": 48180
+        }
+      ]
+    },
+    {
+      "category": "fabric",
+      "inputSHA256": "c2f2967359683c38af4f6a31e5e3afbc19cac3bce01229390ee0b7eca7847e8e",
+      "inputSize": [
+        251,
+        193
+      ],
+      "source": {
+        "wrapDifference": 0.10708355414237768,
+        "joinResidualP95": 0.4588235294117647,
+        "meanAbsoluteRGBChange": 0,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0,
+        "alphaMismatch": 0,
+        "changedPixels": 0
+      },
+      "texturePBR": {
+        "exportSHA256": "0e358a4498c5d6726a120bd32b4898e077c04b21c148ff580425e9f0813ad096",
+        "wrapDifference": 0.02606135547312018,
+        "joinResidualP95": 0.23529411764705882,
+        "meanAbsoluteRGBChange": 0.01419483770360665,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0.0069695992565818625,
+        "alphaMismatch": 0,
+        "changedPixels": 21070
+      },
+      "references": [
+        {
+          "repeat": 0,
+          "exportSHA256": "d6e830110eb20b7490e23fa97d152d3dff3e4f8caae7574901cd0ab7715e0216",
+          "wrapDifference": 0.04342872284048755,
+          "joinResidualP95": 0.28627450980392155,
+          "meanAbsoluteRGBChange": 0.02907949629906666,
+          "interiorMeanAbsoluteRGBChange": 0.021661500155617804,
+          "meanInteriorGradientChange": 0.005169838270501028,
+          "alphaMismatch": 0,
+          "changedPixels": 48343
+        },
+        {
+          "repeat": 1,
+          "exportSHA256": "ba506553ab561b7e0e635900465cb32daafca5ad9cf84fc63af4df09685be134",
+          "wrapDifference": 0.04342872284048755,
+          "joinResidualP95": 0.28627450980392155,
+          "meanAbsoluteRGBChange": 0.02907949629906666,
+          "interiorMeanAbsoluteRGBChange": 0.021661500155617804,
+          "meanInteriorGradientChange": 0.005169838270501028,
+          "alphaMismatch": 0,
+          "changedPixels": 48343
+        },
+        {
+          "repeat": 2,
+          "exportSHA256": "94294a41e32e9e5e791a17a73a2cbcfa4e0b63bc3aca49eba961b2cd86888744",
+          "wrapDifference": 0.04342872284048755,
+          "joinResidualP95": 0.28627450980392155,
+          "meanAbsoluteRGBChange": 0.02907949629906666,
+          "interiorMeanAbsoluteRGBChange": 0.021661500155617804,
+          "meanInteriorGradientChange": 0.005169838270501028,
+          "alphaMismatch": 0,
+          "changedPixels": 48343
+        }
+      ]
+    },
+    {
+      "category": "brick",
+      "inputSHA256": "7ad662c478af5f32e38d7741bd85e5983e65f9ceb580a096e9f7e12398cad32c",
+      "inputSize": [
+        251,
+        193
+      ],
+      "source": {
+        "wrapDifference": 0.06145851734087028,
+        "joinResidualP95": 0.1627450980392157,
+        "meanAbsoluteRGBChange": 0,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0,
+        "alphaMismatch": 0,
+        "changedPixels": 0
+      },
+      "texturePBR": {
+        "exportSHA256": "026ca9b60a9b41c2ba699bc6f0b5b1b2349a20e325dfccafbe0524134f36103c",
+        "wrapDifference": 0.009424130012365308,
+        "joinResidualP95": 0.027450980392156862,
+        "meanAbsoluteRGBChange": 0.008006067099410277,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0.0020225505851124174,
+        "alphaMismatch": 0,
+        "changedPixels": 21019
+      },
+      "references": [
+        {
+          "repeat": 0,
+          "exportSHA256": "de49e7781715c147eda96306bdd75189eecc01a6a231aeca2733419fb486c40a",
+          "wrapDifference": 0.010993346287463936,
+          "joinResidualP95": 0.043137254901960784,
+          "meanAbsoluteRGBChange": 0.01524619123155183,
+          "interiorMeanAbsoluteRGBChange": 0.011005788982259571,
+          "meanInteriorGradientChange": 0.0009020152720054033,
+          "alphaMismatch": 0,
+          "changedPixels": 48201
+        },
+        {
+          "repeat": 1,
+          "exportSHA256": "e74252f472efde07a17e25841142107a7ba8f754166cfc887ec34726d79f86ae",
+          "wrapDifference": 0.010993346287463936,
+          "joinResidualP95": 0.043137254901960784,
+          "meanAbsoluteRGBChange": 0.01524619123155183,
+          "interiorMeanAbsoluteRGBChange": 0.011005788982259571,
+          "meanInteriorGradientChange": 0.0009020152720054033,
+          "alphaMismatch": 0,
+          "changedPixels": 48201
+        },
+        {
+          "repeat": 2,
+          "exportSHA256": "f8022fb4f60e97d9d8c6c72b262c2d139e3a8b82420bb545e566bcd892ca75f0",
+          "wrapDifference": 0.010993346287463936,
+          "joinResidualP95": 0.043137254901960784,
+          "meanAbsoluteRGBChange": 0.01524619123155183,
+          "interiorMeanAbsoluteRGBChange": 0.011005788982259571,
+          "meanInteriorGradientChange": 0.0009020152720054033,
+          "alphaMismatch": 0,
+          "changedPixels": 48201
+        }
+      ]
+    },
+    {
+      "category": "wood",
+      "inputSHA256": "032f1aad3f8c347f45da63a9e08ece10224442984a28780e29a84b2e40103bd2",
+      "inputSize": [
+        251,
+        193
+      ],
+      "source": {
+        "wrapDifference": 0.04984396160866749,
+        "joinResidualP95": 0.13333333333333333,
+        "meanAbsoluteRGBChange": 0,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0,
+        "alphaMismatch": 0,
+        "changedPixels": 0
+      },
+      "texturePBR": {
+        "exportSHA256": "a955a254081bff61af68569ca4138326229a3a32efad641d93a30c56c75b0bf1",
+        "wrapDifference": 0.008479067302596715,
+        "joinResidualP95": 0.029411764705882353,
+        "meanAbsoluteRGBChange": 0.00724894792464805,
+        "interiorMeanAbsoluteRGBChange": 0,
+        "meanInteriorGradientChange": 0.0022505585327250773,
+        "alphaMismatch": 0,
+        "changedPixels": 20710
+      },
+      "references": [
+        {
+          "repeat": 0,
+          "exportSHA256": "55ddc05747ae78272783f8bb8e09327d66043b1e621a970c4bb4fa54d6bb1b61",
+          "wrapDifference": 0.013348642760407465,
+          "joinResidualP95": 0.052941176470588235,
+          "meanAbsoluteRGBChange": 0.01655116807989013,
+          "interiorMeanAbsoluteRGBChange": 0.01172647231732199,
+          "meanInteriorGradientChange": 0.002076604543921078,
+          "alphaMismatch": 0,
+          "changedPixels": 48178
+        },
+        {
+          "repeat": 1,
+          "exportSHA256": "b91b62f5407160a28a338b6544aa3c336220b29251c66f801a0dd3e3eaae5fc2",
+          "wrapDifference": 0.013348642760407465,
+          "joinResidualP95": 0.052941176470588235,
+          "meanAbsoluteRGBChange": 0.01655116807989013,
+          "interiorMeanAbsoluteRGBChange": 0.01172647231732199,
+          "meanInteriorGradientChange": 0.002076604543921078,
+          "alphaMismatch": 0,
+          "changedPixels": 48178
+        },
+        {
+          "repeat": 2,
+          "exportSHA256": "db55d1d22d165fc658cee7e6f9ba2b74bc534195d075c815424e3b959cdec9dd",
+          "wrapDifference": 0.013348642760407465,
+          "joinResidualP95": 0.052941176470588235,
+          "meanAbsoluteRGBChange": 0.01655116807989013,
+          "interiorMeanAbsoluteRGBChange": 0.01172647231732199,
+          "meanInteriorGradientChange": 0.002076604543921078,
+          "alphaMismatch": 0,
+          "changedPixels": 48178
+        }
+      ]
+    }
+  ]
+}
