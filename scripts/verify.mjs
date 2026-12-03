@@ -45,3 +45,6 @@ const {verifyGuideExamples}=await import('./guide-examples.mjs');await verifyGui
 for(const g of pageContent.guideCopy){const html=await fs.readFile('dist/guides/'+g.id+'/index.html','utf8');for(const id of g.exampleIds)assert.ok(html.includes('/guide-examples/'+id+'.png'));for(const [,url] of g.references)assert.ok(html.includes(url));}
 
 const {verifyDistributionRights}=await import('./asset-rights.mjs');await verifyDistributionRights();
+
+// The existing legal routes must expose the same limited output grant even in noindex preview builds.
+{const terms=await fs.readFile('dist/terms/index.html','utf8'),licenses=await fs.readFile('dist/licenses/index.html','utf8');assert.ok(terms.includes('To the extent the operator holds rights that can be granted'));assert.ok(terms.includes('without royalties or required attribution'));assert.ok(terms.includes('Source code, branding and third-party inputs'));assert.ok(licenses.includes('conditional royalty-free permission'));assert.ok(licenses.includes('not a certification of source ownership'));for(const c of ['wood','brick','stone','metal','concrete','fabric','grass','carpet','leather','tile','asphalt','plastic'])assert.ok((await fs.readFile('dist/textures/'+c+'/index.html','utf8')).includes('href="/licenses/">Output usage rights'));}
