@@ -7,13 +7,16 @@ on:
     - cron: '17 3 1 * *'
 permissions:
   contents: read
+concurrency:
+  group: validate-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: npm test
@@ -26,7 +29,7 @@ jobs:
       - name: 84 recipe monthly 512px checks
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/monthly-light.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
           name: monthly-material-512-evidence
@@ -51,8 +54,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: npm run build
@@ -64,7 +67,7 @@ jobs:
           ISOLATION_TEST=1 BUILD_ROLE=outer OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs
           ISOLATION_TEST=1 BUILD_ROLE=workspace OUTER_ORIGIN=http://127.0.0.1:4173 WORKSPACE_ORIGIN=http://127.0.0.1:4174 node scripts/build-isolated.mjs
           node scripts/isolation-browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: preview-browser-evidence
@@ -76,24 +79,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Check deployed preview HTTP and source assets
-        run: node scripts/verify-online.mjs
+        run: node scripts/verify-deployed.mjs
 
   material-quality:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: node scripts/material-quality.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: material-numerical-and-4k-evidence
           path: quality-results/
@@ -108,6 +111,7 @@ jobs:
     permissions:
       contents: read
       issues: write
+      actions: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -120,6 +124,16 @@ jobs:
         run: |
           mkdir -p monthly-status
           jq -n --arg at "$(date -u +%FT%TZ)" --arg commit "$GITHUB_SHA" --arg v "$VALIDATE" --arg b "$BROWSER" --arg o "$ONLINE" '{checkedAt:$at,commit:$commit,validate:$v,browser:$b,online:$o}' > monthly-status/report.json
+          # Sum completed runner wall time; excludes this report job and account-wide usage.
+          if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > monthly-status/jobs.json; then
+            seconds=$(jq '[.jobs[] | select(.started_at != null and .completed_at != null) | ((.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601))] | add // 0' monthly-status/jobs.json)
+            jq --argjson s "$seconds" '. + {completedJobWallSeconds:$s,monthlyTargetSeconds:900,budgetWarning:($s>=720),accountWideUsage:"UNVERIFIED"}' monthly-status/report.json > monthly-status/tmp.json
+            mv monthly-status/tmp.json monthly-status/report.json
+            rm monthly-status/jobs.json
+            if [[ "$seconds" -ge 720 ]]; then echo "::warning::Monthly audit reached 80% of the 15-minute target (report job excluded)."; fi
+          else
+            echo "::warning::Unable to measure runner time; account usage not verified."
+          fi
           cat monthly-status/report.json >> "$GITHUB_STEP_SUMMARY"
           title='Monthly texture audit requires attention'
           issue=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Monthly texture audit requires attention")][0].number // empty')
@@ -131,7 +145,7 @@ jobs:
           else
             gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE. $url"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: monthly-status
