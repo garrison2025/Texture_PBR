@@ -129,7 +129,7 @@
     "50": [
       "Preview a local PBR material on a sphere, plane, cylinder or cube.",
       "Adjust shared diagnostic lighting, roughness, exposure, UV repetition and individual map display. The preview is not a measured physical simulation.",
-      "Set A from the current material, then edit B; compare under the same lighting. A is an independent bounded reference held in memory, not a second saved project.",
+      "Set A from the current material, then edit B; compare under the same lighting. A is an independent bounded reference held in memory, not a second saved project. Independent lighting rotation, preset intensity and U/V repeat controls do not modify material maps. Raw scalar solo ignores lighting and preview modifiers.",
       "Save an individual preview PNG or labeled A/B comparison PNG. The diagnostic comparison does not change full-resolution map exports."
     ],
     "01": [
