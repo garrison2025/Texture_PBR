@@ -19,13 +19,13 @@ function validateInputs(img,images,p){
 function fullRepairBudget(img,images,w,h,method,x,y){
  const all=[img,...images],base=all.reduce((s,im)=>s+bytes(im),0),pixels=w*h;
  let retained=0,peak=base;
- for(const im of all){
+ for(const [index,im] of all.entries()){
   const unit=croppedBytes(im,pixels),crop=im.width===w&&im.height===h?0:unit,offset=x||y?unit:0;
   // Conservative logical buffer accounting: inputs, previous outputs,
   // crop/offset, one intermediate and one final output. Overlap path storage
   // and browser/encoder allocations are additional; not a RAM measurement.
   peak=Math.max(peak,base+retained+crop+offset+unit*(professional.includes(method)?2:1));
-  retained+=unit;
+  retained+=unit+(index===0?crop+offset:0);
  }
  return peak;
 }
