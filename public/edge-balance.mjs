@@ -1,0 +1,42 @@
+import {rgb,clamp,mod} from './engine.mjs';
+// Low-frequency seam compensation in original coordinates. Unlike mirror blending,
+// this adds a smooth, bounded correction and does not copy or flip image detail.
+// Aim for the local continuation gradient, not identical opposing edge pixels.
+function balanceAxis(im,band,vertical){
+ const {width:w,height:h,data:a}=im,n=vertical?h:w,m=vertical?w:h,o=rgb(w,h);o.data.set(a);
+ if(n<8||m<2)return o;
+ const k=Math.max(2,Math.min(Math.floor(n/3),Math.round(n*clamp(band,.03,.33)))),radius=Math.min(4,Math.floor(m/8));
+ const at=(x,y)=>vertical?(x*w+y)*4:(y*w+x)*4;
+ const raw=new Float32Array(m*3),valid=new Uint8Array(m);
+ for(let y=0;y<m;y++){
+  const i=at(0,y),j=at(n-1,y),i1=at(1,y),j1=at(n-2,y);
+  if([i,j,i1,j1].some(p=>a[p+3]<250))continue;valid[y]=1;
+  for(let c=0;c<3;c++){
+   const expected=(a[i1+c]-a[i+c]+a[j+c]-a[j1+c])*.5;
+   const actual=a[i+c]-a[j+c];
+   raw[y*3+c]=clamp(expected-actual,-96,96);
+  }
+ }
+ for(let y=0;y<m;y++){
+  if(!valid[y])continue;const d=[0,0,0];let sum=0;
+  for(let t=-radius;t<=radius;t++){const z=mod(y+t,m);if(!valid[z])continue;const weight=radius+1-Math.abs(t);sum+=weight;for(let c=0;c<3;c++)d[c]+=raw[z*3+c]*weight}
+  for(let x=0;x<k;x++){const t=1-x/(k-1),f=.5*t*t*(3-2*t);
+   for(const side of [0,1]){const p=at(side?n-1-x:x,y);if(a[p+3]<250)continue;for(let c=0;c<3;c++)o.data[p+c]=clamp(a[p+c]+(side?-1:1)*f*d[c]/sum,0,255)}
+  }
+ }
+ return o;
+}
+export function edgeBalance(im,band=.15){if(im.width<8||im.height<8||im.width*im.height>4194304)throw Error('Edge balance needs 8px minimum and up to 4 MP');return balanceAxis(balanceAxis(im,band,false),band,true)}
+// Same-coordinate metrics, independent of a single boundary score. Interior
+// absolute changes and gradients flag excessive correction or new transitions.
+export function correctionMetrics(source,out,band=.15){
+ if(source.width!==out.width||source.height!==out.height)throw Error('Expected equal dimensions');
+ const {width:w,height:h,data:a}=source,b=out.data,kx=Math.max(2,Math.min(Math.floor(w/3),Math.round(w*clamp(band,.03,.33)))),ky=Math.max(2,Math.min(Math.floor(h/3),Math.round(h*clamp(band,.03,.33))));
+ let absolute=0,interior=0,interiorCount=0,gradientDelta=0,gradCount=0,alphaMismatch=0,changedPixels=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=(y*w+x)*4;let changed=false;if(a[p+3]!==b[p+3])alphaMismatch++;
+  for(let c=0;c<3;c++){const d=Math.abs(a[p+c]-b[p+c]);absolute+=d;if(d)changed=true;if(x>=kx&&x<w-kx&&y>=ky&&y<h-ky){interior+=d;interiorCount++}
+   for(const q of [...(x+1<w?[p+4]:[]),...(y+1<h?[p+w*4]:[])]){gradientDelta+=Math.abs((b[q+c]-b[p+c])-(a[q+c]-a[p+c]));gradCount++}
+  }if(changed)changedPixels++;
+ }
+ return {meanAbsoluteRGBChange:absolute/(w*h*3*255),interiorMeanAbsoluteRGBChange:interiorCount?interior/(interiorCount*255):null,meanInteriorGradientChange:gradCount?gradientDelta/(gradCount*255):0,alphaMismatch,changedPixels};
+}
