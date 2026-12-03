@@ -57,13 +57,13 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===5){const crack=shrinkageCrack(u,v,seed,freq);z=.56+.16*fine-.48*crack;shade=1-.5*crack}
  o=.6+.4*z;break}
  case 'fabric':{
- const period=k===4?5:[1,5].includes(k)?4:2;let N=Math.max(period*2,Math.round(density/period)*period),i=Math.floor(u*N),j=Math.floor(v*N),X=f(u*N),Y=f(v*N),warp=Math.sin(Math.PI*X),weft=Math.sin(Math.PI*Y),over=(i+j)%2===0;
+ const period=k===4?5:[1,5].includes(k)?4:2;let N=Math.max(period*2,Math.round(density/period)*period),i=Math.floor(u*N),j=Math.floor(v*N),X=f(u*N),Y=f(v*N),warp=Math.sin(Math.PI*X),weft=Math.sin(Math.PI*Y),over=(i+j)%2===0,knitYarn=null;
  if(k===1)over=mod(i-j,4)<2;
  if(k===4)over=mod(i+2*j,5)!==0;
  if(k===5)over=(Math.floor(i/2)+Math.floor(j/2))%2===0;
- if(k===2||k===7){const loop=knitField(u,v,seed,N,k===7);z=loop.height;shade=loop.tone}
+ if(k===2||k===7){const loop=knitField(u,v,seed,N,k===7);z=loop.height;shade=loop.tone;knitYarn=loop.yarn}
  else if(k===3){const slub=anisotropicNoise(u,v,seed+74,Math.max(4,N/2|0),3);z=.16+.61*(over?warp**(.45+1.6*slub):weft**(.45+1.6*slub));shade=.81+.30*slub}else if(k===6){z=.18+.58*(over?warp**.38:weft**.38)+.08*grain;shade=.82+.20*(over?warp:weft)}else z=.18+.55*(over?warp:weft);
- z+=.08*fine;r=k===4?.4:.82;o=.5+.5*z;break}
+ z+=.08*fine;r=k===4?.4:knitYarn===null?.82:.89-.13*knitYarn+.035*(fine-.5);o=.5+.5*z;break}
  case 'grass':{
  const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5||k===1||k===3,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.45,.67,patch):k===4?smooth(.29,.62,patch):1;
  const foliage=k===1?.34+.27*patch:k===3?.21+.28*patch:dense?.64+.22*patch:0,leaf=clamp(foliage+(1-foliage)*blade*1.8*cover),soil=k===2?[114,89,54]:[66,58,37],tone=(blades.blade>=(under?.blade||0)?blades.tone:under.tone),green=base.map(v=>v*(.72+.30*tone+.3*n+.12*fine));
