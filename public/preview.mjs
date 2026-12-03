@@ -11,7 +11,7 @@ function init(canvas){const gl=canvas.getContext('webgl2',{alpha:false,preserveD
 // A canvas that already owns a WebGL context cannot also acquire a 2D context.
 const state=new WeakMap();
 function cpu(canvas,maps,s,reason){
- let q=state.get(canvas);if(!q.fallback){const el=canvas.ownerDocument.createElement('canvas');el.id=canvas.id+'-fallback';el.setAttribute('aria-label',canvas.getAttribute('aria-label')||'Material surface preview');canvas.after(el);q.fallback=el}
+ let q=state.get(canvas);if(!q.fallback){const el=canvas.ownerDocument.createElement('canvas');el.id=canvas.id+'-fallback';el.setAttribute('role','img');el.setAttribute('aria-label',canvas.getAttribute('aria-label')||'Material surface preview');canvas.after(el);q.fallback=el}
  const el=q.fallback;el.width=canvas.width;el.height=canvas.height;const ctx=el.getContext('2d');if(!ctx)return 'Preview unavailable';
  const im=shadeDiagnostic(maps,el.width,el.height,s);ctx.putImageData(new ImageData(im.data,im.width,im.height),0,0);canvas.style.display='none';el.style.display='';return 'CPU GGX fallback · '+reason;
 }
