@@ -121,3 +121,16 @@ Run [47068252342](https://github.com/garrison2025/Texture_PBR/actions/runs/47068
 | wood-01 | 797 | 7703 |
 | wood-02 | 824 | 7083 |
 | wood-03 | 986 | 7421 |
+
+## 2026-12-04 seam gradient refinement
+Run [47216683636](https://github.com/garrison2025/Texture_PBR/actions/runs/47216683636), tested commit `f8c95d081a740dafd2164397f09fba6f9d0035a9`, artifact 15779222989. Archived CC0-derived input hashes and 15 actual IMGonline exports were verified. Old local output also byte-identical to its archived SHA. New local correction strictly improves measured same-coordinate interior gradient preservation in all five cases, without increasing the mean wrap error or mean continuation residual. Central pixels and alpha are unchanged. Three gradient metrics lower than reference; grass and brick still higher. Source photos are official photo-derived map previews, not self-made raw captures. No fresh reference UI timing or perceptual certification.
+
+| Material | Previous local gradient change | New local | IMGonline archived | New local wrap | Reference wrap |
+|---|---:|---:|---:|---:|---:|
+| Grass | .005936 | .002881 | .002033 | .017144 | .032153 |
+| Stone | .004093 | .001790 | .002018 | .009139 | .021648 |
+| Fabric | .006970 | .003152 | .005170 | .026026 | .043429 |
+| Brick | .002023 | .001160 | .000902 | .009171 | .010993 |
+| Wood | .002251 | .001115 | .002077 | .008438 | .013349 |
+
+This improves the existing edge-balance mode rather than adding a sixth mode. The earlier four professional alternatives remain available. All V2.3 scope and external acceptance gates remain.

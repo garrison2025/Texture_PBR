@@ -2,7 +2,7 @@ name: One-time 36 core recipe normal comparison
 on:
   workflow_dispatch:
   push:
-    branches: [build/release-audit, release/current-core-and-seo-20261203, release/all-feature-contracts-20261203, release/current-highres-and-core-20261203, release/grain-current-evidence-20261203]
+    branches: [build/release-audit, release/current-core-and-seo-20261203, release/all-feature-contracts-20261203, release/current-highres-and-core-20261203, release/grain-current-evidence-20261203, release/endgrain-radial-structure-20261204]
     paths: ['.github/workflows/core-normal-acceptance.yml']
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        category: ${{ fromJSON(github.ref_name == 'release/grain-current-evidence-20261203' && '["wood","grass"]' || github.ref_name == 'release/current-highres-and-core-20261203' && '["wood","leather","asphalt"]' || '["wood","brick","stone","metal","concrete","fabric","grass","carpet","leather","tile","asphalt","plastic"]') }}
+        category: ${{ fromJSON(github.ref_name == 'release/endgrain-radial-structure-20261204' && '["wood"]' || github.ref_name == 'release/grain-current-evidence-20261203' && '["wood","grass"]' || github.ref_name == 'release/current-highres-and-core-20261203' && '["wood","leather","asphalt"]' || '["wood","brick","stone","metal","concrete","fabric","grass","carpet","leather","tile","asphalt","plastic"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
