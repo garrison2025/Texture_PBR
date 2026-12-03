@@ -18,7 +18,7 @@ This is an implementation plan, not final US Google SERP verification. The 364-r
 - MATERIAL_TASK_CANDIDATE: 1
 - SUPPORTING_EXPLANATION: 5
 - MIXED_TASK_CONDITIONAL: 5
-- HOLD_UNSUPPORTED_TASK: 1
+- ALTERNATIVE_EXISTING_ROUTE_CONDITIONAL: 1
 - HOLD_AMBIGUOUS: 1
 - REPEAT_TASK_CONDITIONAL: 9
 - MATERIAL_CONDITIONAL: 65
@@ -26,3 +26,7 @@ This is an implementation plan, not final US Google SERP verification. The 364-r
 - HOLD_UNSUPPORTED_RECIPE: 1
 
 No competitor assets imported, paid dependencies, new routes or scheduled jobs. Device-specific top results, independent material quality and index decisions remain required.
+
+## Hex intent correction — 2026-12-03
+
+The existing `tile-03` hexagonal material and physical layout support material-oriented hex tiling, but the general grid/checkerboard editor does not implement generic SVG hex patterns. Preserve the frozen keyword mapping and HOLD, link to the existing recipe, and consider the alternate canonical route only after device-specific search review. Public discovery examples: https://texturize.app/generators/tile (material tiles), https://texturize.app/generators/hexagonal and https://www.moduly.art/en/generators/hexagon-pattern-generator (geometric pattern task). Mixos (https://www.mixos.io/tools) documents shared-seam PBR sets; GenPBR (https://genpbr.com/) documents local height and normal generation. These observations are not verified US ranks or same-input output evidence.
