@@ -17,4 +17,29 @@ export function planOverlap(im,fraction=.15,method='cut'){
 export function applyOverlap(im,plan,kind='color'){const {width:w,height:h}=im;if(w!==plan.width||h!==plan.height)throw Error('Aligned maps must have identical dimensions');const k=plan.overlap,W=w-k,o=alignedImage(im,W,h);for(let y=0;y<h;y++)for(let x=0;x<W;x++){const j=(y*W+x)*4,i=(y*w+x)*4;if(x>=k){copySample(im,o,i,j);continue}const q=(y*w+x+W)*4;let t=clamp((x-plan.path[y]+plan.feather)/(2*plan.feather));if(x===0)t=0;if(x===k-1)t=1;mixSamples(im,o,j,[q,i],[1-t,t],kind)}return o}
 export function overlapRepair(im,fraction=.15,method='cut'){const x=planOverlap(im,fraction,method),mid=applyOverlap(im,x),tr=transpose(mid),y=planOverlap(tr,fraction,method);return {out:transpose(applyOverlap(tr,y)),plan:{x,y}}}
 export function applyAlignedRepair(im,plan,kind='data'){return normalizeAligned(transpose(applyOverlap(transpose(applyOverlap(im,plan.x,kind)),plan.y,kind)),kind)}
-export function edgeHeatmap(im){const {width:w,height:h,data:a}=im,o=rgb(w,h);o.data.set(a);const diff=(i,j)=>{let d=0;for(let c=0;c<3;c++)d+=Math.abs(a[i+c]-a[j+c]);return d/765};for(let y=0;y<h;y++){let i=y*w*4,j=(y*w+w-1)*4,d=diff(i,j);for(const p of [i,j])o.data.set([255*d,40*(1-d),20,255],p)}for(let x=0;x<w;x++){let i=x*4,j=((h-1)*w+x)*4,d=diff(i,j);for(const p of [i,j])o.data.set([255*d,40*(1-d),20,255],p)}return o}
+// Diagnostic only: compare the wrap step to the two neighboring interior
+// steps, with raw RGB and independent alpha. No arbitrary identical-edge rule.
+export function edgeDiagnostics(im,threshold=.1){
+ const {width:w,height:h,data:a}=im;if(!Number.isFinite(threshold)||threshold<=0||threshold>1)throw Error('Threshold must be between 0 and 1');
+ const out=rgb(w,h);out.data.set(a);
+ const corners=new Map();const paint=(p,severity)=>{const corner=(p/4%w===0||p/4%w===w-1)&&(Math.floor(p/4/w)===0||Math.floor(p/4/w)===h-1);if(corner){severity=Math.max(corners.get(p)||0,severity);corners.set(p,severity)}const t=Math.min(1,severity/threshold),hot=severity>=threshold;out.data.set(hot?[255,Math.round(160*(1-t)),20,255]:[Math.round(60+160*t),Math.round(180-90*t),80,255],p)};
+ function axis(horizontal){
+  const n=horizontal?w:h,m=horizontal?h:w;
+  let jump=0,grad=0,neighbor=0,alpha=0,above=0,gradSamples=0;
+  const pos=(x,y)=>(horizontal?(y*w+x):(x*w+y))*4;
+  for(let y=0;y<m;y++){
+   const first=pos(0,y),last=pos(n-1,y),next=pos(Math.min(n-1,1),y),prev=pos(Math.max(0,n-2),y);let j=0,g=0,b=0;
+   for(let c=0;c<3;c++){
+    const cross=(a[first+c]-a[last+c])/255;j+=Math.abs(cross);
+    if(n>=3){const left=(a[next+c]-a[first+c])/255,right=(a[last+c]-a[prev+c])/255;g+=Math.abs(cross-(left+right)*.5);b+=(Math.abs(left)+Math.abs(right))*.5}
+   }
+   j/=3;g/=3;b/=3;const al=Math.abs(a[first+3]-a[last+3])/255;
+   const severity=Math.max(j,g,al);jump+=j;alpha+=al;if(n>=3){grad+=g;neighbor+=b;gradSamples++}if(severity>=threshold)above++;paint(first,severity);paint(last,severity);
+  }
+  return {samples:m,meanRGBJump:jump/m,meanGradientResidual:gradSamples?grad/gradSamples:null,meanNeighborStep:gradSamples?neighbor/gradSamples:null,relativeJump:gradSamples&&neighbor>1e-9?jump/neighbor:null,meanAlphaJump:alpha/m,aboveThreshold:above,aboveThresholdFraction:above/m};
+ }
+ const horizontal=axis(true),vertical=axis(false),total=w+h;
+ const stats={schema:1,width:w,height:h,threshold,horizontal,vertical,meanRGBJump:(horizontal.meanRGBJump*h+vertical.meanRGBJump*w)/total,aboveThresholdFraction:(horizontal.aboveThreshold+vertical.aboveThreshold)/total,method:'Raw RGB wrap differences and signed continuation residual; independent alpha, relative jump divided by neighboring interior step. Null means no stable denominator or insufficient samples. Diagnostic only, not perceptual certification.'};
+ return {out,stats};
+}
+export function edgeHeatmap(im){return edgeDiagnostics(im).out}
