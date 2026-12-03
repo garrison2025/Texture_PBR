@@ -196,24 +196,47 @@
         ],
         [
           "Normal Map Color and Vector Values",
-          "Decode RGB from [0,255] to [-1,1], then normalize the vector. Red and green represent tangent axes and blue the local surface normal. Treat this data as non-color. A base-color texture serves a different purpose.",
+          "Decode RGB from [0,255] to [-1,1], then normalize the vector. Red and green represent tangent axes and blue the local surface normal. Treat this data as non-color. A base-color texture serves a different purpose. For example, a red value of 64 represents approximately -0.498 before vector normalization. Never apply an sRGB-to-linear conversion to normal RGB values.",
           "/normal-map-converter/"
         ],
         [
           "Flat and Neutral Normal Maps",
-          "A flat positive-Z normal is approximately RGB (128,128,255) in 8-bit encoding. The small quantization error at the center is expected. Smoothing and normalization should retain an upward direction.",
+          "A flat positive-Z normal is approximately RGB (128,128,255) in 8-bit encoding. The small quantization error at the center is expected. Smoothing and normalization should retain an upward direction. Download the flat reference below and check that its RGB channels read 128, 128 and 255 in a pixel inspector.",
           "/normal-map-converter/"
         ],
         [
           "How to Make a Normal Map",
-          "Import a linear height field and choose a gradient kernel and strength. For a photograph, choose the color estimate instead; shadows can become false relief. Compare the normal output and preview.",
+          "Import a linear height field and choose a gradient kernel and strength. For a photograph, choose the color estimate instead; shadows can become false relief. Compare the normal output and preview. Download the 512 × 32 16-bit ramp below. Import it in Height mode and use Clamp rather than Repeat: this ramp is deliberately not periodic. The reference normal uses Scharr strength 180 with unit sample spacing. Its interior red channel is below 128, green is neutral and blue stays positive. Exact values depend on strength and spacing. A true 16-bit file contains more than 256 possible levels; an 8-bit screenshot is not a substitute.",
           "/height-map-generator/"
         ],
         [
           "Normal Maps in Unity",
-          "Use the engine's normal-map import workflow and verify the green-channel direction with a known test surface. Unity version and shader settings affect import. This site's engine import has not yet been certified.",
+          "Use the engine's normal-map import workflow and verify the green-channel direction with a known test surface. Unity version and shader settings affect import. This site's engine import has not yet been certified. The Unity manual documents Flip Green Channel. Apply a convention change once, not in both the converter and the importer. The Blender manual specifies Non-Color mode for tangent-space normals. These references describe documented behavior, not a new Unity editor test.",
           "/normal-map-converter/"
         ]
+      ],
+      "references": [
+        [
+          "Khronos glTF 2.0 specification — normal texture convention",
+          "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
+        ],
+        [
+          "Blender 4.2 LTS — Normal Map node",
+          "https://docs.blender.org/manual/en/4.2/render/shader_nodes/vector/normal_map.html"
+        ],
+        [
+          "Unity 2022.2 — Normal map import settings",
+          "https://docs.unity3d.com/2022.2/Documentation/Manual/texture-type-normal-map.html"
+        ],
+        [
+          "W3C PNG specification (third edition)",
+          "https://www.w3.org/TR/png-3/"
+        ]
+      ],
+      "exampleIds": [
+        "flat-normal",
+        "height-ramp-16",
+        "ramp-normal"
       ]
     },
     {
@@ -223,19 +246,35 @@
       "sections": [
         [
           "Create a Seamless Texture",
-          "Wrap the image and compare overlap repair candidates. A graph cut seeks a low-cost boundary between overlapping regions, while patch matching borrows nearby structure. Inspect brick lines, wood grain and weave continuity.",
+          "Wrap the image and compare overlap repair candidates. A graph cut seeks a low-cost boundary between overlapping regions, while patch matching borrows nearby structure. Inspect brick lines, wood grain and weave continuity. Start with the original crop and preserve its size if possible. Compare candidates at the same scale, then examine the center as well as the wrapped borders. Do not apply each candidate independently to a material’s six maps; a shared offset and seam mask keep them aligned.",
           "/seamless-texture-generator/"
         ],
         [
           "Check Tiling and Edge Seams",
-          "Use a 3×3 repeat and inspect both axes. An edge difference heatmap shows large discontinuities, but smooth borders can still hide interior ghosts or distorted structures.",
+          "Use a 3×3 repeat and inspect both axes. An edge difference heatmap shows large discontinuities, but smooth borders can still hide interior ghosts or distorted structures. The two downloadable 3 × 3 grids below use deterministic 64 × 64 synthetic inputs: one periodic signal and one nonperiodic ramp. The ramp exposes an abrupt reset at each horizontal tile boundary. A small edge score is a diagnostic, not proof of photorealistic material quality.",
           "/seamless-texture-checker/"
         ],
         [
           "Photoshop Pattern Workflow",
-          "The browser tools here export repeating image textures. Adobe Photoshop version-specific steps have not been tested; consult its documentation for the actual pattern import and offset workflow.",
+          "The browser tools here export repeating image textures. Adobe Photoshop version-specific steps have not been tested; consult its documentation for the actual pattern import and offset workflow. Adobe documents defining an image region as a reusable pattern and inspecting repeats with Pattern Preview. The browser workflow is independent: export your tile, then consult the documentation for your installed Photoshop version. We do not claim an application-specific test.",
           "/texture-tiler/"
         ]
+      ],
+      "references": [
+        [
+          "Adobe Photoshop — Define image patterns",
+          "https://helpx.adobe.com/photoshop/desktop/repair-retouch/clean-restore-images/define-an-image-as-a-preset-pattern.html"
+        ],
+        [
+          "Adobe Photoshop — Create repeating patterns with Pattern Preview",
+          "https://helpx.adobe.com/photoshop/desktop/apply-painting-techniques/create-fill-with-patterns/create-a-new-pattern.html"
+        ]
+      ],
+      "exampleIds": [
+        "periodic-tile",
+        "discontinuous-tile",
+        "periodic-repeat",
+        "discontinuous-repeat"
       ]
     },
     {
@@ -245,19 +284,32 @@
       "sections": [
         [
           "Albedo and Base Color",
-          "Base color describes the surface color in a material workflow. A photograph includes lighting and reflections, so de-lighting can only estimate the underlying color. Color textures normally use sRGB; scalar maps are linear data.",
+          "Base color describes the surface color in a material workflow. A photograph includes lighting and reflections, so de-lighting can only estimate the underlying color. Color textures normally use sRGB; scalar maps are linear data. In glTF 2.0, a shared ORM texture stores AO in R, roughness in G and metallic in B; these are linear data channels. Download the constant ORM reference below, then split its channels in the PBR Channel Packer: R=255, G=128, B=0. Do not load data textures as sRGB or compress them with lossy JPEG.",
           "/albedo-map-generator/"
         ],
         [
           "Ambient Occlusion",
-          "AO represents reduced ambient illumination in cavities. A height-based estimate can highlight nearby occlusion, but is not equivalent to a ray-traced geometry bake.",
+          "AO represents reduced ambient illumination in cavities. A height-based estimate can highlight nearby occlusion, but is not equivalent to a ray-traced geometry bake. A flat surface without nearby occlusion should remain bright in the AO map. Check concave grooves separately and use the 3D preview to distinguish estimated cavities from a mesh-based bake.",
           "/ao-map-generator/"
         ],
         [
           "1K and 2K Texture Sizes",
-          "A square 1K texture has 1024×1024 texels, 2K has 2048×2048. RGBA8 uses four bytes per texel before mipmaps. Block formats round each level to complete blocks; compressed file size differs from GPU storage.",
+          "A square 1K texture has 1024×1024 texels, 2K has 2048×2048. RGBA8 uses four bytes per texel before mipmaps. Block formats round each level to complete blocks; compressed file size differs from GPU storage. A 1024² RGBA8 image occupies 4 MiB without mipmaps, and a 2048² image occupies 16 MiB. Six 4096² RGBA8 maps would occupy 384 MiB before mipmaps, temporary buffers and driver overhead. Compute the actual layout per map; a scalar height map may use a different format. Use the calculator to verify these examples.",
           "/texture-memory-calculator/"
         ]
+      ],
+      "references": [
+        [
+          "Khronos glTF 2.0 — materials and textures",
+          "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
+        ],
+        [
+          "W3C PNG specification — sample depth and color types",
+          "https://www.w3.org/TR/png-3/"
+        ]
+      ],
+      "exampleIds": [
+        "orm-reference"
       ]
     }
   ],
