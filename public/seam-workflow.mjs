@@ -39,10 +39,14 @@ export function repairWorkflow(img,p={},images=[]){
  if(!img||img.width*img.height>16777216)throw Error('Seam input exceeds 16 MP');
  for(const [i,im] of images.entries())if(im.width!==img.width||im.height!==img.height)throw Error('Aligned map '+(i+1)+' must match original image dimensions');
  if(p.seamScalar&&img.heightField&&p.equalize>0)throw Error('Lighting equalization cannot preserve a 16-bit scalar height field');
- const cropped=cropAligned(img,p),w=cropped.width,h=cropped.height;
+ const cropped=['cropLeft','cropRight','cropTop','cropBottom'].every(k=>Number(p[k]??0)===0)?img:cropAligned(img,p),w=cropped.width,h=cropped.height;
  if(p.seamStage==='full'){
-  if(w*h>4194304)throw Error('Full seam computation limited to 4 MP; crop or resize the source explicitly');
   const x=manual(p.seamFullOffset?.x,w),y=manual(p.seamFullOffset?.y,h),method=p.repairMode||'blend';
+  if(w*h>4194304){
+   if(method!=='edge-balance'||images.length||cropped.heightField||p.seamScalar||p.equalize>0)throw Error('Above 4 MP, select Edge balance on one RGBA8 image without lighting equalization; other methods, aligned maps and 16-bit scalar repair remain limited to 4 MP');
+   const source=x||y?offsetImage(cropped,x,y):cropped,out=edgeBalance(source,p.blend),offset={x,y};
+   return {out,extra:{maps:{'edge-balance':out},candidateErrors:{},score:seamScore(out),originalScore:seamScore(img),offset,alignedMethod:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true}}};
+  }
   const q=repairCandidates(img,{...p,autoOffset:false,seamOffsetX:x,seamOffsetY:y,seamOnlySelected:true},images);
   q.extra.seamFull={method,crop:[w,h],output:[q.out.width,q.out.height],offset:{x,y},elapsedMs:performance.now()-started,sourcePixels:true};return q;
  }
@@ -51,7 +55,7 @@ export function repairWorkflow(img,p={},images=[]){
   return repairCandidates(img,p,images);
  }
  const W=Math.max(1,Math.round(w*limit/Math.max(w,h))),H=Math.max(1,Math.round(h*limit/Math.max(w,h)));
- const prepared=preprocessSeam(img,p),small=resizeTexture(prepared,{width:W,height:H,fit:'stretch',kind:prepared.heightField?'height':'color'}).image;
+ const prepared=p.equalize>0?preprocessSeam(img,p):cropped,small=resizeTexture(prepared,{width:W,height:H,fit:'stretch',kind:prepared.heightField?'height':'color'}).image;
  const offset=p.autoOffset?chooseOffset(small):{x:Math.round(manual(p.seamOffsetX,w)*W/w),y:Math.round(manual(p.seamOffsetY,h)*H/h)};
  const fullOffset=p.autoOffset?{x:Math.round(offset.x*w/W),y:Math.round(offset.y*h/H)}:{x:manual(p.seamOffsetX,w),y:manual(p.seamOffsetY,h)};
  const q=repairCandidates(small,{...p,cropLeft:0,cropRight:0,cropTop:0,cropBottom:0,equalize:0,autoOffset:false,seamOffsetX:offset.x,seamOffsetY:offset.y},[]);
