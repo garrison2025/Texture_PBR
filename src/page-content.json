@@ -123,7 +123,7 @@
     "49": [
       "Generate and manage a six-map PBR material project in the browser.",
       "Import or generate a base and independently replace height, normal, roughness, metallic and AO slots.",
-      "Lock manually edited maps; upstream revisions mark dependent results stale. Explicitly recalculate as needed.",
+      "Lock manually edited maps; upstream revisions mark dependent results stale. Explicitly recalculate as needed. Rotate or mirror all maps together with exact integer coordinates, preserve linear height precision and transform tangent-space normal directions using the declared convention. A locked map prevents an aligned geometry change.",
       "Save a project ZIP or export a consistent material bundle with an optional unverified engine channel layout."
     ],
     "50": [
