@@ -30,3 +30,14 @@ test('manual offset is exact and graph aligned inputs reject incompatible origin
  const explicit=repairCandidates(offsetImage(im,3,-2),{...p,seamOffsetX:0,seamOffsetY:0});
  assert.deepEqual(r.out.data,explicit.out.data);
 });
+
+test('shared overlap and patch coordinates preserve constant 16-bit data and normalized normals',()=>{
+ const base=make(65,51,(x,y)=>[(x*5+y*3)%256,(x*7+y)%256,120,255]);
+ const height=make(65,51,()=>[128,128,128,255]);height.heightField=new Float32Array(65*51).fill(32771/65535);
+ const normal=make(65,51,(x,y)=>x<32?[204,128,230,177]:[51,128,230,177]);
+ for(const method of ['cut','structure','patch']){
+  const p={repairMode:method,blend:.15,cropLeft:1,cropRight:2,cropTop:1,cropBottom:2,seamOffsetX:5,seamOffsetY:-3,alignedNormal:true};
+  const result=repairCandidates(base,p,[normal,height]);const n=result.extra.maps['aligned-1'],h=result.extra.maps['aligned-2'];assert.equal(result.extra.alignedMethod,method);assert.deepEqual([n.width,n.height],[result.out.width,result.out.height]);assert.deepEqual([h.width,h.height],[n.width,n.height]);assert.ok(h.heightField.every(x=>Math.abs(x-32771/65535)<1e-7));for(let i=0;i<n.data.length;i+=4){assert.ok(Math.abs(Math.hypot(n.data[i]/127.5-1,n.data[i+1]/127.5-1,n.data[i+2]/127.5-1)-1)<.008);assert.equal(n.data[i+3],177)}
+ }
+ assert.throws(()=>repairCandidates(base,{repairMode:'blend'},[height]),/Multiple aligned maps require/);
+});
