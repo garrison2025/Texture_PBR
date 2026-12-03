@@ -11,3 +11,16 @@ test('precise non-cardinal illumination and explicit linear encoding reconstruct
  const a=syntheticFourLights(20,16);assert.throws(()=>calibratedNormal(a,{topAngle:0,rightAngle:0,bottomAngle:0,leftAngle:0}),/poorly conditioned/);
  assert.throws(()=>calibratedNormal(a,{lightEncoding:'unknown'}),/encoding/);assert.throws(()=>lightCalibration({rightAzimuth:361}),/azimuth/);
 });
+test('independently measured black levels correct additive camera pedestal before exposure normalization',()=>{
+ const p={lightEncoding:'linear',topGain:.8,rightGain:1.15,bottomGain:.9,leftGain:1.2,topBlack:.075,rightBlack:.012,bottomBlack:.018,leftBlack:.068};
+ const n=[.24,-.29,Math.sqrt(1-.24**2-.29**2)],cal=lightCalibration(p);
+ const imgs=cal.map(q=>{const im=rgb(5,3),z=.38*q.relativeExposure*q.vector.reduce((s,v,i)=>s+v*n[i],0)+q.linearBlackLevel,val=Math.round(z*255);for(let i=0;i<15;i++)im.data.set([val,val,val,255],i*4);return im});
+ const angle=r=>{const a=[0,1,2].map(j=>r.out.data[j]/127.5-1),d=a.reduce((s,v,j)=>s+v*n[j],0)/Math.hypot(...a);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
+ const corrected=calibratedNormal(imgs,p),uncorrected=calibratedNormal(imgs,{...p,topBlack:0,rightBlack:0,bottomBlack:0,leftBlack:0});
+ assert.equal(corrected.report.counts.full,15);assert.ok(angle(corrected)<1.5);assert.ok(angle(corrected)<angle(uncorrected));
+ assert.equal(corrected.report.calibration[0].linearBlackLevel,.075);
+ const blank=imgs.map(()=>rgb(1,1));for(let k=0;k<4;k++){const v=Math.round(cal[k].linearBlackLevel*255);blank[k].data.set([v,v,v,255])}
+ const rejected=calibratedNormal(blank,p);assert.equal(rejected.report.counts.invalid,1);assert.equal(rejected.out.data[3],0);
+ assert.throws(()=>lightCalibration({topBlack:.21}),/black level/);
+ const example=syntheticFourLights(20,16);assert.deepEqual(calibratedNormal(example).out.data,calibratedNormal(example,{topBlack:0,rightBlack:0,bottomBlack:0,leftBlack:0}).out.data);
+});
