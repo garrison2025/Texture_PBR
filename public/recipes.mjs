@@ -25,11 +25,11 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    if([0,6,10,11].includes(variant)){grid=plank(u,v,count,variant===10?rows:2,variant===10?1:0);U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
    if(variant===7){grid=weave(u,v,Math.max(2,Math.round(count/2)*2));U=grid.x;V=grid.y;edge=grid.edge;index=grid.index}
    if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){const cell=normalizedPatternSample(layout,u,v);U=cell.short;V=cell.long;edge=cell.edge+gap/2;index=cell.col+cell.row*layout.cols*2}
-   let f=[24,12,14,20,32,46,16,25,24,24,24,20][variant]||24;
+   const f0=[24,12,18,20,32,46,16,25,24,24,24,20][variant]||24;let f=Math.max(4,Math.min(96,Math.round(f0*scale*([1,2,3,4,5].includes(variant)?coverage/1000:1))));
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
    let grain=woodFiber(U,V,seed,f,variant,index),eye=0,radialSplit=0;
-   if(variant===2){const field=endGrainField(u,v,seed);grain=field.grain;radialSplit=field.split}
-   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;const streak=woodFiber(U+k.bend,V,seed,f,variant,index);grain=streak*(1-.50*eye)+.16*eye*noise(u,v,seed+97,38);}
+   if(variant===2){const field=endGrainField(u,v,seed,f);grain=field.grain;radialSplit=field.split}
+   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;const streak=woodFiber(U+k.bend,V,seed,f,variant,index);grain=streak*(1-.32*eye)+.14*eye*noise(u,v,seed+97,38);}
    let pores=variant===4?Math.pow(1-woodFiber(U,V,seed+139,54,4,index),3)*(.4+.6*grain):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);if(variant===4)grain=.73*grain+.27*noise(u,v,seed+56,19);if(variant===5)grain=.76*grain+.24*noise(u,v,seed+37,9);
    let crack=variant===6?Math.pow(Math.abs(Math.sin(2*pi*(u*9+n*.6))),30):0;
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;

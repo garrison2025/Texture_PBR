@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -772,6 +772,10 @@
       "recipesScreened": 84,
       "humanSignoffs": 0,
       "run": 47063748774
+    },
+    "materialControlsAndGrain20261203": {
+      "state": "NOT_RUN",
+      "scope": "Changed cross-section growth field, corrected local knot UV displacement, wood coverage/frequency semantics, dry grass and patched asphalt. New full audit and visual review required. Prior numerical and same-input records are historical until current inputs are checked."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
