@@ -56,9 +56,9 @@
     ],
     "33": [
       "Resize and convert a bounded local queue of texture images.",
-      "Select multiple files, a target width and an output format.",
-      "The converter preserves aspect ratio; quality controls apply to lossy formats. JPEG does not preserve alpha.",
-      "For multiple files, download the resulting ZIP. Review dimensions and preserve source data separately."
+      "Choose width and height, exact or power-of-two dimensions, aspect-preserving fit or crop, and an interpolation method.",
+      "Choose color, linear data or normal-vector semantics. Normal vectors are renormalized after resize; 16-bit grayscale height maps retain precision when exported as 16-bit PNG.",
+      "For multiple files, download the ZIP and inspect its conversion report. JPEG does not preserve alpha; grayscale 16-bit height PNG cannot encode transparent padding."
     ],
     "35": [
       "Generate reproducible Perlin, simplex and fractal noise textures.",
