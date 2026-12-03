@@ -1,7 +1,22 @@
-import {gray,scalar,normalMap,clamp} from './engine.mjs';
+import {gray,scalar,normalMap,clamp,rgb} from './engine.mjs';
 export const SLOTS=['base','height','normal','roughness','metallic','ao'];
 const DEPS={base:[],height:['base'],normal:['height'],roughness:['height'],metallic:[],ao:['height']};
 function valid(im){return im&&Number.isInteger(im.width)&&Number.isInteger(im.height)&&im.width>0&&im.height>0&&im.width*im.height<=4194304&&im.data?.length===im.width*im.height*4}
+// Integer geometry transforms; no interpolation or implicit normal convention.
+export function transformProjectImage(im,operation,normalConvention=null){
+ if(!valid(im)||!['rotate-cw','mirror-x','mirror-y'].includes(operation))throw Error('Invalid aligned transform');
+ if(normalConvention!==null&&!['OpenGL','DirectX'].includes(normalConvention))throw Error('Choose the normal convention before transforming');
+ const rotate=operation==='rotate-cw',w=rotate?im.height:im.width,h=rotate?im.width:im.height,out=rgb(w,h);
+ const fields=['heightField','roughnessField','aoField','metallicField'].filter(k=>im[k] instanceof Float32Array&&im[k].length===im.width*im.height);
+ for(const k of fields)out[k]=new Float32Array(w*h);
+ for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++){
+  const X=rotate?im.height-1-y:operation==='mirror-x'?im.width-1-x:x,Y=rotate?x:operation==='mirror-y'?im.height-1-y:y,i=y*im.width+x,j=Y*w+X,src=i*4,dst=j*4;
+  out.data.set(im.data.subarray(src,src+4),dst);
+  if(normalConvention){const R=im.data[src],G=im.data[src+1];if(rotate){out.data[dst]=normalConvention==='OpenGL'?G:255-G;out.data[dst+1]=normalConvention==='OpenGL'?255-R:R}else if(operation==='mirror-x')out.data[dst]=255-R;else out.data[dst+1]=255-G;}
+  for(const k of fields)out[k][j]=im[k][i];
+ }
+ return out;
+}
 export class MaterialProject{
  constructor(){this.slots={};this.revision=0}
  snapshot(){return Object.fromEntries(Object.entries(this.slots).map(([k,v])=>[k,{...v,inputs:{...v.inputs}}]))}
@@ -10,6 +25,13 @@ export class MaterialProject{
  lock(slot,on){if(!this.slots[slot])throw Error('Missing map');this.slots[slot].locked=!!on}
  newBase(image){this.slots={};this.replace('base',image)}
  recalculate(strength=3,selected=null){if(!this.slots.base)throw Error('Import a base map');const base=this.slots.base.image,w=base.width,h=base.height;for(const k of SLOTS.slice(1)){let cur=this.slots[k];if((selected&&!selected.includes(k))||cur?.locked||(!selected&&cur?.source==='imported'))continue;const height=this.slots.height?.image;const field=height?.heightField||(height?gray(height):gray(base));let image;const inputs={};if(k==='height'){const a=base.heightField||gray(base);image={...scalar(a,w,h),heightField:a}}else if(k==='normal')image=normalMap(field,w,h,strength);else if(k==='roughness')image=scalar(field.map(x=>clamp(.85-.35*x)),w,h);else if(k==='metallic')image=scalar(new Float32Array(w*h),w,h);else if(k==='ao')image=scalar(field.map((x,i)=>{let xx=i%w,y=Math.floor(i/w),sum=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])sum+=Math.max(0,field[((y+dy+h)%h)*w+(xx+dx+w)%w]-x);return clamp(1-sum*strength/4)}),w,h);for(const dep of DEPS[k]){if(!this.slots[dep])throw Error('Missing dependency '+dep);inputs[dep]=this.slots[dep].revision}this.replace(k,image,'generated',inputs)}}
+ transform(operation,normalConvention='OpenGL'){
+  const entries=SLOTS.filter(k=>this.slots[k]);if(!entries.length)throw Error('Import a material before transforming');const locked=entries.filter(k=>this.slots[k].locked);if(locked.length)throw Error('Unlock '+locked.join(', ')+' before transforming all aligned maps');
+  const bytes=entries.reduce((sum,k)=>sum+['data','heightField','roughnessField','aoField','metallicField'].reduce((s,f)=>s+(this.slots[k].image[f]?.byteLength||0),0),0);if(bytes>128*1024*1024)throw Error('Aligned transform exceeds the 128 MiB copy budget');
+  const old=this.slots,rev=Object.fromEntries(entries.map((k,i)=>[k,this.revision+i+1])),next={};
+  for(const k of entries){const v=old[k],image=transformProjectImage(v.image,operation,k==='normal'?(v.source==='imported'?normalConvention:'OpenGL'):null),inputs={};for(const [dep,n] of Object.entries(v.inputs))inputs[dep]=old[dep]?.revision===n?rev[dep]:n;next[k]={...v,image,revision:rev[k],inputs};}
+  this.slots=next;this.revision+=entries.length;this.refresh();return this.images();
+ }
  images(){return Object.fromEntries(Object.entries(this.slots).map(([k,v])=>[k,v.image]))}
  manifest(){return {version:2,approximate:true,slots:Object.fromEntries(Object.entries(this.slots).map(([k,v])=>[k,{source:v.source,revision:v.revision,inputs:v.inputs,locked:v.locked,stale:v.stale,width:v.image.width,height:v.image.height}]))}}
  assertComplete(){if(SLOTS.some(k=>!this.slots[k]||this.slots[k].stale))throw Error('Project has missing or stale maps. Recalculate or unlock stale maps before exporting a complete bundle')}
