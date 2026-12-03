@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "scope": "Derived documentation only; not SEO or release approval.",
+  "counts": {
+    "features": 50,
+    "productRoutes": 40,
+    "recipes": 84,
+    "keywords": 364
+  },
+  "routes": [
+    {
+      "path": "/normal-map-generator/",
+      "featureIds": [
+        "01",
+        "02",
+        "03"
+      ],
+      "keywordCount": 42
+    },
+    {
+      "path": "/normal-map-converter/",
+      "featureIds": [
+        "04",
+        "05"
+      ],
+      "keywordCount": 1
+    },
+    {
+      "path": "/bump-map-generator/",
+      "featureIds": [
+        "06"
+      ],
+      "keywordCount": 10
+    },
+    {
+      "path": "/height-map-generator/",
+      "featureIds": [
+        "07"
+      ],
+      "keywordCount": 13
+    },
+    {
+      "path": "/displacement-map-generator/",
+      "featureIds": [
+        "08"
+      ],
+      "keywordCount": 3
+    },
+    {
+      "path": "/roughness-map-generator/",
+      "featureIds": [
+        "09"
+      ],
+      "keywordCount": 4
+    },
+    {
+      "path": "/metallic-map-generator/",
+      "featureIds": [
+        "10"
+      ],
+      "keywordCount": 1
+    },
+    {
+      "path": "/specular-map-generator/",
+      "featureIds": [
+        "11"
+      ],
+      "keywordCount": 3
+    },
+    {
+      "path": "/ao-map-generator/",
+      "featureIds": [
+        "12"
+      ],
+      "keywordCount": 1
+    },
+    {
+      "path": "/emission-map-generator/",
+      "featureIds": [
+        "13"
+      ],
+      "keywordCount": 1
+    },
+    {
+      "path": "/albedo-map-generator/",
+      "featureIds": [
+        "14",
+        "31"
+      ],
+      "keywordCount": 4
+    },
+    {
+      "path": "/textures/wood/",
+      "featureIds": [
+        "15"
+      ],
+      "keywordCount": 39
+    },
+    {
+      "path": "/textures/brick/",
+      "featureIds": [
+        "16"
+      ],
+      "keywordCount": 17
+    },
+    {
+      "path": "/textures/stone/",
+      "featureIds": [
+        "17"
+      ],
+      "keywordCount": 16
+    },
+    {
+      "path": "/textures/metal/",
+      "featureIds": [
+        "18"
+      ],
+      "keywordCount": 32
+    },
+    {
+      "path": "/textures/concrete/",
+      "featureIds": [
+        "19"
+      ],
+      "keywordCount": 13
+    },
+    {
+      "path": "/textures/fabric/",
+      "featureIds": [
+        "20"
+      ],
+      "keywordCount": 17
+    },
+    {
+      "path": "/textures/grass/",
+      "featureIds": [
+        "21"
+      ],
+      "keywordCount": 9
+    },
+    {
+      "path": "/textures/carpet/",
+      "featureIds": [
+        "22"
+      ],
+      "keywordCount": 12
+    },
+    {
+      "path": "/textures/leather/",
+      "featureIds": [
+        "23"
+      ],
+      "keywordCount": 3
+    },
+    {
+      "path": "/textures/tile/",
+      "featureIds": [
+        "24"
+      ],
+      "keywordCount": 13
+    },
+    {
+      "path": "/textures/asphalt/",
+      "featureIds": [
+        "25"
+      ],
+      "keywordCount": 3
+    },
+    {
+      "path": "/textures/plastic/",
+      "featureIds": [
+        "26"
+      ],
+      "keywordCount": 1
+    },
+    {
+      "path": "/seamless-texture-generator/",
+      "featureIds": [
+        "27"
+      ],
+      "keywordCount": 17
+    },
+    {
+      "path": "/texture-tiler/",
+      "featureIds": [
+        "28"
+      ],
+      "keywordCount": 11
+    },
+    {
+      "path": "/seamless-texture-checker/",
+      "featureIds": [
+        "29"
+      ],
+      "keywordCount": 4
+    },
+    {
+      "path": "/texture-blender/",
+      "featureIds": [
+        "30",
+        "32"
+      ],
+      "keywordCount": 0
+    },
+    {
+      "path": "/batch-texture-converter/",
+      "featureIds": [
+        "33",
+        "34"
+      ],
+      "keywordCount": 0
+    },
+    {
+      "path": "/noise-texture-generator/",
+      "featureIds": [
+        "35",
+        "36",
+        "38"
+      ],
+      "keywordCount": 5
+    },
+    {
+      "path": "/voronoi-generator/",
+      "featureIds": [
+        "37"
+      ],
+      "keywordCount": 1
+    },
+    {
+      "path": "/camouflage-pattern-generator/",
+      "featureIds": [
+        "39"
+      ],
+      "keywordCount": 7
+    },
+    {
+      "path": "/pattern-generator/",
+      "featureIds": [
+        "40",
+        "41"
+      ],
+      "keywordCount": 6
+    },
+    {
+      "path": "/texture-generator/",
+      "featureIds": [
+        "42"
+      ],
+      "keywordCount": 5
+    },
+    {
+      "path": "/pbr-channel-packer/",
+      "featureIds": [
+        "43",
+        "44"
+      ],
+      "keywordCount": 0
+    },
+    {
+      "path": "/texture-atlas-packer/",
+      "featureIds": [
+        "45"
+      ],
+      "keywordCount": 2
+    },
+    {
+      "path": "/sprite-sheet-maker/",
+      "featureIds": [
+        "46"
+      ],
+      "keywordCount": 0
+    },
+    {
+      "path": "/texture-compressor/",
+      "featureIds": [
+        "47"
+      ],
+      "keywordCount": 0
+    },
+    {
+      "path": "/texture-memory-calculator/",
+      "featureIds": [
+        "48"
+      ],
+      "keywordCount": 0
+    },
+    {
+      "path": "/pbr-texture-generator/",
+      "featureIds": [
+        "49"
+      ],
+      "keywordCount": 5
+    },
+    {
+      "path": "/3d-material-preview/",
+      "featureIds": [
+        "50"
+      ],
+      "keywordCount": 0
+    }
+  ]
+}

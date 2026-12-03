@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION",
+  "sourceRun": 47027910858,
+  "sourceCommit": "233937c2722507b7de4923f02c541e89d1618b1a",
+  "analysisRun": 47033447926,
+  "analysisCommit": "2fb7cb7adbca5df6b975ba1c51123f6e4326b0e4",
+  "artifact": 15684406932,
+  "verifiedInputCount": 36,
+  "verifiedExports": 216,
+  "calibrationCases": 12,
+  "heldOutCases": 24,
+  "oursLowerCalibratedP95Cases": 17,
+  "oursExcluded": 0,
+  "referenceExcluded": 184918,
+  "sampleCountPerProduct": 669240,
+  "oursMedianCaseP95": 2.077142666301697,
+  "referenceMedianCaseP95": 3.7166678651764973,
+  "coefficients": {
+    "ours": {
+      "x": 0.35767409767232555,
+      "y": 0.3600181480208634
+    },
+    "reference": {
+      "x": -0.0030429958408029387,
+      "y": 0.0030451609263826684
+    }
+  },
+  "scope": "Observed CI log summary. Twelve first-per-category calibration cases, 24 held-out cases, independent central-difference gradients. Global signed postprocess coefficients, not matched UI parameters. Ineligible pixels excluded and counted, different coverage. No visual, physical-scale, speed or full competitor pass claim. Detailed per-case evidence in original artifact."
+}
