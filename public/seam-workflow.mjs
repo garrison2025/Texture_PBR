@@ -43,9 +43,15 @@ export function repairWorkflow(img,p={},images=[]){
  if(p.seamStage==='full'){
   const x=manual(p.seamFullOffset?.x,w),y=manual(p.seamFullOffset?.y,h),method=p.repairMode||'blend';
   if(w*h>4194304){
-   if(method!=='edge-balance'||images.length||cropped.heightField||p.seamScalar||p.equalize>0)throw Error('Above 4 MP, select Edge balance on one RGBA8 image without lighting equalization; other methods, aligned maps and 16-bit scalar repair remain limited to 4 MP');
-   const source=x||y?offsetImage(cropped,x,y):cropped,out=edgeBalance(source,p.blend),offset={x,y};
-   return {out,extra:{maps:{'edge-balance':out},candidateErrors:{},score:seamScore(out),originalScore:seamScore(img),offset,alignedMethod:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true}}};
+   if(!['edge-balance','blend','cut','structure','patch'].includes(method)||images.length||cropped.heightField||p.seamScalar||p.equalize>0)throw Error('Above 4 MP, use one RGBA8 image without lighting equalization; aligned maps and 16-bit scalar repair remain limited to 4 MP');
+   // At most 16 MP of single-map input. Offset is applied only once. The two
+   // professional axis passes use native coordinates rather than transposition.
+   // Estimate source + optional crop/offset + intermediate + output RGBA bytes.
+   const bufferBytes=img.data.byteLength+(cropped!==img?cropped.data.byteLength:0)+(x||y?cropped.data.byteLength:0)+cropped.data.byteLength*(['cut','structure','patch'].includes(method)?2:1);
+   if(bufferBytes>256*1024*1024)throw Error('Full repair exceeds the 256 MiB logical worker buffer budget; reduce crop/offset or input size');
+   const source=x||y?offsetImage(cropped,x,y):cropped,offset={x,y};
+   const out=method==='edge-balance'?edgeBalance(source,p.blend):method==='blend'?seamless(source,p.blend):method==='cut'?graphRepair(source,p.blend).out:method==='structure'?overlapRepair(source,p.blend,'structure').out:patchBothPlanned(source,Math.min(.12,p.blend??.15)).out;
+   return {out,extra:{maps:{[method]:out},candidateErrors:{},score:seamScore(out),originalScore:seamScore(img),offset,alignedMethod:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true,logicalWorkerRGBABytes:bufferBytes}}};
   }
   const q=repairCandidates(img,{...p,autoOffset:false,seamOffsetX:x,seamOffsetY:y,seamOnlySelected:true},images);
   q.extra.seamFull={method,crop:[w,h],output:[q.out.width,q.out.height],offset:{x,y},elapsedMs:performance.now()-started,sourcePixels:true};return q;

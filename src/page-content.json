@@ -33,7 +33,7 @@
     "27": [
       "Make an existing image tileable in your browser. Compare repair methods, inspect repeated edges and export the selected texture.",
       "Load a texture, choose the overlap width and optionally search for a periodic offset. Crop margins or equalize broad lighting only when needed.",
-      "Choose Edge balance to preserve dimensions, pixel positions and alpha. Graph-cut and gradient overlap crop the image and can share geometry across aligned maps. Local patch repair keeps the cropped input dimensions. Large images generate bounded candidates first. Recompute the selected repair from original pixels before exporting. Edge balance supports one RGBA8 image up to 4096² pixels with lighting equalization off; other full repair methods and aligned maps remain limited to 4 MP. Actual device memory and performance vary.",
+      "Choose Edge balance to preserve dimensions, pixel positions and alpha. Graph-cut and gradient overlap crop the image and can share geometry across aligned maps. Local patch repair keeps the cropped input dimensions. Large images generate bounded candidates first. Recompute the selected repair from original pixels before exporting. All five repair methods support one RGBA8 image up to 4096² pixels with lighting equalization off and a bounded worker buffer budget. Aligned maps and 16-bit scalar repair remain limited to 4 MP. Actual device memory and performance vary.",
       "Compare the result at 1 × 1, 3 × 3 or 10 × 10. Open Detail zoom and focus below the canvas for matching crops. Check both wrap axes and watch for ghosting or breaks in wood grain, brick joints and woven patterns."
     ],
     "28": [
