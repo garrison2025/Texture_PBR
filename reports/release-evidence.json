@@ -301,17 +301,17 @@
       "currentRun": 46856706438
     },
     "lastCompleteMaterialAudit": {
-      "run": 47016628932,
-      "commit": "f29ba615da58c5a54a43ade12d9886ac852f4bde",
+      "run": 47050625463,
+      "commit": "3d7fb188ae6a0d605792bcbe980f7488e5d96a67",
       "state": "PASS",
-      "scope": "12/12 successful category jobs: 336 numerical cases and 12 category 4K six-map packages. All 12 audit source blobs match current main. Visual signoff remains open.",
-      "verifiedAgainst": "ec5b60b0489bbcc94e0a45707645482af0c7bdba",
+      "scope": "12/12 successful category jobs, 336 numerical cases and 12 category 4K six-map packages with ZIP payload verification. Independent visual signoff remains open.",
+      "verifiedAgainst": "3d7fb188ae6a0d605792bcbe980f7488e5d96a67",
       "inputGitBlobs": {
         "public/codecs.mjs": "68dadd1d2c088170abbb5ec30f00c2a2fb4c0175",
         "public/engine.mjs": "5dbd7ab64c2222cf90a0abe59293f38ff9d35673",
         "public/geometry.mjs": "8667d05b33045051f9c28e893e7d1290429142dd",
         "public/highres.mjs": "79e8f2a42d35644d3a1305eb72523b855bd3428e",
-        "public/material-shapes.mjs": "dcd7cef926634eaa7fcf2970603f5dbcb12498c8",
+        "public/material-shapes.mjs": "b14f0f77dc1741ed33d0cef659606755eed8fec7",
         "public/presets.mjs": "1700d276ded0e846d64ddffc218fcc7156ac4464",
         "public/recipes-extra.mjs": "53c8ab9a78c004e9865dc0c193bc2f33ea480781",
         "public/recipes.mjs": "c2551796099ffcaad4cc6bf06c89eed9e4d1d738",
@@ -322,63 +322,63 @@
       },
       "categoryJobs": [
         {
-          "name": "category (fabric)",
-          "id": 143947592456,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (grass)",
-          "id": 143947592824,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (plastic)",
-          "id": 143947592835,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (stone)",
-          "id": 143947592855,
+          "name": "category (metal)",
+          "id": 144061342704,
           "conclusion": "success"
         },
         {
           "name": "category (tile)",
-          "id": 143947592881,
+          "id": 144061342755,
           "conclusion": "success"
         },
         {
-          "name": "category (brick)",
-          "id": 143947592905,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (asphalt)",
-          "id": 143947592940,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (wood)",
-          "id": 143947592989,
+          "name": "category (stone)",
+          "id": 144061342823,
           "conclusion": "success"
         },
         {
           "name": "category (concrete)",
-          "id": 143947593018,
+          "id": 144061342892,
           "conclusion": "success"
         },
         {
-          "name": "category (carpet)",
-          "id": 143947593028,
+          "name": "category (plastic)",
+          "id": 144061342900,
           "conclusion": "success"
         },
         {
-          "name": "category (metal)",
-          "id": 143947593616,
+          "name": "category (brick)",
+          "id": 144061342905,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (grass)",
+          "id": 144061342917,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (wood)",
+          "id": 144061342941,
           "conclusion": "success"
         },
         {
           "name": "category (leather)",
-          "id": 143947594170,
+          "id": 144061342999,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (carpet)",
+          "id": 144061343012,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (fabric)",
+          "id": 144061343020,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (asphalt)",
+          "id": 144061343204,
           "conclusion": "success"
         }
       ]
@@ -557,19 +557,19 @@
       "scope": "Original procedural corrections: uneven growth bands and checks, larger three-leaf plants and layered turf coverage. Previous numerical evidence is retained but does not certify new generator bytes."
     },
     "previousCompleteMaterialAudit": {
-      "run": 47013947780,
-      "commit": "00ffb506bb1d98de434e0a26a8fd1884990dfe7d",
+      "run": 47016628932,
+      "commit": "f29ba615da58c5a54a43ade12d9886ac852f4bde",
       "state": "PASS",
-      "scope": "12/12 successful category jobs: 336 numerical cases and 12 category 4K six-map packages. All 12 audit dependency git blobs verified against main. No independent visual signoff.",
-      "verifiedAgainst": "24d1946067be04aff5055839825eb58c963e4a09",
+      "scope": "12/12 successful category jobs: 336 numerical cases and 12 category 4K six-map packages. All 12 audit source blobs match current main. Visual signoff remains open.",
+      "verifiedAgainst": "ec5b60b0489bbcc94e0a45707645482af0c7bdba",
       "inputGitBlobs": {
         "public/codecs.mjs": "68dadd1d2c088170abbb5ec30f00c2a2fb4c0175",
         "public/engine.mjs": "5dbd7ab64c2222cf90a0abe59293f38ff9d35673",
         "public/geometry.mjs": "8667d05b33045051f9c28e893e7d1290429142dd",
         "public/highres.mjs": "79e8f2a42d35644d3a1305eb72523b855bd3428e",
-        "public/material-shapes.mjs": "c9b8e633d222f14c3068a73ba93815c2196282ed",
+        "public/material-shapes.mjs": "dcd7cef926634eaa7fcf2970603f5dbcb12498c8",
         "public/presets.mjs": "1700d276ded0e846d64ddffc218fcc7156ac4464",
-        "public/recipes-extra.mjs": "92dba7f6ccf45b3aea3a87ad2f4990fb15b926b9",
+        "public/recipes-extra.mjs": "53c8ab9a78c004e9865dc0c193bc2f33ea480781",
         "public/recipes.mjs": "c2551796099ffcaad4cc6bf06c89eed9e4d1d738",
         "scripts/export-integrity.mjs": "46734ae6e30c93d5b1a3efb4cefe838a41c82b8d",
         "scripts/full-material-audit.mjs": "e62f89c8d301cd54de9594f117b02331df0405fb",
@@ -578,63 +578,63 @@
       },
       "categoryJobs": [
         {
-          "name": "category (metal)",
-          "id": 143938589483,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (concrete)",
-          "id": 143938589812,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (plastic)",
-          "id": 143938589832,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (wood)",
-          "id": 143938589857,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (carpet)",
-          "id": 143938589875,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (stone)",
-          "id": 143938589883,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (brick)",
-          "id": 143938589898,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (asphalt)",
-          "id": 143938589912,
+          "name": "category (fabric)",
+          "id": 143947592456,
           "conclusion": "success"
         },
         {
           "name": "category (grass)",
-          "id": 143938590042,
+          "id": 143947592824,
           "conclusion": "success"
         },
         {
-          "name": "category (leather)",
-          "id": 143938590054,
+          "name": "category (plastic)",
+          "id": 143947592835,
           "conclusion": "success"
         },
         {
-          "name": "category (fabric)",
-          "id": 143938590062,
+          "name": "category (stone)",
+          "id": 143947592855,
           "conclusion": "success"
         },
         {
           "name": "category (tile)",
-          "id": 143938590089,
+          "id": 143947592881,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (brick)",
+          "id": 143947592905,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (asphalt)",
+          "id": 143947592940,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (wood)",
+          "id": 143947592989,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (concrete)",
+          "id": 143947593018,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (carpet)",
+          "id": 143947593028,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (metal)",
+          "id": 143947593616,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (leather)",
+          "id": 143947594170,
           "conclusion": "success"
         }
       ]
@@ -706,6 +706,25 @@
       "state": "REAL_PHOTO_OBSERVATION_NOT_CARDINAL_CERTIFICATION",
       "report": "reports/dir-real-photo-summary-20261203.json",
       "scope": "Actual licensed photographs and scan normal ground truth; not original controlled cardinal capture or competitor quality certification."
+    },
+    "ashBirchRefinement": {
+      "commit": "3d7fb188ae6a0d605792bcbe980f7488e5d96a67",
+      "run": 47050625463,
+      "recipes": [
+        "wood-05",
+        "wood-06"
+      ],
+      "state": "PASS_NUMERIC_AND_LOCAL_4K",
+      "local4K": {
+        "environment": "Windows Node runtime, seed 42",
+        "width": 4096,
+        "height": 4096,
+        "mapsPerRecipe": 6,
+        "ashMilliseconds": 82390,
+        "birchMilliseconds": 64447,
+        "heightBitDepth": 16
+      },
+      "scope": "Flat-render comparison at seeds 42 and 177. Ten unaffected wood variants retained exact RGBA bytes in all six maps at 96×80 across those seeds. Independent visual signoff remains open."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
