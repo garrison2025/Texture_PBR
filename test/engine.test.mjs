@@ -385,3 +385,14 @@ test('eight material refinements retain exact same-coordinate strip outputs for 
   for(const [key,blob] of Object.entries(r.maps))await inspectExportPNG(blob,{width,height,key,reference:m[key]});
  }
 });
+
+import {endGrainField,knotField} from '../public/material-shapes.mjs';
+test('cropped end-grain arcs and knot displacement are periodic and bounded',()=>{
+ for(const seed of [42,137])for(let i=0;i<32;i++){const x=i/32,y=(i*13%32)/32;
+  const a=endGrainField(x,y,seed),b=endGrainField(x+1,y,seed),c=endGrainField(x,y+1,seed);
+  assert.ok(Math.abs(a.grain-b.grain)<1e-8&&Math.abs(a.grain-c.grain)<1e-8);assert.ok(Math.abs(a.split-b.split)<1e-8&&Math.abs(a.split-c.split)<1e-8);
+  const k=knotField(x,y,seed),l=knotField(x+1,y,seed),m=knotField(x,y+1,seed);
+  assert.ok(Math.abs(k.bend)<.12&&Math.abs(k.bend-l.bend)<1e-8&&Math.abs(k.bend-m.bend)<1e-8);
+ }
+ for(const variant of [1,2,3,4,5]){const a=structuredMaterial('wood',96,80,42,variant,1,{coverage:1000}),b=structuredMaterial('wood',96,80,42,variant,2,{coverage:1000}),c=structuredMaterial('wood',96,80,42,variant,1,{coverage:2000});assert.notEqual(crc32(a.data),crc32(b.data));assert.deepEqual(b.data,c.data)}
+});

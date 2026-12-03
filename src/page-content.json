@@ -314,7 +314,7 @@
     }
   ],
   "materialNotes": {
-    "wood": "Compare board direction, end-grain rings, knot structure and staggered joints separately. For floor layouts, nominal physical coverage is distinct from the output pixel dimensions; preview multiple repeats rather than stretching the grain.",
+    "wood": "Compare board direction, end-grain rings, knot structure and staggered joints separately. For floor layouts, nominal physical coverage is distinct from the output pixel dimensions; preview multiple repeats rather than stretching the grain. End-grain arcs represent a cropped cross-section, not a whole log centered in every tile. Organic recipes use nominal square coverage and grain frequency; paving controls are unavailable for them.",
     "brick": "Check mortar alignment across both repeat axes and compare running, stack and patterned bonds. A repeat cell must preserve the intended brick arrangement.",
     "stone": "Compare mineral grains, veins, layered surfaces and irregular joints in the flat and lit previews. Repetition can remain visible on large surfaces even when edges align.",
     "metal": "Inspect the direction of brushed marks and the difference between metallic substrate and oxidized regions. Metallic and roughness maps are separate linear data textures.",

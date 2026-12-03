@@ -110,26 +110,25 @@ export function dryStoneCell(u,v,seed,cols,rows=cols*2){
 }
 
 
-export function endGrainField(u,v,seed){
- // Offset the pith and vary the growth direction; avoid a centered target.
- const dx=mod(u-(.17+.18*hash(3,7,seed))+.5,1)-.5,dy=mod(v-(.58+.24*hash(9,7,seed))+.5,1)-.5;
- const angle=2*Math.PI*hash(5,11,seed),co=Math.cos(angle),si=Math.sin(angle);
- const X=dx+.085*(noise(u,v,seed+101,5)-.5),Y=dy+.075*(noise(u,v,seed+113,5)-.5);
- const x=X*co+Y*si,y=(Y*co-X*si)*(.76+.42*hash(1,8,seed)),r=Math.hypot(x,y),a=Math.atan2(y,x);
- const n=noise(u,v,seed+37,7),j=noise(u,v,seed+41,29),edge=Math.min(.5-Math.abs(dx),.5-Math.abs(dy)),t=Math.max(0,Math.min(1,edge/.20)),window=t*t*(3-2*t);
- const phase=r*24+.48*Math.sin(r*29+1.5)+.82*noise(u,v,seed+67,4)+.26*n+.12*j+.65*r*Math.sin(a*3+.8);
- const band=.5+.5*Math.cos(Math.PI*2*phase),late=band**6;
- // Four non-equidistant tapered radial checks rather than a regular star.
- let split=0;
- for(let k=0;k<4;k++){
-  const angle=(k+hash(k,13,seed)*.78)*Math.PI*.5+.4;
-  const d=Math.abs(Math.atan2(Math.sin(a-angle-.12*Math.sin(r*17+k)),Math.cos(a-angle-.12*Math.sin(r*17+k))));
-  const len=.08+.28*hash(k,17,seed),tip=Math.max(0,1-r/len),root=Math.max(0,Math.min(1,r/.065));
-  split=Math.max(split,Math.exp(-d*d/((.011+.055*tip)**2))*tip**.45*root*window);
- }
- const pores=Math.max(0,1-2.2*noise(u,v,seed+151,115))**3;
- const growthContrast=.18+.20*noise(u,v,seed+81,5),ring=.61-growthContrast*late+.12*j+.12*n-.18*pores,outerPhase=18*u+11*v+1.1*noise(u,v,seed+91,5),outer=.54-.13*(.5+.5*Math.cos(2*Math.PI*outerPhase))**5+.13*noise(u,v,seed+87,37)-.12*pores;
- return {grain:Math.max(0,Math.min(1,outer+(ring-outer)*window-.36*split)),split};
+// Cropped cross-section growth arcs rather than a single conspicuous pith per
+// repeated tile. The integer winding of the phase keeps both axes periodic.
+// Rounded vessel openings and short transverse checks distinguish end grain
+// from longitudinal face grain. These are nominal procedural features.
+export function endGrainField(u,v,seed,frequency=18){
+ const n=Math.max(6,Math.min(96,Math.round(frequency))),m=Math.max(2,Math.round(n*.28)),tau=2*Math.PI;
+ const angle=tau*hash(3,7,seed),angle2=tau*hash(9,7,seed),V=v+.045*(noise(u,v,seed+101,4)-.5),U=u+.042*(noise(u,v,seed+113,5)-.5);
+ const arc=(1.1+.6*hash(1,8,seed))*Math.cos(tau*V+angle)+.23*Math.cos(2*tau*V+angle2);
+ const broad=noise(u,v,seed+67,5),medium=noise(u,v,seed+37,Math.max(5,n)),fine=noise(u,v,seed+41,Math.max(15,n*3));
+ const phase=n*U+m*V+arc+.62*(broad-.5)+.21*(medium-.5);
+ const late=(.5+.5*Math.cos(tau*phase))**5;
+ const vessel=warpedCell(u,v,seed+151,Math.min(240,n*6),.37),pore=(Math.max(0,1-vessel.distance/.17)**2)*(.45+.55*vessel.tone);
+ const check=materialCell(u,v,seed+97,Math.max(7,Math.round(n*.65))),d=check.distance;
+ // Compact tapered checks in the approximate radial (across-ring) direction;
+ // never a full star or a single tile-sized signature.
+ const across=check.dx*.96+check.dy*.28,along=check.dy*.96-check.dx*.28;
+ const split=check.tone>.87?Math.max(0,1-Math.abs(across)/.32)**2*Math.max(0,1-Math.abs(along)/.025)**2*Math.max(0,1-d/.5):0;
+ const grain=.62-(.16+.10*medium)*late+.085*(fine-.5)+.08*(broad-.5)-.23*pore-.20*split;
+ return {grain:Math.max(0,Math.min(1,grain)),split};
 }
 export function knotField(u,v,seed){
  const n=4,m=3,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
@@ -138,7 +137,7 @@ export function knotField(u,v,seed){
  const dx=x-ix-i-.13-.74*hash(a,b,seed+23),dy=y-iy-j-.13-.74*hash(a,b,seed+31),angle=(hash(a,b,seed+45)-.5)*.85,co=Math.cos(angle),si=Math.sin(angle);
  const X=dx*co+dy*si,Y=dy*co-dx*si,r=X*X+Y*Y*(.30+.48*hash(a,b,seed+57)),size=.08+.17*hash(a,b,seed+59)**2,t=Math.sqrt(r)/size;
  const support=Math.max(0,1-(dx*dx+dy*dy)/.78),core=Math.max(0,1-t*t),rim=Math.exp(-(((t-1.12)/.24)**2))*support;
- eye=Math.max(eye,(.45+.50*hash(a,b,seed+61))*(.87*core+.13*rim));bend+=dx*support*support*(.22+.38*hash(a,b,seed+41));
+ eye=Math.max(eye,(.45+.50*hash(a,b,seed+61))*(.87*core+.13*rim));bend+=(dx/n)*support*support*(.22+.38*hash(a,b,seed+41));
  }return {eye,bend};
 }
 // Tileable stockinette/Rib cross-section. Each stitch has converging legs and
