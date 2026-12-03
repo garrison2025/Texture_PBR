@@ -41,3 +41,18 @@ test('shared overlap and patch coordinates preserve constant 16-bit data and nor
  }
  assert.throws(()=>repairCandidates(base,{repairMode:'blend'},[height]),/Multiple aligned maps require/);
 });
+
+test('native vertical passes match the previous explicit transpose reference for color, scalar and aligned normals',async()=>{
+ const {transposeAligned}=await import('../public/seam-samples.mjs'),{graphPlan,graphRepair,graphAligned,patchPlan,applyPatch,patchBothPlanned,patchAligned}=await import('../public/graph-repair.mjs'),{overlapRepair,planOverlap,applyOverlap,applyAlignedRepair}=await import('../public/repair.mjs');
+ const im=make(67,53,(x,y)=>[(x*5+y*3)%256,(x*7+y)%256,120,200+(x+y)%56]);
+ const h=make(67,53,()=>[120,120,120,255]);h.heightField=Float32Array.from({length:67*53},(_,i)=>(i%997)/996);
+ const p=patchBothPlanned(im,.12),px=applyPatch(im,patchPlan(im,.12)),pt=transposeAligned(px),expected=transposeAligned(applyPatch(pt,patchPlan(pt,.12)));
+ assert.deepEqual(p.out.data,expected.data);
+ const hp=patchAligned(h,p.plan),hx=applyPatch(h,p.plan.x,'data'),ht=transposeAligned(hx),he=transposeAligned(applyPatch(ht,{...p.plan.y,vertical:false},'data'));
+ assert.deepEqual(hp.heightField,he.heightField);assert.deepEqual(hp.data,he.data);
+ const o=overlapRepair(im,.15,'structure'),ox=applyOverlap(im,planOverlap(im,.15,'structure')),ot=transposeAligned(ox),oe=transposeAligned(applyOverlap(ot,planOverlap(ot,.15,'structure')));
+ assert.deepEqual(o.out.data,oe.data);
+ const oh=applyAlignedRepair(h,o.plan),ot2=transposeAligned(applyOverlap(h,o.plan.x,'data')),oh2=transposeAligned(applyOverlap(ot2,{...o.plan.y,vertical:false},'data'));
+ assert.deepEqual(oh.heightField,oh2.heightField);
+ const g=graphRepair(im,.15);assert.equal(g.plan.y.vertical,true);assert.deepEqual(graphAligned(im,g.plan,'color').data,g.out.data);
+});
