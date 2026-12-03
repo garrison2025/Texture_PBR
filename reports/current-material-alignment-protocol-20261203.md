@@ -1,0 +1,4 @@
+# Final current alignment evidence protocol
+One-time independent normal and scalar-coordinate audit of all 84 current 512px seed-42 outputs. Verify original material source CRCs, all 168 actual evidence PNG hashes, the current six-channel dimensions, every height/roughness/metallic/AO pixel's source coordinate and quantization, interior and wrapped boundary normal direction using a separately written Scharr convolution. Compare actual wrap/interior color/normal/scalar gradients without setting an arbitrary universal perceptual threshold. A structurally tileable material can still have visually conspicuous motifs or physically implausible scale. Numerical evidence is not a substitute for final human visual signoff.
+
+Sources: full material run 47070386216 and current release manifest. No external references downloaded outside GitHub, no production dependencies, new routes or scheduled jobs. The final evidence remains pending until the workflow succeeds. 
