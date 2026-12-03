@@ -11,5 +11,8 @@
     "test": "node --test",
     "preview": "node scripts/serve.mjs",
     "build:isolated": "node scripts/build.mjs && node scripts/build-isolated.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }

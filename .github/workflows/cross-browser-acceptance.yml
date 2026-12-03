@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.65.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps firefox
       - run: node scripts/cross-browser-acceptance.mjs firefox
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.65.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/cross-browser-acceptance.mjs webkit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

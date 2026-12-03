@@ -23,6 +23,13 @@ jobs:
       - run: npm run build
       - run: node --check public/editor.mjs && node --check public/worker.mjs && node --check public/shell.mjs
       - run: node scripts/verify.mjs
+      - name: Verify locked development dependencies, monthly schedule and static asset budget
+        run: node scripts/maintenance-policy.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: maintenance-policy-evidence
+          path: maintenance-results/policy.json
+          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: route-seo-technical-evidence
@@ -64,7 +71,18 @@ jobs:
         with:
           node-version: '22'
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.65.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check installed development package licenses against lock
+        run: node scripts/maintenance-policy.mjs --installed
+      - name: Monthly npm vulnerability audit (high and critical block)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm audit --audit-level=high --json > maintenance-results/npm-audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        with:
+          name: monthly-dependency-audit
+          path: maintenance-results/
+          retention-days: 14
       - run: npx playwright install --with-deps chromium
       - run: node scripts/browser-smoke.mjs
       - name: Build isolated origins and test browser security
