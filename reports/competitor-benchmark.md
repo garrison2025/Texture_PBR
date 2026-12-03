@@ -105,3 +105,19 @@ Run 46862197791, original archive artifact 15593179832, source report reports/ve
 | Photograph seam repair | [Five matched photo-derived crops](./adaptive-edge-balance-20261203.json) reduced measured wrap error below the historic reference result. Alpha and central pixels were preserved. | The reference was recorded in an earlier run. Interior continuity and visible joins still need assessment. |
 | Four-light photograph reconstruction | [DIR plaster sample](./dir-real-photo-summary-20261203.json) used four licensed photographs and a scanned normal reference. Linear interpretation covered 73.6% of the valid reference, with 38.31° P95. | Additional controlled captures with measured lighting and matched reference output are still needed. |
 | PBR map bundle | [Saved Vextrude evidence](./vextrude-benchmark-partial-e6b20ca.json) contains one valid reference bundle and three local runs. | Additional permitted repetitions and appearance checks are pending. |
+
+## 2026-12-03 current-recipe subset (prior to subsequent grain changes)
+
+Run [47068252342](https://github.com/garrison2025/Texture_PBR/actions/runs/47068252342), tested commit `0dc7ef5ba07b7628c1e3f21ec3692b9b9fad91eb`: all three categories passed. Downloaded all three actual artifacts (`15701165648`, `15701101082`, `15701015777`). Recomputed SHA-256 of nine original inputs and all 54 exported PNGs; each set of three repetitions was byte-stable. Same 509×521 input, default parameters not calibrated equal. Browser end-to-end medians include network and CI scheduling overhead; no performance or appearance superiority claim. Any subsequent changed material input requires a new comparison or hash-equal evidence.
+
+| Recipe | Local median (ms) | Reference median (ms) |
+|---|---:|---:|
+| asphalt-01 | 851 | 7708 |
+| asphalt-02 | 862 | 6863 |
+| asphalt-03 | 823 | 7704 |
+| leather-01 | 830 | 7445 |
+| leather-02 | 1063 | 7509 |
+| leather-03 | 1034 | 7400 |
+| wood-01 | 797 | 7703 |
+| wood-02 | 824 | 7083 |
+| wood-03 | 986 | 7421 |
