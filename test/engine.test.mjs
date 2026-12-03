@@ -386,7 +386,6 @@ test('eight material refinements retain exact same-coordinate strip outputs for 
  }
 });
 
-import {endGrainField,knotField} from '../public/material-shapes.mjs';
 test('cropped end-grain arcs and knot displacement are periodic and bounded',()=>{
  for(const seed of [42,137])for(let i=0;i<32;i++){const x=i/32,y=(i*13%32)/32;
   const a=endGrainField(x,y,seed),b=endGrainField(x+1,y,seed),c=endGrainField(x,y+1,seed);
