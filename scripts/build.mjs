@@ -4,6 +4,7 @@ import {structuredMaterial,structuredMaps} from '../public/recipes.mjs';
 import {shadePBRSphere} from '../public/engine.mjs';
 import {createHash} from 'node:crypto';
 import {encodePNG} from './preview-png.mjs';
+import {buildRevision} from './preview-revision.mjs';
 import {workflowLinks,validateWorkflowLinks} from '../src/workflow-links.mjs';
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const {routes,recipes,features}=catalog;
@@ -22,6 +23,7 @@ const seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));const d
 const safeJson=o=>JSON.stringify(o).replace(/</g,'\\u003c');
 await fs.rm('dist',{recursive:true,force:true});await fs.mkdir('dist',{recursive:true});
 await fs.cp('public','dist',{recursive:true});
+await fs.writeFile('dist/build-revision.json',JSON.stringify(buildRevision(process.env)));
 await fs.writeFile('dist/catalog.json',JSON.stringify({routes,recipes}));await fs.writeFile('dist/catalog.mjs','export default '+JSON.stringify({routes,recipes})+';');
 await fs.mkdir('dist/material-previews',{recursive:true});
 const generatorSources=['recipes.mjs','recipes-extra.mjs','material-shapes.mjs','geometry.mjs','engine.mjs'];const generatorHash=createHash('sha256');for(const name of generatorSources)generatorHash.update(await fs.readFile('public/'+name));const algorithmFingerprint=generatorHash.digest('hex');
