@@ -27,7 +27,7 @@
     "14": [
       "Reduce low-frequency illumination variation in a color texture.",
       "Import a photo or color texture and select an illumination neighborhood radius.",
-      "Compare the source and output. Adjust strength to suppress low-frequency variation.",
+      "Compare the source and output. Adjust strength to suppress low-frequency variation. Apply optional color correction after de-lighting; clipped and deeply shadowed areas remain uncertain.",
       "Shadows, clipped highlights and specular reflections cannot generally be recovered losslessly from one photograph."
     ],
     "27": [
@@ -51,7 +51,7 @@
     "30": [
       "Blend aligned textures and apply color corrections in the browser.",
       "Import base and layer images of equal size; for a mask, import the third image.",
-      "Adjust mix, hue, saturation, levels and gamma in the appropriate operation mode. Layer compositing uses linear-light premultiplied source-over and respects mask alpha.",
+      "Adjust mix, hue, saturation, levels and gamma in the appropriate operation mode. Layer compositing uses linear-light premultiplied source-over and respects mask alpha. Linear data correction preserves genuine 16-bit scalar height and ignores hue/saturation.",
       "Color correction is intended for color textures, not encoded normal vectors or physical scalar maps."
     ],
     "33": [
@@ -63,7 +63,7 @@
     "35": [
       "Generate reproducible Perlin, simplex and fractal noise textures.",
       "Choose a noise mode, integer seed and frequency.",
-      "Fractal, ridged and turbulence modes combine octaves. The simplex mode blends periodic samples.",
+      "Fractal, ridged and turbulence modes combine octaves. The simplex mode blends periodic samples. Choose independent octave counts for Perlin and Simplex, with adjustable amplitude and integer frequency multipliers.",
       "Download grayscale noise as a starting point for procedural materials; check repeat continuity in the tiler."
     ],
     "37": [
@@ -81,7 +81,7 @@
     "40": [
       "Generate repeating grid and checkerboard textures.",
       "Select grid or checkerboard, color and frequency.",
-      "Grid mode supports line width and transparent background. Rotation may break rectangular repeat continuity.",
+      "Grid mode supports line width and transparent background. Rotation may break rectangular repeat continuity. Rotated checkerboard uses subpixel coverage for antialiasing.",
       "Export PNG for alpha support. Verify the desired repeat in the tiler."
     ],
     "42": [
@@ -147,7 +147,7 @@
     "06": [
       "Create a grayscale bump texture with levels, gamma and inversion.",
       "Choose an image; a 16-bit grayscale input retains the high precision field.",
-      "Set black and white points, gamma, strength and midlevel to control surface relief.",
+      "Set black and white points, gamma, strength and midlevel to control surface relief. Use optional soft threshold and local detail enhancement before the height curve.",
       "A bump map is scalar relief, while a normal map encodes direction. Neither guarantees a measured surface."
     ],
     "07": [
