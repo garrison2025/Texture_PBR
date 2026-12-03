@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {displayImage} from '../public/display-image.mjs';
+test('bounded view preserves source bytes, aspect and small-image identity',()=>{const im={width:2048,height:1024,data:new Uint8ClampedArray(2048*1024*4)};im.data.fill(73);const r=displayImage(im,512);assert.deepEqual([r.width,r.height],[512,256]);assert.equal(r.data.length,512*256*4);assert.equal(r.data[0],73);r.data[0]=0;assert.equal(im.data[0],73);assert.equal(im.data.length,2048*1024*4);assert.equal(displayImage(r,512),r)});
