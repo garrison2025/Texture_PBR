@@ -791,6 +791,48 @@
       ],
       "browserImportExport": "PASS",
       "note": "Second sample first failed fixed exposure limits; selected compatible directions using calibration metadata, not scan truth. Snowman linear valid coverage 2.19%; no physical accuracy acceptance."
+    },
+    "visualImageManifest": {
+      "state": "VERIFIED_IMAGE_DIGESTS",
+      "sourceRun": 47070386216,
+      "sourceCommit": "549addef245f2c0b3a9e1fc841a28615ec9d1fdb",
+      "algorithmFingerprint": "7a6a5caaac02e523c10b48b0df9cfa44c2a1f324f70657628a19c51b75296e2d",
+      "recipeCount": 84,
+      "imageCount": 168,
+      "imageDigest": "3b7e81d9671e91a85d8343527865d718d36225a9d6cd55f664d45aa6460b630c",
+      "canonicalization": "ASCII sorted id; one line id SPACE flat SHA-256 SPACE channel SHA-256 LF. All 12 actual category artifacts read and PNG digests recomputed."
+    },
+    "currentCalibratedCoreNormal20261203": {
+      "run": 47074986445,
+      "commit": "946c51ecdd3713385d52498e6187329d5c4903ee",
+      "artifact": 15704480480,
+      "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION",
+      "currentInputMatches": 36,
+      "exportDigestsVerified": 216,
+      "heldOutCases": 24,
+      "oursLowerCalibratedP95Cases": 17,
+      "oursMedianCaseP95": 2.123785538449218,
+      "referenceMedianCaseP95": 3.7166678651764973,
+      "oursExcluded": 0,
+      "referenceExcluded": 198649,
+      "sampleCountPerProduct": 669240,
+      "sourceRuns": [
+        47027910858,
+        47068252342,
+        47072172690
+      ],
+      "scope": "Calibrated postprocess, normal maps only; not same UI setting or whole-material visual comparison."
+    },
+    "photometricPrecision20261203": {
+      "run": 47074840581,
+      "commit": "930df7549391f155b30f7c2b7bc973ea73ada58e",
+      "artifacts": [
+        15704185688,
+        15702453629
+      ],
+      "state": "OBSERVED_REAL_PHOTOS_CHANNELS_NO_FINAL_PHYSICAL_CERTIFICATION",
+      "input16BitRegression": "PASS",
+      "report": "reports/photometric-channel-evidence-20261203.md"
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

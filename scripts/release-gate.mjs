@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import {classifyReleaseStates} from './release-policy.mjs';
-import {materialEvidenceProblems} from './material-evidence.mjs';
+import {materialEvidenceProblems,visualEvidenceProblems} from './material-evidence.mjs';
 import {sourceRightsInventory} from './asset-rights.mjs';
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8')),keywords=JSON.parse(await fs.readFile('src/keyword-map.json','utf8')),serp=JSON.parse(await fs.readFile('data/serp-review.json','utf8')),release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8')),seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
 assert.match(release.visualFile,/^reports\/[a-zA-Z0-9_.-]+\.json$/);const visualDoc=JSON.parse(await fs.readFile(release.visualFile,'utf8')),visual=Array.isArray(visualDoc)?visualDoc:visualDoc.records;
@@ -18,7 +18,7 @@ const {problems,advisories}=classifyReleaseStates(release.states);
 problems.push(...(await sourceRightsInventory()).problems);
 if(release.states.materialNumerical==='PASS')problems.push(...await materialEvidenceProblems(release.evidence?.lastCompleteMaterialAudit));
 if(!release.productionDomain||!release.workspaceOrigin||!release.verifiedContact||!release.publicationApproved)problems.push('Production domain/workspace/contact/approval absent');
-if(visual.some(x=>x.status!=='PASS'||x.algorithmFingerprint!==currentFingerprint))problems.push('84 current-fingerprint visual signoffs incomplete or stale');
+problems.push(...visualEvidenceProblems(visualDoc,release.evidence?.visualImageManifest,currentFingerprint,catalog.recipes.map(r=>r.id),release.evidence?.lastCompleteMaterialAudit?.run));
 if(serp.some(x=>!['PASS','HOLD','EXCLUDED'].includes(x.state)))problems.push('108 US-specific SERP decisions incomplete');
 assert.equal(seo.productRoutes.length,40);for(const route of seo.productRoutes){assert.ok(catalog.routes.some(r=>r.path===route.path));if(route.indexable===true)assert.equal(route.intentReview,'PASS','Indexable route requires verified task match or independent U-route quality evidence');}
 if(!seo.productionIndexApproved||[...seo.productRoutes,...seo.auxiliaryPaths].some(r=>typeof r.indexable!=='boolean'||!r.reason))problems.push('Final per-route index decisions incomplete');
