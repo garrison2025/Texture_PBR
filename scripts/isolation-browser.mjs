@@ -19,6 +19,13 @@ try{
  const keys=await p.evaluate(async()=>await indexedDB.databases());assert.ok(!keys.some(x=>x.name==='texture-studio-private-v1'),'Outer origin must not see private database');
  await p.goto('http://127.0.0.1:4173/normal-map-converter/');const next=p.frameLocator('iframe.private-frame');await next.locator('#status').filter({hasText:'Preview ready'}).waitFor();await next.locator('#load-handoff').click();await next.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  await next.locator('#clear-handoff').click();await next.locator('#status').filter({hasText:'Kept result cleared'}).waitFor();
+ await p.goto('http://127.0.0.1:4173/textures/fabric/');
+ const recipeLink=p.locator('a[href="http://127.0.0.1:4174/textures/fabric/?recipe=fabric-08#editor"]');
+ const [recipePage]=await Promise.all([p.waitForEvent('popup'),recipeLink.click()]);
+ await recipePage.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ assert.equal(await recipePage.locator('#recipe').inputValue(),'7','Selected recipe must open in private editor');
+ await recipePage.close();
+ assert.ok(p.url().endsWith('/textures/fabric/'),'Parent must not navigate away from its existing workspace');
  await fs.mkdir('test-results',{recursive:true});await p.screenshot({path:'test-results/two-origin-preview.png',fullPage:true});
  console.log('Local two-origin browser: parent DOM isolation, private IndexedDB separation, blocked fetch, iframe PNG download, private handoff passed. Production HTTPS/CMP and third-party ads NOT_RUN.');
 }finally{await browser?.close();outer.close();privateServer.close()}

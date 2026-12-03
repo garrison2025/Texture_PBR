@@ -35,3 +35,6 @@ assert.ok(workflowLinks.get('/pbr-texture-generator/').related.includes('/3d-mat
 assert.ok(workflowLinks.get('/3d-material-preview/').related.includes('/pbr-texture-generator/'));
 assert.equal(allTargets.size,40,'All products need at least one inbound workflow link');
 console.log('All 40 products have verified static workflow links, guides and incoming links.');
+
+for(const recipe of c.recipes){const p=previews[recipe.id],h=await fs.readFile('dist'+p.parent+'index.html','utf8');assert.ok(h.indexOf('class="section recipe-gallery"')<h.indexOf('id="editor" data-route='),'Gallery must precede material editor');assert.ok(h.includes('href="'+p.parent+'?recipe='+recipe.id+'#editor"'));assert.ok(h.includes('href="'+p.flat+'" aria-label="Download '));}
+console.log('All 84 material recipe and sample download links verified.');
