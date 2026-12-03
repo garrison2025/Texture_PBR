@@ -4,14 +4,39 @@ import {seamless,seamScore} from './engine.mjs';
 import {graphRepair,graphAligned,chooseOffset,offsetImage,patchBothPlanned,patchAligned} from './graph-repair.mjs';
 import {overlapRepair,applyAlignedRepair} from './repair.mjs';
 import {preprocessSeam,cropAligned} from './texture-preprocess.mjs';
+const professional=['cut','structure','patch'];
+const bytes=im=>im.data.byteLength+(im.heightField?.byteLength||0);
+const croppedBytes=(im,pixels)=>pixels*(im.heightField?8:4);
+function validateInputs(img,images,p){
+ const all=[img,...images];let pixels=0;
+ for(const im of all){
+  if(!im||!Number.isInteger(im.width)||!Number.isInteger(im.height)||im.width<1||im.height<1||im.width*im.height>16777216||im.data?.length!==im.width*im.height*4||im.heightField&&im.heightField.length!==im.width*im.height)throw Error('Seam input exceeds 16 MP or has invalid pixel buffers');
+  pixels+=im.width*im.height;
+ }
+ if(pixels>33554432||all.reduce((s,im)=>s+bytes(im),0)>192*1024*1024)throw Error('Aligned input exceeds 32 MP or 192 MiB decoded pixel budget');
+ if(images.length&&p.alignedNormal&&images[0].heightField)throw Error('16-bit scalar height cannot be interpreted as a normal map');
+}
+function fullRepairBudget(img,images,w,h,method,x,y){
+ const all=[img,...images],base=all.reduce((s,im)=>s+bytes(im),0),pixels=w*h;
+ let retained=0,peak=base;
+ for(const im of all){
+  const unit=croppedBytes(im,pixels),crop=im.width===w&&im.height===h?0:unit,offset=x||y?unit:0;
+  // Conservative logical buffer accounting: inputs, previous outputs,
+  // crop/offset, one intermediate and one final output. Overlap path storage
+  // and browser/encoder allocations are additional; not a RAM measurement.
+  peak=Math.max(peak,base+retained+crop+offset+unit*(professional.includes(method)?2:1));
+  retained+=unit;
+ }
+ return peak;
+}
 export function repairCandidates(img,p={},images=[]){
  const prepared=preprocessSeam(img,p);
  const manual=(value,size)=>{const n=Number(value??0);if(!Number.isFinite(n)||!Number.isInteger(n)||Math.abs(n)>size)throw Error('Manual offset must be a whole pixel within the cropped dimension');return n};
  const offset=p.autoOffset?chooseOffset(prepared):{x:manual(p.seamOffsetX,prepared.width),y:manual(p.seamOffsetY,prepared.height)};
  const source=offsetImage(prepared,offset.x,offset.y),maps={},candidateErrors={};
  const run=(key,fn)=>{if(p.seamOnlySelected&&key!==(p.repairMode||'blend'))return;try{maps[key]=fn()}catch(e){candidateErrors[key]=String(e.message||e)}};
- run('blend',()=>{if(p.seamScalar&&source.heightField)throw Error('Fast blend cannot preserve this 16-bit scalar; choose patch, cut or structure');return seamless(source,p.blend)});
- run('edge-balance',()=>{if(p.seamScalar&&source.heightField)throw Error('Edge balance cannot preserve this 16-bit scalar; choose patch, cut or structure');return edgeBalance(source,p.blend)});
+ run('blend',()=>{if(source.heightField)throw Error('Fast blend cannot preserve this 16-bit scalar; choose patch, cut or structure');return seamless(source,p.blend)});
+ run('edge-balance',()=>{if(source.heightField)throw Error('Edge balance cannot preserve this 16-bit scalar; choose patch, cut or structure');return edgeBalance(source,p.blend)});
  let graph=null,structure=null,patch=null;
  run('cut',()=>{graph=graphRepair(source,p.blend);return graph.out});
  run('structure',()=>{if(source.width<8||source.height<8||source.width*source.height>4194304)throw Error('Structure repair needs 8px minimum and up to 4 MP');structure=overlapRepair(source,p.blend,'structure');return structure.out});
@@ -36,22 +61,28 @@ export function repairCandidates(img,p={},images=[]){
 export function repairWorkflow(img,p={},images=[]){
  const started=performance.now(),limit=Number(p.seamPreviewLimit??512),manual=(v,size)=>{const n=Number(v??0);if(!Number.isInteger(n)||Math.abs(n)>size)throw Error('Manual offset must be a whole pixel within the cropped dimension');return n};
  if(![128,256,512,0].includes(limit))throw Error('Invalid seam candidate size');
- if(!img||img.width*img.height>16777216)throw Error('Seam input exceeds 16 MP');
+ validateInputs(img,images,p);
  for(const [i,im] of images.entries())if(im.width!==img.width||im.height!==img.height)throw Error('Aligned map '+(i+1)+' must match original image dimensions');
- if(p.seamScalar&&img.heightField&&p.equalize>0)throw Error('Lighting equalization cannot preserve a 16-bit scalar height field');
+ if(img.heightField&&p.equalize>0)throw Error('Lighting equalization cannot preserve a 16-bit scalar height field');
  const cropped=['cropLeft','cropRight','cropTop','cropBottom'].every(k=>Number(p[k]??0)===0)?img:cropAligned(img,p),w=cropped.width,h=cropped.height;
  if(p.seamStage==='full'){
   const x=manual(p.seamFullOffset?.x,w),y=manual(p.seamFullOffset?.y,h),method=p.repairMode||'blend';
   if(w*h>4194304){
-   if(!['edge-balance','blend','cut','structure','patch'].includes(method)||images.length||cropped.heightField||p.seamScalar||p.equalize>0)throw Error('Above 4 MP, use one RGBA8 image without lighting equalization; aligned maps and 16-bit scalar repair remain limited to 4 MP');
-   // At most 16 MP of single-map input. Offset is applied only once. The two
-   // professional axis passes use native coordinates rather than transposition.
-   // Estimate source + optional crop/offset + intermediate + output RGBA bytes.
-   const bufferBytes=img.data.byteLength+(cropped!==img?cropped.data.byteLength:0)+(x||y?cropped.data.byteLength:0)+cropped.data.byteLength*(['cut','structure','patch'].includes(method)?2:1);
-   if(bufferBytes>256*1024*1024)throw Error('Full repair exceeds the 256 MiB logical worker buffer budget; reduce crop/offset or input size');
+   if(!['edge-balance','blend',...professional].includes(method)||p.equalize>0)throw Error('Above 4 MP, use staged repair without lighting equalization');
+   if((images.length||cropped.heightField)&&!professional.includes(method))throw Error('Above 4 MP, aligned maps and 16-bit scalar require Graph cut, Gradient-aware overlap or Local patch');
+   const bufferBytes=fullRepairBudget(img,images,w,h,method,x,y);
+   if(bufferBytes>384*1024*1024)throw Error('Full repair exceeds the 384 MiB logical worker pixel buffer budget; reduce crop/offset or input size');
    const source=x||y?offsetImage(cropped,x,y):cropped,offset={x,y};
-   const out=method==='edge-balance'?edgeBalance(source,p.blend):method==='blend'?seamless(source,p.blend):method==='cut'?graphRepair(source,p.blend).out:method==='structure'?overlapRepair(source,p.blend,'structure').out:patchBothPlanned(source,Math.min(.12,p.blend??.15)).out;
-   return {out,extra:{maps:{[method]:out},candidateErrors:{},score:seamScore(out),originalScore:seamScore(img),offset,alignedMethod:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true,logicalWorkerRGBABytes:bufferBytes}}};
+   let result=null,out;
+   if(method==='edge-balance')out=edgeBalance(source,p.blend);
+   else if(method==='blend')out=seamless(source,p.blend);
+   else {result=method==='cut'?graphRepair(source,p.blend):method==='structure'?overlapRepair(source,p.blend,'structure'):patchBothPlanned(source,Math.min(.12,p.blend??.15));out=result.out}
+   const maps={[method]:out};
+   for(const [i,im] of images.entries()){
+    const c=w===im.width&&h===im.height?im:cropAligned(im,p),a=x||y?offsetImage(c,x,y):c,kind=i===0&&p.alignedNormal?'normal':'data';
+    maps['aligned-'+(i+1)]=method==='cut'?graphAligned(a,result.plan,kind):method==='structure'?applyAlignedRepair(a,result.plan,kind):patchAligned(a,result.plan,kind);
+   }
+   return {out,extra:{maps,candidateErrors:{},score:seamScore(out),originalScore:seamScore(img),offset,alignedMethod:images.length?method:null,seamFull:{method,crop:[w,h],output:[out.width,out.height],offset,elapsedMs:performance.now()-started,sourcePixels:true,logicalWorkerRGBABytes:bufferBytes,logicalWorkerPixelBytes:bufferBytes,scalarCount:[img,...images].filter(v=>v.heightField).length,alignedCount:images.length}}};
   }
   const q=repairCandidates(img,{...p,autoOffset:false,seamOffsetX:x,seamOffsetY:y,seamOnlySelected:true},images);
   q.extra.seamFull={method,crop:[w,h],output:[q.out.width,q.out.height],offset:{x,y},elapsedMs:performance.now()-started,sourcePixels:true};return q;
