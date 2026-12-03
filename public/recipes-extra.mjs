@@ -29,12 +29,24 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
   const mineral=warpedCell(u,v,seed+12,Math.max(12,density),.5),chip=smooth(.055,.16,mineral.edge),tone=mineral.tone,crystal=tone<.23?[55,56,53]:tone>.76?[210,207,198]:base;
   z=.48+.12*chip+.07*(grain-.5);c=crystal.map(v=>v*(.82+.28*chip+.14*(fine-.5)));r=.72;
  }else if(k===2||k===4){
-  const flow=anisotropicNoise(u,v,seed+41,3,freq*5),breaks=noise(u,v,seed+52,freq*2),warp=v+.11*(noise(u,v,seed+56,freq)-.5)+.045*(noise(u,v,seed+59,freq*3)-.5),phase=warp*freq*(k===2?3:2)+.72*flow+.45*breaks,layer=wave(phase),ridge=Math.pow(layer,k===2?7:3)*(.25+.75*noise(u,v,seed+93,freq*4)),micro=anisotropicNoise(u,warp,seed+97,Math.max(4,freq),density);
-  z=.40+(k===2?.23:.15)*ridge+.11*grain+.11*n+.06*micro;shade=.76+.23*ridge+.24*n+.10*(fine-.5)+.13*(micro-.5);r=.72+.09*(1-ridge);
+  // Cleaved slate has plate-like terraces and fine cleavage; sandstone is
+  // cemented grains plus weaker sediment bands, not identical sine ridges.
+  const warp=v+.075*(noise(u,v,seed+56,4)-.5)+.023*(noise(u,v,seed+59,freq*3)-.5);
+  const slab=anisotropicNoise(u,warp,seed+41,Math.max(3,freq),freq*3),breaks=noise(u,v,seed+52,freq*2),micro=anisotropicNoise(u,warp,seed+97,freq*2,density);
+  const layer=.5+.5*Math.sin(T*(warp*freq*2+.87*(slab-.5)+.39*(breaks-.5)));
+  if(k===2){
+   const terrace=smooth(.39,.61,slab),fissure=Math.max(0,1-Math.abs(slab-.5)/.045)*(.45+.55*breaks);
+   z=.45+.10*terrace+.09*n+.046*micro+.027*(grain-.5)-.043*fissure;
+   shade=.86+.17*slab+.17*n+.065*(micro-.5)-.12*fissure;r=.74+.075*(1-terrace);
+  }else{
+   const sediment=anisotropicNoise(u,warp,seed+119,Math.max(3,freq),freq*4),speck=noise(u,v,seed+131,density*3),band=(.68*sediment+.32*layer)*(.64+.36*breaks);
+   z=.46+.065*band+.072*grain+.049*speck+.047*n;
+   shade=.84+.21*band+.17*n+.12*(speck-.5)+.10*(fine-.5);r=.77+.07*(1-band);
+  }
  }else if(k===3){const pore=Math.pow(1-fine,5);z=.58-.28*pore+.17*n;shade=.8+.31*n-.16*pore;r=.78}
  else if(k===5){
   const field=marbleVeins(u,v,seed,freq),mask=field.vein;
-  z=.56+.009*(grain-.5)-.010*mask;c=base.map((b,j)=>b*(1-.70*mask)+[97,105,111][j]*.70*mask);shade=.91+.18*field.cloud+.022*(grain-.5);r=.22+.10*mask;
+  z=.56+.006*(grain-.5)-.008*mask;c=base.map((b,j)=>b*(1-.67*mask)+[108,116,122][j]*.67*mask);shade=.92+.16*field.cloud+.012*(grain-.5);r=.22+.08*mask;
  }
  o=Math.min(o,.64+.36*z);break}
  case 'metal': {
@@ -62,7 +74,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===4)over=mod(i+2*j,5)!==0;
  if(k===5)over=(Math.floor(i/2)+Math.floor(j/2))%2===0;
  if(k===2||k===7){const loop=knitField(u,v,seed,N,k===7);z=loop.height;shade=loop.tone;knitYarn=loop.yarn}
- else if(k===3){const slub=anisotropicNoise(u,v,seed+74,Math.max(4,N/2|0),3);z=.16+.61*(over?warp**(.45+1.6*slub):weft**(.45+1.6*slub));shade=.81+.30*slub}else if(k===5){const groupX=Math.floor(i/2),groupY=Math.floor(j/2),a=over?warp:weft,thread=hash(mod(groupX,N/2),mod(groupY,N/2),seed+61),bundle=over?Math.sin(Math.PI*f(u*N/2)):Math.sin(Math.PI*f(v*N/2));z=.17+.42*a**.68+.18*bundle+.045*grain;shade=.74+.20*a+.13*thread+.09*bundle}else if(k===6){z=.18+.58*(over?warp**.38:weft**.38)+.08*grain;shade=.82+.20*(over?warp:weft)}else z=.18+.55*(over?warp:weft);
+ else if(k===3){const slub=anisotropicNoise(u,v,seed+74,Math.max(4,N/2|0),3);z=.16+.61*(over?warp**(.45+1.6*slub):weft**(.45+1.6*slub));shade=.81+.30*slub}else if(k===5){const du=.10*(anisotropicNoise(u,v,seed+61,Math.max(4,N/4|0),7)-.5),dv=.10*(anisotropicNoise(u,v,seed+67,7,Math.max(4,N/4|0))-.5),x=f(u*N+du),y=f(v*N+dv),a=over?Math.sin(Math.PI*x):Math.sin(Math.PI*y),along=over?v:u,across=over?u:v,thread=over?anisotropicNoise(across,along,seed+71,N,6):anisotropicNoise(across,along,seed+73,N,6),bundle=over?Math.sin(Math.PI*f(u*N/2)):Math.sin(Math.PI*f(v*N/2)),yarn=a**.55*(.94+.06*bundle);z=.25+.44*yarn+.07*bundle+.04*(grain-.5);shade=.87+.105*yarn+.095*(thread-.5)+.04*bundle}else if(k===6){z=.18+.58*(over?warp**.38:weft**.38)+.08*grain;shade=.82+.20*(over?warp:weft)}else z=.18+.55*(over?warp:weft);
  z+=.08*fine;r=k===4?.4:knitYarn===null?.82:.89-.13*knitYarn+.035*(fine-.5);o=.5+.5*z;break}
  case 'grass':{
  const cells=Math.max(16,Math.min(64,freq*(k===0?7:k===5?6:4))),blades=bladeField(u,v,seed,cells,k),dense=k===0||k===5||k===1||k===3||k===4,under=dense?bladeField(u+.37/cells,v+.51/cells,seed+157,cells,k):null,blade=Math.max(blades.blade,under?.blade||0),patch=noise(u,v,seed+33,Math.max(3,freq)),cover=k===2?smooth(.36,.62,patch):k===4?smooth(.22,.59,patch):1;

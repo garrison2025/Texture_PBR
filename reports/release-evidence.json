@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "PASS",
+    "materialNumerical": "NOT_RUN",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -706,6 +706,20 @@
       "state": "REAL_PHOTO_OBSERVATION_NOT_CARDINAL_CERTIFICATION",
       "report": "reports/dir-real-photo-summary-20261203.json",
       "scope": "Actual licensed photographs and scan normal ground truth; not original controlled cardinal capture or competitor quality certification."
+    },
+    "materialNaturalStructureCandidate": {
+      "base": "a37fe4fa50e07ad6e7ca8fc3d70162d4525cf720",
+      "recipes": [
+        "wood-04",
+        "wood-05",
+        "wood-06",
+        "stone-03",
+        "stone-05",
+        "stone-06",
+        "fabric-06"
+      ],
+      "state": "PENDING_FULL_CURRENT_AUDIT",
+      "note": "Previous 336-case numerical evidence remains historical; current candidate requires complete full run and visual inspection. Core stone-03 normal benchmark is stale for changed input; other core outputs must be checked."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",

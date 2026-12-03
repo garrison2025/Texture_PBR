@@ -1,0 +1,27 @@
+name: One-time material revision comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/material-natural-structure-20261203]
+    paths: ['public/recipes*.mjs','public/material-shapes.mjs','scripts/material-revision-comparison.mjs','.github/workflows/material-revision-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: git worktree add --detach "$RUNNER_TEMP/baseline" a37fe4fa50e07ad6e7ca8fc3d70162d4525cf720
+      - run: node scripts/material-revision-comparison.mjs "$RUNNER_TEMP/baseline"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: material-revision-comparison
+          path: material-comparison-results/
+          retention-days: 14

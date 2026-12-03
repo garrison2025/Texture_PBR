@@ -27,10 +27,25 @@ function walnutFiber(u,v,salt,frequency){
  const pores=Math.max(0,1-vessel*2.1)**3*(.35+.65*earlywood);
  return Math.max(0,Math.min(1,.22+.24*slow+.26*fibre+.32*late*(.48+.52*growth)-.32*pores));
 }
+// Growth groups have different spacing and contrast; earlywood vessels are elongated
+// but interrupted, unlike uniformly wavy sine stripes. All frequencies are integers.
+function faceGrain(u,v,salt,n,variant){
+ const ash=variant===4,birch=variant===5;
+ const drift=(anisotropicNoise(u,v,salt+3,4,2)-.5)*(birch?.011:ash?.017:.024)+(anisotropicNoise(u,v,salt+23,9,3)-.5)*.008;
+ const x=u+drift,growth=anisotropicNoise(x,v,salt+41,Math.max(4,n/2|0),2),group=anisotropicNoise(x,v,salt+45,Math.max(5,n),3);
+ const phase=n*x+.78*(growth-.5)+.24*(group-.5);
+ const band=.5+.5*Math.cos(2*Math.PI*phase),late=band**(birch?3.4:ash?5.5:3),early=(1-band)**2;
+ const fibres=anisotropicNoise(x,v,salt+103,n*7,6),vessels=anisotropicNoise(x,v,salt+127,n*13,Math.max(8,n/2|0));
+ const pore=Math.max(0,1-vessels*(ash?1.85:2.45))**2.7;
+ const streak=anisotropicNoise(x,v,salt+157,n*3,3),micro=anisotropicNoise(x,v,salt+161,n*19,Math.max(12,n));
+ const z=.43+(birch?.14:ash?.24:.36)*(late-.3)*(.48+.75*growth)+.19*(group-.5)+.22*(fibres-.5)+.15*(streak-.5)+.07*(micro-.5)-(ash?.35:birch?.12:.15)*pore*(ash?.25+.75*early:.65+.35*early);
+ return Math.max(0,Math.min(1,z));
+}
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
  const salt=seed+(idx%4096)*13;
  if(variant===1)return walnutFiber(u,v,salt,frequency);
+ if(variant===3||variant===4||variant===5)return faceGrain(u,v,salt,frequency,variant);
  const warp=(noise(u,v,salt+3,4)-.5)*(variant===5?.065:.055)+(noise(u,v,salt+23,11)-.5)*.019;
  const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
  const phase=(u+warp+growth*.08)*frequency+.17*streak+(variant===4?.85:variant===5?.32:0)*(anisotropicNoise(u,v,salt+87,8,2)-.5);
@@ -111,13 +126,20 @@ export function endGrainField(u,v,seed){
  const ring=.62-.37*late+.12*j+.11*n-.18*pores,outer=.48+.20*noise(u,v,seed+81,37)+.09*noise(u,v,seed+91,12)-.12*pores;
  return {grain:Math.max(0,Math.min(1,outer+(ring-outer)*window-.36*split)),split};
 }
+// Irregular tapered branch knots. Offset the nearby growth bands in UV space,
+ // not whole grid-cell units: the grain bends into the eye without global waviness.
 export function knotField(u,v,seed){
- const n=3,m=2,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
+ const n=3,m=2,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,rim=0,bend=0;
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
- const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.32)continue;
- const dx=x-ix-i-.17-.66*hash(a,b,seed+23),dy=y-iy-j-.16-.68*hash(a,b,seed+31),r=dx*dx+dy*dy*.64;
- const size=.105+.12*hash(a,b,seed+59),t=Math.sqrt(r)/size,core=Math.max(0,1-t*t),rim=Math.exp(-(((t-1.15)/.22)**2));eye=Math.max(eye,.88*core+.12*rim);bend+=dx*Math.exp(-r*5)*(.54+.26*hash(a,b,seed+41));
- }return {eye,bend};
+ const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.46)continue;
+ const dx=x-ix-i-.13-.74*hash(a,b,seed+23),dy=y-iy-j-.16-.68*hash(a,b,seed+31),size=.075+.105*hash(a,b,seed+59);
+ const tilt=(hash(a,b,seed+19)-.5)*.8,X=dx-tilt*dy,Y=dy*(.53+.27*hash(a,b,seed+29));
+ const r=Math.hypot(X,Y),t=r/size,core=Math.max(0,1-t*t),envelope=Math.exp(-((r/(size*2.9))**2));
+ const variation=.9+.18*noise(u,v,seed+83,39);
+ eye=Math.max(eye,.68*core*variation);
+ rim=Math.max(rim,Math.exp(-(((t-1.02)/.16)**2))*.8*(.55+.45*hash(a,b,seed+51)));
+ bend+=X*envelope*(.67+.24*hash(a,b,seed+41))/n;
+ }return {eye,rim,bend};
 }
 // Tileable stockinette/Rib cross-section. Each stitch has converging legs and
 // a rounded head, with continuous yarn tone and a smooth rib between columns.
@@ -155,16 +177,17 @@ export function pileField(u,v,seed,n,shag=false){
 // A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
- // Integer-period shear + independent two-axis domain warps. No regular
- // phase sweep: mineral concentration is an irregular multi-scale field.
- const q=Math.max(1,Math.round(freq/6)),w1=noise(u,v,seed+12,3*q),w2=noise(u,v,seed+23,4*q);
- const x=u+.36/q*(w1-.5)+.13/q*(noise(u,v,seed+33,7*q)-.5),y=v+.32/q*(w2-.5)+.09/q*(noise(u,v,seed+39,9*q)-.5);
- const a=anisotropicNoise(x+y,y,seed+47,4*q,3*q),b=anisotropicNoise(x+y,y,seed+53,8*q,5*q),c=anisotropicNoise(x,y,seed+61,19*q,17*q);
- const field=.60*a+.27*b+.13*noise(x,y,seed+67,5*q),level=.46+.14*(noise(u,v,seed+71,4*q)-.5),d=Math.abs(field-level),wide=.022+.047*noise(u,v,seed+73,5*q);
- const broad=Math.exp(-((d/wide)**2))*(.25+.75*noise(u,v,seed+79,3*q));
- const core=Math.exp(-((d/(.006+.015*noise(u,v,seed+83,11*q)))**2));
- const detail=Math.exp(-((Math.abs(.63*b+.29*a+.08*c-.53)/.014)**2))*Math.max(0,Math.min(1,(broad-.15)*1.2));
- return {vein:Math.min(1,.55*broad+.36*core+.18*detail),cloud:.52*noise(u,v,seed+101,4*q)+.30*noise(x,y,seed+103,9*q)+.18*c};
+ const q=Math.max(1,Math.round(freq/3)),warpX=(noise(u,v,seed+12,3*q)-.5)*.26/q+(noise(u,v,seed+33,7*q)-.5)*.11/q,warpY=(noise(u,v,seed+23,4*q)-.5)*.24/q+(noise(u,v,seed+39,9*q)-.5)*.09/q;
+ const x=u+warpX,y=v+warpY;
+ const a=anisotropicNoise(x+y,y,seed+47,3*q,2*q),b=anisotropicNoise(x+y,y,seed+53,7*q,5*q),c=anisotropicNoise(x,y,seed+61,17*q,13*q);
+ const field=.62*a+.29*b+.09*noise(x,y,seed+67,5*q);
+ const level=.49+.14*(noise(u,v,seed+71,3*q)-.5),d=Math.abs(field-level);
+ const mask=.19+.81*noise(u,v,seed+79,3*q)**1.45,wide=.018+.041*noise(u,v,seed+73,5*q);
+ const broad=Math.exp(-((d/wide)**2))*mask;
+ const core=Math.exp(-((d/(.0035+.009*noise(u,v,seed+83,11*q)))**2))*mask;
+ // Secondary fissures only close to primary mineral bands, with uneven termination.
+ const side=Math.abs(.55*b+.31*a+.14*c-.51),thread=Math.exp(-((side/.012)**2))*Math.min(1,broad*2)*noise(u,v,seed+91,7*q);
+ return {vein:Math.min(1,.52*broad+.37*core+.25*thread),cloud:.50*noise(u,v,seed+101,3*q)+.34*noise(x,y,seed+103,8*q)+.16*c};
 }
 // Dense, overlapping compact-support long-pile tufts. Each clump has
 // directional, curved combed fibres; no bright single-pixel scribbles.

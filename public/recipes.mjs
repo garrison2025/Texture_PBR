@@ -27,15 +27,15 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    if(variant===8){const h=herringboneCell(u,v,Math.max(12,count*2),3);U=h.short;V=h.long;edge=h.edge;index=h.index}if(variant===9){const cell=normalizedPatternSample(layout,u,v);U=cell.short;V=cell.long;edge=cell.edge+gap/2;index=cell.col+cell.row*layout.cols*2}
    let f=[24,12,14,20,32,46,16,25,24,24,24,20][variant]||24;
    let warp=(variant===1?.24:variant===5?.045:.09)*(noise(u,v,seed+3,4)-.5);
-   let grain=woodFiber(U,V,seed,f,variant,index),eye=0,radialSplit=0;
+   let grain=woodFiber(U,V,seed,f,variant,index),eye=0,knotRim=0,radialSplit=0;
    if(variant===2){const field=endGrainField(u,v,seed);grain=field.grain;radialSplit=field.split}
-   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;const streak=woodFiber(U+k.bend,V,seed,f,variant,index);grain=streak*(1-.50*eye)+.16*eye*noise(u,v,seed+97,38);}
-   let pores=variant===4?Math.pow(1-woodFiber(U,V,seed+139,54,4,index),3)*(.4+.6*grain):variant===5?Math.pow(fine,10):Math.pow(1-fine,10);if(variant===4)grain=.73*grain+.27*noise(u,v,seed+56,19);if(variant===5)grain=.76*grain+.24*noise(u,v,seed+37,9);
+   if(variant===3){const k=knotField(u,v,seed);eye=k.eye;knotRim=k.rim;grain=woodFiber(U+k.bend,V,seed,f,variant,index)*(1-.18*eye)+.06*eye*noise(u,v,seed+97,38);}
+   let pores=variant===4?Math.pow(1-woodFiber(U,V,seed+139,54,4,index),4)*(.4+.6*grain):variant===5?.28*Math.pow(1-fine,8):Math.pow(1-fine,10);if(variant===4)grain=.91*grain+.09*noise(u,v,seed+56,19);if(variant===5)grain=.88*grain+.12*noise(u,v,seed+37,13);
    let crack=variant===6?Math.pow(Math.abs(Math.sin(2*pi*(u*9+n*.6))),30):0;
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
-   z=clamp(.48+(variant===1||variant===2?.32:.24)*grain+.16*(n-.5)-.22*pores-.3*crack-.24*eye-.22*radialSplit+saw);col=colors[variant]||colors[0];
+   z=clamp(.48+(variant===1||variant===2?.32:.24)*grain+.16*(n-.5)-.22*pores-.3*crack-.15*eye-.075*knotRim-.22*radialSplit+saw);col=colors[variant]||colors[0];
    let seam=smooth(gap*.5,gap*1.4,edge);z*=.22+.78*seam;oc=.45+.55*seam;r=clamp(.53+.23*(1-grain)+.1*crack);
-   const tint=(hash(mod(index,Math.max(1,count*rows*16)),1,seed)-.5)*.16;col=col.map(c=>c*((variant===1||variant===2?.63:.72)+(variant===1||variant===2?.60:.42)*grain+tint+.18*(n-.5))*(.35+.65*seam)*(1-.64*eye-.20*radialSplit));
+   const tint=(hash(mod(index,Math.max(1,count*rows*16)),1,seed)-.5)*.16;col=col.map(c=>c*((variant===1||variant===2?.63:.72)+(variant===1||variant===2?.60:.42)*grain+tint+.18*(n-.5))*(.35+.65*seam)*(1-.40*eye-.17*knotRim-.20*radialSplit));
   }else{
    let row=Math.floor(v*rows),X=u*count,Y=v*rows,rot=0;let mode=variant;
    if(mode===0||mode===2)X+=row%2*.5;
