@@ -53,6 +53,17 @@ try{
  }
  await go('/normal-map-generator/');
  await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ const canvasPosition=()=>p.locator('#canvasarea canvas').first().evaluate(canvas=>({
+  top:canvas.getBoundingClientRect().top,
+  visible:Math.min(innerHeight,canvas.getBoundingClientRect().bottom)-Math.max(0,canvas.getBoundingClientRect().top)
+ }));
+ assert.ok((await canvasPosition()).visible>=180,'Mobile result must be visible above the fold');
+ assert.equal(await p.locator('.workspace-actions').evaluate(details=>details.open),false);
+ const [chooser]=await Promise.all([p.waitForEvent('filechooser'),p.locator('#toolbar-import').click()]);
+ assert.equal(await chooser.element().getAttribute('id'),'file');
+ await p.locator('.workspace-actions summary').focus();
+ await p.keyboard.press('Enter');
+ assert.equal(await p.locator('.workspace-actions').evaluate(details=>details.open),true);
  await p.locator('#file').focus();assert.equal(await p.evaluate(()=>document.activeElement.id),'file');
  await p.locator('#advanced').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#advanced').getAttribute('aria-pressed'),'true');
  await p.keyboard.press('Enter');assert.equal(await p.locator('#advanced').getAttribute('aria-pressed'),'false');
@@ -61,6 +72,15 @@ try{
  await p.screenshot({path:dir+'/normal-mobile.png'});
  await p.setViewportSize({width:1440,height:960});await p.locator('#theme').click();await p.screenshot({path:dir+'/normal-light-desktop.png'});
  await p.locator('#theme').click();await p.screenshot({path:dir+'/normal-dark-desktop.png'});
+ await go('/seamless-texture-generator/');
+ await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ assert.ok((await canvasPosition()).top<520,'Long inspectors must not push the desktop result below the fold');
+ await p.getByRole('button',{name:'Compare',exact:true}).click();
+ assert.equal(await p.locator('#canvasarea canvas').count(),2);
+ await p.locator('.seam-tools summary').click();
+ assert.equal(await p.locator('#diagZoom').isVisible(),false);
+ await p.locator('.seam-tools summary').click();
+ assert.equal(await p.locator('#diagZoom').isVisible(),true);
  const result={commit:process.env.GITHUB_SHA||null,browser:browser.version(),scope:'Chromium virtual viewport, CSS token contrast and representative keyboard navigation. Not manual accessibility, physical device, real user Web Vitals or visual acceptance.',themes,routes:rows,narrowOverflow:rows.filter(x=>x.state!=='PASS').map(x=>x.route),keyboard:'PASS',reducedMotion:'PASS'};
  await fs.writeFile(dir+'/report.json',JSON.stringify(result,null,2));console.log('UI audit: '+rows.length+' paths at 390px, 320px diagnostic '+result.narrowOverflow.length+' overflow paths; contrast and representative keyboard passed.');
 }finally{await browser?.close();server.kill()}
