@@ -2,7 +2,7 @@
 // observations are non-blocking. Export correctness is mandatory.
 import assert from 'node:assert/strict';
 export const OPTIONAL_ENGINE_IMPORTS=Object.freeze(['unityStandard','unityURP','unityHDRP','unreal']);
-export const REQUIRED_STATES=Object.freeze(['materialNumerical','materialVisual','coreCompetitors','US108SERP','productionHttpsIsolation','productionRollback','physicalMobile','webkit','phaser','engineExportContract']);
+export const REQUIRED_STATES=Object.freeze(['materialNumerical','materialVisual','coreCompetitors','US108SERP','productionHttpsIsolation','productionRollback','physicalMobile','webkit','phaser','engineExportContract','rightsReview']);
 export function classifyReleaseStates(states){
  assert.ok(states&&typeof states==='object'&&!Array.isArray(states));
  const problems=[],advisories=[];

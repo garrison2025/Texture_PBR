@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-03T04:01:20Z",
+  "scope": "Direct Google US-parameter organic-result access attempt; not a completed location/device-specific SERP",
+  "records": [
+    {
+      "keyword": "seamless checker",
+      "url": "https://www.google.com/search?q=seamless+checker&gl=us&hl=en&pws=0",
+      "state": "BLOCKED",
+      "reason": "Google unusual-traffic verification page; no organic rankings returned, no bypass attempted"
+    },
+    {
+      "keyword": "wood plank texture",
+      "url": "https://www.google.com/search?q=wood+plank+texture&gl=us&hl=en&pws=0",
+      "state": "NOT_RUN",
+      "reason": "Request timeout; no organic rankings returned"
+    }
+  ],
+  "verifiedOrganicResults": 0,
+  "baselineChanged": false,
+  "finalIndexDecisionsChanged": false
+}

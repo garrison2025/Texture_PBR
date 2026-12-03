@@ -43,3 +43,5 @@ await import('./audit-route-seo.mjs');
 
 const {verifyGuideExamples}=await import('./guide-examples.mjs');await verifyGuideExamples();
 for(const g of pageContent.guideCopy){const html=await fs.readFile('dist/guides/'+g.id+'/index.html','utf8');for(const id of g.exampleIds)assert.ok(html.includes('/guide-examples/'+id+'.png'));for(const [,url] of g.references)assert.ok(html.includes(url));}
+
+const {verifyDistributionRights}=await import('./asset-rights.mjs');await verifyDistributionRights();
