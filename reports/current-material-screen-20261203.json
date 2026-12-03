@@ -1,0 +1,790 @@
+{
+  "commit": "0dc1856c5ab0e3eef49bbcc773601da129988db3",
+  "state": "ASSISTED_SCREEN_COMPLETE_HUMAN_SIGNOFF_OPEN",
+  "summary": {
+    "generatorFingerprint": "ca3c2b6f6cba0b8b94135a7ac3f3e7364da8e5b7d56b1857fca7f3d986566313",
+    "manifestCount": 84,
+    "previewSize": 112,
+    "columns": [
+      "Base color",
+      "3×3 repeat",
+      "Shaded sphere",
+      "Normal",
+      "Roughness"
+    ],
+    "mainSeed": 42,
+    "secondNumericalSeed": 137
+  },
+  "records": [
+    {
+      "recipe": "wood-01",
+      "row": 1,
+      "category": "wood",
+      "baseSHA256": "80770facfd08b1f6a8a221f8ef6e08c874f2deb383cf1090a8129e1b6bfa9c90",
+      "seed42Seam": 0.31105859010270775,
+      "seed137Seam": 0.28027544351073763,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-02",
+      "row": 2,
+      "category": "wood",
+      "baseSHA256": "5cbf18c5de989a746705ca892f6ae16dab57f5f388213514c51c16eb23aaa79a",
+      "seed42Seam": 0.008140756302521009,
+      "seed137Seam": 0.004680205415499533,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-03",
+      "row": 3,
+      "category": "wood",
+      "baseSHA256": "922b6202335aa6b26b6c870028552d91cca31c16e6df636ce90b6702151c062a",
+      "seed42Seam": 0.011029411764705883,
+      "seed137Seam": 0.01121031746031746,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-04",
+      "row": 4,
+      "category": "wood",
+      "baseSHA256": "0a2d7d962643a62e7b23aef439f4bc2c886b103b677fda257a5fdb97bef7e820",
+      "seed42Seam": 0.018469887955182073,
+      "seed137Seam": 0.0166374883286648,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-05",
+      "row": 5,
+      "category": "wood",
+      "baseSHA256": "83638cb80e8c2bb56aa0d0344f7694e0ba6bd4020a4a2d893b91fbe61e51ff08",
+      "seed42Seam": 0.010445845004668535,
+      "seed137Seam": 0.013626283846872082,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-06",
+      "row": 6,
+      "category": "wood",
+      "baseSHA256": "ace9dfaa4957b6d3c17d207833fe91d024f1619124f66d57a4152f897a9ebdf5",
+      "seed42Seam": 0.00903361344537815,
+      "seed137Seam": 0.01100606909430439,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-07",
+      "row": 7,
+      "category": "wood",
+      "baseSHA256": "f0ccb93f5a898bb57c7a649444c1bf2676a40adc713ee3f4882ad6a76a8516e5",
+      "seed42Seam": 0.2622782446311858,
+      "seed137Seam": 0.26947945845004667,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-08",
+      "row": 8,
+      "category": "wood",
+      "baseSHA256": "b7d7224fe3bc218185da6d57f83a02e5666ffe128e7fce53d1fb6e3e423c5b15",
+      "seed42Seam": 0.2656454248366013,
+      "seed137Seam": 0.26395308123249295,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-09",
+      "row": 9,
+      "category": "wood",
+      "baseSHA256": "9aa5ff68f3a55032112b17303cece92d4d140337038967f77dbda31ac93db62f",
+      "seed42Seam": 0.19220938375350138,
+      "seed137Seam": 0.18347922502334266,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-10",
+      "row": 10,
+      "category": "wood",
+      "baseSHA256": "42f0893e6bfb12b79814fefffbac3905b400c16ef40728393b46350c0835d029",
+      "seed42Seam": 0.14153828197945845,
+      "seed137Seam": 0.15315709617180207,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-11",
+      "row": 11,
+      "category": "wood",
+      "baseSHA256": "8784c0c15c1eb240a375d91cb2e54457d5b734a9b0b2e8eac7a6fe8f59463d19",
+      "seed42Seam": 0.225922035480859,
+      "seed137Seam": 0.21356792717086837,
+      "differentSeed": true
+    },
+    {
+      "recipe": "wood-12",
+      "row": 12,
+      "category": "wood",
+      "baseSHA256": "d5e3a00a1ce44453f3eb0cdf96b29b0c5785eab6c7916fa8b1fa652f9c306a2e",
+      "seed42Seam": 0.25074112978524743,
+      "seed137Seam": 0.23130252100840334,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-01",
+      "row": 1,
+      "category": "brick",
+      "baseSHA256": "b88e68d2f02f94b67aa5ec6f32d0e005020efee6dbdc23c8bbc6fdf4f0c8afee",
+      "seed42Seam": 0.09200513538748833,
+      "seed137Seam": 0.09103057889822597,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-02",
+      "row": 2,
+      "category": "brick",
+      "baseSHA256": "632d57c626681c2fb0d7d0a76a680bce830e30dbaab596d1ff1e6b226f8e69c8",
+      "seed42Seam": 0.11856325863678804,
+      "seed137Seam": 0.11697012138188609,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-03",
+      "row": 3,
+      "category": "brick",
+      "baseSHA256": "8e02f0a64d01fa38f7439d7f0256018d928c6b571a14483084dde5906f280d2a",
+      "seed42Seam": 0.07971521942110177,
+      "seed137Seam": 0.07951097105508871,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-04",
+      "row": 4,
+      "category": "brick",
+      "baseSHA256": "f574859ce4e0c7b920204bb43b969102e2874bd017ebe4335c14900a4343f979",
+      "seed42Seam": 0.10554388422035481,
+      "seed137Seam": 0.10433006535947713,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-05",
+      "row": 5,
+      "category": "brick",
+      "baseSHA256": "8160c53e81185833ea7a94d03fbd3d73afe23022e1e71313420a7eb38af5aef4",
+      "seed42Seam": 0.11622899159663866,
+      "seed137Seam": 0.11481092436974791,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-06",
+      "row": 6,
+      "category": "brick",
+      "baseSHA256": "76ecf4c9039d9538a7fd09b2de3062b70e64ce392574e6a79ab2afb4f2d5f30f",
+      "seed42Seam": 0.11739028944911298,
+      "seed137Seam": 0.11621148459383754,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-07",
+      "row": 7,
+      "category": "brick",
+      "baseSHA256": "3c0aa7f34623d1e3badd377f0a26cdbefdee9eee29ad754b9a2d2d5e3e9d0908",
+      "seed42Seam": 0.15252684407096173,
+      "seed137Seam": 0.15183239962651726,
+      "differentSeed": true
+    },
+    {
+      "recipe": "brick-08",
+      "row": 8,
+      "category": "brick",
+      "baseSHA256": "5aa9b4204125ce7e507807b854a87a363c2718db4439669a2ad452aee245c635",
+      "seed42Seam": 0.10782563025210085,
+      "seed137Seam": 0.10396825396825397,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-01",
+      "row": 1,
+      "category": "stone",
+      "baseSHA256": "66826cb36ee9a6384d1939ce862f611db9170c74801d363712a40ca581c9a542",
+      "seed42Seam": 0.053092903828197945,
+      "seed137Seam": 0.04992413632119515,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-02",
+      "row": 2,
+      "category": "stone",
+      "baseSHA256": "8dc2c664dd51478057751e1b032b6f48f1124dfce83a03860e35bdc992bcc58a",
+      "seed42Seam": 0.17521008403361346,
+      "seed137Seam": 0.15630252100840336,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-03",
+      "row": 3,
+      "category": "stone",
+      "baseSHA256": "0fc15d5af2aae4d7da94b3b5a5237d91ad15768a520786a5efc4b83b8532eca8",
+      "seed42Seam": 0.018172268907563023,
+      "seed137Seam": 0.019782913165266106,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-04",
+      "row": 4,
+      "category": "stone",
+      "baseSHA256": "8e127f7c55ef1c03d0792d8c8dd94a5ddff891e560bb4a5c8ee53bc72bcf9ff9",
+      "seed42Seam": 0.030001167133520072,
+      "seed137Seam": 0.02872315592903828,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-05",
+      "row": 5,
+      "category": "stone",
+      "baseSHA256": "42955884b0da42eb0419bead3521f00a9c7842889352e80b215aa43046795389",
+      "seed42Seam": 0.02919000933706816,
+      "seed137Seam": 0.029230859010270775,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-06",
+      "row": 6,
+      "category": "stone",
+      "baseSHA256": "efdfabf1bc9f447e722eea9d2915fb8269eb4597b80226cb6705dc9876510902",
+      "seed42Seam": 0.020442343604108307,
+      "seed137Seam": 0.025239262371615313,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-07",
+      "row": 7,
+      "category": "stone",
+      "baseSHA256": "e590483c0a9109bc661350dd2eed3a89888573fa39359d0abf36c383e4e404ee",
+      "seed42Seam": 0.035346638655462184,
+      "seed137Seam": 0.035772642390289454,
+      "differentSeed": true
+    },
+    {
+      "recipe": "stone-08",
+      "row": 8,
+      "category": "stone",
+      "baseSHA256": "9936dbe1abc8e7f0755620b3eb02c4d454e5d771f16ed37005c81ca51382d4c7",
+      "seed42Seam": 0.01891923436041083,
+      "seed137Seam": 0.0840452847805789,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-01",
+      "row": 1,
+      "category": "metal",
+      "baseSHA256": "f56f00643eacec0b529cab562457fcc3b1300d94f7c33cdf9bff6c9768cfbad1",
+      "seed42Seam": 0.017699579831932773,
+      "seed137Seam": 0.02892740429505135,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-02",
+      "row": 2,
+      "category": "metal",
+      "baseSHA256": "11b96522d9892e709ce899673370242ab7e5ccea2bc0d7816798f6779005f105",
+      "seed42Seam": 0.016392390289449114,
+      "seed137Seam": 0.01695845004668534,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-03",
+      "row": 3,
+      "category": "metal",
+      "baseSHA256": "c8675ec6c7a63c513017a27b4cf78317115be73711765e0c9d8d0e9ee750aaff",
+      "seed42Seam": 0.017886321195144727,
+      "seed137Seam": 0.022041316526610646,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-04",
+      "row": 4,
+      "category": "metal",
+      "baseSHA256": "39d44c28a7554401a872b25676682c2820c1282f12f8caa0be96e3c2580b5929",
+      "seed42Seam": 0.015983893557422968,
+      "seed137Seam": 0.016001400560224092,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-05",
+      "row": 5,
+      "category": "metal",
+      "baseSHA256": "ca19a68a9cd6a8e2a7d011545f344d0bd74f287571e55617dcf5e4e266496516",
+      "seed42Seam": 0.01823646125116713,
+      "seed137Seam": 0.023284313725490197,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-06",
+      "row": 6,
+      "category": "metal",
+      "baseSHA256": "6d8340d874d591925f100fba0ae70fcb2bf2c4f3ebd03ff22038ba9e894f5530",
+      "seed42Seam": 0.019957983193277313,
+      "seed137Seam": 0.016870915032679738,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-07",
+      "row": 7,
+      "category": "metal",
+      "baseSHA256": "3821a1b217a76fef2b68cf38fff304f896f8c4f98ede02017802e33f77a12da7",
+      "seed42Seam": 0.03710901027077498,
+      "seed137Seam": 0.04034197012138189,
+      "differentSeed": true
+    },
+    {
+      "recipe": "metal-08",
+      "row": 8,
+      "category": "metal",
+      "baseSHA256": "53346df89e249aa110e4d370f48a17fe208bf60b555e908634916bf3987605c5",
+      "seed42Seam": 0.01080765639589169,
+      "seed137Seam": 0.010714285714285714,
+      "differentSeed": true
+    },
+    {
+      "recipe": "concrete-01",
+      "row": 1,
+      "category": "concrete",
+      "baseSHA256": "4f31a991d2cf5fdf1100b3d180522e75c39c3055c3596c9c91f7898360ac85cb",
+      "seed42Seam": 0.01513188608776844,
+      "seed137Seam": 0.01501517273576097,
+      "differentSeed": true
+    },
+    {
+      "recipe": "concrete-02",
+      "row": 2,
+      "category": "concrete",
+      "baseSHA256": "42423920a58f71672a192db8e60f32ef0ee43ad5a0f1d8422eb777b094a69c6e",
+      "seed42Seam": 0.04135737628384687,
+      "seed137Seam": 0.04703548085901027,
+      "differentSeed": true
+    },
+    {
+      "recipe": "concrete-03",
+      "row": 3,
+      "category": "concrete",
+      "baseSHA256": "59e97d9935cede13cc59f3ea89468b83894961f2288d15c6c673d6bc373e6aa9",
+      "seed42Seam": 0.03694561157796452,
+      "seed137Seam": 0.0544876283846872,
+      "differentSeed": true
+    },
+    {
+      "recipe": "concrete-04",
+      "row": 4,
+      "category": "concrete",
+      "baseSHA256": "ae8e08644bba0160476f7196ef83208610c840d9768f9c232d792e1061449076",
+      "seed42Seam": 0.06673669467787115,
+      "seed137Seam": 0.09241946778711484,
+      "differentSeed": true
+    },
+    {
+      "recipe": "concrete-05",
+      "row": 5,
+      "category": "concrete",
+      "baseSHA256": "59d3a5671a6be995ad57c171532cb88f31347fb914694922f46694301d98a7ca",
+      "seed42Seam": 0.014822595704948646,
+      "seed137Seam": 0.013970588235294118,
+      "differentSeed": true
+    },
+    {
+      "recipe": "concrete-06",
+      "row": 6,
+      "category": "concrete",
+      "baseSHA256": "ba4a0f9e7d9a985aa1df8ac2a91935bd838ecd0101d8f4a3aeb5271b7d0671cb",
+      "seed42Seam": 0.01945611577964519,
+      "seed137Seam": 0.02847222222222222,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-01",
+      "row": 1,
+      "category": "fabric",
+      "baseSHA256": "e021f489a551def5de448b3aaeb6ed0fa0017b089f005609f9a6825fcabf946f",
+      "seed42Seam": 0.046924603174603174,
+      "seed137Seam": 0.045203081232492996,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-02",
+      "row": 2,
+      "category": "fabric",
+      "baseSHA256": "e7e3ede4c18f86a491c33661f4d2b67642bf154f864d098a824c4e55066c07f6",
+      "seed42Seam": 0.03771008403361344,
+      "seed137Seam": 0.03756419234360411,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-03",
+      "row": 3,
+      "category": "fabric",
+      "baseSHA256": "b2cee42cb68a657c2732ce70920b3519544c73338f506d9186f78859a9ebc756",
+      "seed42Seam": 0.08977591036414566,
+      "seed137Seam": 0.09140406162464987,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-04",
+      "row": 4,
+      "category": "fabric",
+      "baseSHA256": "e64d258be75ac015945f4a513faec8cadbc069dd86d25c6ce8db7d4c21735e02",
+      "seed42Seam": 0.05459267040149393,
+      "seed137Seam": 0.05269607843137255,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-05",
+      "row": 5,
+      "category": "fabric",
+      "baseSHA256": "351941fa93ff8c19262a3ff58503276e30570528c6d796cd1373a26cf519834b",
+      "seed42Seam": 0.03514239028944911,
+      "seed137Seam": 0.035095704948646125,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-06",
+      "row": 6,
+      "category": "fabric",
+      "baseSHA256": "9ced9e7c0dddbd2a2241e0712e3b04c4f18514433d98212ecdf51edbb56ad529",
+      "seed42Seam": 0.09436858076563959,
+      "seed137Seam": 0.09238445378151261,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-07",
+      "row": 7,
+      "category": "fabric",
+      "baseSHA256": "d3ef227a320f30e461d351d4703619ec572c13e6d3037a0971c14fcb265d5ee3",
+      "seed42Seam": 0.09846521942110177,
+      "seed137Seam": 0.09636437908496732,
+      "differentSeed": true
+    },
+    {
+      "recipe": "fabric-08",
+      "row": 8,
+      "category": "fabric",
+      "baseSHA256": "7f2baf2ba8d855b668178249b662106632f6735514eaf1478c4256f01b9abaaa",
+      "seed42Seam": 0.06866830065359478,
+      "seed137Seam": 0.06873832866479926,
+      "differentSeed": true
+    },
+    {
+      "recipe": "grass-01",
+      "row": 1,
+      "category": "grass",
+      "baseSHA256": "2a1336df8480fb6505aa18b44e6a71459e9f0e3e0542afa33fb0e8ec5d296959",
+      "seed42Seam": 0.0357609710550887,
+      "seed137Seam": 0.03361344537815126,
+      "differentSeed": true
+    },
+    {
+      "recipe": "grass-02",
+      "row": 2,
+      "category": "grass",
+      "baseSHA256": "7d185a07258deb96a27ec2b50078bd3a8158e51410e285574f49e6736a8b7d41",
+      "seed42Seam": 0.0477766106442577,
+      "seed137Seam": 0.04858776844070962,
+      "differentSeed": true
+    },
+    {
+      "recipe": "grass-03",
+      "row": 3,
+      "category": "grass",
+      "baseSHA256": "abe04987f2460e8da5e8a8b6a469ef35b2824c3ebb5c864a9a4c61be0010832d",
+      "seed42Seam": 0.025758636788048555,
+      "seed137Seam": 0.02530345471521942,
+      "differentSeed": true
+    },
+    {
+      "recipe": "grass-04",
+      "row": 4,
+      "category": "grass",
+      "baseSHA256": "ce1693bbbb602cd6843aa76adb2e100afbf80b44ff4fd2af38736d213372bc8f",
+      "seed42Seam": 0.04771241830065359,
+      "seed137Seam": 0.041952614379084964,
+      "differentSeed": true
+    },
+    {
+      "recipe": "grass-05",
+      "row": 5,
+      "category": "grass",
+      "baseSHA256": "2e139b81275ced3e8e52c8509f4a0f71fde1a3b7252903621b7177983e01bb79",
+      "seed42Seam": 0.03176937441643324,
+      "seed137Seam": 0.02855392156862745,
+      "differentSeed": true
+    },
+    {
+      "recipe": "grass-06",
+      "row": 6,
+      "category": "grass",
+      "baseSHA256": "8fbe2ad0139038341afff5297ba1555ff1e9eecfba209059ac8ff05dc3a9a8d6",
+      "seed42Seam": 0.03863211951447246,
+      "seed137Seam": 0.03546335200746966,
+      "differentSeed": true
+    },
+    {
+      "recipe": "carpet-01",
+      "row": 1,
+      "category": "carpet",
+      "baseSHA256": "b98dad7f0113e98fe6c0229676693d950a3e837815456934275b90956b9bf431",
+      "seed42Seam": 0.06140289449112978,
+      "seed137Seam": 0.060901027077497664,
+      "differentSeed": true
+    },
+    {
+      "recipe": "carpet-02",
+      "row": 2,
+      "category": "carpet",
+      "baseSHA256": "c89ce900b5ca398edead14ae7c71ec235c1ce9a1f003b616602bc7d5814e3a1a",
+      "seed42Seam": 0.021288515406162466,
+      "seed137Seam": 0.02201797385620915,
+      "differentSeed": true
+    },
+    {
+      "recipe": "carpet-03",
+      "row": 3,
+      "category": "carpet",
+      "baseSHA256": "b1c3d55af6b3bbd4f572aa58df688675c68b5310b5829e4bc7e7564b22888b19",
+      "seed42Seam": 0.020547385620915033,
+      "seed137Seam": 0.021790382819794583,
+      "differentSeed": true
+    },
+    {
+      "recipe": "carpet-04",
+      "row": 4,
+      "category": "carpet",
+      "baseSHA256": "b6ebcb0661a18936326c695a71092da91f367e1d1a0a2b27e427153ae5bef44f",
+      "seed42Seam": 0.046621148459383754,
+      "seed137Seam": 0.04943977591036415,
+      "differentSeed": true
+    },
+    {
+      "recipe": "carpet-05",
+      "row": 5,
+      "category": "carpet",
+      "baseSHA256": "d6575e53d25994abbac0bfba426cc2d20c10829a7de23a6835168dda6fae5515",
+      "seed42Seam": 0.02110760971055089,
+      "seed137Seam": 0.021679505135387488,
+      "differentSeed": true
+    },
+    {
+      "recipe": "carpet-06",
+      "row": 6,
+      "category": "carpet",
+      "baseSHA256": "66cde0b517521f529d6f44cc612c89ca2761de1f9e7e17b2952723be8728f66d",
+      "seed42Seam": 0.02714169000933707,
+      "seed137Seam": 0.025373482726423903,
+      "differentSeed": true
+    },
+    {
+      "recipe": "leather-01",
+      "row": 1,
+      "category": "leather",
+      "baseSHA256": "a5fdec734e651fd3bdcc1fdd1c0ce42588479703829241fb6d2af96ab7b6c8d7",
+      "seed42Seam": 0.04472455648926237,
+      "seed137Seam": 0.03883636788048553,
+      "differentSeed": true
+    },
+    {
+      "recipe": "leather-02",
+      "row": 2,
+      "category": "leather",
+      "baseSHA256": "05787f33cba2b33089548b7bba057216c6b75c15064923d05d537671fff3b5d6",
+      "seed42Seam": 0.035282446311858076,
+      "seed137Seam": 0.03150093370681606,
+      "differentSeed": true
+    },
+    {
+      "recipe": "leather-03",
+      "row": 3,
+      "category": "leather",
+      "baseSHA256": "3a18ef3a57d709f09e4f948a5ebd42964d7542e423b169f22f977419ea6f0769",
+      "seed42Seam": 0.037966853408029876,
+      "seed137Seam": 0.03284313725490196,
+      "differentSeed": true
+    },
+    {
+      "recipe": "leather-04",
+      "row": 4,
+      "category": "leather",
+      "baseSHA256": "42874cc0ba2dbdb725032c1fa41a81057717d5b84a6949a1a5fa2835ffab4c6a",
+      "seed42Seam": 0.022729925303454714,
+      "seed137Seam": 0.027993697478991594,
+      "differentSeed": true
+    },
+    {
+      "recipe": "leather-05",
+      "row": 5,
+      "category": "leather",
+      "baseSHA256": "f4e7bc2c0412a47151d7e184bb37636b052de149bf48ff594453cbc3db34f0c2",
+      "seed42Seam": 0.012476657329598507,
+      "seed137Seam": 0.010364145658263305,
+      "differentSeed": true
+    },
+    {
+      "recipe": "leather-06",
+      "row": 6,
+      "category": "leather",
+      "baseSHA256": "018ee1c4a17cc3a7fb988eed76485f8a44d9c5999315db1df00d4589b0c750b2",
+      "seed42Seam": 0.053670634920634924,
+      "seed137Seam": 0.05196078431372549,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-01",
+      "row": 1,
+      "category": "tile",
+      "baseSHA256": "6e85db2fc92af8af903622449b185b7ba7cd4650448d9f3ff177ba5ce7674ae9",
+      "seed42Seam": 0.4679855275443511,
+      "seed137Seam": 0.466812558356676,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-02",
+      "row": 2,
+      "category": "tile",
+      "baseSHA256": "edf0b36e3dc1d9fa66232646655371b811746b57d90949d4107f8ed78bf9e979",
+      "seed42Seam": 0.273249299719888,
+      "seed137Seam": 0.27227474323062556,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-03",
+      "row": 3,
+      "category": "tile",
+      "baseSHA256": "301d5b71c4f4383a4c8a964104045f6b63d2ab7b3d7382b342ef2cadba0d956f",
+      "seed42Seam": 0.09602591036414565,
+      "seed137Seam": 0.09499299719887955,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-04",
+      "row": 4,
+      "category": "tile",
+      "baseSHA256": "2b4ba0908e890fb36e04b3e8beaf692d1e8c1bae61e49aabedbec9e2792de411",
+      "seed42Seam": 0.3338585434173669,
+      "seed137Seam": 0.3320611577964519,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-05",
+      "row": 5,
+      "category": "tile",
+      "baseSHA256": "e754ceda874c318818afd6a7a955da33f866407fe565c23c4798f507e097455c",
+      "seed42Seam": 0.20190242763772176,
+      "seed137Seam": 0.20223506069094305,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-06",
+      "row": 6,
+      "category": "tile",
+      "baseSHA256": "61a890bf875edbf64f44a24e40f37fa58e4d620976f0d224f6a8a8e90c8b3a9a",
+      "seed42Seam": 0.36947362278244633,
+      "seed137Seam": 0.3679971988795518,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-07",
+      "row": 7,
+      "category": "tile",
+      "baseSHA256": "f48ba78e07ac3b93247d85cc2d9af6f963ef5e0bf6273d79ff0226ca6e5ca4ee",
+      "seed42Seam": 0.34446778711484594,
+      "seed137Seam": 0.35285947712418303,
+      "differentSeed": true
+    },
+    {
+      "recipe": "tile-08",
+      "row": 8,
+      "category": "tile",
+      "baseSHA256": "fd0adfa73ff23bccb191ee99df96efdcbb13cf5a538fe644104bcc62e0e423cf",
+      "seed42Seam": 0.016123949579831934,
+      "seed137Seam": 0.016246498599439777,
+      "differentSeed": true
+    },
+    {
+      "recipe": "asphalt-01",
+      "row": 1,
+      "category": "asphalt",
+      "baseSHA256": "5c5ff564873de1185245b30022d48e241d6e80e70141ad504d13a6a1eb7732d2",
+      "seed42Seam": 0.09803921568627451,
+      "seed137Seam": 0.08259803921568627,
+      "differentSeed": true
+    },
+    {
+      "recipe": "asphalt-02",
+      "row": 2,
+      "category": "asphalt",
+      "baseSHA256": "d4c29d18e744b2211f72b23a8d3372fb094df5c71d48020e5980c509c2caab82",
+      "seed42Seam": 0.0608951914098973,
+      "seed137Seam": 0.0686624649859944,
+      "differentSeed": true
+    },
+    {
+      "recipe": "asphalt-03",
+      "row": 3,
+      "category": "asphalt",
+      "baseSHA256": "5873890ae273a2fc464023d87b43746fc8eb303f5278da1b99ec019003de4d68",
+      "seed42Seam": 0.06528361344537814,
+      "seed137Seam": 0.06356209150326797,
+      "differentSeed": true
+    },
+    {
+      "recipe": "asphalt-04",
+      "row": 4,
+      "category": "asphalt",
+      "baseSHA256": "969bd758e70c84a665f08adb268eb76476515ada9c8a9b2d0e1003be21ffd31e",
+      "seed42Seam": 0.08528828197945845,
+      "seed137Seam": 0.06488095238095239,
+      "differentSeed": true
+    },
+    {
+      "recipe": "plastic-01",
+      "row": 1,
+      "category": "plastic",
+      "baseSHA256": "5fa4a7f88f9782a33236c4181e01036547611c9a90c8b4016c161fb22825b600",
+      "seed42Seam": 0.010725957049486461,
+      "seed137Seam": 0.010685107376283847,
+      "differentSeed": true
+    },
+    {
+      "recipe": "plastic-02",
+      "row": 2,
+      "category": "plastic",
+      "baseSHA256": "dddbe6f9bd371fd19e58d79a7acfe89b3f3d7acdd139339dd47fd07ccb2d845f",
+      "seed42Seam": 0.00940126050420168,
+      "seed137Seam": 0.00924953314659197,
+      "differentSeed": true
+    },
+    {
+      "recipe": "plastic-03",
+      "row": 3,
+      "category": "plastic",
+      "baseSHA256": "d72de1573c69d06357474596b67bdab199bdee6cb1bc3bd5c52c59c6dbddee9e",
+      "seed42Seam": 0.03909313725490196,
+      "seed137Seam": 0.039729225023342675,
+      "differentSeed": true
+    },
+    {
+      "recipe": "plastic-04",
+      "row": 4,
+      "category": "plastic",
+      "baseSHA256": "95eefe71db1ba82df03179f6fa711bce2b85b450a3f28def5e7f04bbb6603f56",
+      "seed42Seam": 0.008251633986928105,
+      "seed137Seam": 0.009272875816993464,
+      "differentSeed": true
+    }
+  ],
+  "sheets": {
+    "wood": "cf6d3d08c1c1ee54fce4e6deca1b95e1fe97e5f2817454279b6f182f6ea659fd",
+    "brick": "4c889d0394958237195cbd510e08e73909b0aff3c02b105d50a623d67bdedd4d",
+    "stone": "0b8beb437a2c35c1b9e55f9a1f2acad8d6bfc93d0c9bc618cd34ed09ecac583d",
+    "metal": "f6ea9b9f568cd5a8547c7643e404627d1fd0adc5bac41489ef1f8dc02510db18",
+    "concrete": "abaa51e075f2b4f1f5c8198f3f23094fc151f4d00547b8bf839687fe73d410f8",
+    "fabric": "043a5c33342b305ae9c3a309fde0ccd1982d5111183399ec729d29922f864eae",
+    "grass": "0aa2d18a24e07690eb4a03ce9c2cc934cf27d3860984b8a1a82f59a000c43ff7",
+    "carpet": "adafce54fd5f0a970a5a3008ad3c9e4ef51c822526ba765071e91fcb2f55280c",
+    "leather": "a5aaffa915c9dc46164a731e469d056b1cced046b9dda862da9c1d26414e0266",
+    "tile": "4e16233c42b8ed60d034af3ceeff8bfed7b729441caeadd483e643a4c58651bc",
+    "asphalt": "b92adb2bec16b64a8f4ce0ec2fc088fd22536532576a04fde164742e48db1c30",
+    "plastic": "9196b907893b2c34083e42e94b5fdf2d95d2b6e699c9c3627c036f4e597832d5"
+  }
+}

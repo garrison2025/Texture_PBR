@@ -725,6 +725,29 @@
         "heightBitDepth": 16
       },
       "scope": "Flat-render comparison at seeds 42 and 177. Ten unaffected wood variants retained exact RGBA bytes in all six maps at 96×80 across those seeds. Independent visual signoff remains open."
+    },
+    "visualScreen20261203": {
+      "state": "ASSISTED_SCREEN_COMPLETE_HUMAN_SIGNOFF_OPEN",
+      "commit": "0dc1856c5ab0e3eef49bbcc773601da129988db3",
+      "generatorFingerprint": "ca3c2b6f6cba0b8b94135a7ac3f3e7364da8e5b7d56b1857fca7f3d986566313",
+      "recipes": 84,
+      "closeups": 14,
+      "report": "reports/current-material-screen-20261203.json"
+    },
+    "savedSeamComparison20261203": {
+      "state": "FIVE_SAME_INPUT_NUMERIC_COMPARISONS_COMPLETE",
+      "run": 47052756987,
+      "referenceRun": 47003874568,
+      "report": "reports/saved-photo-seam-comparison-20261203.json",
+      "scope": "Five identical CC0 photo-derived inputs and 15 actual historical reference exports verified by SHA-256. Current output wrap difference and P95 continuation residual are lower on the five cases. Average non-wrap gradient change is higher. Independent perception and raw capture validation remain open."
+    },
+    "machineGraphicsProbe20261203": {
+      "state": "HARDWARE_DEVICE_CONFIRMED_BROWSER_VALIDATION_OPEN",
+      "environment": "Windows desktop",
+      "adapter": "AMD Radeon 780M Graphics",
+      "nativeD3D11HardwareDevice": true,
+      "featureLevel": "11_1",
+      "browserOutcome": "The headless Edge test did not reach the local preview harness. No website WebGL or mobile result was observed."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
