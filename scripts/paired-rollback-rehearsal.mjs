@@ -17,7 +17,7 @@ const exec=(cmd,args,cwd,env={})=>execFileSync(cmd,args,{cwd,env:{...process.env
 const sha=b=>createHash('sha256').update(b).digest('hex');
 let browser,servers=[],roots={};
 async function build(root,commit){
- const env={GITHUB_SHA:commit,CF_PAGES_COMMIT_SHA:commit,SITE_URL:outerURL,ISOLATION_TEST:'1',OUTER_ORIGIN:outerURL,WORKSPACE_ORIGIN:workspaceURL};
+ const env={GITHUB_SHA:commit,CF_PAGES_COMMIT_SHA:commit,SITE_URL:'',ISOLATION_TEST:'1',OUTER_ORIGIN:outerURL,WORKSPACE_ORIGIN:workspaceURL};
  exec(process.execPath,['scripts/build.mjs'],root,env);
  for(const role of ['outer','workspace'])exec(process.execPath,['scripts/build-isolated.mjs'],root,{...env,BUILD_ROLE:role});
  return {outer:path.join(root,'dist-outer'),workspace:path.join(root,'dist-workspace'),commit};
