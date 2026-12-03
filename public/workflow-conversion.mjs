@@ -23,7 +23,7 @@ export function convertWorkflow(first,images,p={}){
    // t=1-metallic. Solve max-channel quadratic then evaluate RGB fit,
    // including endpoint candidates for inconsistent or quantized inputs.
    const candidates=[0,1];if(disc>=0){const root=Math.sqrt(disc);for(const t of [((s+d)-root)/(2*f0),((s+d)+root)/(2*f0)])if(t>0&&t<1)candidates.push(t)}
-   const fits=candidates.map(t=>{const m=1-t,base=t<1e-7?S.map(c):D.map(v=>c(v/t));const residual=Math.sqrt(base.reduce((sum,v,k)=>sum+(v*t-D[k])**2+(f0*t+v*m-S[k])**2,0)/6);return {m,base,residual}}).sort((a,b)=>a.residual-b.residual||a.m-b.m);
+   const fits=candidates.map(t=>{const m=1-t,base=t<1e-7?S.map(v=>c(v)):D.map(v=>c(v/t));const residual=Math.sqrt(base.reduce((sum,v,k)=>sum+(v*t-D[k])**2+(f0*t+v*m-S[k])**2,0)/6);return {m,base,residual}}).sort((a,b)=>a.residual-b.residual||a.m-b.m);
    const fit=fits[0];if(fits.some(v=>Math.abs(v.m-fit.m)>.05&&v.residual-fit.residual<.003))ambiguous++;
    write(maps.base,i,fit.base,alpha);data(maps.metallic,i,fit.m,alpha);data(maps.roughness,i,1-q,alpha);sum+=fit.residual;maxResidual=Math.max(maxResidual,fit.residual);
   }
