@@ -505,6 +505,44 @@
         "Real raw self-made photo, NormalMap AI and independent human visual acceptance remain open",
         "Do not assume elapsed times are equivalent quality workloads"
       ]
+    },
+    "currentCoreNormalBenchmark": {
+      "run": 47006405796,
+      "commit": "773e5f7a6cfd49a74519b70c02fae66b8ba43495",
+      "cases": 36,
+      "exports": 216,
+      "fasterMedianCases": 31,
+      "ownMaxUnitLengthError": 0.006402657720362304,
+      "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
+      "report": "reports/core-normal-benchmark-773e5f7.json",
+      "limitations": [
+        "Default strength, slope and sign not matched; timings include browser automation overhead",
+        "Full six-map appearance, measured scale and independent visual certification remain open"
+      ]
+    },
+    "currentAppearanceReview": {
+      "run": 46999742965,
+      "commit": "0d33edd9a10608cc8ab872915c5cc7a4b7b9c448",
+      "algorithmFingerprint": "aa8cda50c96d66ec827db348f3efb3c93aec2d64acb45f8a0a998a029146cccc",
+      "records": 84,
+      "needsFocusedImprovement": 22,
+      "state": "AI_APPEARANCE_OBSERVATION_ONLY",
+      "file": "reports/visual-appearance-review-20261203.json",
+      "limitations": "Actual 84 flat/GGX/repeat overview sheets were visually examined. All 84 appearance and 84 channel sheet SHA256 values checked against artifact reports; wood channel montage visually inspected, other channel sheets not independently visually examined. AI-assisted observations only, not six-axis or physical scale certification."
+    },
+    "edgeBalanceAudit": {
+      "run": 47007836142,
+      "commit": "242b750abf6a518f57d137a5855c036c30e04ae2",
+      "state": "PASS_SAME_INPUT_NUMERIC_ONLY",
+      "records": 5,
+      "report": "reports/edge-balance-same-input-20261203.json",
+      "limitations": "Five CC0 photoderived crops, exact same source and crop SHA256 as run 47003874568. Reference measurements are retained from that run; no new reference execution. Edge error alone does not prove visual parity."
+    },
+    "pairedRollbackRehearsal": {
+      "run": 47006825937,
+      "commit": "ceb64a29b05ae1da2ad7cff538e70c84d7db3afc",
+      "state": "PASS_LOCAL_REHEARSAL",
+      "limitations": "Two actual revisions served on local HTTP origins; no formal Cloudflare or production HTTPS rollback"
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
