@@ -13,4 +13,4 @@ export function equalizePlane(im,amount=1){
  const o=rgb(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const trend=coeff[1]*(x/(w-1)-.5)+coeff[2]*(y/(h-1)-.5),gain=Math.exp(-clamp(trend,-.55,.55)*clamp(amount)),i=(y*w+x)*4;for(let c=0;c<3;c++)o.data[i+c]=clamp(d[i+c]*gain,0,255);o.data[i+3]=d[i+3]}return o;
 }
 export function preprocessSeam(im,p){let out=cropAligned(im,p);if(p.equalize>0){out=equalizePlane(out,p.equalize);const residual=Math.min(.30,p.equalize*.25);out=delightImage(out,p.equalizeRadius||16,residual)}return out}
-export function batchMapSet(im,p={}){const a=heightInput(im,'height',false),{width:w,height:h}=im;return {normal:normalAdvanced(a,w,h,p),height:{...scalar(a,w,h),heightField:a},ao:scalar(ambient(a,w,h,p.radius||4,p.strength||3),w,h),specular:specularImage(im,{specMode:'estimate',specLevel:.25,strength:1})}}
+export function batchMapSet(im,p={}){const a=heightInput(im,'height',false),{width:w,height:h}=im;return {normal:normalAdvanced(a,w,h,p,im.data),height:{...scalar(a,w,h,im.data),heightField:a},ao:scalar(ambient(a,w,h,p.radius||4,p.strength||3),w,h,im.data),specular:specularImage(im,{specMode:'estimate',specLevel:.25,strength:1})}}
