@@ -134,3 +134,16 @@ Run [47216683636](https://github.com/garrison2025/Texture_PBR/actions/runs/47216
 | Wood | .002251 | .001115 | .002077 | .008438 | .013349 |
 
 This improves the existing edge-balance mode rather than adding a sixth mode. The earlier four professional alternatives remain available. All V2.3 scope and external acceptance gates remain.
+
+## 2026-12-04 current transverse wood and real photographs
+
+The corrected end-grain core fixture was rerun in [47217713406](https://github.com/garrison2025/Texture_PBR/actions/runs/47217713406). All 18 original exports and three input SHA-256 digests independently verified; each product's three repetitions per case byte-identical. Other 33 core fixtures remain historical until current-input regeneration verifies their bytes. No 36-core overall competitor PASS claimed.
+
+Real photo reference comparison [47218229854](https://github.com/garrison2025/Texture_PBR/actions/runs/47218229854): all 12 actual exported PNG hashes and 612x512 dimensions verified. The two research objects are CC BY 4.0 test-only. Each product's three runs were byte-identical for each object. Local solver uses actual calibrated non-cardinal illumination; the reference uses its fixed cardinal defaults; comparison is same input, not equivalent parameterization. Both products' OpenGL-direction errors against independent scanned normals are reported along with eligible coverage. No actual self-made photography or complete professional quality approval.
+
+| Object | Local linear coverage | Local mean/P95 | Reference coverage | Reference mean/P95 | Reference mean/P95 on local-valid mask |
+|---|---:|---:|---:|---:|---:|
+| Plaster | 73.60% | 16.15 / 38.31° | 100% | 52.86 / 87.52° | 46.75 / 82.62° |
+| Snowman | 2.19% | 28.90 / 73.44° | 100% | 47.55 / 81.91° | 47.28 / 71.67° |
+
+Local sRGB interpretation of Snowman: 39.24% coverage, mean 26.65°, P95 50.11°. Transfer metadata not independently established. The severe missing coverage is a remaining limitation; no selection of encoding based on truth or invented pass threshold. Full record in release-evidence.json. 

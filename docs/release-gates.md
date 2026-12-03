@@ -75,3 +75,8 @@ The refreshed material acceptance [run 47050625463](https://github.com/garrison2
 
 ## End-grain correction (2026-12-04)
 A current 192px/3×3 wood-03 sheet still resembled longitudinal face grain, despite the numerical audit. Corrected to periodic nested transverse ring arcs with an offset pith, variable latewood, rounded vessel pores, fine radial rays and sparse tapered radial checks. Anatomy reference: https://www.wood-database.com/wood-articles/hardwood-anatomy/ and https://www.mdpi.com/1999-4907/14/3/644 (descriptive references only; no copied photos or data). Local growth pitch varies due to the periodic radial coordinate. Keep all 84 original recipes. Full numeric/visual evidence and changed wood core comparator must be refreshed; no stale approval reused.
+
+
+## Current material revision after transverse end-grain correction
+
+All 12 category jobs passed in [47217581570](https://github.com/garrison2025/Texture_PBR/actions/runs/47217581570). All 12 artifact ZIPs were independently opened, 336 numeric cases and 12 actual 4096x4096 six-map verified-payload report sets confirmed, and 168 PNG SHA-256 digests recomputed. Only wood-03 image bytes changed relative to prior audit. All 12 input Git blob hashes match merged main 8749da9. The prior provisional six-axis review is explicitly historical and cannot authorize publication. Current digest e7121cb9bf7f8724e7f04aedd9baaede83e4467c63126f198dedafd42a4c9802. The existing one-time alignment and core workflows re-evaluate current outputs and build a fresh NOT_REVIEWED human-review JSON template. No new schedule.

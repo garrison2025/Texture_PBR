@@ -8,7 +8,7 @@
   "adsEnabled": false,
   "publicationApproved": false,
   "states": {
-    "materialNumerical": "NOT_RUN",
+    "materialNumerical": "PASS",
     "materialVisual": "FAIL",
     "coreCompetitors": "NOT_RUN",
     "US108SERP": "NOT_RUN",
@@ -301,20 +301,20 @@
       "currentRun": 46856706438
     },
     "lastCompleteMaterialAudit": {
-      "run": 47070386216,
-      "commit": "549addef245f2c0b3a9e1fc841a28615ec9d1fdb",
+      "run": 47217581570,
+      "commit": "866f2d59d4bc1c419d678a0220532fc4c6efdad0",
       "state": "PASS",
-      "scope": "12/12 category jobs passed; all 12 artifacts downloaded and checked for 336 numerical records, 84 unique recipe IDs, 12 six-map full 4K records and 168 recomputed evidence PNG SHA-256 hashes. All audited input blobs match current merged main. Independent human appearance review remains open.",
-      "verifiedAgainst": "b2a50a8ecbab1945d2f46217e2acb5c80a7d53d8",
+      "scope": "All 12 category jobs passed; all 12 actual artifacts retrieved, 336 numerical cases, 84 unique recipe IDs, 12 4K six-map packages with payload-verified reports, 168 actual visual PNG digests recomputed. All audited source blobs match merged main. Only wood-03 differs from preceding visual PNG hashes. Independent physical and human appearance approval not performed.",
+      "verifiedAgainst": "8749da9c05233da2fcc675412ec0e2f9ef8be370",
       "inputGitBlobs": {
         "public/codecs.mjs": "68dadd1d2c088170abbb5ec30f00c2a2fb4c0175",
         "public/engine.mjs": "5dbd7ab64c2222cf90a0abe59293f38ff9d35673",
         "public/geometry.mjs": "8667d05b33045051f9c28e893e7d1290429142dd",
         "public/highres.mjs": "cfeca880e9a0d8a28f7b46c661cc1ef29d1b3931",
-        "public/material-shapes.mjs": "e1c00aa1cb2004fd9fbd3e8b84839edf1e345868",
+        "public/material-shapes.mjs": "eeaa15b3bbdb42baee505e99a0b186f0d855fd91",
         "public/presets.mjs": "1700d276ded0e846d64ddffc218fcc7156ac4464",
         "public/recipes-extra.mjs": "62c23ddda6c7c3b186df1488cbd197782af152aa",
-        "public/recipes.mjs": "f797ce4d4de610efaff0ad9364ed459a87ff0307",
+        "public/recipes.mjs": "9f6e441703ea76806635d6130d5707f3c52d390b",
         "scripts/export-integrity.mjs": "46734ae6e30c93d5b1a3efb4cefe838a41c82b8d",
         "scripts/full-material-audit.mjs": "beb39f937de2e90e8aa91320b085b6b0d3e6c7bf",
         "scripts/preview-png.mjs": "6a1965431e4e41da8c67c8fc64ce53504f77f946",
@@ -322,63 +322,63 @@
       },
       "categoryJobs": [
         {
-          "name": "category (concrete)",
-          "id": 144127984367,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (metal)",
-          "id": 144127984678,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (tile)",
-          "id": 144127984715,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (wood)",
-          "id": 144127984790,
-          "conclusion": "success"
-        },
-        {
           "name": "category (leather)",
-          "id": 144127984876,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (asphalt)",
-          "id": 144127984884,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (brick)",
-          "id": 144127984899,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (carpet)",
-          "id": 144127984947,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (fabric)",
-          "id": 144127985003,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (grass)",
-          "id": 144127985012,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (stone)",
-          "id": 144127985022,
+          "id": 144651037423,
           "conclusion": "success"
         },
         {
           "name": "category (plastic)",
-          "id": 144127985156,
+          "id": 144651037718,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (metal)",
+          "id": 144651037739,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (fabric)",
+          "id": 144651037769,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (tile)",
+          "id": 144651037845,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (concrete)",
+          "id": 144651037860,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (stone)",
+          "id": 144651037880,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (wood)",
+          "id": 144651037957,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (carpet)",
+          "id": 144651038022,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (grass)",
+          "id": 144651038067,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (asphalt)",
+          "id": 144651038071,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (brick)",
+          "id": 144651038123,
           "conclusion": "success"
         }
       ]
@@ -557,20 +557,20 @@
       "scope": "Original procedural corrections: uneven growth bands and checks, larger three-leaf plants and layered turf coverage. Previous numerical evidence is retained but does not certify new generator bytes."
     },
     "previousCompleteMaterialAudit": {
-      "run": 47063748774,
-      "commit": "bbce6396989a2f5404e922c12da7a6093e689f9d",
+      "run": 47070386216,
+      "commit": "549addef245f2c0b3a9e1fc841a28615ec9d1fdb",
       "state": "PASS",
-      "scope": "12/12 category jobs succeeded. All 12 downloaded category artifacts checked: 336 numerical records, 84 unique recipes, 12 4096x4096 six-map packages, 168 evidence PNG hashes recomputed. Current main inputs match tested blobs. Visual approval separate.",
-      "verifiedAgainst": "5f97a354b5971098c1fa32c3e21b438fcbbea555",
+      "scope": "12/12 category jobs passed; all 12 artifacts downloaded and checked for 336 numerical records, 84 unique recipe IDs, 12 six-map full 4K records and 168 recomputed evidence PNG SHA-256 hashes. All audited input blobs match current merged main. Independent human appearance review remains open.",
+      "verifiedAgainst": "b2a50a8ecbab1945d2f46217e2acb5c80a7d53d8",
       "inputGitBlobs": {
         "public/codecs.mjs": "68dadd1d2c088170abbb5ec30f00c2a2fb4c0175",
         "public/engine.mjs": "5dbd7ab64c2222cf90a0abe59293f38ff9d35673",
         "public/geometry.mjs": "8667d05b33045051f9c28e893e7d1290429142dd",
         "public/highres.mjs": "cfeca880e9a0d8a28f7b46c661cc1ef29d1b3931",
-        "public/material-shapes.mjs": "1538cf4914402edd2236d7976840e439c2609360",
+        "public/material-shapes.mjs": "e1c00aa1cb2004fd9fbd3e8b84839edf1e345868",
         "public/presets.mjs": "1700d276ded0e846d64ddffc218fcc7156ac4464",
-        "public/recipes-extra.mjs": "81b6dcb13c531534f140e0c824aefe282838030e",
-        "public/recipes.mjs": "73397978e6d38cdb3adf201e3fcba27240d9b31a",
+        "public/recipes-extra.mjs": "62c23ddda6c7c3b186df1488cbd197782af152aa",
+        "public/recipes.mjs": "f797ce4d4de610efaff0ad9364ed459a87ff0307",
         "scripts/export-integrity.mjs": "46734ae6e30c93d5b1a3efb4cefe838a41c82b8d",
         "scripts/full-material-audit.mjs": "beb39f937de2e90e8aa91320b085b6b0d3e6c7bf",
         "scripts/preview-png.mjs": "6a1965431e4e41da8c67c8fc64ce53504f77f946",
@@ -578,63 +578,63 @@
       },
       "categoryJobs": [
         {
-          "name": "category (wood)",
-          "id": 144105361343,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (leather)",
-          "id": 144105361867,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (plastic)",
-          "id": 144105361885,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (fabric)",
-          "id": 144105361901,
+          "name": "category (concrete)",
+          "id": 144127984367,
           "conclusion": "success"
         },
         {
           "name": "category (metal)",
-          "id": 144105361923,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (concrete)",
-          "id": 144105361943,
-          "conclusion": "success"
-        },
-        {
-          "name": "category (brick)",
-          "id": 144105361951,
+          "id": 144127984678,
           "conclusion": "success"
         },
         {
           "name": "category (tile)",
-          "id": 144105361952,
+          "id": 144127984715,
           "conclusion": "success"
         },
         {
-          "name": "category (stone)",
-          "id": 144105361984,
+          "name": "category (wood)",
+          "id": 144127984790,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (leather)",
+          "id": 144127984876,
           "conclusion": "success"
         },
         {
           "name": "category (asphalt)",
-          "id": 144105362030,
+          "id": 144127984884,
           "conclusion": "success"
         },
         {
-          "name": "category (grass)",
-          "id": 144105362050,
+          "name": "category (brick)",
+          "id": 144127984899,
           "conclusion": "success"
         },
         {
           "name": "category (carpet)",
-          "id": 144105362079,
+          "id": 144127984947,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (fabric)",
+          "id": 144127985003,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (grass)",
+          "id": 144127985012,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (stone)",
+          "id": 144127985022,
+          "conclusion": "success"
+        },
+        {
+          "name": "category (plastic)",
+          "id": 144127985156,
           "conclusion": "success"
         }
       ]
@@ -794,12 +794,12 @@
     },
     "visualImageManifest": {
       "state": "VERIFIED_IMAGE_DIGESTS",
-      "sourceRun": 47070386216,
-      "sourceCommit": "549addef245f2c0b3a9e1fc841a28615ec9d1fdb",
-      "algorithmFingerprint": "7a6a5caaac02e523c10b48b0df9cfa44c2a1f324f70657628a19c51b75296e2d",
+      "sourceRun": 47217581570,
+      "sourceCommit": "866f2d59d4bc1c419d678a0220532fc4c6efdad0",
+      "algorithmFingerprint": "88cee3934a548a5a4808b3b47926b26361fa3351df5c64e9938d9b70e7ae521b",
       "recipeCount": 84,
       "imageCount": 168,
-      "imageDigest": "3b7e81d9671e91a85d8343527865d718d36225a9d6cd55f664d45aa6460b630c",
+      "imageDigest": "e7121cb9bf7f8724e7f04aedd9baaede83e4467c63126f198dedafd42a4c9802",
       "canonicalization": "ASCII sorted id; one line id SPACE flat SHA-256 SPACE channel SHA-256 LF. All 12 actual category artifacts read and PNG digests recomputed."
     },
     "currentCalibratedCoreNormal20261203": {
@@ -870,8 +870,65 @@
       ]
     },
     "endGrainRadial20261204": {
-      "state": "PENDING",
-      "scope": "Transverse growth field replaced. Old 336-case and visual hashes retained only as historical; current full material and core wood evidence must be regenerated before numerical signoff."
+      "state": "PASS_NUMERICAL_AND_CORE_OUTPUTS_NOT_VISUAL_SIGNOFF",
+      "materialRun": 47217581570,
+      "woodCoreRun": 47217713406,
+      "woodCoreCommit": "23389d7eaa7e283b8c95b032cc73c76b70e2e53e",
+      "woodCoreArtifact": 15780616194,
+      "wood03InputSHA256": "81b24b68b5acd98f3e829704df7f96f58ba61c281e7e511fa03b2bd0cc194d7d",
+      "changedVisualIds": [
+        "wood-03"
+      ],
+      "scope": "Actual before/after height and color/channel evidence. Repeated off-centre pith still a periodic procedural approximation; no measured scale or final visual approval. Current coordinate and 36-core comparison recomputation pending."
+    },
+    "realPhotoReference20261204": {
+      "state": "OBSERVED_NOT_EQUIVALENT",
+      "run": 47218229854,
+      "commit": "3de24747733ebb866656ab36448a744d8fc96a62",
+      "artifacts": {
+        "plaster": 15780376059,
+        "snowman": 15780258908
+      },
+      "verifiedExports": 12,
+      "plaster": {
+        "truth": 44176,
+        "localLinearCoverage": 0.7359878667149583,
+        "localMeanGL": 16.14784276719033,
+        "localP95GL": 38.311890117584035,
+        "referenceCoverage": 1,
+        "referenceMeanGL": 52.864691132465715,
+        "referenceP95GL": 87.5190784888949,
+        "referenceSharedMeanGL": 46.75327324049586,
+        "referenceSharedP95GL": 82.62417947883546
+      },
+      "snowman": {
+        "truth": 23206,
+        "localLinearCoverage": 0.0219339825907093,
+        "localMeanGL": 28.899844599612372,
+        "localP95GL": 73.44400772395936,
+        "referenceCoverage": 1,
+        "referenceMeanGL": 47.54535320889783,
+        "referenceP95GL": 81.90635047528758,
+        "referenceSharedMeanGL": 47.28416712683139,
+        "referenceSharedP95GL": 71.66848881133048,
+        "localSRGBCoverage": 0.3923985176247522,
+        "localSRGBMeanGL": 26.64559948270661,
+        "localSRGBP95GL": 50.10556279524269
+      },
+      "scope": "Both products actual 3 repeats on each pinned real photo set. Local uses actual calibrated directions/gains; reference fixed cardinal defaults. Same input bytes, unequal models; validity coverage and absolute scan error must be reported. No physical capture approval; poor Snowman coverage remains."
+    },
+    "currentCoordinateAlignment20261204": {
+      "state": "NOT_RUN",
+      "sourceRun": 47217581570
+    },
+    "currentCalibratedCoreNormal20261204": {
+      "state": "NOT_RUN",
+      "sourceRuns": [
+        47027910858,
+        47068252342,
+        47072172690,
+        47217713406
+      ]
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
