@@ -31,10 +31,10 @@
       "Shadows, clipped highlights and specular reflections cannot generally be recovered losslessly from one photograph."
     ],
     "27": [
-      "Repair texture repeats with local blend, graph-cut and patch candidates.",
-      "Load an image, choose overlap width and optionally search a periodic offset. Crop margins and optional low-frequency lighting equalization can prepare the source before seam repair.",
-      "Graph-cut and gradient overlap modes crop the image; local patch keeps the original dimensions. Additional aligned files can reuse the graph mask. Low-frequency edge balance keeps the original pixel coordinates and adjusts only border bands; it is a separate candidate, not a guarantee of visually seamless output. Use 1 × 1, 3 × 3 or 10 × 10 diagnostic repeats. Compare original and repaired detail at a shared 1×, 2× or 4× crop with independent focus controls. Large inputs use bounded candidate previews with explicit original-pixel recomputation of the selected method, preserving the original-coordinate offset; preview export is disabled. Full repair is limited to 4 MP, and overlap methods crop.",
-      "Compare the source and candidates in a 3×3 repeat. Check both wrap axes and the interior join: smaller edge error does not guarantee continuous brick joints, wood fibers or woven patterns. Choose the candidate with the best structure, then export; no method guarantees perfect repair."
+      "Make an existing image tileable in your browser. Compare repair methods, inspect repeated edges and export the selected texture.",
+      "Load a texture, choose the overlap width and optionally search for a periodic offset. Crop margins or equalize broad lighting only when needed.",
+      "Choose Edge balance to preserve dimensions, pixel positions and alpha. Graph-cut and gradient overlap crop the image and can share geometry across aligned maps. Local patch repair keeps the cropped input dimensions. Large images generate bounded candidates first. Recompute the selected repair from the original pixels before exporting, up to 4 MP.",
+      "Compare the result at 1 × 1, 3 × 3 or 10 × 10. Open Detail zoom and focus below the canvas for matching crops. Check both wrap axes and watch for ghosting or breaks in wood grain, brick joints and woven patterns."
     ],
     "28": [
       "Repeat an image horizontally and vertically with scale, offset and rotation.",
@@ -133,10 +133,10 @@
       "Save an individual preview PNG or labeled A/B comparison PNG. The diagnostic comparison does not change full-resolution map exports."
     ],
     "01": [
-      "Create tangent-space normal maps from color images or height data with a local gradient filter.",
-      "Import a color image or linear height map. For calibrated four-light reconstruction, select four equal-exposure images in top, right, bottom, left order. Batch height-map mode creates normal, height, AO and specular sets for up to 16 inputs.",
-      "Adjust strength, Sobel or Scharr gradient kernel and smoothing. Use Repeat for tiled height fields or Clamp for non-periodic images. For a known OpenGL/DirectX convention change, use the Normal Map Converter to flip the green channel rather than inverting the height field. Four-light calibration supports independent angles from the normal, relative exposures, explicit photo order and integer alignment with common-area crop, partial/invalid confidence and JSON diagnostics. A synthetic sample demonstrates the model; real calibrated photo acceptance remains separate. Image proxy channels, declared independent physical sample spacing, relief and local detail are supported in gradient modes. Existing normal diagnostics export vector length distribution, suspicious Z and declared convention without modifying source pixels.",
-      "Compare the source and result, inspect the confidence map when available and export a PNG. A photograph only provides an estimated surface."
+      "Turn an image or linear height map into a tangent-space normal map. Preview the surface and export PNG directly in your browser.",
+      "Import a color image for a brightness-based estimate, or select Height field for grayscale height data, including 16-bit PNG. Batch height-map mode exports normal, height, AO and specular maps for up to 16 inputs.",
+      "Adjust strength, Sobel or Scharr filtering and smoothing, then use Repeat for tiled inputs or Clamp for non-periodic inputs. Use Normal Map Converter when you only need to flip the green channel between OpenGL and DirectX.",
+      "Compare the original and result under moving light before exporting. The four-light mode requires registered photographs of the same surface, a fixed camera, known light directions and relative exposures. Use its confidence view and JSON report to check the reconstruction. Existing normal mode can inspect vector lengths and suspicious Z values without changing the source."
     ],
     "04": [
       "Convert or edit a tangent-space normal map without uploading it.",
@@ -151,10 +151,10 @@
       "A bump map is scalar relief, while a normal map encodes direction. Neither guarantees a measured surface."
     ],
     "07": [
-      "Generate a material height field and download true 16-bit grayscale PNG.",
-      "Import a grayscale height image or use a color image as a brightness proxy.",
-      "Remap levels and gamma. True 16-bit grayscale PNG can represent 65,536 integer levels, versus 256 for 8-bit grayscale. Export preserves the high-precision field; the on-screen display is an 8-bit preview. A brightness-based estimate cannot recover absolute physical surface depth.",
-      "This tool is intended for surface textures, not terrain DEM or geospatial elevation."
+      "Create a material height map from an image and export a true 16-bit grayscale PNG for surface displacement.",
+      "Import a grayscale height field to preserve its linear values, or use a color texture as a brightness-based estimate. Brighter output values represent higher parts of the surface unless you invert the map.",
+      "Adjust levels, gamma and midpoint while checking the preview. The output PNG stores 65,536 possible grayscale levels. The 8-bit on-screen preview is for inspection.",
+      "Use the exported map as linear or non-color data in your material editor and set displacement scale there. This tool works on surface textures and brightness-based relief. It does not retrieve terrain, satellite data or real-world elevation."
     ],
     "08": [
       "Remap material height or approximately integrate a normal map.",
