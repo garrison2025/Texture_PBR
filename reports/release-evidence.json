@@ -687,7 +687,10 @@
       "ledger": "data/asset-rights.json",
       "notices": "THIRD_PARTY_NOTICES.md",
       "proposedOutputGrant": "docs/output-license-approval.md",
-      "state": "TECHNICAL_INVENTORY_OWNER_APPROVAL_PENDING"
+      "state": "CONDITIONAL_OUTPUT_POLICY_IMPLEMENTED_OWNER_APPROVAL_PENDING",
+      "policyPR": 73,
+      "policyCommit": "9a6b9205b9a8c37ed9c352cdc8881d419d282c49",
+      "scope": "Preview and production share conditional free commercial output policy limited to rights operator actually holds; no source/brand/third-party/user-input grant. Ownership and exact current rights fingerprint still require real operator approval. Fingerprint v2 binds actual build scripts, package manifest/lock, notices and provenance assertions."
     },
     "serpDirectAccess": {
       "report": "reports/serp-google-access-attempt-20261203.json",
@@ -953,6 +956,32 @@
       "oursMedianCaseP95": 2.123785538449218,
       "referenceMedianCaseP95": 3.7849147902265976,
       "scope": "All current 36 regenerated input hashes and 216 saved real PNG hashes verified. Fit signed slope coefficients from 12 training recipes, evaluate 24 held-out. Reference has large exclusion count and unequal UI settings; only normal task, not whole PBR appearance."
+    },
+    "alternateFourLightComparator20261204": {
+      "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
+      "run": 47081607384,
+      "artifact": 15706092955,
+      "commit": "fee2090ba89423d998563edd2efd897952b96402",
+      "scope": "Separate spatial-label slot mapping from newer real photo comparator; original analytic cardinal fixture and pinned Plaster, three repetitions per product; non-positive Z excluded, settings unequal, no final physical acceptance.",
+      "analytic": {
+        "localCoverage": 1,
+        "localP95": 0.49076497461267615,
+        "referenceCoverage": 0.9564398173282662,
+        "referenceP95": 94.13101972579945
+      },
+      "plaster": {
+        "localCoverage": 0.7359878667149583,
+        "localP95": 38.311890117584035,
+        "referenceCoverage": 1,
+        "referenceP95": 78.3695614443764
+      }
+    },
+    "scalarSeamDiagnostics20261204": {
+      "state": "PASS_BRANCH_CI",
+      "run": 47221661849,
+      "commit": "1ccd9131b9a2361dbde11434bdf9effa874a66cb",
+      "merged": "b66325f82e24ddd53a27cbbfbad90d2a213b3dc2",
+      "scope": "Actual browser imports native 16-bit grayscale PNG containing 16-code seam invisible in RGB8 preview, JSON measures retained scalar samples, exports original 16-bit sample field exactly; all browser tests passed."
     }
   },
   "visualFile": "reports/visual-review-six-axis-provisional.json",
