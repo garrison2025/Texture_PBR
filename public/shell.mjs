@@ -46,7 +46,7 @@ if(hero){
   const elapsed=t-start,finished=elapsed>=1100||draws>=11;
   if(finished||t-last>=100){
    const p=finished?1:Math.min(1,elapsed/1100);
-   angle=base+.5*(1-Math.pow(1-p,2));
+   angle=base+.17*(1-Math.pow(1-p,2));
    const begin=performance.now();draw();draws++;last=t;
    if(finished||performance.now()-begin>48){stop();return}
   }
@@ -58,8 +58,9 @@ if(hero){
    if(running){stop();return}
    // Reduced-motion users can explicitly advance a single static orientation.
    if(motion.matches){angle+=.125;draw();return}
-   if(!visible())return;
-   base=angle;start=0;last=0;draws=0;running=true;
+   const begin=performance.now();angle+=.06;draw();
+   if(!visible()||performance.now()-begin>48)return;
+   base=angle;start=0;last=0;draws=1;running=true;
    spin.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
   });
   motion.addEventListener('change',stop);
