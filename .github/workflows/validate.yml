@@ -222,16 +222,11 @@ jobs:
         run: |
           mkdir -p monthly-status
           jq -n --arg at "$(date -u +%FT%TZ)" --arg commit "$GITHUB_SHA" --arg v "$VALIDATE" --arg b "$BROWSER" --arg o "$ONLINE" --arg r "$REPAIR" '{checkedAt:$at,commit:$commit,validate:$v,browser:$b,online:$o,repair:$r}' > monthly-status/report.json
-          # Sum completed runner wall time; excludes this report job and account-wide usage.
-          if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > monthly-status/jobs.json && jq -e '.total_count == (.jobs|length) and ([.jobs[] | select(.name != "monthly-report" and .conclusion != "skipped") | select(.status != "completed" or .started_at == null or .completed_at == null)]|length == 0)' monthly-status/jobs.json >/dev/null; then
-            seconds=$(jq '[.jobs[] | select(.started_at != null and .completed_at != null) | ((.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601))] | add // 0' monthly-status/jobs.json)
-            jq --argjson s "$seconds" '. + {completedJobWallSeconds:$s,monthlyTargetSeconds:900,budgetWarning:($s>=720),accountWideUsage:"UNVERIFIED"}' monthly-status/report.json > monthly-status/tmp.json
-            mv monthly-status/tmp.json monthly-status/report.json
-            rm monthly-status/jobs.json
-            if [[ "$seconds" -ge 720 ]]; then echo "::warning::Monthly audit reached 80% of the 15-minute target (report job excluded)."; fi
-          else
-            echo "::warning::Unable to measure runner time; account usage not verified."
+          # Exclude skipped tasks and the running report job; validate every timestamp.
+          if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > monthly-status/jobs.json; then
+            node --input-type=module -e 'import fs from "node:fs";import {completedRunnerUsage} from "./scripts/monthly-budget.mjs";const p="monthly-status/",j=JSON.parse(fs.readFileSync(p+"jobs.json")),r=JSON.parse(fs.readFileSync(p+"report.json")),u=completedRunnerUsage(j.total_count===j.jobs.length?j.jobs:null);r.runnerUsage=u;r.accountWideUsage="UNVERIFIED";if(u.state==="OBSERVED"){r.completedJobWallSeconds=u.seconds;r.estimatedRoundedJobMinutes=u.billedMinuteEstimate;r.monthlyTargetSeconds=900;r.budgetWarning=u.seconds>=720||u.billedMinuteEstimate>=12}fs.writeFileSync(p+"report.json",JSON.stringify(r,null,2))'
           fi
+          rm -f monthly-status/jobs.json
           # Artifact storage and wall-time telemetry are both required for a healthy monthly report.
           if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > monthly-status/artifacts.json && jq -e '.total_count == (.artifacts|length)' monthly-status/artifacts.json > /dev/null; then
             artifact_bytes=$(jq '[.artifacts[].size_in_bytes] | add // 0' monthly-status/artifacts.json)
