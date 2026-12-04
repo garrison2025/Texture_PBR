@@ -26,6 +26,9 @@ function createOfflineWorkerURL(){
   check(!/^(?:import|export)\s/m.test(source),'Unsupported worker module syntax '+name);
   result+="modules["+JSON.stringify(name)+"]=(function(){\n"+source+"\nreturn {"+exports.join(',')+"};\n})();\n";
  }
+ // Blob data returned by a Worker may become unreadable on WebKit file origins
+ // if the worker is terminated immediately. Transfer owned bytes before teardown.
+ result+="\nconst originalPost=self.postMessage.bind(self); self.postMessage=async function(message){if(message.blob instanceof Blob){try{const bytes=await message.blob.arrayBuffer();originalPost({...message,blob:undefined,bytes},[bytes]);}catch(e){originalPost({job:message.job,error:'Read generated ZIP inside Worker: '+e.message});}}else originalPost(message);};\n";
  return URL.createObjectURL(new Blob([result],{type:'text/javascript'}));
 }
 
@@ -34,12 +37,12 @@ function workerExport(request,crc32){
   if(!workerURL)workerURL=createOfflineWorkerURL();const worker=new Worker(workerURL);activeWorker={worker,reject};
   function end(){worker.terminate();activeWorker=null}
   worker.onerror=e=>{end();reject(Error(e.message||'Worker failed'))};
-  worker.onmessage=e=>{if(e.data.progress!=null){el('status').textContent='Rendering '+request.target+' '+request.width+'px: '+Math.round(e.data.progress*100)+'%';return}end();if(e.data.error)reject(Error(e.data.error));else resolve(e.data.blob)};
+  worker.onmessage=e=>{if(e.data.progress!=null){el('status').textContent='Rendering '+request.target+' '+request.width+'px: '+Math.round(e.data.progress*100)+'%';return}end();if(e.data.error)reject(Error(e.data.error));else if(e.data.bytes instanceof ArrayBuffer)resolve(e.data.bytes);else reject(Error('Missing transferred ZIP bytes'))};
   worker.postMessage({job:1,request});
  });
 }
 async function verifyZIP(blob,size,target,crc32){
- const b=new Uint8Array(await blob.arrayBuffer()),v=new DataView(b.buffer),le=(p,n=4)=>n===2?v.getUint16(p,true):v.getUint32(p,true),str=(a,z)=>new TextDecoder().decode(b.subarray(a,z));
+ const b=new Uint8Array(blob),v=new DataView(b.buffer),le=(p,n=4)=>n===2?v.getUint16(p,true):v.getUint32(p,true),str=(a,z)=>new TextDecoder().decode(b.subarray(a,z));
  const e=b.length-22;check(le(e)===0x06054b50&&le(e+20,2)===0,'ZIP end');let p=0;const entries={};
  while(p+30<e&&le(p)===0x04034b50){const n=le(p+26,2),extra=le(p+28,2),length=le(p+18),name=str(p+30,p+30+n),start=p+30+n+extra;check(!entries[name]&&le(p+8,2)===0&&start+length<=e,'ZIP entry');const body=b.subarray(start,start+length);check(crc32(body)===le(p+14),'ZIP CRC '+name);entries[name]=body;p=start+length}
  check(p===le(e+16)&&Object.keys(entries).length===le(e+10,2),'ZIP directory');
