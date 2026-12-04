@@ -198,13 +198,18 @@ export function pileField(u,v,seed,n,shag=false){
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
  const q=Math.max(1,Math.round(freq/6)),clamp=x=>Math.max(0,Math.min(1,x)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
- const x=u+.28/q*(noise(u,v,seed+12,3*q)-.5)+.07/q*(noise(u,v,seed+33,10*q)-.5),y=v+.24/q*(noise(u,v,seed+23,3*q)-.5)+.08/q*(noise(u,v,seed+35,11*q)-.5);
- const p=.64*noise(x,y,seed+47,3*q)+.24*noise(x,y,seed+53,7*q)+.12*noise(x,y,seed+55,19*q),d=Math.abs(p-.50),width=.009+.013*noise(u,v,seed+73,7*q);
- const fade=smooth(.33,.65,fbm(u,v,seed+79,3*q)),trunk=Math.exp(-((d/width)**2))*fade,halo=Math.exp(-((d/(width*4))**2))*(.35+.65*fade);
- const p2=.66*anisotropicNoise(x,y,seed+83,5*q,3*q)+.34*noise(x,y,seed+87,12*q),d2=Math.abs(p2-.51);
- const branch=Math.exp(-((d2/.012)**2))*smooth(.22,.72,halo)*.65;
- const cloud=.58*fbm(x,y,seed+101,5*q)+.42*fbm(x,y,seed+103,13*q);
- return {vein:clamp(.65*trunk+.37*halo+.32*branch),cloud};
+ // Mineral aggregations at several scales, instead of a single closed level-set contour.
+ const x=u+.18/q*(noise(u,v,seed+12,3*q)-.5)+.07/q*(noise(u,v,seed+33,11*q)-.5),y=v+.15/q*(noise(u,v,seed+23,4*q)-.5)+.07/q*(noise(u,v,seed+35,13*q)-.5);
+ const field=.48*anisotropicNoise(x,y,seed+47,5*q,7*q)+.34*noise(x,y,seed+53,13*q)+.18*noise(x,y,seed+55,37*q);
+ const fine=.55*noise(x,y,seed+57,41*q)+.45*noise(x,y,seed+61,83*q);
+ const band=.52*anisotropicNoise(x,y,seed+71,4*q,7*q)+.31*noise(x,y,seed+73,11*q)+.17*noise(x,y,seed+75,29*q);
+ const deposits=smooth(.44,.68,field+.09*(fine-.5)),cloudMass=smooth(.32,.63,band),crystal=smooth(.35,.72,fine);
+ const p=.64*anisotropicNoise(x,y,seed+83,7*q,5*q)+.36*noise(x,y,seed+87,19*q),d=Math.abs(p-.52),width=.009+.012*noise(u,v,seed+89,17*q);
+ const broken=Math.exp(-((d/width)**2))*smooth(.40,.66,field)*(.38+.62*crystal);
+ const secondary=Math.exp(-((Math.abs(band-.52)/.034)**2))*smooth(.46,.71,field)*.30;
+ const vein=clamp(.68*deposits*(.30+.70*cloudMass)*(.5+.5*crystal)+.30*broken+secondary);
+ const cloud=clamp(.68+.22*(fine-.5)-.28*cloudMass+.18*(noise(x,y,seed+101,23*q)-.5));
+ return {vein,cloud};
 }
 // Dense, overlapping compact-support long-pile tufts. Each clump has
 // directional, curved combed fibres; no bright single-pixel scribbles.

@@ -16,3 +16,16 @@ test('twelve refined recipes keep deterministic six-map fields and strip alignme
   if(cat==='metal')assert.ok(a.metallicField.some(x=>x<.1)&&a.metallicField.some(x=>x>.9));
  }
 });
+
+// The marble pattern must occupy multiple local regions, not just one dominant ring.
+test('marble mineral aggregation has distributed deposits across the tile',()=>{
+ for(const seed of [42,137,281]){
+  let groups=0,total=0,peak=0;
+  for(let by=0;by<4;by++)for(let bx=0;bx<4;bx++){
+   let local=0;
+   for(let y=0;y<16;y++)for(let x=0;x<16;x++){const a=marbleVeins((bx*16+x+.5)/64,(by*16+y+.5)/64,seed,6);local+=a.vein>.16?1:0;peak=Math.max(peak,a.vein);}
+   groups+=local>=5?1:0;total+=local;
+  }
+  assert.ok(groups>=6,'distributed mineral patches');assert.ok(total>64&&total<2048,'bounded deposit coverage');assert.ok(peak>.25,'visible mineral contrast');
+ }
+});
