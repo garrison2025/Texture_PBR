@@ -1239,10 +1239,10 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
-      "run": 47291971638,
-      "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "Online preview job succeeded; complete main run still pending at observation."
+      "commit": "cbbb3fa1c29ad50bf0fb13ad02e0347debbeddf7",
+      "run": 47296787942,
+      "state": "PASS_APEX_AND_PREVIEW_REVISION_ASSETS",
+      "scope": "Prior main actual HTTPS apex and preview 52 paths, brand, canonicals, contact, motion control and noindex. No production isolation/index or email receipt claim."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1702,11 +1702,10 @@
       "onlineJob": 144826914423
     },
     "previousVerifiedPreviewDeployment": {
-      "commit": "b5bac159f082b2b2b261427beacd3801220389f6",
-      "run": 47287239989,
-      "onlineCheckJob": 144886768201,
+      "commit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
+      "run": 47291971638,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "PR102 merged and main validate/material-quality/browser-smoke/online-preview passed; no production claim."
+      "scope": "Online preview job succeeded; complete main run still pending at observation."
     },
     "mainMonthlyDispatch20261204": {
       "state": "CANCELLED_ATTENTION_REQUIRED",
@@ -1835,7 +1834,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1843,14 +1842,14 @@
       "physicalMobileWaived": false,
       "nativeImportsWaived": false,
       "scope": "V2.3 §10.3 written alternatives, 10 tasks. This is the competitor-evidence gate only, not physical certification or all named comparisons passed. Existing product functional, numerical, material-visual, physical-device, SEO, domain and publication gates unchanged.",
-      "snapshotRenewal": "docs/motion-domain-release-approval-20261204.md"
+      "snapshotRenewal": "docs/auto-hero-rotation-approval-20261204.md"
     },
     "operatorMobileWaiver20261204": {
       "state": "WAIVED_BY_OPERATOR",
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
       "platforms": [
         "Android",
         "iOS"
@@ -1860,7 +1859,7 @@
       "desktopGPUWaived": false,
       "hostedReferenceRun": 47278961454,
       "scope": "Only Android and iOS actual physical-device acceptance no longer blocks publication for this approved source snapshot. Actual device state remains NOT_RUN. Desktop physical GPU/browser performance remains P1 unverified. No new public compatibility claim, no 8K unlock, no reduction of functional/resource/error checks.",
-      "snapshotRenewal": "docs/motion-domain-release-approval-20261204.md"
+      "snapshotRenewal": "docs/auto-hero-rotation-approval-20261204.md"
     },
     "domainIndependentSEOReview20261204": {
       "state": "SEVEN_INDEPENDENT_TASK_INTENTS_ACCEPTED_INDEX_HOLD",
@@ -1906,7 +1905,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1915,7 +1914,7 @@
       "accountWideQuotaScope": "ACCOUNT_ADMINISTRATION_UNVERIFIED",
       "report": "reports/final-route-decisions-20261204.json",
       "scope": "Only approved practical closeout changes. Existing functional, material, output rights, hosted browser, isolation, domain, rollback and separate publication approval gates retained.",
-      "snapshotRenewal": "docs/motion-domain-release-approval-20261204.md"
+      "snapshotRenewal": "docs/auto-hero-rotation-approval-20261204.md"
     },
     "finalRoutePolicy20261204": {
       "state": "COMPLETE_CANDIDATE_DECISIONS",
@@ -1954,6 +1953,20 @@
         "mailboxDelivery": "NOT_RUN",
         "publication": "NOINDEX_AD_FREE_EXISTING_PAGES"
       }
+    },
+    "autoHeroRotation20261204": {
+      "state": "PASS_TECHNICAL_CANDIDATE_OPERATOR_APPROVED",
+      "commit": "dd2315cc3a1bb4ca4cd3b34f06f3fc980345341f",
+      "run": 47298070545,
+      "artifact": 15823156317,
+      "artifactDigest": "sha256:f9aa8a7824ba566364a6a1bb3a1dbd7f2c4d58b24a301388cb7ad51b6b1585f4",
+      "approvalEvidence": "docs/auto-hero-rotation-approval-20261204.md",
+      "previousFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+      "changedBoundPaths": [
+        "public/shell.mjs"
+      ],
+      "scope": "Hosted Chromium actual auto rotation, pause/resume with continuing pixel changes, offscreen stop/reentry, reduced motion, responsive layout, simulated CSS busy feedback and unchanged tool pixels. No physical frame-rate certification. Prior runtime algorithms unchanged."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

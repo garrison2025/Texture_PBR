@@ -34,37 +34,52 @@ for(const canvas of document.querySelectorAll('[data-material]'))show(canvas,mat
 const hero=document.querySelector('#hero-surface');
 if(hero){
  const img=material('brick',256,256,42,0),spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)');
- let angle=.4,frame=0,running=false,start=0,last=0,base=angle,draws=0;
- const draw=()=>show(hero,shadeSphere(img,hero.width,hero.height,angle,.6));
- draw();
- const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;running=false;spin?.setAttribute('aria-pressed','false')};
- const visible=()=>{const r=hero.getBoundingClientRect();return !document.hidden&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
- function tick(t){
-  frame=0;if(!running||motion.matches||!visible()){stop();return}
-  if(!start)start=t-100;
-  // At most 12 draws per activation; skip intermediate frames on a slow CPU.
-  const elapsed=t-start,finished=elapsed>=1100||draws>=11;
-  if(finished||t-last>=100){
-   const p=finished?1:Math.min(1,elapsed/1100);
-   angle=base+.17*(1-Math.pow(1-p,2));
-   const begin=performance.now();draw();draws++;last=t;
-   if(finished||performance.now()-begin>48){stop();return}
-  }
-  frame=requestAnimationFrame(tick);
+ const context=hero.getContext('2d'),scratch=document.createElement('canvas');
+ let angle=.4,timer=null,previous=0,paused=false,interval=1000/24,scale=.75;
+ const inView=()=>{const r=hero.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+ const eligible=()=>!!spin&&!paused&&!motion.matches&&!document.hidden&&inView();
+ function draw(full=false){
+  if(full){show(hero,shadeSphere(img,hero.width,hero.height,angle,.6));return}
+  const w=Math.round(hero.width*scale),h=Math.round(hero.height*scale);
+  if(scratch.width!==w||scratch.height!==h){scratch.width=w;scratch.height=h}
+  show(scratch,shadeSphere(img,w,h,angle,.6));
+  context.imageSmoothingEnabled=true;context.drawImage(scratch,0,0,hero.width,hero.height);
  }
+ function label(){
+  if(!spin)return;
+  spin.textContent=motion.matches?'Rotate sample':paused?'Resume rotation':'Pause rotation';
+  spin.setAttribute('aria-pressed',String(!motion.matches&&!paused));
+ }
+ function stop(){if(timer!==null)clearTimeout(timer);timer=null;previous=0}
+ function schedule(delay){if(timer===null)timer=setTimeout(tick,delay)}
+ function tick(){
+  timer=null;if(!eligible()){stop();return}
+  const now=performance.now(),dt=previous?Math.min(150,now-previous):interval;
+  previous=now;angle=(angle+dt/14000)%1;
+  const begin=performance.now();draw();const cost=performance.now()-begin;
+  // Bound CPU work; yield between draws. Do not rely on the browser's rAF
+  // clock resuming after page focus or a static orientation change.
+  if(cost>22){scale=Math.max(.5,scale-.125);interval=Math.min(125,Math.max(interval,cost*3))}
+  schedule(Math.max(16,interval-cost));
+ }
+ function sync(){
+  label();if(!eligible()){stop();return}
+  if(timer===null){previous=0;schedule(0)}
+ }
+ draw(true);
  if(spin){
   spin.disabled=false;
   spin.addEventListener('click',()=>{
-   if(running){stop();return}
-   // Reduced-motion users can explicitly advance a single static orientation.
-   if(motion.matches){angle+=.125;draw();return}
-   const begin=performance.now();angle+=.06;draw();
-   if(!visible()||performance.now()-begin>48)return;
-   base=angle;start=0;last=0;draws=1;running=true;
-   spin.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
+   if(motion.matches){angle=(angle+.125)%1;draw(true);return}
+   paused=!paused;stop();label();
+   if(paused)draw(true);else if(eligible()){angle=(angle+.0125)%1;draw();schedule(interval)}
   });
-  motion.addEventListener('change',stop);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  const observer=new IntersectionObserver(sync,{threshold:0});
+  observer.observe(hero);
+  motion.addEventListener('change',()=>{sync();if(motion.matches)draw(true)});
+  document.addEventListener('visibilitychange',sync);
   window.addEventListener('pagehide',stop);
+  window.addEventListener('pageshow',sync);
+  sync();
  }
 }

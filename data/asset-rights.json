@@ -345,8 +345,8 @@
     "reviewer": "Texture & PBR authorized project operator (self-identified in direct user confirmation)",
     "checkedAt": "2026-12-04",
     "scope": "source, mark, generated assets and commercial output grant",
-    "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
-    "approvalEvidence": "docs/motion-domain-release-approval-20261204.md — direct operator request 合并上线 following explicit notice of source approval renewal; same conditional grant, no broader rights. Candidate run 47296063947."
+    "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+    "approvalEvidence": "docs/auto-hero-rotation-approval-20261204.md — operator direct request 合并上线 for described auto-rotation, continuing prior conditional original-output grant. Candidate 47298070545."
   },
   "outputPolicy": {
     "status": "SCOPED_PERMISSION_IMPLEMENTED",

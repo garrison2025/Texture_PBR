@@ -2,7 +2,7 @@
   "schema": 1,
   "checkedAt": "2026-12-04",
   "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-  "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+  "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
   "sourceCommit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
   "scope": "Final domain-independent eligibility decisions, not live indexing approval. Historical 364 keyword inventory and 108 US review statuses unchanged.",
   "counts": {
@@ -26,7 +26,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -42,7 +42,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -62,7 +62,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -80,7 +80,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -98,7 +98,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -116,7 +116,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -132,7 +132,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -150,7 +150,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -166,7 +166,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -182,7 +182,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -198,7 +198,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -217,7 +217,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -236,7 +236,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -255,7 +255,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -274,7 +274,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -292,7 +292,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -311,7 +311,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -329,7 +329,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -347,7 +347,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -366,7 +366,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -385,7 +385,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -403,7 +403,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -419,7 +419,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -439,7 +439,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -457,7 +457,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -475,7 +475,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -491,7 +491,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -507,7 +507,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -526,7 +526,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -542,7 +542,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -562,7 +562,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -578,7 +578,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -596,7 +596,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -612,7 +612,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -628,7 +628,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -644,7 +644,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -660,7 +660,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -676,7 +676,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -694,7 +694,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -710,7 +710,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
