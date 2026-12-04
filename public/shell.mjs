@@ -31,4 +31,39 @@ if(toolSearch){
 }
 function show(canvas,data){canvas.getContext('2d').putImageData(new ImageData(data.data,data.width,data.height),0,0)}
 for(const canvas of document.querySelectorAll('[data-material]'))show(canvas,material(canvas.dataset.material,canvas.width,canvas.height,42,0));
-const hero=document.querySelector('#hero-surface');if(hero){const img=material('brick',256,256,42,0);show(hero,shadeSphere(img,hero.width,hero.height,.4,.6))}
+const hero=document.querySelector('#hero-surface');
+if(hero){
+ const img=material('brick',256,256,42,0),spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let angle=.4,frame=0,running=false,start=0,last=0,base=angle,draws=0;
+ const draw=()=>show(hero,shadeSphere(img,hero.width,hero.height,angle,.6));
+ draw();
+ const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;running=false;spin?.setAttribute('aria-pressed','false')};
+ const visible=()=>{const r=hero.getBoundingClientRect();return !document.hidden&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+ function tick(t){
+  frame=0;if(!running||motion.matches||!visible()){stop();return}
+  if(!start)start=t;
+  // At most 12 draws per activation; skip intermediate frames on a slow CPU.
+  const elapsed=t-start,finished=elapsed>=1100||draws>=11;
+  if(finished||t-last>=100){
+   const p=finished?1:Math.min(1,elapsed/1100);
+   angle=base+.5*(1-Math.pow(1-p,2));
+   const begin=performance.now();draw();draws++;last=t;
+   if(finished||performance.now()-begin>48){stop();return}
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ if(spin){
+  spin.disabled=false;
+  spin.addEventListener('click',()=>{
+   if(running){stop();return}
+   // Reduced-motion users can explicitly advance a single static orientation.
+   if(motion.matches){angle+=.125;draw();return}
+   if(!visible())return;
+   base=angle;start=0;last=0;draws=0;running=true;
+   spin.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
+  });
+  motion.addEventListener('change',stop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  window.addEventListener('pagehide',stop);
+ }
+}
