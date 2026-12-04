@@ -1,4 +1,4 @@
-import {material,shadeSphere} from './engine.mjs';
+import {material,shadeSphere,maps,scalar,shadePBRSphere} from './engine.mjs';
 const root=document.documentElement,theme=document.querySelector('#theme');
 function applyTheme(value){root.dataset.theme=value==='light'?'light':'dark';theme?.setAttribute('aria-pressed',String(root.dataset.theme==='light'));theme?.setAttribute('title',root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}
 try{applyTheme(localStorage.getItem('theme'))}catch{applyTheme('dark')}
@@ -33,16 +33,18 @@ function show(canvas,data){canvas.getContext('2d').putImageData(new ImageData(da
 for(const canvas of document.querySelectorAll('[data-material]'))show(canvas,material(canvas.dataset.material,canvas.width,canvas.height,42,0));
 const hero=document.querySelector('#hero-surface');
 if(hero){
- const img=material('brick',256,256,42,0),spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)'),selector=document.querySelector('#hero-material'),lighting=document.querySelector('#hero-light');
+ const samples=new Map();let sample='brick',light=.4,img;
+ function pick(key){if(!samples.has(key)){const base=material(key,192,192,42,0),m=maps(base,2);if(key==='metal')m.metallic=scalar(new Float32Array(192*192).fill(.9),192,192);samples.set(key,m)}sample=key;img=samples.get(key)}pick(sample);
  const context=hero.getContext('2d'),scratch=document.createElement('canvas');
- let angle=.4,timer=null,previous=0,paused=false,interval=1000/24,scale=.75;
+ let angle=.4,timer=null,previous=0,paused=false,interval=1000/16,scale=.5,drag=null;
  const inView=()=>{const r=hero.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
- const eligible=()=>!!spin&&!paused&&!motion.matches&&!document.hidden&&inView();
+ const eligible=()=>!!spin&&!paused&&!motion.matches&&!document.hidden&&!drag&&inView();
  function draw(full=false){
-  if(full){show(hero,shadeSphere(img,hero.width,hero.height,angle,.6));return}
-  const w=Math.round(hero.width*scale),h=Math.round(hero.height*scale);
+  const resolution=full?.65:scale;
+  const w=Math.round(hero.width*resolution),h=Math.round(hero.height*resolution);
   if(scratch.width!==w||scratch.height!==h){scratch.width=w;scratch.height=h}
-  show(scratch,shadeSphere(img,w,h,angle,.6));
+  show(scratch,shadePBRSphere(img,w,h,{rotation:light+angle,repeat:1,roughness:sample==='metal'?.35:.68}));
   context.imageSmoothingEnabled=true;context.drawImage(scratch,0,0,hero.width,hero.height);
  }
  function label(){
@@ -59,7 +61,7 @@ if(hero){
   const begin=performance.now();draw();const cost=performance.now()-begin;
   // Bound CPU work; yield between draws. Do not rely on the browser's rAF
   // clock resuming after page focus or a static orientation change.
-  if(cost>22){scale=Math.max(.5,scale-.125);interval=Math.min(125,Math.max(interval,cost*3))}
+  if(cost>22){scale=Math.max(.35,scale-.05);interval=Math.min(200,Math.max(interval,cost*3))}
   schedule(Math.max(16,interval-cost));
  }
  function sync(){
@@ -67,6 +69,11 @@ if(hero){
   if(timer===null){previous=0;schedule(0)}
  }
  draw(true);
+ if(selector){selector.disabled=false;selector.onchange=()=>{pick(selector.value);hero.setAttribute('aria-label','Procedural '+sample+' PBR diagnostic sphere');draw(true)}}
+ if(lighting){lighting.disabled=false;lighting.onchange=()=>{light=Number(lighting.value);draw(true)}}
+ hero.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,angle};stop();hero.setPointerCapture(e.pointerId)});
+ hero.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;angle=((drag.angle+(e.clientX-drag.x)/hero.clientWidth)%1+1)%1;draw()});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])hero.addEventListener(type,()=>{if(drag){drag=null;sync()}});
  if(spin){
   spin.disabled=false;
   spin.addEventListener('click',()=>{
@@ -82,4 +89,11 @@ if(hero){
   window.addEventListener('pageshow',sync);
   sync();
  }
+}
+
+for(const gallery of document.querySelectorAll('[data-material-search]')){
+ const input=gallery.querySelector('input[type=search]'),status=gallery.querySelector('[data-material-count]'),scope=gallery.closest('.recipe-gallery')||gallery.parentElement;
+ const cards=[...scope.querySelectorAll('.materialcard')];if(!input||!status||!cards.length)continue;
+ const filter=()=>{const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let count=0;for(const card of cards){card.hidden=!terms.every(t=>card.textContent.toLowerCase().includes(t));if(!card.hidden)count++}status.textContent=count+' of '+cards.length+' results'};
+ input.addEventListener('input',filter);filter();
 }
