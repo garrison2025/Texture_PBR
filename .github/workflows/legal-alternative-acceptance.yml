@@ -1,9 +1,6 @@
 name: One-time legal independent comparator and browser diagnostics
 on:
   workflow_dispatch:
-  push:
-    branches: [release/v23-legal-alternative-acceptance-20261204]
-    paths: ['.github/workflows/legal-alternative-acceptance.yml','scripts/independent-four-light-output.mjs','scripts/independent-four-light-reference.py','scripts/alternative-reference-fixtures.mjs','scripts/blender-alternative-acceptance.py','scripts/cross-browser-large-reference.mjs']
 permissions:
   contents: read
 jobs:
@@ -85,6 +82,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
       - run: node scripts/cross-browser-large-reference.mjs ${{ matrix.engine }}
+        env:
+          HOME: /root
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
