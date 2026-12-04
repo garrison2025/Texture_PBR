@@ -52,7 +52,7 @@ for(const r of Object.values(gm.records)){
  assert.equal(hash(bytes),r.sha256);assert.equal(bytes.readUInt32BE(16),r.width);assert.equal(bytes.readUInt32BE(20),r.height);assert.equal(bytes[24],r.bitDepth);
 }
 const tm=await (await request('/tool-examples/manifest.json')).json();
-assert.equal(Object.keys(tm.routes).length,7);assert.equal(Object.keys(tm.records).length,22);
+assert.equal(Object.keys(tm.routes).length,28);assert.equal(Object.keys(tm.records).length,52);
 for(const r of Object.values(tm.records)){
  assert.match(r.url,/^\/tool-examples\/[a-z0-9-]+\.png$/);
  const response=await request(r.url),bytes=Buffer.from(await response.arrayBuffer());
@@ -70,7 +70,7 @@ for(const [id,r] of Object.entries(pm)){
  assert.ok(r.license&&r.source);
  for(const key of ['flat','sphere','flatSmall','sphereSmall'])assert.match(r[key],/^\/material-previews\/[a-z0-9-]+\.png$/);
 }
-console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide and 22 tool-example PNG payloads, 7 worked examples, 84 material manifest records and index safety. No browser or production certification.');
+console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide and 52 tool-example PNG payloads, 28 worked examples, 84 material manifest records and index safety. No browser or production certification.');
 
 if(configuredApex){
  const home=await request('/',configuredApex),html=await home.text();
