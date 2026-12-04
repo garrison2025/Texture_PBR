@@ -49,3 +49,6 @@ Verified preview commit 5bf6dee6409de487c99bddd457948d329ef0826d (run 4726433227
 
 ## UI grant renewal (2026-12-04)
 Operator expressly renewed original output grant for b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03; see docs/output-rights-ui-renewal-20261204.md. Prior approved fingerprint remains historical. Preapproval technical inventory artifact 15809511669 verified; fresh CI after ledger update required. No unrelated release gate relaxed.
+
+## Browser-runner reliability correction
+The previous main audit browser job downloaded Ubuntu 26.04 apt packages until its 12-minute timeout (144817842773). Actual failure notice [#95](https://github.com/garrison2025/Texture_PBR/issues/95) remains open. The candidate pins browser-smoke to Ubuntu 24.04, installs the lock-pinned Chromium, performs a real launch/navigation probe and runs a bounded system-dependency install only if the probe fails; all browser, accessibility, feature and isolation tests remain mandatory. Candidate success and a future actual healthy main report are separate. No new schedule, runtime dependency or payment.

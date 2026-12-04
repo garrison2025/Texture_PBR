@@ -71,7 +71,8 @@ jobs:
       - name: Verify safe production candidate without a formal domain
         run: node scripts/check-release-candidate.mjs
   browser-smoke:
-    runs-on: ubuntu-latest
+    # Pin the established runner; ubuntu-latest changed to 26.04 and a full apt install timed out.
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -91,7 +92,19 @@ jobs:
           name: monthly-dependency-audit
           path: maintenance-results/
           retention-days: 14
-      - run: npx playwright install --with-deps chromium
+      - name: Install locked Chromium and verify launch before optional OS packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --no-install playwright install chromium
+          probe() {
+            node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch({headless:true});try{const p=await b.newPage();await p.goto("data:text/html,<title>browser-probe</title>");if(await p.title()!=="browser-probe")throw Error("Chromium launch probe failed")}finally{await b.close()}'
+          }
+          if ! probe; then
+            echo "::warning::Pinned Chromium launch failed; attempt bounded system dependency installation"
+            timeout 180s npx --no-install playwright install-deps chromium
+            probe
+          fi
       - run: node scripts/browser-smoke.mjs
       - run: node scripts/ui-accessibility-browser.mjs
       - name: Monthly representative contracts for all 50 features (no screenshots)

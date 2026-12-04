@@ -1720,7 +1720,9 @@
       "browserJob": 144817842773,
       "reportJob": 144822896756,
       "reportArtifact": 15808404796,
-      "scope": "Validate and online passed; browser cancelled during Playwright installation; report failed with exit 1 and artifact uploaded; main protection UNPROTECTED reported. Not a healthy main monthly completion. No scheduled success inferred."
+      "scope": "Validate and online passed; browser cancelled during Playwright installation; report failed with exit 1 and artifact uploaded; main protection UNPROTECTED reported. Not a healthy main monthly completion. No scheduled success inferred. Actual Issue #95 created by report. Logs show Ubuntu 26.04 mirror downloads consumed the 12-minute job timeout.",
+      "issue": 95,
+      "issueURL": "https://github.com/garrison2025/Texture_PBR/issues/95"
     },
     "reconciliation20261204": {
       "baselineCommit": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
@@ -1745,7 +1747,7 @@
       "administrativeProtection": "UNPROTECTED_AT_LAST_MAIN_MANUAL_RUN",
       "accountWideBudget": "UNVERIFIED",
       "physicalDevice": "NOT_RUN",
-      "scope": "Documentation reconciliation only; no algorithms, product routes, keyword data, rights-bound source, dependencies, production approvals or cron changed."
+      "scope": "Evidence reconciliation and test-only runner stabilization; no algorithms, product routes, keyword data, rights-bound source, dependencies, production approvals or cron changed."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
