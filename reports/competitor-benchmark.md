@@ -147,3 +147,8 @@ Real photo reference comparison [47218229854](https://github.com/garrison2025/Te
 | Snowman | 2.19% | 28.90 / 73.44° | 100% | 47.55 / 81.91° | 47.28 / 71.67° |
 
 Local sRGB interpretation of Snowman: 39.24% coverage, mean 26.65°, P95 50.11°. Transfer metadata not independently established. The severe missing coverage is a remaining limitation; no selection of encoding based on truth or invented pass threshold. Full record in release-evidence.json. 
+
+
+## Latest final core and performance follow-up — 2026-12-04
+- PR #86 merged as d256a14389b057ebc93dcd9ac4cbacfdb3ee9f65. Current preview HTTP/source check [47254145388](https://github.com/garrison2025/Texture_PBR/actions/runs/47254145388) passed online-preview job 144777061482; Cloudflare build passed. Formal publication remains unapproved.
+- Wood/grass actual source runs 47251199353 (successful wood job, overall cancelled during grass apt installation) and 47253519973 (successful grass). Actual archives 15802525845 and 15803272600 opened; all six input PNG and 36 actual output PNG hashes matched. [36-case calibration](https://github.com/garrison2025/Texture_PBR/actions/runs/47253520231) success, artifact 15803780164; all 36 current inputs and 216 exports verified; 17/24 lower local calibrated P95, median 2.123786 vs 3.784915 degrees, 0 vs 201181 excluded among 669240 samples per product. Normal-only, different coverage/settings, no complete §10.3 PASS.

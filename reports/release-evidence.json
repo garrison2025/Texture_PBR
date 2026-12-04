@@ -29,7 +29,7 @@
     "blenderAndGltf": 46833697628,
     "godot": 46834362280,
     "batchAndPreviews": 46834767046,
-    "previewOnline": 47233974534,
+    "previewOnline": 47254145388,
     "normalCompetitor": {
       "run": 46837533252,
       "state": "OBSERVED_NOT_QUALITY_CERTIFIED",
@@ -1042,6 +1042,221 @@
         "p95": 37.43162838414729,
         "condition": 6.588878009427096
       }
+    },
+    "finalCoreRefresh20261204": {
+      "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_FULL_COMPETITOR_CERTIFICATION",
+      "run": 47253520231,
+      "commit": "0e399a2f302e89ad2e90484f79b4d7b2006c2883",
+      "artifact": 15803780164,
+      "zipSHA256": "8e6ceac0b2f55ee1ca054ceeec022f76e6605ed40f8a248ee16e4e2a441b5240",
+      "currentInputMatches": 36,
+      "exportDigestsVerified": 216,
+      "heldOutCases": 24,
+      "oursLowerCalibratedP95Cases": 17,
+      "oursExcluded": 0,
+      "referenceExcluded": 201181,
+      "sampleCountPerProduct": 669240,
+      "oursMedianCaseP95": 2.123785538449218,
+      "referenceMedianCaseP95": 3.7849147902265976,
+      "sourceRuns": [
+        47027910858,
+        47068252342,
+        47251199353,
+        47253519973
+      ],
+      "freshArchives": [
+        {
+          "category": "wood",
+          "run": 47251199353,
+          "artifact": 15802525845,
+          "zipSHA256": "f3f6411842b79a1be911cd3b6c968de75a447638d2ea18e3660651f6e7465325"
+        },
+        {
+          "category": "grass",
+          "run": 47253519973,
+          "artifact": 15803272600,
+          "zipSHA256": "631342e3635326ff8cf3b73807d5cdf8270df0a0585ce4b8ce8c4dc8ad8ebef5"
+        }
+      ],
+      "freshCases": [
+        {
+          "id": "wood-01",
+          "oursMs": [
+            258,
+            1068,
+            817
+          ],
+          "referenceMs": [
+            6539,
+            6174,
+            5792
+          ],
+          "repeatHashesStable": true
+        },
+        {
+          "id": "wood-02",
+          "oursMs": [
+            819,
+            667,
+            642
+          ],
+          "referenceMs": [
+            6238,
+            6257,
+            6236
+          ],
+          "repeatHashesStable": true
+        },
+        {
+          "id": "wood-03",
+          "oursMs": [
+            801,
+            665,
+            866
+          ],
+          "referenceMs": [
+            6066,
+            6107,
+            5924
+          ],
+          "repeatHashesStable": true
+        },
+        {
+          "id": "grass-01",
+          "oursMs": [
+            292,
+            972,
+            755
+          ],
+          "referenceMs": [
+            7752,
+            7119,
+            7235
+          ],
+          "repeatHashesStable": true
+        },
+        {
+          "id": "grass-02",
+          "oursMs": [
+            978,
+            1053,
+            1047
+          ],
+          "referenceMs": [
+            7211,
+            6960,
+            6693
+          ],
+          "repeatHashesStable": true
+        },
+        {
+          "id": "grass-03",
+          "oursMs": [
+            1020,
+            679,
+            665
+          ],
+          "referenceMs": [
+            5976,
+            5971,
+            6015
+          ],
+          "repeatHashesStable": true
+        }
+      ],
+      "scope": "Both actual archive ZIPs downloaded and every fresh input and 36 output PNG hashes independently checked; successful 36-case calibration regenerated exact current inputs and verified all 216 archived actual outputs. Different UI settings, differing valid sample masks; timings include automation and browser/container differences, no equivalent-quality or overall performance superiority claim."
+    },
+    "performanceDiagnostic20261204": {
+      "state": "OBSERVED_CI_NOT_PHYSICAL_CERTIFICATION",
+      "run": 47253740930,
+      "commit": "f691504b41de8e5620574f940cd96565982df0ab",
+      "artifact": 15803137626,
+      "zipSHA256": "37ca7b72297ad31b60a1a5d0464733177d3c171d3055edd47cbb7dfcd72c3898",
+      "environment": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "logicalCores": 4,
+        "runnerRAMBytes": 16464273408,
+        "browser": "159.0.8154.6",
+        "renderer": "SwiftShader",
+        "physicalDevice": false
+      },
+      "measurements": [
+        {
+          "profile": "desktop-ci",
+          "case": "512-preview",
+          "n": 20,
+          "p95Ms": 82.8,
+          "targetMs": 200,
+          "withinDiagnosticTarget": true
+        },
+        {
+          "profile": "mobile-emulated-ci",
+          "case": "512-preview",
+          "n": 20,
+          "p95Ms": 82.9,
+          "targetMs": 400,
+          "withinDiagnosticTarget": true
+        },
+        {
+          "profile": "desktop-ci",
+          "case": "2K-input-to-preview",
+          "n": 3,
+          "p95Ms": 855.458025,
+          "targetMs": 2000,
+          "withinDiagnosticTarget": true
+        },
+        {
+          "profile": "mobile-emulated-ci",
+          "case": "2K-input-to-preview",
+          "n": 3,
+          "p95Ms": 864.020207,
+          "targetMs": 5000,
+          "withinDiagnosticTarget": true
+        },
+        {
+          "profile": "desktop-ci",
+          "case": "4K-single-normal-export",
+          "n": 3,
+          "p95Ms": 3331.827203,
+          "targetMs": 10000,
+          "withinDiagnosticTarget": true
+        }
+      ],
+      "fourK": {
+        "bytes": 1935319,
+        "repeatHashesStable": true,
+        "outputSHA256": "edcb84009ef780aa7fc7818f495235a7d2560794ad023fedc11460ce9fae4cd1",
+        "maxNormalError": 0.00019990312586770642
+      },
+      "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
+    },
+    "currentPreviewDeployment": {
+      "commit": "d256a14389b057ebc93dcd9ac4cbacfdb3ee9f65",
+      "run": 47254145388,
+      "onlineCheckJob": 144777061482,
+      "state": "PASS_ONLINE_REVISION_AND_ASSETS",
+      "cloudflareBuild": "success",
+      "scope": "Preview only; no production publishing or index approval."
+    },
+    "finalOperatorPrerequisites20261204": {
+      "state": "BLOCKED_EXTERNAL_PREREQUISITES",
+      "mainProtection": false,
+      "accountWideBudget": "UNVERIFIED",
+      "rightsInventory": {
+        "artifact": 15802268231,
+        "fingerprint": "3f153d36da4488c4be8c086fb95dbdd91c090615b2eb013fe078867e6f6d258b",
+        "ownerApproval": "BLOCKED"
+      },
+      "productionDomain": null,
+      "workspaceOrigin": null,
+      "verifiedContact": null,
+      "serp": {
+        "approvedRecords": 0,
+        "total": 108,
+        "observedAccess": "Direct Google US and Bing US query pages not accessible on 2026-12-04; no compliant ranking rows generated."
+      },
+      "realDevices": "NOT_RUN",
+      "scope": "No authority to assert ownership or use actual device, no purchased domain, account administration unavailable. Do not lower or change required release states."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
