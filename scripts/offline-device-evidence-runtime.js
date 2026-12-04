@@ -1,6 +1,6 @@
 
 const el=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let activeWorker=null,stopped=false,report=null,running=false;const urls={};
+let activeWorker=null,stopped=false,report=null,running=false,workerURL=null;const urls={};
 const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(x=>x.toString(16).padStart(2,'0')).join('');
 async function setup(){
  for(const key of embedded.order){
@@ -11,9 +11,27 @@ async function setup(){
  }
  return Promise.all(['engine','codecs','recipes','preview'].map(k=>import(urls[k])));
 }
+// A file-origin module Worker cannot always import other blob URLs. Bundle the
+// same audited module bodies into isolated lexical scopes in one classic Worker.
+function createOfflineWorkerURL(){
+ const names=embedded.order.slice(0,embedded.order.indexOf('highres-worker')+1);let result="'use strict'; const modules=Object.create(null);\n";
+ for(const name of names){
+  let source=embedded.sources[name],exports=[];
+  source=source.replace(/^import\s+\{([^}]+)\}\s+from\s+['"]\.\/([a-z0-9-]+)\.mjs['"];\s*$/gm,(_,bindings,dep)=>{
+   check(names.indexOf(dep)>=0&&names.indexOf(dep)<names.indexOf(name),'Worker dependency order: '+dep);
+   check(/^[a-zA-Z0-9_,\s]+$/.test(bindings),'Unsupported worker import');
+   return "const {"+bindings+"}=modules["+JSON.stringify(dep)+"];";
+  });
+  source=source.replace(/^export\s+((?:async\s+)?function|const|let|class)\s+([A-Za-z_$][\w$]*)/gm,(_,kind,ident)=>{exports.push(ident);return kind+' '+ident});
+  check(!/^(?:import|export)\s/m.test(source),'Unsupported worker module syntax '+name);
+  result+="modules["+JSON.stringify(name)+"]=(function(){\n"+source+"\nreturn {"+exports.join(',')+"};\n})();\n";
+ }
+ return URL.createObjectURL(new Blob([result],{type:'text/javascript'}));
+}
+
 function workerExport(request,crc32){
  return new Promise((resolve,reject)=>{
-  const worker=new Worker(urls['highres-worker'],{type:'module'});activeWorker={worker,reject};
+  if(!workerURL)workerURL=createOfflineWorkerURL();const worker=new Worker(workerURL);activeWorker={worker,reject};
   function end(){worker.terminate();activeWorker=null}
   worker.onerror=e=>{end();reject(Error(e.message||'Worker failed'))};
   worker.onmessage=e=>{if(e.data.progress!=null){el('status').textContent='Rendering '+request.target+' '+request.width+'px: '+Math.round(e.data.progress*100)+'%';return}end();if(e.data.error)reject(Error(e.data.error));else resolve(e.data.blob)};
@@ -49,7 +67,7 @@ async function run(full){
  const ensure=()=>check(!stopped,'Cancelled');
  try{
   check(globalThis.crypto?.subtle&&globalThis.CompressionStream&&globalThis.DecompressionStream,'Browser lacks required secure-context or streaming features');
-  const [engine,codec,recipes,preview]=await setup();ensure();
+  const [engine,codec,recipes,preview]=await setup();ensure();report.workerPackaging='Original hashed module bodies with import/export declarations converted to isolated lexical scopes in one classic Blob worker (file origin).';
   const c=el('preview');preview.clearMaterial(c);const maps=recipes.structuredMaps(recipes.structuredMaterial('brick',256,256,42,0));
   const statuses=[];const settings={rotation:.15,onStatus:x=>statuses.push(x)};
   const a=preview.renderMaterial(c,maps,settings),first=preview.activeSurface(c).toDataURL();
