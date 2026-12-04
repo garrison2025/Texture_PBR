@@ -265,7 +265,7 @@ function showBatch(index){
 }
 
 function showLightInputs(){const node=$('#light-inputs');if(!node)return;$('#light-calibration').hidden=params().inputMode!=='multi';node.textContent=files.length?files.slice(0,4).map((f,i)=>(i+1)+'. '+f.name).join(' · '):images.length===4?'Synthetic inputs: 1. Top · 2. Right · 3. Bottom · 4. Left':'Choose exactly four images or use the synthetic example.'}
-function recalculateProject(selected=null,active='normal'){
+function recalculateProject(selected=null,active='normal',tune=null){
  try{
   if(!project.slots.base)project.newBase(source);
   worker?.terminate();worker=null;projectPending=null;
@@ -287,12 +287,22 @@ function recalculateProject(selected=null,active='normal'){
     model.revision=result.revision;model.refresh();
     worker?.terminate();worker=null;projectPending=null;
     source=model.slots.base.image;extra={maps:model.images()};out=extra.maps[active]||extra.maps.normal||source;
-    setBusy(false);captureProject();render();status(selected?'Recalculated '+active:'Preview ready · locked maps preserved; review stale states');
+    setBusy(false);captureProject();render();status(tune?'Adjusted '+active+' · manual map preserved on bulk generation':selected?'Recalculated '+active:'Preview ready · locked and manual maps preserved; review stale states');
    }catch(err){fail(err.message)}
   };
   worker.onerror=()=>fail('Local PBR computation failed; previous maps preserved');
-  worker.postMessage({job:own,id:'project-recalculate',project:{slots:snapshot,revision,normalConvention:model.normalConvention},params:{strength,selected}});
+  worker.postMessage({job:own,id:'project-recalculate',project:{slots:snapshot,revision,normalConvention:model.normalConvention},params:{strength,selected,tune}});
  }catch(e){worker?.terminate();worker=null;projectPending=null;setBusy(false);projectButtons();status(e.message,true)}
+}
+if(project){
+ const details=document.createElement('details');details.id='pbr-tuning';details.className='workflow-next';
+ details.innerHTML='<summary>Fine-tune individual maps</summary>'+selectField('tuneSlot','Target map',SLOTS.map(k=>[k,k[0].toUpperCase()+k.slice(1)]))+slider('tuneBlack','Black level',0,.98,.01,0)+slider('tuneWhite','White level',.02,1,.01,1)+slider('tuneGamma','Gamma',.1,4,.05,1)+slider('tuneStrength','Strength',.1,12,.1,3)+slider('tuneDetail','Normal detail',0,2,.05,0)+selectField('tuneKernel','Normal kernel',[['scharr','Scharr'],['sobel','Sobel']])+slider('tuneSaturation','Saturation',0,2,.05,1)+slider('tuneDelight','De-lighting amount',0,1,.05,0)+slider('tuneRadius','Neighborhood radius',1,32,1,8)+selectField('tuneMode','Scalar mode',[['estimate','Estimate'],['constant','Constant'],['dielectric','Dielectric'],['metal','Metal'],['threshold','Threshold mask']])+slider('tuneThreshold','Value / threshold',0,1,.01,.5)+'<label><input id="tuneInvert" type="checkbox"> Invert scalar</label><button id="tuneApply" type="button">Apply adjustment</button><p class="help">An explicit adjustment replaces only the selected unlocked map and is stored as a manual map. Other generated maps can become stale. Bulk generation preserves imported, locked and manual maps; Recalculate a specific map to return it to automatic generation. Normal generation uses OpenGL. Estimates are not measured material properties.</p>';
+ $('#input-settings-panel').append(details);
+ const controls={base:['tuneBlack','tuneWhite','tuneGamma','tuneSaturation','tuneDelight','tuneRadius'],height:['tuneBlack','tuneWhite','tuneGamma','tuneInvert'],normal:['tuneStrength','tuneDetail','tuneKernel'],roughness:['tuneStrength','tuneMode','tuneThreshold','tuneInvert'],metallic:['tuneMode','tuneThreshold'],ao:['tuneStrength','tuneRadius']};
+ const sync=()=>{for(const k of new Set(Object.values(controls).flat())){const node=$('#'+k);(node.closest('.control')||node.closest('label')).hidden=!controls[$('#tuneSlot').value].includes(k)}};
+ $('#tuneSlot').value='roughness';sync();$('#tuneSlot').onchange=sync;
+ details.addEventListener('change',e=>e.stopPropagation());details.addEventListener('input',updateLabels);
+ $('#tuneApply').onclick=()=>{if(busy)return;const slot=$('#tuneSlot').value;const t={slot,black:val('tuneBlack',0),white:val('tuneWhite',1),gamma:val('tuneGamma',1),strength:val('tuneStrength',3),detail:val('tuneDetail',0),kernel:$('#tuneKernel').value,saturation:val('tuneSaturation',1),delight:val('tuneDelight',0),radius:val('tuneRadius',8),mode:$('#tuneMode').value,threshold:val('tuneThreshold',.5),invert:check('tuneInvert')};recalculateProject([slot],slot,t)};
 }
 function generate(record=true,seamRequest={}){syncMaterialControls();clearTimeout(timer);showLightInputs();if(decoding)return;if(inputRejected){const prior=$('#status').textContent;invalidateOutput();status(prior.includes('exactly four calibrated photos')||prior.includes('exactly three aligned maps')?prior:'Last import failed. Import valid images or choose Use sample.',true);return}if(id==='11'&&params().specMode.includes('-to-')&&(images.length!==2||files.length!==3)){invalidateOutput();status('Import exactly three aligned maps in the displayed order',true);return}if(id==='01'&&params().inputMode==='multi'&&(images.length!==4||files.length!==0&&files.length!==4)){invalidateOutput();status('Select exactly four calibrated photos or use the synthetic example',true);return}if(record&&!project)remember();if(id==='01'&&params().inputMode==='batch'){runBatchMaps();return;}if(id==='01'){lastBlob=null;batchResults=[];if(batchReject){cancel();}}if(project){recalculateProject();return;}if(simpleFiles){fileTask();return}worker?.terminate();worker=new Worker('/worker.mjs',{type:'module'});const own=++job,baseParams=params(),requestParams={...baseParams,...seamRequest};setBusy(true);status('Computing locally…');worker.onmessage=e=>{if(e.data.job!==job)return;worker?.terminate();worker=null;setBusy(false);if(e.data.error){invalidateOutput();status(e.data.error,true);return}out=e.data.out;extra=e.data.extra||{};resultParams=baseParams;seamPreviewParams=extra.seamPreview?JSON.stringify(requestParams):null;render();status(extra.seamPreview?'Preview ready · candidate only; compute from original pixels before export':'Preview ready · review before export')};worker.onerror=()=>{if(own===job){worker?.terminate();worker=null;invalidateOutput();status('Local computation failed',true)}};worker.postMessage({job:own,id,img:id==='27'&&!requestParams.seamScalar?{width:source.width,height:source.height,data:source.data}:source,params:requestParams,category,images})}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
