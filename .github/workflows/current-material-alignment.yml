@@ -30,17 +30,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          retry() {
+            local attempt
+            for attempt in $(seq 1 5); do
+              if "$@"; then return 0; fi
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
           run="$REQUESTED_RUN"
           if [[ -z "$run" ]]; then
             for attempt in $(seq 1 12); do
-              run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow material-acceptance.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+              run="$(retry gh run list --repo "$GITHUB_REPOSITORY" --workflow material-acceptance.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
               [[ "$run" =~ ^[0-9]+$ ]] && break
               sleep 10
             done
           fi
           [[ "$run" =~ ^[0-9]+$ ]]
-          gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
-          details="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
+          # Poll the run endpoint rather than repeatedly fetching all matrix jobs.
+          # A transient 502 must not discard a valid, still-running source audit.
+          details=""
+          for attempt in $(seq 1 44); do
+            details="$(retry gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
+            [[ "$(jq -r .status <<< "$details")" == completed ]] && break
+            sleep 30
+          done
+          test "$(jq -r .status <<< "$details")" = completed
           test "$(jq -r .conclusion <<< "$details")" = success
           test "$(jq -r .path <<< "$details" | cut -d@ -f1)" = .github/workflows/material-acceptance.yml
           commit="$(jq -r .head_sha <<< "$details")"
@@ -50,10 +65,10 @@ jobs:
           while IFS= read -r path; do
             test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "HEAD:$path")"
           done < /tmp/audit-inputs
-          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100")"
+          jobs="$(retry gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100")"
           for category in wood brick stone metal concrete fabric grass carpet leather tile asphalt plastic; do
             jq -e --arg name "category ($category)" 'any(.jobs[]; .name == $name and .conclusion == "success")' <<< "$jobs" > /dev/null
-            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "material-evidence-$category" --dir "retrieved-material/material-evidence-$category"
+            retry gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "material-evidence-$category" --dir "retrieved-material/material-evidence-$category"
           done
           echo "MATERIAL_SOURCE_RUN=$run" >> "$GITHUB_ENV"
           echo "MATERIAL_AUDIT_COMMIT=$commit" >> "$GITHUB_ENV"
