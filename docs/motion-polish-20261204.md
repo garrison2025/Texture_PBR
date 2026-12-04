@@ -1,3 +1,5 @@
 # Motion polish candidate
 
 CSS motion tokens, bounded hero entrance and hover/press feedback; real procedural brick sample rotation triggered explicitly by a keyboard-accessible button. Maximum 12 draws/1.1 seconds per activation, no autoplay, no ongoing draw outside viewport or hidden tab; stop for a slow draw or reduced-motion preference. Reduced-motion click advances one static orientation. Busy-state indicator tied to existing enabled Cancel control; no fake percent, no animation applied to result pixels. No new route, dependency, third-party assets, cron or algorithm changes. Prior exact owner source approval and scoped evidence must be renewed for updated CSS, shell and build fingerprint before merge. Full browser/regression after approval. 
+
+Initial candidate run 47294975611 failed the changed-pixel assertion: first draw could occur at unchanged angle and trigger slow-frame cutoff. Start the first frame at a nonzero elapsed time, preserving the existing bounded stop policy. Retest required.

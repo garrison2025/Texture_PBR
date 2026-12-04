@@ -41,7 +41,7 @@ if(hero){
  const visible=()=>{const r=hero.getBoundingClientRect();return !document.hidden&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
  function tick(t){
   frame=0;if(!running||motion.matches||!visible()){stop();return}
-  if(!start)start=t;
+  if(!start)start=t-100;
   // At most 12 draws per activation; skip intermediate frames on a slow CPU.
   const elapsed=t-start,finished=elapsed>=1100||draws>=11;
   if(finished||t-last>=100){

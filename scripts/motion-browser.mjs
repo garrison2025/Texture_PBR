@@ -19,8 +19,8 @@ try{
   const initialAnimations=await p.locator('.hero-visual').evaluate(x=>getComputedStyle(x).animationName);
   assert.equal(initialAnimations,reducedMotion==='reduce'?'none':'studio-hero-arrive');
   await p.screenshot({path:dir+'/home-'+reducedMotion+'.png'});
-  await spin.click();if(reducedMotion==='no-preference')await p.waitForFunction(()=>document.querySelector('#hero-spin').getAttribute('aria-pressed')==='false',{timeout:4000});
-  const changed=await img();assert.notEqual(changed,original,'Sample orientation changes');
+  await spin.click();if(reducedMotion==='no-preference')await p.waitForFunction(()=>document.querySelector('#hero-spin').getAttribute('aria-pressed')==='false',null,{timeout:4000});
+  const changed=await img();assert.ok(changed!==original,'Sample orientation changes');
   await p.waitForTimeout(350);assert.equal(await img(),changed,'No background drawing after finite motion');
   assert.equal(await spin.getAttribute('aria-pressed'),'false');
   if(reducedMotion==='no-preference'){
