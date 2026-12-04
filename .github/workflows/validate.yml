@@ -130,7 +130,7 @@ jobs:
         run: node scripts/verify-deployed.mjs
 
   material-quality:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -195,7 +195,7 @@ jobs:
           gh pr create --base main --head "$branch" --title "Repair generated route documentation" --body "Monthly audit passed before this deterministic documentation-only change. No product, keyword, permission, license, ads or algorithm changes. Base: $GITHUB_SHA. Review required; bot-token PRs may not trigger checks. Never auto-merge without required checks and repository protection."
 
   monthly-report:
-    if: always() && github.event_name == 'schedule'
+    if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     needs: [validate, browser-smoke, online-preview, monthly-repair]
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -211,13 +211,19 @@ jobs:
       ONLINE: ${{ needs.online-preview.result }}
       REPAIR: ${{ needs.monthly-repair.result }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
       - name: Record monthly status and deduplicate failure notice
         shell: bash
         run: |
           mkdir -p monthly-status
           jq -n --arg at "$(date -u +%FT%TZ)" --arg commit "$GITHUB_SHA" --arg v "$VALIDATE" --arg b "$BROWSER" --arg o "$ONLINE" --arg r "$REPAIR" '{checkedAt:$at,commit:$commit,validate:$v,browser:$b,online:$o,repair:$r}' > monthly-status/report.json
           # Sum completed runner wall time; excludes this report job and account-wide usage.
-          if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > monthly-status/jobs.json; then
+          if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > monthly-status/jobs.json && jq -e '.total_count == (.jobs|length) and ([.jobs[] | select(.name != "monthly-report" and .conclusion != "skipped") | select(.status != "completed" or .started_at == null or .completed_at == null)]|length == 0)' monthly-status/jobs.json >/dev/null; then
             seconds=$(jq '[.jobs[] | select(.started_at != null and .completed_at != null) | ((.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601))] | add // 0' monthly-status/jobs.json)
             jq --argjson s "$seconds" '. + {completedJobWallSeconds:$s,monthlyTargetSeconds:900,budgetWarning:($s>=720),accountWideUsage:"UNVERIFIED"}' monthly-status/report.json > monthly-status/tmp.json
             mv monthly-status/tmp.json monthly-status/report.json
@@ -241,21 +247,16 @@ jobs:
           jq --arg state "$protection_state" '. + {mainProtection:$state,requiredRules:"NOT_INSPECTED",accountWideUsage:"UNVERIFIED"}' monthly-status/report.json > monthly-status/tmp.json
           mv monthly-status/tmp.json monthly-status/report.json
           if [[ "$protection_state" != PROTECTED ]]; then echo "::warning::main protection $protection_state; administrator must verify rules."; fi
-          cat monthly-status/report.json >> "$GITHUB_STEP_SUMMARY"
-          title='Monthly texture audit requires attention'
-          issue=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Monthly texture audit requires attention")][0].number // empty')
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           budget_state=UNVERIFIED
           if jq -e 'has("budgetWarning") and has("artifactBudgetWarning")' monthly-status/report.json >/dev/null; then
             if jq -e '.budgetWarning or .artifactBudgetWarning' monthly-status/report.json >/dev/null; then budget_state=WARNING; else budget_state=WITHIN_RUN_TARGET; fi
           fi
-          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success && ( "$REPAIR" == success || "$REPAIR" == skipped ) && "$protection_state" == PROTECTED && "$budget_state" == WITHIN_RUN_TARGET ]]; then
-            if [[ -n "$issue" ]]; then gh issue close "$issue" --comment "Monthly audit recovered: $url"; fi
-          elif [[ -n "$issue" ]]; then
-            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state budget=$budget_state. $url"
-          else
-            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state budget=$budget_state. $url"
-          fi
+          jq --arg state "$budget_state" '. + {budgetState:$state}' monthly-status/report.json > monthly-status/tmp.json
+          mv monthly-status/tmp.json monthly-status/report.json
+          node scripts/monthly-notification.mjs
+      - name: Publish monthly report summary
+        if: always()
+        run: cat monthly-status/report.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
