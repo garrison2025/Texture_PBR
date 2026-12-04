@@ -1,0 +1,32 @@
+name: One-time standalone offline device evidence artifact
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/v23-offline-device-evidence-20261204]
+    paths: ['scripts/build-offline-device-evidence.mjs','scripts/offline-device-evidence-runtime.js','scripts/offline-device-evidence-smoke.mjs','.github/workflows/offline-device-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --memory 4g --cpus 2 --shm-size 1g
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-offline-device-evidence.mjs
+      - run: node scripts/offline-device-evidence-smoke.mjs chromium
+      - run: node scripts/offline-device-evidence-smoke.mjs webkit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: offline-device-evidence
+          path: offline-device-artifact/
+          retention-days: 14
