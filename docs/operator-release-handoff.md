@@ -69,3 +69,8 @@ Minimum genuine external inputs: (1) original four-photo controlled capture plus
 ## Operator approval superseding scope-only record — 2026-12-04
 
 The operator has explicitly approved lawful independent reference substitution and licensed real research photographs in place of self-capture. See docs/competitor-alternative-approval-20261204.md and the ten approved matrix rows. The competitor-evidence gate now passes **only within approved alternative scope**. Original named results, real-photo numerical errors and physical-device/native-editor statuses remain unchanged. No further repeat benchmark needed without source changes or a concrete regression. Source fingerprint and evidence guard fail closed on stale/missing approval. This does not authorize publication or indexing.
+
+
+## Android/iOS physical-device waiver — 2026-12-04
+
+Operator explicitly waived Android and iOS actual device acceptance; see docs/mobile-device-waiver-20261204.md. The release checker accepts this limited waiver only with current fingerprint and verified archived hosted bundle evidence; raw physicalMobile remains NOT_RUN. Desktop real GPU performance is P1 unverified and not waived, native engine imports remain advisory. Main PR102 online and full regression pass: run 47287239989. All remaining SEO, domain, contact, production isolation, rollback and account controls remain unresolved. No publication/indexing approval.

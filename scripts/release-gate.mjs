@@ -10,14 +10,16 @@ import {materialEvidenceProblems,visualEvidenceProblems} from './material-eviden
 import {sourceRightsInventory} from './asset-rights.mjs';
 import {serpEvidenceProblems} from './serp-evidence.mjs';
 import {competitorAlternativeProblems} from './competitor-alternative-evidence.mjs';
+import {mobileWaiverApproved} from './mobile-waiver-evidence.mjs';
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8')),keywords=JSON.parse(await fs.readFile('src/keyword-map.json','utf8')),serp=JSON.parse(await fs.readFile('data/serp-review.json','utf8')),release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8')),seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
 assert.match(release.visualFile,/^reports\/[a-zA-Z0-9_.-]+\.json$/);const visualDoc=JSON.parse(await fs.readFile(release.visualFile,'utf8')),visual=Array.isArray(visualDoc)?visualDoc:visualDoc.records;
 const generatorSources=['recipes.mjs','recipes-extra.mjs','material-shapes.mjs','geometry.mjs','engine.mjs'];const fingerprint=createHash('sha256');for(const name of generatorSources)fingerprint.update(await fs.readFile('public/'+name));const currentFingerprint=fingerprint.digest('hex');
 assert.equal(keywords.length,364);assert.equal(serp.length,108);assert.equal(new Set(serp.map(r=>r.keyword)).size,108);assert.equal(visual.length,84);assert.equal(new Set(visual.map(r=>r.id)).size,84);
 for(const r of serp){const k=keywords.find(x=>x.word===r.keyword);assert.ok(k&&k.route===r.route,r.keyword);assert.ok(r.historicalKD<=29&&r.historicalCPCUSD>1);if(['PASS','HOLD'].includes(r.state)){assert.equal(r.country,'US');assert.ok(r.device&&r.checkedAt&&r.organicResults.length>=10&&r.organicResults.every(x=>x.url&&x.type)&&r.reason);}if(r.state==='EXCLUDED')assert.ok(r.reason);}
 for(const r of visual){assert.ok(catalog.recipes.some(x=>x.id===r.id));if(r.status==='PASS'){const s=['structure','seams','apparentProportion','color','normalDirection','alignment'].map(k=>r.scores?.[k]??r[k]);assert.ok(s.every(v=>v===1||v===2)&&s.reduce((n,v)=>n+v,0)>=10);assert.match(r.algorithmFingerprint||'',/^[a-f0-9]{64}$/);assert.ok(r.reviewer&&r.checkedAt&&r.physicalScaleEvidence&&r.visualEvidence&&r.normalAndAlignmentEvidence,'A numerical smoke or an unsupported score alone is not a six-axis competitor-assisted acceptance');}}
-const {problems,advisories}=classifyReleaseStates(release.states);
-const rights=await sourceRightsInventory();problems.push(...rights.problems);
+const rights=await sourceRightsInventory();
+const {problems,advisories}=classifyReleaseStates(release.states,{mobileWaiverApproved:await mobileWaiverApproved(release,rights.fingerprint)});
+problems.push(...rights.problems);
 if(release.states.coreCompetitors==='PASS')problems.push(...await competitorAlternativeProblems(release,rights.fingerprint));
 if(release.states.materialNumerical==='PASS')problems.push(...await materialEvidenceProblems(release.evidence?.lastCompleteMaterialAudit));
 if(!release.productionDomain||!release.workspaceOrigin||!release.verifiedContact||!release.publicationApproved)problems.push('Production domain/workspace/contact/approval absent');
