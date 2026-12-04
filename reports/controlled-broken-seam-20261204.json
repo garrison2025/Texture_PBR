@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "sourceCommit": "cf56d0d66fec020a5ce20cb1ea28ffb8cc7f2e7a",
+  "input": {
+    "width": 127,
+    "height": 83
+  },
+  "horizontalFlagged": 83,
+  "verticalFlagged": 127,
+  "tile": [
+    381,
+    166
+  ],
+  "rgbaComponentMismatches": 0,
+  "scope": "Direct execution of exact current engine.mjs and repair.mjs edgeDiagnostics in isolated JS environment, controlled synthetic known seam. Not GEGL or browser acceptance."
+}
