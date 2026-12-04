@@ -1,0 +1,54 @@
+name: One-time cross-browser full bundle and physical source probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/v23-four-task-deep-acceptance-20261204]
+    paths: ['.github/workflows/four-task-deep-acceptance.yml','scripts/full-bundle-cross-browser.mjs','scripts/strathclyde-photo-source-probe.py']
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --memory 4g --cpus 2 --shm-size 1g
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox,webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/full-bundle-cross-browser.mjs ${{ matrix.engine }}
+        env:
+          HOME: /root
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: full-bundle-${{ matrix.engine }}
+          path: full-bundle-cross-browser-results/report.json
+          retention-days: 14
+  photo-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/photo-venv"
+          "$RUNNER_TEMP/photo-venv/bin/pip" install --only-binary=:all: --disable-pip-version-check numpy==2.2.6 scipy==1.15.3
+          "$RUNNER_TEMP/photo-venv/bin/python" scripts/strathclyde-photo-source-probe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strathclyde-source-probe
+          path: strathclyde-photo-source-results/report.json
+          retention-days: 14
