@@ -210,3 +210,52 @@
 .atlas-stats{grid-column:1/-1;padding:10px;border:1px solid var(--border);border-radius:8px}
 .atlas-stats progress{width:100%;height:10px;accent-color:var(--accent)}
 .atlas-stats .help{margin:8px 0 0}
+
+/* Material gallery preferences are local-only; preserve all static sample links. */
+.gallery-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-basis:100%}
+.gallery-controls label{display:flex;align-items:center;gap:8px}
+.gallery-controls select,.gallery-controls button,.recipe-save{min-height:44px}
+.recipe-card .recipe-save{display:block;width:100%;border:0;border-top:1px solid var(--border);border-radius:0;text-align:left;padding:8px 12px;background:transparent;color:var(--muted)}
+.recipe-save[aria-pressed="true"],.gallery-controls button[aria-pressed="true"]{color:var(--accent)}
+.recipe-card[data-preview-view="flat"] .recipe-pair,.recipe-card[data-preview-view="sphere"] .recipe-pair{grid-template-columns:1fr}
+.recipe-pair img[hidden]{display:none!important}
+
+.recipe-exports{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--border);flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.recipe-exports a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;color:var(--accent);text-decoration:none}
+.recipe-exports a:focus-visible,.recipe-exports a:hover{border-color:var(--accent)}
+
+.seam-candidate{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}.seam-candidate small{font-size:11px;color:var(--muted)}.slot-drop-ready{outline:2px dashed var(--accent);outline-offset:2px}.local-preset,.surface-study{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--border)}.preset-actions{display:flex;flex-wrap:wrap;gap:6px}.preset-actions button,.surface-study select{min-height:44px}.surface-study label{display:grid;gap:6px}.export-preflight{overflow-wrap:anywhere}
+
+.canvasarea.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;align-items:start}.canvasarea.map-grid figure{margin:0;min-width:0;display:grid;gap:4px}.canvasarea.map-grid canvas{width:100%;height:auto;max-width:100%;object-fit:contain}.canvasarea.map-grid figcaption{font-size:12px;text-transform:capitalize;color:var(--muted)}.export-name input{width:100%;min-width:0}.export-name{margin-top:12px}
+
+.seam-candidate{width:100%}.seam-candidate button{width:100%;text-align:left}.atlas-inspector{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--border)}.atlas-inspector input{width:100%;min-width:0}.atlas-frame-list{max-height:260px;overflow:auto;display:grid;gap:6px}.atlas-frame-row{display:grid;gap:3px;padding:8px;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.atlas-frame-row small{color:var(--muted);font-size:11px}
+
+.channel-inputs{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.coverage-readout{padding:8px;border:1px solid var(--border);border-radius:8px}
+
+/* Material Studio: calm hierarchy, readable controls and consistent local-workspace states.
+   Inspired by Linear's 2026 refresh: subtle divisions, legible hierarchy and restrained color. */
+.studio .panel-head{font-size:12px;letter-spacing:.075em;color:var(--text);margin-bottom:18px}
+.studio .control label{font-size:13px;line-height:1.4}
+.studio .help,.studio .control output,.studio .muted{font-size:12px;line-height:1.55}
+.studio .toolbar{gap:8px;padding:12px 16px}
+.studio .toolbar button,.studio .maplist button,.studio .viewbar button,.atlas-order-row button{min-height:40px}
+.studio .viewbar button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+.studio .maplist{align-items:stretch}.studio .maplist>section,.studio .maplist>div.coverage-study{flex:1 1 100%;min-width:0}
+.studio .dropzone{padding:20px 12px;transition:border-color .15s,background .15s}
+.studio .dropzone:hover{background:var(--raised)}
+.studio input[type=text]{background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:9px 12px;min-height:40px;color:var(--text)}
+.atlas-order,.coverage-study{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--border)}
+.atlas-order-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:center;padding:6px;border:1px solid var(--border);border-radius:8px;cursor:grab}
+.atlas-order-row span{overflow-wrap:anywhere;font-size:12px}.atlas-order-row button{padding:5px 8px}
+.atlas-order-option{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:12px}
+.coverage-study canvas{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px}
+@media(max-width:799px){.studio .toolbar button,.studio .maplist button,.studio .viewbar button{min-height:44px}.studio .panel-head{margin-bottom:12px}.studio .control{margin-bottom:12px}}
+
+/* Atlas options need separate wrap-safe touch rows at narrow widths. */
+@media(max-width:799px){
+ .studio .inspector label:has(> :is(#rotateAtlas,#potAtlas,#atlasTrim,#atlasDedup,#atlasInputOrder)){
+  display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;
+  margin:2px 0;padding:5px 0;line-height:1.35;
+ }
+ .studio .inspector :is(#rotateAtlas,#potAtlas,#atlasTrim,#atlasDedup,#atlasInputOrder){flex:0 0 auto;margin:0}
+}
