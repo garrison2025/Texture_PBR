@@ -10,6 +10,7 @@ import {materialEvidenceProblems,visualEvidenceProblems} from './material-eviden
 import {sourceRightsInventory} from './asset-rights.mjs';
 import {serpEvidenceProblems} from './serp-evidence.mjs';
 import {competitorAlternativeProblems} from './competitor-alternative-evidence.mjs';
+import {independentRouteProblems} from './independent-route-review.mjs';
 import {mobileWaiverApproved} from './mobile-waiver-evidence.mjs';
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8')),keywords=JSON.parse(await fs.readFile('src/keyword-map.json','utf8')),serp=JSON.parse(await fs.readFile('data/serp-review.json','utf8')),release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8')),seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
 assert.match(release.visualFile,/^reports\/[a-zA-Z0-9_.-]+\.json$/);const visualDoc=JSON.parse(await fs.readFile(release.visualFile,'utf8')),visual=Array.isArray(visualDoc)?visualDoc:visualDoc.records;
@@ -20,6 +21,7 @@ for(const r of visual){assert.ok(catalog.recipes.some(x=>x.id===r.id));if(r.stat
 const rights=await sourceRightsInventory();
 const {problems,advisories}=classifyReleaseStates(release.states,{mobileWaiverApproved:await mobileWaiverApproved(release,rights.fingerprint)});
 problems.push(...rights.problems);
+problems.push(...independentRouteProblems(seo,JSON.parse(await fs.readFile('reports/domain-independent-seo-readiness-20261204.json','utf8')),rights.fingerprint));
 if(release.states.coreCompetitors==='PASS')problems.push(...await competitorAlternativeProblems(release,rights.fingerprint));
 if(release.states.materialNumerical==='PASS')problems.push(...await materialEvidenceProblems(release.evidence?.lastCompleteMaterialAudit));
 if(!release.productionDomain||!release.workspaceOrigin||!release.verifiedContact||!release.publicationApproved)problems.push('Production domain/workspace/contact/approval absent');

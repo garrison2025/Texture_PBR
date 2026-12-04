@@ -12,3 +12,8 @@ Decision applies to the existing evidence snapshot, not unknown future results. 
 Machine guard: scripts/competitor-alternative-evidence.mjs checks exact task roster, approval, fingerprint, real-photo pins, recorded reference results and minimum evidence, not merely the PASS string. It checks archived reports, not remote service availability; all evidence is test-only. Historical metrics and original states remain separate.
 
 Supersedes the earlier scope-only decision in PR #101 to the limited extent explicitly approved above.
+
+
+## Snapshot renewal — 2026-12-04
+
+Operator explicitly renewed prior scope for 2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1 after independent manifest comparison of all 42 unchanged public files. See docs/output-rights-worked-examples-renewal-20261204.md. Prior fingerprint above is historical; no expansion of acceptance or physical evidence.

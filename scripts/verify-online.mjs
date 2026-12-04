@@ -45,6 +45,18 @@ for(const r of Object.values(gm.records)){
  assert.match(response.headers.get('content-type')||'',/image\/png/);
  assert.equal(hash(bytes),r.sha256);assert.equal(bytes.readUInt32BE(16),r.width);assert.equal(bytes.readUInt32BE(20),r.height);assert.equal(bytes[24],r.bitDepth);
 }
+const tm=await (await request('/tool-examples/manifest.json')).json();
+assert.equal(Object.keys(tm.routes).length,7);assert.equal(Object.keys(tm.records).length,22);
+for(const r of Object.values(tm.records)){
+ assert.match(r.url,/^\/tool-examples\/[a-z0-9-]+\.png$/);
+ const response=await request(r.url),bytes=Buffer.from(await response.arrayBuffer());
+ assert.match(response.headers.get('content-type')||'',/image\/png/);
+ assert.equal(hash(bytes),r.sha256);assert.equal(bytes.length,r.bytes);assert.equal(bytes.readUInt32BE(16),r.width);assert.equal(bytes.readUInt32BE(20),r.height);assert.equal(bytes[24],r.bitDepth);
+}
+for(const [route,x] of Object.entries(tm.routes)){
+ const html=await (await request(route)).text();assert.ok(html.includes('id="worked-example"')&&html.includes('/tool-examples/manifest.json'));
+ for(const id of x.ids)assert.ok(html.includes('src="'+tm.records[id].url+'"')&&html.includes('href="'+tm.records[id].url+'"'));
+}
 const pm=await (await request('/material-previews/manifest.json')).json();
 assert.equal(Object.keys(pm).length,84);
 for(const [id,r] of Object.entries(pm)){
@@ -52,4 +64,4 @@ for(const [id,r] of Object.entries(pm)){
  assert.ok(r.license&&r.source);
  for(const key of ['flat','sphere','flatSmall','sphereSmall'])assert.match(r[key],/^\/material-previews\/[a-z0-9-]+\.png$/);
 }
-console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide PNG payloads, 84 material manifest records and index safety. No browser or production certification.');
+console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide and 22 tool-example PNG payloads, 7 worked examples, 84 material manifest records and index safety. No browser or production certification.');

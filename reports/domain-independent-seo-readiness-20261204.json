@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "checkedAt": "2026-12-04",
-  "scope": "Domain-independent task intent assessment; public task pages are not US Google/Bing ranking evidence. No publication or indexing permission.",
+  "scope": "Seven independent U task intents and original visible examples validated in candidate; actual US SERP and overall index permission pending.",
   "sourceCommit": "65b26f94ddb2ab622750be9e6d25675791ad5247",
   "referenceRun": 47287993536,
   "baseline": {
@@ -20,209 +20,209 @@
       "path": "/normal-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "normal map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/normal-map-converter/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "normal map converter",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/bump-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "bump map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/height-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "image to height map",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/displacement-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "displacement map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/roughness-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "roughness map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/metallic-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "metalness map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/specular-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "specular map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/ao-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "ambient occlusion",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/emission-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "emission map generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/albedo-map-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "albedo map",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/wood/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "wood texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/brick/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "brick texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/stone/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "stone texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/metal/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "metal texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/concrete/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "concrete texture seamless",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/fabric/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "fabric texture seamless",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/grass/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "grass texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/carpet/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "carpet texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/leather/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "leather texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/tile/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "tile floor texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/asphalt/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "asphalt texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/textures/plastic/",
       "grade": "M",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "recycled plastic texture",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/seamless-texture-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "seamless texture generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/texture-tiler/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "texture tiler",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/seamless-texture-checker/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "seamless texture checker",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/texture-blender/",
@@ -230,7 +230,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -240,11 +240,18 @@
         "limitation": "No guarantee of physical material mixing. Need visible original input/output pair.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -253,7 +260,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -263,52 +270,59 @@
         "limitation": "Not a general model converter, DDS or AI upscaler.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
       "path": "/noise-texture-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "noise texture generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/voronoi-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "voronoi tessellation generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/camouflage-pattern-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "camouflage pattern generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/pattern-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "image pattern generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/texture-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "texture generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/pbr-channel-packer/",
@@ -316,7 +330,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -326,20 +340,27 @@
         "limitation": "Not a shader certification; use non-color settings.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
       "path": "/texture-atlas-packer/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "texture atlases",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/sprite-sheet-maker/",
@@ -347,7 +368,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -357,11 +378,18 @@
         "limitation": "Separate from atlas optimization and AI sprite creation; do not claim every engine importer.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -370,7 +398,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -380,11 +408,18 @@
         "limitation": "Disk encoding is not GPU BC/ASTC compression.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -393,7 +428,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -403,20 +438,27 @@
         "limitation": "No measured driver allocation; numeric example instead of input/output images.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
       "path": "/pbr-texture-generator/",
       "grade": "A/B_PENDING",
       "taskIntent": "HOLD",
-      "indexable": null,
+      "indexable": false,
       "primaryCandidate": "pbr texture generator",
-      "reason": "Final US SERP / independent content and product acceptance pending"
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
     },
     {
       "path": "/3d-material-preview/",
@@ -424,7 +466,7 @@
       "taskIntent": "PASS",
       "indexable": false,
       "primaryCandidate": null,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -434,11 +476,18 @@
         "limitation": "Not physical renderer equivalence or 3D model import.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     }
   ],
@@ -447,5 +496,6 @@
     "visibleExamples": "Seven U tools have static workflow instructions and live examples, but require visible reproducible route-specific static example or numeric example review before index approval. Rights-bound build/content source changes require source fingerprint reapproval.",
     "domain": "Deferred at operator request; preview must remain noindex and ad-free.",
     "administration": "Main protection and account-wide quota require account-level authorization; prior report observed UNPROTECTED and UNVERIFIED. No policy bypass."
-  }
+  },
+  "snapshotRenewal": "docs/output-rights-worked-examples-renewal-20261204.md"
 }
