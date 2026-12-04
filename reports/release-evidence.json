@@ -2,8 +2,8 @@
   "schema": 1,
   "asOf": "2026-12-04",
   "validatedProductCommit": "f142b77d1a996e8555fb297d0050b082a5a12c59",
-  "productionDomain": null,
-  "workspaceOrigin": null,
+  "productionDomain": "https://texturemaptools.com",
+  "workspaceOrigin": "https://studio.texturemaptools.com",
   "verifiedContact": null,
   "adsEnabled": false,
   "publicationApproved": false,
@@ -1835,21 +1835,22 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
       "physicalAccuracyCertified": false,
       "physicalMobileWaived": false,
       "nativeImportsWaived": false,
-      "scope": "V2.3 §10.3 written alternatives, 10 tasks. This is the competitor-evidence gate only, not physical certification or all named comparisons passed. Existing product functional, numerical, material-visual, physical-device, SEO, domain and publication gates unchanged."
+      "scope": "V2.3 §10.3 written alternatives, 10 tasks. This is the competitor-evidence gate only, not physical certification or all named comparisons passed. Existing product functional, numerical, material-visual, physical-device, SEO, domain and publication gates unchanged.",
+      "snapshotRenewal": "docs/motion-domain-release-approval-20261204.md"
     },
     "operatorMobileWaiver20261204": {
       "state": "WAIVED_BY_OPERATOR",
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
       "platforms": [
         "Android",
         "iOS"
@@ -1858,7 +1859,8 @@
       "physicalCertification": false,
       "desktopGPUWaived": false,
       "hostedReferenceRun": 47278961454,
-      "scope": "Only Android and iOS actual physical-device acceptance no longer blocks publication for this approved source snapshot. Actual device state remains NOT_RUN. Desktop physical GPU/browser performance remains P1 unverified. No new public compatibility claim, no 8K unlock, no reduction of functional/resource/error checks."
+      "scope": "Only Android and iOS actual physical-device acceptance no longer blocks publication for this approved source snapshot. Actual device state remains NOT_RUN. Desktop physical GPU/browser performance remains P1 unverified. No new public compatibility claim, no 8K unlock, no reduction of functional/resource/error checks.",
+      "snapshotRenewal": "docs/motion-domain-release-approval-20261204.md"
     },
     "domainIndependentSEOReview20261204": {
       "state": "SEVEN_INDEPENDENT_TASK_INTENTS_ACCEPTED_INDEX_HOLD",
@@ -1904,7 +1906,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1912,7 +1914,8 @@
       "branchProtectionRequiredForMonthlyHealth": false,
       "accountWideQuotaScope": "ACCOUNT_ADMINISTRATION_UNVERIFIED",
       "report": "reports/final-route-decisions-20261204.json",
-      "scope": "Only approved practical closeout changes. Existing functional, material, output rights, hosted browser, isolation, domain, rollback and separate publication approval gates retained."
+      "scope": "Only approved practical closeout changes. Existing functional, material, output rights, hosted browser, isolation, domain, rollback and separate publication approval gates retained.",
+      "snapshotRenewal": "docs/motion-domain-release-approval-20261204.md"
     },
     "finalRoutePolicy20261204": {
       "state": "COMPLETE_CANDIDATE_DECISIONS",
@@ -1923,6 +1926,34 @@
       "auxNoindex": 3,
       "actualUSRankVerified": false,
       "productionIndexApproved": false
+    },
+    "motionDomainRelease20261204": {
+      "state": "PASS_TECHNICAL_CANDIDATE_OPERATOR_APPROVED",
+      "candidateCommit": "c189388d632fd2450bdfd6d1ffe3575bf5aa5145",
+      "run": 47296063947,
+      "artifact": 15821583305,
+      "artifactDigest": "sha256:b8017f078f55ccf510af7259237c3a21e0566e160816864e210924f566a7c560",
+      "approvalEvidence": "docs/motion-domain-release-approval-20261204.md",
+      "previousFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "sourceFingerprint": "66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47",
+      "sourceChanges": [
+        "public/studio.css",
+        "public/shell.mjs",
+        "scripts/build.mjs",
+        "scripts/build-production.mjs"
+      ],
+      "scope": "Presentation and domain/contact metadata only; material algorithms and export runtime unchanged. New tests prove motion contract in hosted Chromium. No actual hardware or broader output rights certification.",
+      "domainBinding": {
+        "apex": "HTTPS_200_MATCHED_PREVIOUS_MAIN",
+        "apexObservedCommit": "703128a5d680bb1acc750e49c563fc951d56494e",
+        "checkedAt": "2026-12-04T08:17:01.464Z",
+        "www": "DNS_ENOTFOUND",
+        "studio": "DNS_ENOTFOUND",
+        "contact": "contact@texturemaptools.com",
+        "mx": "CLOUDFLARE_MX_PRESENT",
+        "mailboxDelivery": "NOT_RUN",
+        "publication": "NOINDEX_AD_FREE_EXISTING_PAGES"
+      }
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

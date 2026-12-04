@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {requirePreviewRevision} from './preview-revision.mjs';
+const release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8'));
+const configuredApex=release.productionDomain?new URL(release.productionDomain):null;
 const expectedCommit=process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const base=new URL('https://texture-pbr.pages.dev/');
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const request=async path=>{const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});assert.equal(r.status,200,path+' HTTP '+r.status);return r};
+const request=async (path,origin=base)=>{const r=await fetch(new URL(path,origin),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});assert.equal(r.status,200,path+' HTTP '+r.status);return r};
 const assets=(await fs.readdir('public')).filter(name=>/\.(mjs|css|svg)$/.test(name)).sort();
 // Wait for the complete deployment, not only an unchanged editor entry point.
 const expected=new Map(await Promise.all(assets.map(async name=>[name,hash(await fs.readFile('public/'+name))])));
@@ -22,7 +24,9 @@ const deadline=Date.now()+configuredWait;
 for(let attempt=0;;attempt++){
  try{
   await requirePreviewRevision(await request('/build-revision.json'),expectedCommit);
+  if(configuredApex)await requirePreviewRevision(await request('/build-revision.json',configuredApex),expectedCommit);
   await Promise.all(assets.map(async name=>{const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),name+' version mismatch')}));
+  if(configuredApex)await Promise.all(assets.map(async name=>{const remote=await request('/'+name,configuredApex);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),'Apex '+name+' version mismatch')}));
   await Promise.all(['/sitemap.xml','/ads.txt','/__release-check-missing-route__/'].map(verifyMissing));
   for(const name of assets)console.log('Asset matches repository:',name);
   break;
@@ -65,3 +69,13 @@ for(const [id,r] of Object.entries(pm)){
  for(const key of ['flat','sphere','flatSmall','sphereSmall'])assert.match(r[key],/^\/material-previews\/[a-z0-9-]+\.png$/);
 }
 console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide and 22 tool-example PNG payloads, 7 worked examples, 84 material manifest records and index safety. No browser or production certification.');
+
+if(configuredApex){
+ const home=await request('/',configuredApex),html=await home.text();
+ assert.match(home.headers.get('x-robots-tag')||'',/noindex/i);
+ assert.ok(html.includes('rel="canonical" href="'+configuredApex.origin+'/"')&&html.includes('Texture Map Tools')&&html.includes('id="hero-spin"'));
+ const contact=await request('/contact/',configuredApex);assert.ok((await contact.text()).includes('contact@texturemaptools.com'));
+ for(const route of allPaths){const response=await request(route,configuredApex);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const h=await response.text();assert.ok(h.includes('rel="canonical" href="'+configuredApex.origin+route+'"'),route+' apex canonical mismatch')}
+ assert.match(await (await request('/robots.txt',configuredApex)).text(),/Disallow: \//);
+ console.log('Configured apex HTTPS: matching revision/assets, 52 canonical HTML paths, brand, motion control, supplied contact and noindex safety verified. Mail receipt, isolated workspace and production index not certified.');
+}

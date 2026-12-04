@@ -1,8 +1,5 @@
 name: One-time motion candidate
 on:
-  push:
-    branches: [release/v23-motion-polish-20261204]
-    paths: ['public/studio.css','public/shell.mjs','scripts/build.mjs','scripts/motion-browser.mjs','.github/workflows/motion-candidate.yml']
   workflow_dispatch:
 permissions:
   contents: read
