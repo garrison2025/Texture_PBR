@@ -22,6 +22,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx --no-install playwright install chromium
       - run: node scripts/motion-browser.mjs
+      - name: Observe public domain binding (not a publication gate)
+        run: node scripts/domain-binding-probe.mjs
       - run: |
           node -e 'const r=require("./maintenance-results/rights-inventory.json");console.log("MOTION_CANDIDATE "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,problems:r.problems,generatedImages:r.generatedImages}));'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -31,4 +33,5 @@ jobs:
           path: |
             test-results/motion/
             maintenance-results/rights-inventory.json
+            test-results/domain-binding.json
           retention-days: 14
