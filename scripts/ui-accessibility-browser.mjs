@@ -87,12 +87,18 @@ try{
  await p.locator('#advanced').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#advanced').getAttribute('aria-pressed'),'true');
  await p.keyboard.press('Enter');assert.equal(await p.locator('#advanced').getAttribute('aria-pressed'),'false');
  assert.equal(await p.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
+ const quick=p.getByRole('button',{name:'Export current result',exact:true});assert.ok(await quick.isVisible());assert.equal(await quick.isEnabled(),await p.locator('#download').isEnabled());
  await p.getByRole('navigation',{name:'Workspace panels'}).getByRole('button',{name:'Settings',exact:true}).click();
  await p.screenshot({path:dir+'/normal-mobile.png'});
  await p.setViewportSize({width:1440,height:960});await p.locator('#theme').click();await p.screenshot({path:dir+'/normal-light-desktop.png'});
  await p.locator('#theme').click();await p.screenshot({path:dir+'/normal-dark-desktop.png'});
+ await go('/normal-map-generator/');
+ await p.locator('#inputMode').selectOption('multi');
+ const lightTip=p.getByText('Four-light capture checklist',{exact:true});await lightTip.click();assert.ok(await p.getByText('PNG bit depth alone does not determine encoding.',{exact:false}).isVisible());
  await go('/seamless-texture-generator/');
  await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ assert.equal(await p.locator('.studio-grid .viewport').evaluate(x=>getComputedStyle(x).position),'sticky');
+ const repairTip=p.getByText('Choose a repair method and width',{exact:true});await repairTip.click();assert.ok(await p.getByText('One fabric sample favored 15%',{exact:false}).isVisible());await repairTip.click();
  assert.ok((await canvasPosition()).top<520,'Long inspectors must not push the desktop result below the fold');
  await p.getByRole('button',{name:'Compare',exact:true}).click();
  assert.equal(await p.locator('#canvasarea canvas').count(),2);assert.equal(await p.getByRole('img',{name:'Original texture comparison',exact:true}).count(),1);assert.equal(await p.getByRole('img',{name:'Processed texture comparison',exact:true}).count(),1);

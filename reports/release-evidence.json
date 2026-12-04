@@ -22,7 +22,7 @@
     "webkit": "PASS",
     "phaser": "PASS",
     "engineExportContract": "PASS",
-    "rightsReview": "PASS"
+    "rightsReview": "BLOCKED"
   },
   "evidence": {
     "numerical": 46862686952,
@@ -1663,6 +1663,10 @@
         "scope": "Five pinned CC0 photo-derived crops, not own raw photos; 8 existing edge-balance band settings per crop; selection on same sample, not independently validated universal default. Overlap methods crop; coordinate comparison unavailable for those. GEGL supplements IMGonline, does not replace restricted named competitors. No product source changed."
       },
       "scope": "Actual completed diagnostic run. No change to approved production code or grant. All mandatory external gates remain unchanged."
+    },
+    "uiCandidate20261204": {
+      "state": "CANDIDATE_REQUIRES_FRESH_OPERATOR_FINGERPRINT",
+      "scope": "Only original UI CSS/editor help and layout changes. Existing operator approval is preserved as historical record; new fingerprint requires explicit confirmation after actual technical review. Do not merge or publish before authorization."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
