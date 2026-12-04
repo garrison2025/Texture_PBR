@@ -60,7 +60,26 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
   assert.equal(output.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(output.readUInt32BE(16),23);assert.equal(output.readUInt32BE(20),17);
   assert.deepEqual(offHttp,[],'No HTTP request after loaded editor went offline');
-  await fs.writeFile(dir+'/offline-file-export.json',JSON.stringify({state:'PASS',width:23,height:17,httpRequests:offHttp,scope:'Warm-loaded editor only; no offline page load claimed'},null,2));
+  // Hard cancel still kills the active normal worker. A later online job must
+  // allocate a fresh worker and must never surface the cancelled result.
+  const measuredOfflineHttp=[...offHttp];
+  await offContext.setOffline(false);
+  await offline.evaluate(()=>{
+   const generate=document.querySelector('#generate'),cancel=document.querySelector('#cancel');
+   generate.click();
+   if(cancel.disabled)throw Error('Expected an active normal compute before cancellation');
+   cancel.click();
+  });
+  await offline.locator('#status').filter({hasText:'Cancelled'}).waitFor();
+  assert.ok(await offline.locator('#download').isDisabled());
+  assert.equal(await offline.locator('#canvasarea canvas').count(),0);
+  const freshWorker=offline.waitForEvent('worker');
+  await offline.locator('#generate').click();
+  assert.match((await freshWorker).url(),/\/worker\.mjs$/);
+  await offline.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+  assert.ok(await offline.locator('#download').isEnabled());
+  assert.equal(await offline.locator('#canvasarea canvas').first().evaluate(c=>c.width),23);
+  await fs.writeFile(dir+'/offline-file-export.json',JSON.stringify({state:'PASS',width:23,height:17,httpRequests:measuredOfflineHttp,normalCancellationRecovery:'PASS',scope:'Warm-loaded editor only; no offline page load claimed'},null,2));
  }finally{await offContext.close()}
  await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, saved recipe persistence and filtering, 3D-only preview, explicit image paste, ignored clipboard boundaries, warm-loaded offline file import/export, gallery PBR ZIP settings and mid-frequency normal controls, local presets, numerical seam ordering, PBR surface study and bundle readiness, four-map comparison, filename prefix and protected patch, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, mobile overflow. Not native hardware performance.'},null,2));
 }finally{await browser?.close();server.kill()}
