@@ -1,9 +1,6 @@
 name: One-time licensed planar capture source retry
 on:
   workflow_dispatch:
-  push:
-    branches: [release/v23-four-task-deep-acceptance-20261204]
-    paths: ['.github/workflows/strathclyde-source-retry.yml']
 permissions:
   contents: read
 jobs:
