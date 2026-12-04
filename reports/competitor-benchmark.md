@@ -1,4 +1,21 @@
-# V2.3 §10.3 competitor evidence ledger — 2026-12-02
+# V2.3 §10.3 competitor evidence ledger
+
+## Current task disposition — 2026-12-04 (supersedes earlier NOT_RUN rows)
+
+| Task | Verified observation | Remaining gate |
+|---|---|---|
+| Height → normal | 36 cases / 216 actual outputs, run 47253520231; calibrated P95 lower in 17/24 held-out cases | Unequal parameters and validity masks; not whole-material equivalence |
+| Four-light | Two pinned real-photo objects, 3 repetitions per product, run 47256873222; coverage 87.38%/85.43%, local P95 41.84°/37.43° | Actual independently calibrated self-made near-planar capture and matched model pending |
+| Photograph seam repair | IMGonline and GEGL supplemental matched crops, run 47260626745, 45 verified PNGs | Broader structural/appearance tests and restricted reference comparisons remain incomplete |
+| Tiling / detection | Exact transparent non-square tiling and controlled broken-edge detection | No universal visual seam guarantee |
+| Wood layout | Independent exact geometry / strip tests | Architextures direct automation restricted |
+| Brick/tile layout | Independent exact geometry tests | Architextures direct automation restricted |
+| PBR | Vextrude 1 reference ZIP, independent Materialize CLI run 47255801089 (108 PNGs) | Vextrude repetitions and original Materialize comparison incomplete |
+| Normal editing | Local numeric/browser contracts | ShaderMap free license noncommercial; no equivalent permitted comparison |
+| Batch | 19 valid + 1 corrupt input, three repeats; local 76 valid outputs per repeat | Reference UI downloads and parameters differ |
+| Atlas/sprites | Independent Free Texture Packer, exact 20-frame reconstruction; Phaser runtime compatibility | Commercial TexturePacker comparison not authorized |
+
+The current `coreCompetitors` state remains BLOCKED. Material visual 84/84 PASS under the operator-approved competitor-assisted review is separate from this gate. Do not bypass reference access or license restrictions. Older entries below remain historical.
 
 Official public product pages were revisited on 2026-12-02. These describe capabilities, not equal-input test results, performance, asset rights or US search positions.
 

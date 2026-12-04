@@ -1,5 +1,25 @@
 # Release gates and evidence
 
+## Current status — 2026-12-04 (supersedes historical development notes)
+
+Baseline verified main: `9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6`, [Validate preview #598](https://github.com/garrison2025/Texture_PBR/actions/runs/47269075942): validate, browser-smoke (including accessibility and local cross-origin isolation), material-quality and online-preview succeeded. The online job verified all 52 HTML paths, source assets, 8 guide PNGs and 84 material manifest records. Production is **not approved**; the public preview remains ad-free and noindex.
+
+| Gate | Current evidence |
+|---|---|
+| Frozen scope | 50 capability IDs, 40 product routes, 84 recipes, 364 original keyword rows; representative tests, not exhaustive device certification |
+| Materials | 336 numerical cases and 12 category 4K packages passed (47239752539); independent alignment 47242628564; 84/84 six-axis competitor-assisted AI review passed under the operator-approved policy, not measured physical scale |
+| Output rights | Operator-approved exact fingerprint b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03; latest CI release gate did not report a rights blocker. Not independent legal certification. |
+| US search | 0/108 dated device-specific ordered SERPs approved; all 40 final index decisions remain HOLD, preliminary mappings retained. Direct Google/Bing US query access unsuccessful on 2026-12-04. |
+| Competitors | 36 same-input normal cases/216 PNGs, seam and PBR supplemental evidence, but complete named-competitor and controlled self-made photo acceptance BLOCKED |
+| Device/performance | CI diagnostics and local GPU context recovery passed; actual physical mobile/desktop/GPU acceptance NOT_RUN, mandatory production gate unchanged |
+| Engines | Eight representative export payload contracts passed in current CI; Unity Standard/URP/HDRP and Unreal real editor imports NOT_RUN (P1 advisory by operator amendment) |
+| Maintenance | Branch rehearsal passed; main manual run 47266361926 cancelled during Playwright installation, reporting job failed as intended on unhealthy state and uploaded status artifact 15808404796. Main reported UNPROTECTED. No successful current full main monthly cycle claimed. |
+| Production | Formal domain, contact, dual-origin HTTPS isolation, rollback, crawl approvals and ads remain blocked. |
+
+Current evidence: [release-evidence.json](../reports/release-evidence.json); operational handoff: [operator-release-handoff.md](../docs/operator-release-handoff.md). Historic observations below are retained for traceability, **not current gate status**.
+
+## Historical gate notes (superseded where inconsistent)
+
 This repository is a preview release, not a claim of commercial certification.
 
 | Gate | Evidence | State before production |

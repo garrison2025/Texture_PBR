@@ -1,5 +1,25 @@
 # Operator handoff — V2.3 remaining external prerequisites
 
+## Current status — 2026-12-04 (supersedes historical development notes)
+
+Baseline verified main: `9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6`, [Validate preview #598](https://github.com/garrison2025/Texture_PBR/actions/runs/47269075942): validate, browser-smoke (including accessibility and local cross-origin isolation), material-quality and online-preview succeeded. The online job verified all 52 HTML paths, source assets, 8 guide PNGs and 84 material manifest records. Production is **not approved**; the public preview remains ad-free and noindex.
+
+| Gate | Current evidence |
+|---|---|
+| Frozen scope | 50 capability IDs, 40 product routes, 84 recipes, 364 original keyword rows; representative tests, not exhaustive device certification |
+| Materials | 336 numerical cases and 12 category 4K packages passed (47239752539); independent alignment 47242628564; 84/84 six-axis competitor-assisted AI review passed under the operator-approved policy, not measured physical scale |
+| Output rights | Operator-approved exact fingerprint b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03; latest CI release gate did not report a rights blocker. Not independent legal certification. |
+| US search | 0/108 dated device-specific ordered SERPs approved; all 40 final index decisions remain HOLD, preliminary mappings retained. Direct Google/Bing US query access unsuccessful on 2026-12-04. |
+| Competitors | 36 same-input normal cases/216 PNGs, seam and PBR supplemental evidence, but complete named-competitor and controlled self-made photo acceptance BLOCKED |
+| Device/performance | CI diagnostics and local GPU context recovery passed; actual physical mobile/desktop/GPU acceptance NOT_RUN, mandatory production gate unchanged |
+| Engines | Eight representative export payload contracts passed in current CI; Unity Standard/URP/HDRP and Unreal real editor imports NOT_RUN (P1 advisory by operator amendment) |
+| Maintenance | Branch rehearsal passed; main manual run 47266361926 cancelled during Playwright installation, reporting job failed as intended on unhealthy state and uploaded status artifact 15808404796. Main reported UNPROTECTED. No successful current full main monthly cycle claimed. |
+| Production | Formal domain, contact, dual-origin HTTPS isolation, rollback, crawl approvals and ads remain blocked. |
+
+Current evidence: [release-evidence.json](../reports/release-evidence.json); operational handoff: [operator-release-handoff.md](../docs/operator-release-handoff.md). Historic observations below are retained for traceability, **not current gate status**.
+
+## Historical handoff notes and procedures (superseded where inconsistent)
+
 Current validated product preview: b3c035f5fce2091a137d1eae3a2b471e759020ff, online-preview run 47259131258 passed. Scope remains 50 features, 40 product routes, 84 material recipes, 364 original keyword rows. No paid service, new schedule or new runtime dependency.
 
 ## Account controls (not applied by this document)
@@ -29,3 +49,6 @@ Verified preview commit 5bf6dee6409de487c99bddd457948d329ef0826d (run 4726433227
 
 ## UI grant renewal (2026-12-04)
 Operator expressly renewed original output grant for b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03; see docs/output-rights-ui-renewal-20261204.md. Prior approved fingerprint remains historical. Preapproval technical inventory artifact 15809511669 verified; fresh CI after ledger update required. No unrelated release gate relaxed.
+
+## Browser-runner reliability correction
+The previous main audit browser job downloaded Ubuntu 26.04 apt packages until its 12-minute timeout (144817842773). Actual failure notice [#95](https://github.com/garrison2025/Texture_PBR/issues/95) remains open. The candidate pins browser-smoke to Ubuntu 24.04, installs the lock-pinned Chromium, performs a real launch/navigation probe and runs a bounded system-dependency install only if the probe fails; all browser, accessibility, feature and isolation tests remain mandatory. Candidate success and a future actual healthy main report are separate. No new schedule, runtime dependency or payment.

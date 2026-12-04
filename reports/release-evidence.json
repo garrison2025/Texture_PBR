@@ -1239,13 +1239,11 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "5bf6dee6409de487c99bddd457948d329ef0826d",
-      "run": 47264332276,
-      "onlineCheckJob": 144811156657,
+      "commit": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
+      "run": 47269075942,
+      "onlineCheckJob": 144826914423,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "cloudflareBuild": "success",
-      "deploymentId": "a05893f8-bdb1-480c-89f8-fc4e7b4f6273",
-      "scope": "Preview only, not formal dual origins"
+      "scope": "Actual online-preview job logs: 52 HTML paths, all public source assets, 8 guide PNG payloads, 84 material manifest records and index safety. No Cloudflare deployment ID independently verified for this commit. Not production or browser certification."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1675,7 +1673,7 @@
       "scope": "Actual branch rehearsal; scheduled main execution and account budget not certified."
     },
     "uiCandidate20261204": {
-      "state": "OPERATOR_RENEWAL_RECORDED_CI_RECHECK_REQUIRED",
+      "state": "OPERATOR_RENEWAL_CURRENT_MAIN_GATE_PASS",
       "candidateCommit": "fa0ae704a8ca461def47ee99bd7eaf543532081b",
       "rightsInventoryArtifact": 15809831126,
       "technicalInventory": "PASS",
@@ -1686,7 +1684,7 @@
         "public/studio.css",
         "public/editor.mjs"
       ],
-      "scope": "Original UI and help changes only. Existing operator approval remains valid for the previous approved snapshot; candidate must receive fresh operator confirmation for exact changed fingerprint. No publication approval or new grant terms.",
+      "scope": "Operator renewal recorded for exact candidate fingerprint; current main validate and online-preview jobs passed. Release gate logs report eight blocking groups, none for rights. Not independent legal certification or publication approval.",
       "approvalEvidence": "docs/output-rights-ui-renewal-20261204.md",
       "preapprovalCommit": "51036255f16628ada45fa88362c93a551ff8915e",
       "preapprovalArtifact": 15809511669,
@@ -1698,7 +1696,58 @@
         "scope": "source, mark, generated assets and commercial output grant",
         "sourceFingerprint": "3f153d36da4488c4be8c086fb95dbdd91c090615b2eb013fe078867e6f6d258b",
         "approvalEvidence": "docs/output-rights-operator-approval-20261204.md — verbatim direct operator confirmation on 2026-12-04, bound to the technical inventory from run 47257426408 / artifact 15805622394."
-      }
+      },
+      "mergedMain": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
+      "currentRun": 47269075942,
+      "validateJob": 144826914819,
+      "onlineJob": 144826914423
+    },
+    "previousVerifiedPreviewDeployment": {
+      "commit": "5bf6dee6409de487c99bddd457948d329ef0826d",
+      "run": 47264332276,
+      "onlineCheckJob": 144811156657,
+      "state": "PASS_ONLINE_REVISION_AND_ASSETS",
+      "cloudflareBuild": "success",
+      "deploymentId": "a05893f8-bdb1-480c-89f8-fc4e7b4f6273",
+      "scope": "Preview only, not formal dual origins"
+    },
+    "mainMonthlyDispatch20261204": {
+      "state": "CANCELLED_ATTENTION_REQUIRED",
+      "commit": "5bf6dee6409de487c99bddd457948d329ef0826d",
+      "run": 47266361926,
+      "validateJob": 144817842200,
+      "onlineJob": 144817842497,
+      "browserJob": 144817842773,
+      "reportJob": 144822896756,
+      "reportArtifact": 15808404796,
+      "scope": "Validate and online passed; browser cancelled during Playwright installation; report failed with exit 1 and artifact uploaded; main protection UNPROTECTED reported. Not a healthy main monthly completion. No scheduled success inferred. Actual Issue #95 created by report. Logs show Ubuntu 26.04 mirror downloads consumed the 12-minute job timeout.",
+      "issue": 95,
+      "issueURL": "https://github.com/garrison2025/Texture_PBR/issues/95"
+    },
+    "reconciliation20261204": {
+      "baselineCommit": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
+      "run": 47269075942,
+      "validatedJobs": [
+        144826914819,
+        144826914759,
+        144826914746,
+        144826914423
+      ],
+      "blockingGroups": 8,
+      "serpAccess": {
+        "state": "BLOCKED",
+        "attempted": [
+          "Google US normal map generator",
+          "Bing US seamless texture generator"
+        ],
+        "qualifiedRows": 0
+      },
+      "routeCount": 40,
+      "routeDecisionsApproved": 0,
+      "administrativeProtection": "UNPROTECTED_AT_LAST_MAIN_MANUAL_RUN",
+      "accountWideBudget": "UNVERIFIED",
+      "physicalDevice": "NOT_RUN",
+      "scope": "Evidence reconciliation and test-only runner stabilization; no algorithms, product routes, keyword data, rights-bound source, dependencies, production approvals or cron changed."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
