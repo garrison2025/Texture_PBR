@@ -7,3 +7,7 @@ Current approved-source candidate fingerprint from the latest verified inventory
 "I confirm I hold or have authority to grant the relevant rights in the project's original source, branding, procedural sample assets and generated texture outputs. I authorize the existing limited royalty-free commercial output policy for the exact reviewed fingerprint. Third-party material and user inputs are excluded. I confirm the recorded provenance is accurate to my knowledge."
 
 Record only genuine confirmation in data/asset-rights.json ownerApproval with status APPROVED, reviewer, checkedAt, scope exactly 'source, mark, generated assets and commercial output grant', sourceFingerprint and approvalEvidence. Until confirmation rightsReview remains BLOCKED. Do not treat a competitor's license, a generated statement or repository access as evidence of ownership.
+
+
+## Original-output rights — operator confirmation 2026-12-04
+The operator's explicit statement is preserved verbatim in docs/output-rights-operator-approval-20261204.md. The actual current preapproval inventory artifact 15805622394 confirms fingerprint 3f153d36da4488c4be8c086fb95dbdd91c090615b2eb013fe078867e6f6d258b and technical inventory PASS. Ledger ownerApproval recorded and rightsReview set PASS, subject to fresh CI verification. No other fingerprint-bound claims or legal text modified. This is an operator attestation, not independent legal clearance. All unrelated release gates remain unchanged.
