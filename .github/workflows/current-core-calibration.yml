@@ -19,7 +19,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      # Runner has system Chromium dependencies; avoid apt mirror outages.
+      - run: npx playwright install chromium
       - name: Retrieve eight unchanged and four updated comparison categories
         run: |
           set -euo pipefail
@@ -46,9 +47,10 @@ jobs:
             test "$(jq -r .conclusion <<< "$details")" = success
             test "$(jq -r .head_sha <<< "$details")" = "$GITHUB_SHA"
             test "$(jq -r .path <<< "$details" | cut -d@ -f1)" = .github/workflows/core-normal-acceptance.yml
-            for category in wood grass; do
-              retry gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
-            done
+            # Wood completed before the original grass runner's system-package timeout.
+            # Preserve that successful job and enforce exact regenerated input hashes below.
+            retry gh run download 47251199353 --repo "$GITHUB_REPOSITORY" --name core-normal-wood --dir retrieved-core/core-normal-wood
+            retry gh run download "$run" --repo "$GITHUB_REPOSITORY" --name core-normal-grass --dir retrieved-core/core-normal-grass
             echo "FRESH_CORE_RUN=$run" >> "$GITHUB_ENV"
             echo "FRESH_CORE_COMMIT=$GITHUB_SHA" >> "$GITHUB_ENV"
           else
@@ -61,4 +63,5 @@ jobs:
         with:
           name: current-calibrated-core-evidence
           path: calibrated-core-results/
+          overwrite: true
           retention-days: 14

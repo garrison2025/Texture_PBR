@@ -9,12 +9,15 @@ permissions:
 jobs:
   core:
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
     timeout-minutes: 15
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        category: ${{ fromJSON(github.ref_name == 'release/endgrain-radial-structure-20261204' && '["wood"]' || (github.ref_name == 'release/grain-current-evidence-20261203' || github.ref_name == 'release/final-core-maintenance-20261204') && '["wood","grass"]' || github.ref_name == 'release/current-highres-and-core-20261203' && '["wood","leather","asphalt"]' || '["wood","brick","stone","metal","concrete","fabric","grass","carpet","leather","tile","asphalt","plastic"]') }}
+        category: ${{ fromJSON(github.ref_name == 'release/endgrain-radial-structure-20261204' && '["wood"]' || github.ref_name == 'release/final-core-maintenance-20261204' && '["grass"]' || github.ref_name == 'release/grain-current-evidence-20261203' && '["wood","grass"]' || github.ref_name == 'release/current-highres-and-core-20261203' && '["wood","leather","asphalt"]' || '["wood","brick","stone","metal","concrete","fabric","grass","carpet","leather","tile","asphalt","plastic"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -22,7 +25,6 @@ jobs:
           node-version: '22'
       - run: npm run build
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
       - run: node scripts/competitor-normal-benchmark.mjs ${{ matrix.category }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
