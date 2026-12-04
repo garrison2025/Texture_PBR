@@ -38,5 +38,29 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
  await p.goto('http://127.0.0.1:4173/texture-atlas-packer/');await p.locator('#status').filter({hasText:'Atlas ready'}).waitFor();
  await p.evaluate(async()=>{const dt=new DataTransfer();for(const [name,color] of [['first.png','#ab3322'],['second.png','#2288aa']]){const c=document.createElement('canvas');c.width=c.height=32;c.getContext('2d').fillStyle=color;c.getContext('2d').fillRect(0,0,32,32);dt.items.add(new File([await new Promise(r=>c.toBlob(r,'image/png'))],name,{type:'image/png'}))}const input=document.querySelector('#file');input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))});
  await p.getByRole('button',{name:'Move second.png up',exact:true}).click();await p.locator('#status').filter({hasText:'Atlas ready'}).waitFor();assert.match(await p.locator('.atlas-order-row').first().textContent(),/1\. second\.png/);assert.ok(await p.locator('#atlasInputOrder').isChecked());assert.deepEqual(errors,[]);
- await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, saved recipe persistence and filtering, 3D-only preview, explicit image paste, gallery PBR ZIP settings and mid-frequency normal controls, local presets, numerical seam ordering, PBR surface study and bundle readiness, four-map comparison, filename prefix and protected patch, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, mobile overflow. Not native hardware performance.'},null,2));
+ // Warm-loaded editor must process and download a new local image without a server.
+ const offline=await browser.newPage({acceptDownloads:true,reducedMotion:'reduce'});const offContext=offline.context(),offHttp=[];
+ try{
+  await offline.goto('http://127.0.0.1:4173/normal-map-generator/');
+  await offline.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+  await offline.waitForLoadState('networkidle');
+  offContext.on('request',r=>{if(/^https?:/.test(r.url()))offHttp.push(r.method()+' '+new URL(r.url()).pathname)});
+  await offContext.setOffline(true);
+  await offline.evaluate(async()=>{
+   const c=document.createElement('canvas');c.width=23;c.height=17;
+   const cx=c.getContext('2d'),ramp=cx.createLinearGradient(0,0,23,17);
+   ramp.addColorStop(0,'#000');ramp.addColorStop(1,'#fff');cx.fillStyle=ramp;cx.fillRect(0,0,23,17);
+   const input=document.querySelector('#file'),transfer=new DataTransfer();
+   transfer.items.add(new File([await new Promise(resolve=>c.toBlob(resolve,'image/png'))],'offline-height.png',{type:'image/png'}));
+   input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  await offline.waitForFunction(()=>{const c=document.querySelector('#canvasarea canvas');return c?.width===23&&c.height===17});
+  const [dl]=await Promise.all([offline.waitForEvent('download'),offline.locator('#download').click()]);
+  const output=await fs.readFile(await dl.path());
+  assert.equal(output.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(output.readUInt32BE(16),23);assert.equal(output.readUInt32BE(20),17);
+  assert.deepEqual(offHttp,[],'No HTTP request after loaded editor went offline');
+  await fs.writeFile(dir+'/offline-file-export.json',JSON.stringify({state:'PASS',width:23,height:17,httpRequests:offHttp,scope:'Warm-loaded editor only; no offline page load claimed'},null,2));
+ }finally{await offContext.close()}
+ await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, saved recipe persistence and filtering, 3D-only preview, explicit image paste, ignored clipboard boundaries, warm-loaded offline file import/export, gallery PBR ZIP settings and mid-frequency normal controls, local presets, numerical seam ordering, PBR surface study and bundle readiness, four-map comparison, filename prefix and protected patch, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, mobile overflow. Not native hardware performance.'},null,2));
 }finally{await browser?.close();server.kill()}
