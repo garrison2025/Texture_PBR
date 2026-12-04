@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-04",
+  "spec": "V2.3 section 10.3; three valid repetitions; blocked remains distinct from PASS",
+  "tasks": [
+    {
+      "task": "height-normal",
+      "reference": "NormalMap-Online",
+      "state": "OBSERVED_CURRENT_36_CASES",
+      "runs": [
+        47253520231
+      ],
+      "limitation": "Matched current hashes; calibrated normals, coverage unequal; not whole PBR."
+    },
+    {
+      "task": "four-light",
+      "reference": "NormalMap-Online",
+      "state": "PARTIAL",
+      "runs": [
+        46849281846,
+        47218229854,
+        47227149916
+      ],
+      "limitation": "Known synthetic truth and licensed research photos; self-captured near-planar set absent."
+    },
+    {
+      "task": "photo-seam",
+      "reference": "IMGonline / NormalMap AI",
+      "state": "PARTIAL",
+      "runs": [
+        47003874568,
+        47216683636
+      ],
+      "limitation": "CC0 photo-derived crops, observed IMGonline; self-capture absent; NormalMap AI automation terms restrict scripted access."
+    },
+    {
+      "task": "tiling-detection",
+      "reference": "IMGonline",
+      "state": "OBSERVED_PARTIAL",
+      "runs": [
+        46854392934,
+        46853591661
+      ],
+      "limitation": "Transparent non-square exact repeat tested; broken-image heatmap full comparator missing."
+    },
+    {
+      "task": "wood-layout",
+      "reference": "Architextures",
+      "state": "BLOCKED",
+      "runs": [
+        46855608507
+      ],
+      "limitation": "Independent geometry verified; reference commercial use/automation restricted."
+    },
+    {
+      "task": "brick-tile",
+      "reference": "Architextures",
+      "state": "BLOCKED",
+      "runs": [],
+      "limitation": "Independent geometry tests; no authorized equal-input reference output."
+    },
+    {
+      "task": "pbr",
+      "reference": "Vextrude / Materialize",
+      "state": "PARTIAL",
+      "runs": [
+        46862197791
+      ],
+      "limitation": "Vextrude 1 reference run; separate MIT Materialize CLI comparison newly configured, not original Materialize."
+    },
+    {
+      "task": "normal-editor",
+      "reference": "ShaderMap",
+      "state": "BLOCKED",
+      "runs": [],
+      "limitation": "Local independent mask/GL-DX tests; noncommercial Basic license."
+    },
+    {
+      "task": "batch",
+      "reference": "NormalMap-Online",
+      "state": "OBSERVED",
+      "runs": [
+        46862087210
+      ],
+      "limitation": "Three executions; local 76 valid maps each, reference download events partial; no equal workload claim."
+    },
+    {
+      "task": "atlas",
+      "reference": "TexturePacker",
+      "state": "BLOCKED_ORIGINAL_ALTERNATIVE_OBSERVED",
+      "runs": [
+        46858152905,
+        46841997577
+      ],
+      "limitation": "MIT Free Texture Packer comparison three runs and Phaser actual import; original paid/noncommercial comparator not certified."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://normalmap.ai/ja/terms/",
+      "note": "Output ownership, no authorized automated test assumed; compare only with permission or independently licensed alternatives."
+    },
+    {
+      "url": "https://architextures.org/terms",
+      "note": "Commercial subscription and automation restrictions."
+    },
+    {
+      "url": "https://boundingboxsoftware.com/materialize/",
+      "note": "Original standalone GPLv3 tool."
+    },
+    {
+      "url": "https://github.com/maikramer/Materialize-CLI",
+      "note": "MIT separate CLI; pinned commit 807ca8663feb665b569919b03334e1ccc7753e7f."
+    },
+    {
+      "url": "https://polyhaven.com/license",
+      "note": "CC0 assets; not license to unrelated content."
+    },
+    {
+      "url": "https://docs.ambientcg.com/license/",
+      "note": "CC0 assets; references only."
+    },
+    {
+      "url": "https://normalmap.io/terms",
+      "note": "Legal user-input outputs commercial use; example redistribution separate."
+    }
+  ],
+  "productionGate": "NOT_RUN"
+}
