@@ -17,10 +17,24 @@ self.onmessage=e=>{const {job,id,img,params,category,images}=e.data;try{
 if(id==='project-recalculate'){
  const request=e.data.project,model=new MaterialProject();
  model.slots=request.slots;model.revision=request.revision;model.normalConvention=request.normalConvention;
- const selected=params.selected||null,targets=SLOTS.slice(1).filter(k=>!(selected&&!selected.includes(k))&&!model.slots[k]?.locked&&(selected||model.slots[k]?.source!=='imported'));
+ const selected=params.selected||null,tune=params.tune,targets=tune?[tune.slot]:SLOTS.slice(1).filter(k=>!(selected&&!selected.includes(k))&&!model.slots[k]?.locked&&(selected||!['imported','manual'].includes(model.slots[k]?.source)));
  const changes={},transfers=new Set();
+ function tuneMap(t){
+  const base=model.slots.base.image,w=base.width,h=base.height,field=model.slots.height?.image||base,a=field.heightField||gray(field),p={...t,flip:false,flipX:false};
+  const bounded=(key,min,max,fallback)=>Number.isFinite(t[key])?Math.min(max,Math.max(min,t[key])):fallback;
+  if(!SLOTS.includes(t.slot)||model.slots[t.slot]?.locked)throw Error('Unlock the selected map before adjustment');
+  const gamma=bounded('gamma',.1,4,1),black=bounded('black',0,.98,0),white=bounded('white',.02,1,1),strength=bounded('strength',.1,12,3),radius=bounded('radius',1,32,8);
+  let image;
+  if(t.slot==='base'){const amount=bounded('delight',0,1,0),source=amount?delightImage(base,radius,amount):base;image=colorCorrect(source,{correctionSpace:'color',gamma,black,white,saturation:bounded('saturation',0,2,1)})}
+  else if(t.slot==='height'){const f=remap(a,{gamma,black,white,strength:1,midlevel:.5,invert:!!t.invert});image={...scalar(f,w,h,field.data),heightField:f}}
+  else if(t.slot==='normal')image=normalAdvanced(a,w,h,{strength,normalDetail:bounded('detail',0,2,0),kernel:t.kernel==='sobel'?'sobel':'scharr',boundary:'repeat'},field.data);
+  else if(t.slot==='roughness'){image=roughnessMaps(field,{strength:bounded('strength',.1,2,1),roughMode:t.mode==='constant'?'manual':'roughness',threshold:bounded('threshold',0,1,.5),invert:!!t.invert}).roughness}
+  else if(t.slot==='metallic'){image=metallicMap(base,{metalMode:['dielectric','metal','constant','threshold'].includes(t.mode)?t.mode:'dielectric',threshold:bounded('threshold',0,1,.5)})}
+  else image=scalar(ambient(a,w,h,radius,strength),w,h,field.data);
+  model.replace(t.slot,image,'manual');
+ }
  for(const [index,slot] of targets.entries()){
-  model.recalculate(params.strength,[slot]);
+  if(tune)tuneMap(tune);else model.recalculate(params.strength,[slot]);
   const v=model.slots[slot];changes[slot]=v;
   for(const field of ['data','heightField','roughnessField','metallicField','aoField'])if(v.image[field])transfers.add(v.image[field].buffer);
   self.postMessage({job,progress:(index+1)/targets.length,slot});
