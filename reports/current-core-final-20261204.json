@@ -1,0 +1,123 @@
+{
+  "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_FULL_COMPETITOR_CERTIFICATION",
+  "run": 47253520231,
+  "commit": "0e399a2f302e89ad2e90484f79b4d7b2006c2883",
+  "artifact": 15803780164,
+  "zipSHA256": "8e6ceac0b2f55ee1ca054ceeec022f76e6605ed40f8a248ee16e4e2a441b5240",
+  "currentInputMatches": 36,
+  "exportDigestsVerified": 216,
+  "heldOutCases": 24,
+  "oursLowerCalibratedP95Cases": 17,
+  "oursExcluded": 0,
+  "referenceExcluded": 201181,
+  "sampleCountPerProduct": 669240,
+  "oursMedianCaseP95": 2.123785538449218,
+  "referenceMedianCaseP95": 3.7849147902265976,
+  "sourceRuns": [
+    47027910858,
+    47068252342,
+    47251199353,
+    47253519973
+  ],
+  "freshArchives": [
+    {
+      "category": "wood",
+      "run": 47251199353,
+      "artifact": 15802525845,
+      "zipSHA256": "f3f6411842b79a1be911cd3b6c968de75a447638d2ea18e3660651f6e7465325"
+    },
+    {
+      "category": "grass",
+      "run": 47253519973,
+      "artifact": 15803272600,
+      "zipSHA256": "631342e3635326ff8cf3b73807d5cdf8270df0a0585ce4b8ce8c4dc8ad8ebef5"
+    }
+  ],
+  "freshCases": [
+    {
+      "id": "wood-01",
+      "oursMs": [
+        258,
+        1068,
+        817
+      ],
+      "referenceMs": [
+        6539,
+        6174,
+        5792
+      ],
+      "repeatHashesStable": true
+    },
+    {
+      "id": "wood-02",
+      "oursMs": [
+        819,
+        667,
+        642
+      ],
+      "referenceMs": [
+        6238,
+        6257,
+        6236
+      ],
+      "repeatHashesStable": true
+    },
+    {
+      "id": "wood-03",
+      "oursMs": [
+        801,
+        665,
+        866
+      ],
+      "referenceMs": [
+        6066,
+        6107,
+        5924
+      ],
+      "repeatHashesStable": true
+    },
+    {
+      "id": "grass-01",
+      "oursMs": [
+        292,
+        972,
+        755
+      ],
+      "referenceMs": [
+        7752,
+        7119,
+        7235
+      ],
+      "repeatHashesStable": true
+    },
+    {
+      "id": "grass-02",
+      "oursMs": [
+        978,
+        1053,
+        1047
+      ],
+      "referenceMs": [
+        7211,
+        6960,
+        6693
+      ],
+      "repeatHashesStable": true
+    },
+    {
+      "id": "grass-03",
+      "oursMs": [
+        1020,
+        679,
+        665
+      ],
+      "referenceMs": [
+        5976,
+        5971,
+        6015
+      ],
+      "repeatHashesStable": true
+    }
+  ],
+  "scope": "Both actual archive ZIPs downloaded and every fresh input and 36 output PNG hashes independently checked; successful 36-case calibration regenerated exact current inputs and verified all 216 archived actual outputs. Different UI settings, differing valid sample masks; timings include automation and browser/container differences, no equivalent-quality or overall performance superiority claim."
+}

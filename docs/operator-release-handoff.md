@@ -1,0 +1,19 @@
+# Operator handoff — V2.3 remaining external prerequisites
+
+Current validated product preview: d256a14389b057ebc93dcd9ac4cbacfdb3ee9f65, online-preview run 47254145388 passed. Scope remains 50 features, 40 product routes, 84 material recipes, 364 original keyword rows. No paid service, new schedule or new runtime dependency.
+
+## Account controls (not applied by this document)
+- Repository Settings → Branches / Rulesets: target main; require pull requests and successful validate, browser-smoke, material-quality checks from Validate preview. Require branch up-to-date; prohibit force pushes and deletions. Keep administrator bypass disabled where supported. Sole operator need not require an impossible separate reviewer. Do not require main-only online-preview on PRs. Verify actual rules and protected=true using API. Current observed protected=false. https://github.com/garrison2025/Texture_PBR/settings/branches
+- Account Billing & licensing → Budgets and alerts: inspect included quota across all repositories, disable paid overage/stop usage at budget where supported, set Actions paid spending budget to zero if available. Verify Cloudflare Pages plan and shared builds/usage in dashboard. Do not purchase resources. Repository's optional work guard is not an account-wide guarantee. https://github.com/settings/billing
+
+## Output rights
+Current technical inventory artifact 15802268231; schema 2 source fingerprint 3f153d36da4488c4be8c086fb95dbdd91c090615b2eb013fe078867e6f6d258b. Verify fresh current fingerprint before actual approval. Authorized operator must expressly attest source, mark, generated assets and commercial output grant rights and provide reviewer, date, scope and evidence. See docs/output-license-approval.md and data/asset-rights.json. No generated signature or assumed ownership.
+
+## Search intent
+All 108 frozen US evidence rows remain NOT_RUN; no compliant Google/Bing ordered 10–20 organic results recovered. Direct US Google normal map generator and Bing seamless texture generator query URLs inaccessible during 2026-12-04 recheck. Use actual US search device evidence (engine, country, device, date, ranked organic URL/title/type, evidence ref, task/decision/reason) and scripts/import-reviewed-serp.mjs; exact 108 frozen records. Update 40 route decisions from evidence; HOLD pages stay noindex and out of sitemap. No paid API or automated recurring SERP job.
+
+## Physical and competitor acceptance
+Real desktop Chrome/Firefox/Edge/Safari and physical Android Chrome/iOS Safari, device RAM/GPU/browser/version, 512 P95, 2K, 4K capability, AO and ZIP separate durations, stability and storage/isolation. Record failures honestly. Same legal photo and competitor tasks remain pending as detailed in reports/competitor-benchmark.md; no access or license restrictions bypass. Self-made near-planar 4-light capture with independently known lamp positions/exposure and actual output required. Do not treat CI performance, research dataset observations or software GPU as real-device/self-made capture.
+
+## Production launch
+Supply purchased apex domain, studio.<apex>, and verified contact email. Build noindex ad-free isolated pair from same commit, deploy workspace first, then outer. Run actual HTTPS candidate checks with OUTER_ORIGIN and WORKSPACE_ORIGIN, parent/child isolation and malicious-parent browser tests. Record both deployment IDs and last known good revisions; test paired rollback and restore with current exact code/HTTP checks. Confirm DNS, certificate, www and pages.dev permanent redirects preserving paths/queries, actual crawler eligibility, final SERP index decisions, approved rights and release gate. Only then publish production. Search Console/Bing submissions and real index results separately; AdSense remains OFF until actual approval and consent validation. Local rollback rehearsal is not production rollback. No paid service introduced.
