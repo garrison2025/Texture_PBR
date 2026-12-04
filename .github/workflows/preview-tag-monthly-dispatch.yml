@@ -25,11 +25,23 @@ jobs:
           run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47264332276")"
           jq -e --arg sha "$SNAPSHOT" '.head_sha==$sha and .head_branch=="main" and .conclusion=="success"' <<< "$run"
           gh api "repos/$GITHUB_REPOSITORY/actions/jobs/144811156657" --jq '.conclusion' | grep -x success
-          old="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.sha' 2>/dev/null || true)"
+          refs="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG")"
+          jq -e 'type=="array"' <<< "$refs" >/dev/null
+          old="$(jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref==$ref) | .object.sha' <<< "$refs")"
           if [[ -z "$old" ]]; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$SNAPSHOT" >/dev/null
           elif [[ "$old" != "$SNAPSHOT" ]]; then echo "::error::Existing preview tag points elsewhere; never overwrite"; exit 1; fi
           gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.sha' | grep -x "$SNAPSHOT"
+  dispatch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SNAPSHOT: 5bf6dee6409de487c99bddd457948d329ef0826d
+    steps:
       - name: Dispatch real current stable main monthly workflow once
         shell: bash
         run: |
