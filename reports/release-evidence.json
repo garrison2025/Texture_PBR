@@ -1239,11 +1239,13 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
-      "run": 47269075942,
-      "onlineCheckJob": 144826914423,
+      "commit": "375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40",
+      "run": 47270542413,
+      "onlineCheckJob": 144831821978,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "Actual online-preview job logs: 52 HTML paths, all public source assets, 8 guide PNG payloads, 84 material manifest records and index safety. No Cloudflare deployment ID independently verified for this commit. Not production or browser certification."
+      "tag": "preview-v2.3-20261204-r2",
+      "tagRegistrationRun": 47270866635,
+      "scope": "Verified previous main preview snapshot, 52 HTML paths and source assets; no deployment ID independently verified; not production."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1703,13 +1705,11 @@
       "onlineJob": 144826914423
     },
     "previousVerifiedPreviewDeployment": {
-      "commit": "5bf6dee6409de487c99bddd457948d329ef0826d",
-      "run": 47264332276,
-      "onlineCheckJob": 144811156657,
+      "commit": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
+      "run": 47269075942,
+      "onlineCheckJob": 144826914423,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "cloudflareBuild": "success",
-      "deploymentId": "a05893f8-bdb1-480c-89f8-fc4e7b4f6273",
-      "scope": "Preview only, not formal dual origins"
+      "scope": "Actual online-preview job logs: 52 HTML paths, all public source assets, 8 guide PNG payloads, 84 material manifest records and index safety. No Cloudflare deployment ID independently verified for this commit. Not production or browser certification."
     },
     "mainMonthlyDispatch20261204": {
       "state": "CANCELLED_ATTENTION_REQUIRED",
@@ -1748,6 +1748,29 @@
       "accountWideBudget": "UNVERIFIED",
       "physicalDevice": "NOT_RUN",
       "scope": "Evidence reconciliation and test-only runner stabilization; no algorithms, product routes, keyword data, rights-bound source, dependencies, production approvals or cron changed."
+    },
+    "mainMonthlyRetry20261204": {
+      "commit": "375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40",
+      "run": 47270888317,
+      "state": "TECHNICAL_PASS_ADMIN_BLOCKED",
+      "validateJob": 144832923487,
+      "browserJob": 144832923462,
+      "onlineJob": 144832923164,
+      "reportJob": 144834010671,
+      "reportArtifact": 15810378937,
+      "featureArtifact": 15811770457,
+      "materialArtifact": 15811071679,
+      "dependencyArtifact": 15811141358,
+      "seoTechnicalArtifact": 15811676425,
+      "featureCount": 50,
+      "materialCount": 84,
+      "routeCount": 40,
+      "mainProtection": "UNPROTECTED",
+      "budgetState": "WITHIN_RUN_TARGET",
+      "accountWideUsage": "UNVERIFIED",
+      "issue": 95,
+      "issueComment": "https://github.com/garrison2025/Texture_PBR/issues/95#issuecomment-7401981897",
+      "scope": "Actual manual main run: all technical jobs successful, report intentionally fails for unprotected main. Existing issue updated without duplicate. No healthy schedule or account-wide budget claim."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

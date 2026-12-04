@@ -16,5 +16,14 @@
     "workspace": null,
     "pairedRollback": "BLOCKED"
   },
-  "scope": "Exact previously verified main snapshot. Tag creation and manual main workflow dispatch are validated separately; no production rollback action implied."
+  "scope": "Exact previously verified main snapshot. Tag creation and manual main workflow dispatch are validated separately; no production rollback action implied.",
+  "latestVerifiedAdditionalTag": {
+    "tag": "preview-v2.3-20261204-r2",
+    "commit": "375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40",
+    "ciRun": 47270542413,
+    "onlineJob": 144831821978,
+    "tagRun": 47270866635,
+    "deploymentId": null,
+    "scope": "Actual registered tag and online revision; no production rollback"
+  }
 }

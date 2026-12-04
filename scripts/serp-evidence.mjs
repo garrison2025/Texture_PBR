@@ -30,3 +30,23 @@ export function mergeReviewedSERP(baseline,review){
  });
  if(serpEvidenceProblems(out).length)throw Error('Incomplete review');return out;
 }
+
+// Collect evidence incrementally without writing the authoritative baseline.
+// Every supplied row still needs the same evidence as a full import.
+export function stageReviewedSERP(baseline,previous,batch){
+ if(!Array.isArray(baseline)||baseline.length!==108||new Set(baseline.map(r=>r.keyword)).size!==108)throw Error('Expected exact frozen baseline');
+ if(!Array.isArray(previous)||!Array.isArray(batch)||!batch.length)throw Error('Provide a nonempty reviewed batch and prior staged array');
+ const all=[...previous,...batch];
+ if(all.length>108||new Set(all.map(r=>r.keyword)).size!==all.length)throw Error('Duplicate staged keyword or excess rows; review conflicting evidence explicitly');
+ const byKey=new Map(baseline.map(r=>[r.keyword,r]));
+ const keys=['country','device','checkedAt','searchEngine','organicResults','state','decision','reason','actualTask','evidenceRef'];
+ const staged=all.map(v=>{
+  const r=byKey.get(v.keyword);if(!r||v.route!==r.route)throw Error('Frozen keyword/route mismatch: '+v.keyword);
+  for(const k of ['historicalUSVolume','historicalKD','historicalCPCUSD','originalIntent','source'])if(k in v&&v[k]!==r[k])throw Error('Frozen source data changed: '+v.keyword+' '+k);
+  const candidate={...r,...Object.fromEntries(keys.map(k=>[k,v[k]]))};
+  const problem=validateSERPRecord(candidate);if(problem)throw Error(v.keyword+': '+problem);
+  return candidate;
+ });
+ const set=new Set(staged.map(r=>r.keyword));
+ return {records:staged,pending:baseline.filter(r=>!set.has(r.keyword)).map(r=>({keyword:r.keyword,route:r.route})),scope:'STRUCTURAL_STAGING_ONLY; independent verification, full import, route and publication approvals required'};
+}
