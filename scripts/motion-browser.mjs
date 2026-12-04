@@ -12,7 +12,7 @@ try{
   const p=await browser.newPage({viewport:{width:1440,height:960},reducedMotion});
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));
   await p.goto('http://127.0.0.1:4173/');
-  const spin=p.getByRole('button',{name:'Rotate sample'}),canvas=p.locator('#hero-surface');
+  const spin=p.locator('#hero-spin'),canvas=p.locator('#hero-surface');
   await spin.waitFor();await p.waitForFunction(()=>!document.querySelector('#hero-spin').disabled);
   const img=()=>canvas.evaluate(c=>c.toDataURL());
   const original=await img();
@@ -20,15 +20,22 @@ try{
   const initialAnimations=await p.locator('.hero-visual').evaluate(x=>getComputedStyle(x).animationName);
   assert.equal(initialAnimations,reducedMotion==='reduce'?'none':'studio-hero-arrive');
   await p.screenshot({path:dir+'/home-'+reducedMotion+'.png'});
-  await spin.click();if(reducedMotion==='no-preference')await p.waitForFunction(()=>document.querySelector('#hero-spin').getAttribute('aria-pressed')==='false',null,{timeout:4000});
-  const changed=await img();assert.ok(changed!==original,'Sample orientation changes');
-  await p.waitForTimeout(350);assert.equal(await img(),changed,'No background drawing after finite motion');
-  assert.equal(await spin.getAttribute('aria-pressed'),'false');
   if(reducedMotion==='no-preference'){
-   await spin.click(); // May already have stopped on a slow renderer; still verify no subsequent frames.
-   await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.querySelector('#hero-spin').getAttribute('aria-pressed')==='false');
-   const stopped=await img();await p.waitForTimeout(300);assert.equal(await img(),stopped,'Reduced motion change cancels current sample rotation');
+   await p.waitForFunction(old=>document.querySelector('#hero-surface').toDataURL()!==old,original,{timeout:5000});
+   assert.equal(await spin.textContent(),'Pause rotation');
+   await spin.click();assert.equal(await spin.textContent(),'Resume rotation');
+   const stopped=await img();await p.waitForTimeout(350);assert.equal(await img(),stopped,'Pause stops animation');
+   await spin.click();await p.waitForFunction(old=>document.querySelector('#hero-surface').toDataURL()!==old,stopped,{timeout:5000});
+   await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));await p.waitForTimeout(350);
+   const offscreen=await img();await p.waitForTimeout(350);assert.equal(await img(),offscreen,'Offscreen stops drawing');
+   await p.evaluate(()=>window.scrollTo(0,0));await p.waitForFunction(old=>document.querySelector('#hero-surface').toDataURL()!==old,offscreen,{timeout:5000});
+   await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(150);
+   const reduced=await img();await p.waitForTimeout(350);assert.equal(await img(),reduced,'Motion preference stops drawing');
    await p.emulateMedia({reducedMotion:'no-preference'});
+  }else{
+   await p.waitForTimeout(350);assert.equal(await img(),original,'No autoplay in reduced-motion mode');
+   await spin.click();assert.ok(await img()!==original,'Manual static step changes angle');
+   const changed=await img();await p.waitForTimeout(350);assert.equal(await img(),changed);
   }
   await p.setViewportSize({width:390,height:844});await p.reload();await spin.waitFor();
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:dir+'/home-mobile-'+reducedMotion+'.png',fullPage:true});
@@ -48,6 +55,6 @@ try{
   results.push({reducedMotion,heroChanged:true,stops:true,mobileNoOverflow:true,busySelector:busy.animation,pixelsUnchanged:true,pageErrors:errors});
   await p.close();
  }
- await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_MOTION_CONTRACT_HOSTED',browser:browser.version(),results,scope:'Actual home rotation and reduced-motion cancellation, 390px layout, CSS state probe and unchanged result pixels. Not physical GPU or user timing evidence.'},null,2));
- console.log('Motion contract passed: bounded real sample rotation, reduced motion, mobile layout, busy-state feedback and unchanged preview pixels.');
+ await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_MOTION_CONTRACT_HOSTED',browser:browser.version(),results,scope:'Actual autoplay, pause/resume, offscreen suspension and reduced-motion cancellation, 390px layout, CSS state probe and unchanged result pixels. Not physical GPU or user timing evidence.'},null,2));
+ console.log('Motion contract passed: visible-only automatic sample rotation, reduced motion, mobile layout, busy-state feedback and unchanged preview pixels.');
 }finally{await browser?.close();server.kill()}

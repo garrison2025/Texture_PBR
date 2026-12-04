@@ -1,5 +1,7 @@
 name: One-time motion candidate
 on:
+  push:
+    branches: [release/v23-auto-hero-rotation-20261204]
   workflow_dispatch:
 permissions:
   contents: read
