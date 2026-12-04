@@ -14,9 +14,9 @@ const request=async (path,origin=base)=>{const r=await fetch(new URL(path,origin
 const assets=(await fs.readdir('public')).filter(name=>/\.(mjs|css|svg)$/.test(name)).sort();
 // Wait for the complete deployment, not only an unchanged editor entry point.
 const expected=new Map(await Promise.all(assets.map(async name=>[name,hash(await fs.readFile('public/'+name))])));
-const verifyMissing=async path=>{
- const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});
- assert.equal(r.status,404,path+' should return a real HTTP 404');
+const verifyMissing=async (path,origin=base)=>{
+ const r=await fetch(new URL(path,origin),{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'cache-control':'no-cache'}});
+ assert.equal(r.status,404,origin.origin+path+' should return a real HTTP 404');
  assert.match(await r.text(),/<h1>Page not found<\/h1>/);
 };
 const configuredWait=Number(process.env.PREVIEW_DEPLOY_WAIT_MS||150000);
@@ -28,7 +28,7 @@ for(let attempt=0;;attempt++){
   if(configuredApex)await requirePreviewRevision(await request('/build-revision.json',configuredApex),expectedCommit);
   await Promise.all(assets.map(async name=>{const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),name+' version mismatch')}));
   if(configuredApex)await Promise.all(assets.map(async name=>{const remote=await request('/'+name,configuredApex);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),'Apex '+name+' version mismatch')}));
-  await Promise.all([...(publicIndex?[]:['/sitemap.xml']),'/ads.txt','/__release-check-missing-route__/'].map(verifyMissing));
+  await Promise.all([...(publicIndex?[]:['/sitemap.xml']),'/ads.txt','/__release-check-missing-route__/'].map(path=>verifyMissing(path)));
   if(publicIndex){const mode=await (await request('/publication-mode.json',configuredApex)).json();assert.equal(mode.mode,'AD_FREE_PUBLIC_INDEX');assert.equal(mode.ads,false);assert.equal(mode.isolatedProduction,false)}
   for(const name of assets)console.log('Asset matches repository:',name);
   break;
@@ -80,5 +80,26 @@ if(configuredApex){
  for(const route of allPaths){const response=await request(route,configuredApex);const row=[...seo.productRoutes,...seo.auxiliaryPaths].find(x=>x.path===route);if(publicIndex)assert.doesNotMatch(response.headers.get('x-robots-tag')||'',/noindex/i);else assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const h=await response.text();assert.match(h,publicIndex&&row.indexable?/name="robots" content="index,follow"/:/name="robots" content="noindex,follow"/);assert.ok(h.includes('rel="canonical" href="'+configuredApex.origin+route+'"'),route+' apex canonical mismatch')}
  assert.match(await (await request('/robots.txt',configuredApex)).text(),publicIndex?/Allow: \//:/Disallow: \//);
  if(publicIndex){const sitemap=await (await request('/sitemap.xml',configuredApex)).text(),expected=[...seo.productRoutes,...seo.auxiliaryPaths].filter(x=>x.indexable).map(x=>configuredApex.origin+x.path);assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort(),expected.sort());assert.match(sitemap,/<image:image>/);console.log('Ad-free apex index eligibility and sitemap verified; actual Google indexing not certified.')}
+ // A matching build revision does not guarantee that the apex serves its new
+ // static examples (edge rules can handle files or paths differently).
+ await Promise.all(['/ads.txt','/__release-check-missing-route__/'].map(path=>verifyMissing(path,configuredApex)));
+ for(const [dir,previewManifest] of [['guide-examples',gm],['tool-examples',tm]]){
+  const manifest=await (await request('/'+dir+'/manifest.json',configuredApex)).json();
+  assert.deepEqual(manifest,previewManifest,dir+' apex manifest differs from verified preview');
+  for(const entry of Object.values(previewManifest.records)){
+   const response=await request(entry.url,configuredApex);
+   assert.match(response.headers.get('content-type')||'',/^image\/png(?:\s*;|$)/i);
+   assert.equal(hash(Buffer.from(await response.arrayBuffer())),entry.sha256,entry.url+' apex PNG does not match its manifest');
+  }
+ }
+ for(const [route,entry] of Object.entries(tm.routes)){
+  const body=await (await request(route,configuredApex)).text();
+  assert.ok(body.includes('id="worked-example"')&&body.includes('/tool-examples/manifest.json'),route+' apex worked example missing');
+  for(const id of entry.ids){
+   const url=tm.records[id].url;
+   assert.ok(body.includes('src="'+url+'"')&&body.includes('href="'+url+'"'),route+' apex example image or download missing: '+id);
+  }
+ }
+ console.log('Apex HTTP: real 404, no ads.txt, 60 PNG payload checksums and 28 worked-example download pages verified.');
  console.log('Configured apex HTTPS: matching revision/assets, 52 canonical HTML paths, brand, motion control, supplied contact and noindex safety verified. Mail receipt, isolated workspace and production index not certified.');
 }
