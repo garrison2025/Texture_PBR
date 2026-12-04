@@ -345,8 +345,8 @@
     "reviewer": "Texture & PBR authorized project operator (self-identified in direct user confirmation)",
     "checkedAt": "2026-12-04",
     "scope": "source, mark, generated assets and commercial output grant",
-    "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
-    "approvalEvidence": "docs/output-rights-ui-renewal-20261204.md — verbatim direct operator renewal on 2026-12-04, original scope unchanged; preapproval technical inventory run 47267003186 artifact 15809511669."
+    "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+    "approvalEvidence": "docs/output-rights-worked-examples-renewal-20261204.md — direct operator reply 可以, 2026-12-04. Candidate 47289514165, artifact 15819872498."
   },
   "outputPolicy": {
     "status": "SCOPED_PERMISSION_IMPLEMENTED",

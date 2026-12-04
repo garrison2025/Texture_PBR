@@ -928,7 +928,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "Texture Blender – Mix Textures with Masks & Layers",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -944,17 +944,18 @@
         "limitation": "No guarantee of physical material mixing. Need visible original input/output pair.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -970,7 +971,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "Batch Texture Converter – Resize, Convert & Export ZIP",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -986,17 +987,18 @@
         "limitation": "Not a general model converter, DDS or AI upscaler.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -1162,7 +1164,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1178,17 +1180,18 @@
         "limitation": "Not a shader certification; use non-color settings.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -1228,7 +1231,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1244,17 +1247,18 @@
         "limitation": "Separate from atlas optimization and AI sprite creation; do not claim every engine importer.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -1269,7 +1273,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1285,17 +1289,18 @@
         "limitation": "Disk encoding is not GPU BC/ASTC compression.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -1310,7 +1315,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "Texture Memory Calculator – GPU Formats & Mipmaps",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1326,17 +1331,18 @@
         "limitation": "No measured driver allocation; numeric example instead of input/output images.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     },
     {
@@ -1381,7 +1387,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
+      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
       "fallbackTitle": "3D Material Preview – View PBR Maps with Lighting & UVs",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1397,17 +1403,18 @@
         "limitation": "Not physical renderer equivalence or 3D model import.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
         "serpRank": null,
         "exampleCandidate": {
-          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
-        }
+        },
+        "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
     }
   ],

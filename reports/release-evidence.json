@@ -1835,7 +1835,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1849,7 +1849,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
       "platforms": [
         "Android",
         "iOS"
@@ -1867,7 +1867,7 @@
       "scope": "Seven U intents based on public functional pages and current source regression; no numerical keyword metrics or SERP ranks. No public index permission; 33 remaining product task reviews still pending, 108 US SERP rows pending."
     },
     "originalWorkedExamplesCandidate20261204": {
-      "state": "PASS_TECHNICAL_CANDIDATE_OWNER_APPROVAL_PENDING",
+      "state": "PASS_TECHNICAL_OPERATOR_APPROVED_PENDING_MAIN_REGRESSION",
       "run": 47289514165,
       "job": 144894251920,
       "commit": "6da4f62489705a1ec43176af561f602d4dbc701b",
@@ -1879,7 +1879,25 @@
       "totalGeneratedPNGs": 366,
       "distributionImageFiles": 367,
       "archiveIndependentReview": "All 22 archived PNGs independently decoded, actual size and bit depth verified, all SHA256 exact.",
-      "scope": "No published or production approval. Current rights fingerprint remains old; explicit operator renewal needed. Existing runtime public files unchanged. Existing competitor and mobile waiver evidence tied to old rights snapshot must be explicitly re-bound to new snapshot after rights approval, without claiming new tests."
+      "scope": "22 original examples technically verified and operator-approved for current snapshot. Main/online tests separate; no indexing approval.",
+      "approvalEvidence": "docs/output-rights-worked-examples-renewal-20261204.md"
+    },
+    "snapshotRenewal20261204": {
+      "state": "APPROVED_RUNTIME_UNCHANGED",
+      "previousFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "approvalEvidence": "docs/output-rights-worked-examples-renewal-20261204.md",
+      "operatorReply": "可以",
+      "oldInventoryArtifact": 15809511669,
+      "oldInventoryZipSHA256": "b33b0944d77a7c53610c385b1ea8055d304db3fb604b542631f1ce403e725fbc",
+      "candidateInventoryArtifact": 15819872498,
+      "candidateZipSHA256": "28efed662e54263dd4cdc9a190d6e0dda62e48cfd6d9cbef7138dbee05f918dc",
+      "identicalPublicSourceFiles": 42,
+      "changedGrantInputs": [
+        "scripts/build.mjs",
+        "scripts/tool-examples.mjs"
+      ],
+      "scope": "Independent archived source hash comparison, not new hardware or native-engine certification."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
