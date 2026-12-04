@@ -13,7 +13,7 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
  await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  const initialBase=await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL());
  await p.locator('#maplist button').filter({hasText:/^normal$/}).click();const initialNormal=await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL());
- await p.locator('#variantHue').fill('90');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ await p.locator('#variantHue').fill('90');await p.locator('#generate').click();await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  await p.locator('#maplist button').filter({hasText:/^base$/}).click();assert.notEqual(await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL()),initialBase);
  await p.locator('#maplist button').filter({hasText:/^normal$/}).click();assert.equal(await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL()),initialNormal,'Color variant must not alter data maps');
  const beforeLight=await p.locator('#sphere:visible, #sphere-fallback:visible').evaluate(c=>c.toDataURL());await p.locator('#lightPreset').selectOption('studio');assert.notEqual(await p.locator('#sphere:visible, #sphere-fallback:visible').evaluate(c=>c.toDataURL()),beforeLight);
