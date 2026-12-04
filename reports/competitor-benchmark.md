@@ -155,3 +155,7 @@ Local sRGB interpretation of Snowman: 39.24% coverage, mean 26.65°, P95 50.11°
 
 ## Final task-by-task closeout (2026-12-04)
 See competitor-final-task-matrix-20261204.json for ten distinct task states, sources and restrictions. Supplemental independent MIT Materialize CLI test configured for three original images × three repetitions. No original Windows Materialize or Vextrude approval claimed. See docs/four-light-physical-capture-protocol.md and docs/output-rights-confirmation-checklist.md. Required production gates unchanged.
+
+
+## Independent PBR comparison result (2026-12-04)
+Run 47255801089, archive 15803848907: 3 matched original base-color inputs, 3 repetitions per product, 108 actual PNG SHA-256 verified; all output sets repeat-stable; local map locking/restoration and ZIP checked. Mesa software Vulkan, independent MIT CLI, not original Windows Materialize. Actual sphere sheets show similar brick, different stone/metal relief/specular appearance; no measured physical equivalence. Full competitor gate unchanged. Balanced-photo first run failed before input acquisition (container missing ensurepip); retry on host with original pinned input verification.

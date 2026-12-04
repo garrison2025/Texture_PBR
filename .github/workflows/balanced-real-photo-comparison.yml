@@ -9,9 +9,6 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
-      options: --ipc=host
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -32,6 +29,7 @@ jobs:
           node scripts/verify-balanced-photo-pins.mjs ${{ matrix.object }}
       - run: npm run build
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install chromium
       - run: node scripts/compare-real-photometric-reference.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

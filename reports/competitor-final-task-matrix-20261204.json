@@ -64,9 +64,10 @@
       "reference": "Vextrude / Materialize",
       "state": "PARTIAL",
       "runs": [
-        46862197791
+        46862197791,
+        47255801089
       ],
-      "limitation": "Vextrude 1 reference run; separate MIT Materialize CLI comparison newly configured, not original Materialize."
+      "limitation": "Vextrude 1 reference run; independent MIT Materialize CLI 3 original inputs × 3 repeats, 108 actual output SHA256 checked, local lock/restore and ZIP pass. Original Materialize and Vextrude full comparison not certified."
     },
     {
       "task": "normal-editor",

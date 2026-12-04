@@ -1257,6 +1257,27 @@
       },
       "realDevices": "NOT_RUN",
       "scope": "No authority to assert ownership or use actual device, no purchased domain, account administration unavailable. Do not lower or change required release states."
+    },
+    "materializeCli20261204": {
+      "state": "OBSERVED_SUPPLEMENTAL_NOT_EQUIVALENT",
+      "run": 47255801089,
+      "artifact": 15803848907,
+      "commit": "25a1d606ea42e5bbf92673d8c06d446cbbe0c8ac",
+      "zipSHA256": "8317a8398610880ed24a8a9aceeaa86cdbaca7b26c9140724f3c89966e60927e",
+      "reference": {
+        "name": "Materialize CLI (independent MIT reimplementation)",
+        "commit": "807ca8663feb665b569919b03334e1ccc7753e7f",
+        "license": "MIT",
+        "environment": "Mesa CPU Vulkan"
+      },
+      "inputCount": 3,
+      "repeatsPerProduct": 3,
+      "outputDigestsVerified": 108,
+      "stableAllCases": true,
+      "localLockRestore": "PASS",
+      "localZip": "PASS",
+      "visualObservation": "Actual sphere sheets inspected: brick similar; stone and metal reference has stronger apparent relief/specular contrast; ours retains conservative dielectric default on unknown albedo. Reference sphere assumes GL, physical parity not verified. No automatic inference of metallic from color is certified.",
+      "scope": "Same original base color, independent tool execution, different output channels and default algorithms. No original Windows Materialize or Vextrude full PASS."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
