@@ -1,4 +1,6 @@
-import {material,shadeSphere,maps,scalar,shadePBRSphere} from './engine.mjs';
+import {material} from './engine.mjs';
+import {structuredMaterial,structuredMaps} from './recipes.mjs';
+import {renderMaterial,activeSurface} from './preview.mjs';
 const root=document.documentElement,theme=document.querySelector('#theme');
 function applyTheme(value){root.dataset.theme=value==='light'?'light':'dark';theme?.setAttribute('aria-pressed',String(root.dataset.theme==='light'));theme?.setAttribute('title',root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}
 try{applyTheme(localStorage.getItem('theme'))}catch{applyTheme('dark')}
@@ -33,60 +35,50 @@ function show(canvas,data){canvas.getContext('2d').putImageData(new ImageData(da
 for(const canvas of document.querySelectorAll('[data-material]'))show(canvas,material(canvas.dataset.material,canvas.width,canvas.height,42,0));
 const hero=document.querySelector('#hero-surface');
 if(hero){
- const spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)'),selector=document.querySelector('#hero-material'),lighting=document.querySelector('#hero-light');
- const samples=new Map();let sample='brick',light=.4,img;
- function pick(key){if(!samples.has(key)){const base=material(key,192,192,42,0),m=maps(base,2);if(key==='metal')m.metallic=scalar(new Float32Array(192*192).fill(.9),192,192);samples.set(key,m)}sample=key;img=samples.get(key)}pick(sample);
- const context=hero.getContext('2d'),scratch=document.createElement('canvas');
- let angle=.4,timer=null,previous=0,paused=false,interval=1000/16,scale=.5,drag=null;
- const inView=()=>{const r=hero.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+ const spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)'),selector=document.querySelector('#hero-material'),lighting=document.querySelector('#hero-light'),quality=document.querySelector('#hero-quality'),status=document.querySelector('#hero-render-status');
+ let sample='brick',img=null,sampleKey='',angle=.12,timer=null,previous=0,paused=false,drag=null,lastCost=0,renderer='webgl2';
+ const inView=()=>{const r=activeSurface(hero).getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
  const eligible=()=>!!spin&&!paused&&!motion.matches&&!document.hidden&&!drag&&inView();
- function draw(full=false){
-  const resolution=full?.65:scale;
-  const w=Math.round(hero.width*resolution),h=Math.round(hero.height*resolution);
-  if(scratch.width!==w||scratch.height!==h){scratch.width=w;scratch.height=h}
-  show(scratch,shadePBRSphere(img,w,h,{rotation:light+angle,repeat:1,roughness:sample==='metal'?.35:.68}));
-  context.imageSmoothingEnabled=true;context.drawImage(scratch,0,0,hero.width,hero.height);
+ function pick(key){
+  const rect=activeSurface(hero).getBoundingClientRect(),mode=quality?.value||'auto';
+  const limit=mode==='ultra'?1024:mode==='standard'||rect.width<400&&mode==='auto'?512:768;
+  if(sampleKey===key+':'+limit&&img)return;
+  const base=structuredMaterial(key,limit,limit,42,0,1,{});
+  if(!base)throw Error('Unknown procedural sample');
+  img=structuredMaps(base,3);sampleKey=key+':'+limit;sample=key;hero.dataset.sampleResolution=String(limit);
  }
- function label(){
-  if(!spin)return;
-  spin.textContent=motion.matches?'Rotate sample':paused?'Resume rotation':'Pause rotation';
-  spin.setAttribute('aria-pressed',String(!motion.matches&&!paused));
+ function report(message){renderer=message.startsWith('WebGL2')?'webgl2':'cpu';if(status)status.textContent=message.replace(' · GGX diagnostic preview','');}
+ function draw(moving=false){
+  if(!img)return;
+  const t=performance.now();
+  report(renderMaterial(hero,img,{quality:quality?.value||'auto',moving,rotation:.4,uvOffset:angle,repeat:1,shape:0,roughness:.6,lightPreset:lighting?.value||'studio',onStatus:report}));
+  lastCost=performance.now()-t;
  }
- function stop(){if(timer!==null)clearTimeout(timer);timer=null;previous=0}
- function schedule(delay){if(timer===null)timer=setTimeout(tick,delay)}
- function tick(){
+ function label(){if(!spin)return;spin.textContent=motion.matches?'Rotate sample':paused?'Resume rotation':'Pause rotation';spin.setAttribute('aria-pressed',String(!motion.matches&&!paused))}
+ function stop(){if(timer!==null)cancelAnimationFrame(timer);timer=null;previous=0}
+ function schedule(){if(timer===null)timer=requestAnimationFrame(tick)}
+ function tick(now){
   timer=null;if(!eligible()){stop();return}
-  const now=performance.now(),dt=previous?Math.min(150,now-previous):interval;
-  previous=now;angle=(angle+dt/14000)%1;
-  const begin=performance.now();draw();const cost=performance.now()-begin;
-  // Bound CPU work; yield between draws. Do not rely on the browser's rAF
-  // clock resuming after page focus or a static orientation change.
-  if(cost>22){scale=Math.max(.35,scale-.05);interval=Math.min(200,Math.max(interval,cost*3))}
-  schedule(Math.max(16,interval-cost));
+  const interval=renderer==='cpu'?Math.max(100,Math.min(300,lastCost*2)):1000/30;
+  if(!previous||now-previous>=interval){
+   const dt=previous?Math.min(250,now-previous):interval;previous=now;angle=(angle+dt/14000)%1;draw(true);
+  }
+  schedule();
  }
- function sync(){
-  label();if(!eligible()){stop();return}
-  if(timer===null){previous=0;schedule(0)}
- }
- draw(true);
- if(selector){selector.disabled=false;selector.onchange=()=>{pick(selector.value);hero.setAttribute('aria-label','Procedural '+sample+' PBR diagnostic sphere');draw(true)}}
- if(lighting){lighting.disabled=false;lighting.onchange=()=>{light=Number(lighting.value);draw(true)}}
- hero.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,angle};stop();hero.setPointerCapture(e.pointerId)});
- hero.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;angle=((drag.angle+(e.clientX-drag.x)/hero.clientWidth)%1+1)%1;draw()});
- for(const type of ['pointerup','pointercancel','lostpointercapture'])hero.addEventListener(type,()=>{if(drag){drag=null;sync()}});
+ function sync(){label();if(!eligible()){stop();return}schedule()}
+ pick(sample);draw();
+ if(selector){selector.disabled=false;selector.onchange=()=>{pick(selector.value);const text='Procedural '+sample+' PBR diagnostic sphere';hero.setAttribute('aria-label',text);activeSurface(hero).setAttribute('aria-label',text);draw(!paused&&!motion.matches)}}
+ if(lighting){lighting.disabled=false;lighting.onchange=()=>draw(!paused&&!motion.matches)}
+ if(quality){quality.disabled=false;quality.onchange=()=>{pick(sample);draw(!paused&&!motion.matches)}}
+ const surface=hero.parentElement;
+ surface.addEventListener('pointerdown',e=>{if(e.button!==0||e.target!==activeSurface(hero))return;drag={id:e.pointerId,x:e.clientX,angle};stop();e.target.setPointerCapture(e.pointerId)});
+ surface.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;angle=((drag.angle+(e.clientX-drag.x)/Math.max(1,activeSurface(hero).clientWidth))%1+1)%1;draw(true)});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,()=>{if(drag){drag=null;draw();sync()}});
  if(spin){
-  spin.disabled=false;
-  spin.addEventListener('click',()=>{
-   if(motion.matches){angle=(angle+.125)%1;draw(true);return}
-   paused=!paused;stop();label();
-   if(paused)draw(true);else if(eligible()){angle=(angle+.0125)%1;draw();schedule(interval)}
-  });
-  const observer=new IntersectionObserver(sync,{threshold:0});
-  observer.observe(hero);
-  motion.addEventListener('change',()=>{sync();if(motion.matches)draw(true)});
-  document.addEventListener('visibilitychange',sync);
-  window.addEventListener('pagehide',stop);
-  window.addEventListener('pageshow',sync);
+  spin.disabled=false;spin.addEventListener('click',()=>{if(motion.matches){angle=(angle+.125)%1;draw();return}paused=!paused;stop();label();if(paused)draw();else if(eligible()){angle=(angle+.0125)%1;draw(true);schedule()}});
+  const observer=new IntersectionObserver(sync,{threshold:0});observer.observe(surface);
+  motion.addEventListener('change',()=>{sync();if(motion.matches)draw()});document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',stop);window.addEventListener('pageshow',sync);
   sync();
  }
 }

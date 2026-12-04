@@ -1834,7 +1834,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+      "sourceFingerprint": "8d520026a7f5076a915f2ab7f7994c5cb0139d9bdf9e6efe4af848c9e8d32110",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1849,7 +1849,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+      "sourceFingerprint": "8d520026a7f5076a915f2ab7f7994c5cb0139d9bdf9e6efe4af848c9e8d32110",
       "platforms": [
         "Android",
         "iOS"
@@ -1905,7 +1905,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+      "sourceFingerprint": "8d520026a7f5076a915f2ab7f7994c5cb0139d9bdf9e6efe4af848c9e8d32110",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1973,7 +1973,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以，按照你说的来",
       "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
-      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+      "sourceFingerprint": "8d520026a7f5076a915f2ab7f7994c5cb0139d9bdf9e6efe4af848c9e8d32110",
       "domain": "https://texturemaptools.com",
       "ads": false,
       "isolatedProduction": false,
@@ -2028,6 +2028,17 @@
       "candidateMaterialQuality": "PASS",
       "candidateStaticAndStreamedColorVariant": "PASS",
       "candidatePublication": "BLOCKED_STALE_SNAPSHOT",
+      "externalConfiguration": "UNVERIFIED"
+    },
+    "hdPreviewUpgrade20261205": {
+      "sourceFingerprint": "8d520026a7f5076a915f2ab7f7994c5cb0139d9bdf9e6efe4af848c9e8d32110",
+      "previousFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+      "candidateCommit": "9752b4cfde6e77042cd1ed2ac749f406d00781bf",
+      "browserRun": 47448791976,
+      "artifact": 15901438700,
+      "approvalEvidence": "docs/hd-preview-release-20261205.md",
+      "candidateState": "PASS_HOSTED_HD",
+      "scope": "12-category, 39-surface DPR browser comparison and unchanged export bytes; existing conditional grant and ad-free index policy unchanged",
       "externalConfiguration": "UNVERIFIED"
     }
   },

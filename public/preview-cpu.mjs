@@ -4,7 +4,7 @@ export function shadeDiagnostic(maps,w=192,h=192,settings={}){
  settings=diagnosticView(settings);
  const out=rgb(w,h),radius=Math.min(w,h)*.41,pi=Math.PI,rotation=settings.rotation??.3,roughScale=settings.roughness??.6,exposure=settings.exposure??1;
  const unit=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return [x/l,y/l,z/l]},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],L=unit(Math.cos(rotation*2*pi)*.7,settings.elevation,Math.sin(rotation*2*pi)*.65+.45),H=unit(L[0],L[1],L[2]+1);
- const get=(key,u,v,c,fallback)=>{const m=maps[key];return m?m.data[(Math.min(m.height-1,Math.floor(v*m.height))*m.width+Math.min(m.width-1,Math.floor(u*m.width)))*4+c]/255:fallback};
+ const get=(key,u,v,c,fallback)=>{const m=maps[key];if(!m)return fallback;const x=u*m.width-.5,y=v*m.height-.5,X=Math.floor(x),Y=Math.floor(y),fx=x-X,fy=y-Y,w=m.width,h=m.height,x0=mod(X,w),x1=mod(X+1,w),y0=mod(Y,h),y1=mod(Y+1,h),a=m.data;return ((a[(y0*w+x0)*4+c]*(1-fx)+a[(y0*w+x1)*4+c]*fx)*(1-fy)+(a[(y1*w+x0)*4+c]*(1-fx)+a[(y1*w+x1)*4+c]*fx)*fy)/255};
  const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const px=(x+.5-w/2)/radius,py=(h/2-y-.5)/radius,rr=px*px+py*py,i=(y*w+x)*4,shape=settings.shape??0;

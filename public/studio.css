@@ -224,3 +224,16 @@
 #maplist .workflow-next button[aria-pressed=true]{border-color:var(--accent);background:var(--raised)}
 .slot-row small{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:800px){#recipe-library,#pbr-tuning,#relief-details{padding:10px}#maplist .workflow-next button{min-height:60px}.hero .actions{flex-wrap:wrap}}
+
+/* HD render backing dimensions must not change layout geometry. */
+.hero-visual canvas{height:auto;aspect-ratio:13 / 8;image-rendering:auto}.renderbox canvas{height:auto;aspect-ratio:1;image-rendering:auto}#hero-surface-fallback{cursor:grab;touch-action:pan-y}.hero-controls{gap:8px 12px}.hero-controls label{min-width:0}#hero-render-status{font-variant-numeric:tabular-nums;letter-spacing:.15px}
+
+/* Preserve readable labels and full-width selects on compact Material Lab controls. */
+@media(max-width:800px){
+ .hero-visual .visual-bottom{display:block}
+ .hero-visual #hero-render-status{display:block;margin-bottom:10px}
+ .hero-visual .hero-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .hero-visual .hero-controls label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;font-size:11px;letter-spacing:.1px;white-space:normal;overflow-wrap:normal;word-break:normal}
+ .hero-visual .hero-controls select{width:100%;min-width:0;max-width:100%;font-size:12px}
+ .hero-visual .hero-spin{width:100%;min-width:0;align-self:end;white-space:normal;overflow-wrap:normal;letter-spacing:0}
+}
