@@ -1,0 +1,34 @@
+name: One-time motion candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  motion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node scripts/verify.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install chromium
+      - run: node scripts/motion-browser.mjs
+      - name: Observe public domain binding (not a publication gate)
+        run: node scripts/domain-binding-probe.mjs
+      - run: |
+          node -e 'const r=require("./maintenance-results/rights-inventory.json");console.log("MOTION_CANDIDATE "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,problems:r.problems,generatedImages:r.generatedImages}));'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: motion-candidate
+          path: |
+            test-results/motion/
+            maintenance-results/rights-inventory.json
+            test-results/domain-binding.json
+          retention-days: 14

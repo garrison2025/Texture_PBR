@@ -94,3 +94,8 @@ docs/output-rights-worked-examples-renewal-20261204.md records explicit renewal 
 ## Final practical closeout — 2026-12-04
 
 Operator explicitly approved docs/final-practical-closeout-approval-20261204.md. Final candidate route decisions: 34 eligible and 6 noindex products; 9 eligible and 3 noindex support pages. Actual US SERP unrun is now advisory; preserve strict importer and reject invalid evidence. Desktop/native hardware tests advisory only. Branch protection advisory for monthly health; optional repair guard unchanged. Account-wide free-plan protection managed centrally, not certified. Domain deferred; preview noindex/ad-free. No new acceptance tasks or recurring service.
+
+
+## Motion and bound apex — 2026-12-04
+
+See docs/motion-domain-release-approval-20261204.md. Operator approved merge/launch, apex and contact supplied. Candidate UI/brand tests PASS; apex actual HTTPS 200 previous main, www/studio DNS absent, MX present but receipt unverified. Existing Pages ad-free/noindex deployment only until actual two-origin release gates close. New approved snapshot 66d3777b608c27c3f9855d85c73a0c4d6bb05f56dcaf9227d34ca80368d0df47. No further changes to historical algorithm evidence.

@@ -138,3 +138,46 @@
 
 /* Clip the rounded frame without making it a scroll container. Sticky panel and mobile navigation follow document scrolling. */
 .studio{overflow:clip}
+
+
+/* Motion system: bounded entry motion, user-controlled sample rotation and
+   processing feedback. Never animate the actual texture-result pixels. */
+:root{--motion-fast:140ms;--motion-standard:220ms;--motion-enter:440ms;--ease-out:cubic-bezier(.22,1,.36,1);--ease-ui:cubic-bezier(.2,.75,.25,1)}
+.hero-visual{position:relative}
+.visual-bottom{align-items:center;flex-wrap:wrap}
+.hero-spin{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 12px;font-size:11px;letter-spacing:.15px;font-weight:650;white-space:nowrap}
+.hero-spin::before{content:'↻';display:inline-block;font-size:16px;line-height:1}
+.hero-spin[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.statusbar{position:relative;overflow:hidden}
+.studio:has(#cancel:not(:disabled)) .statusbar:has(#status)::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent);opacity:.65;pointer-events:none}
+.studio:has(#cancel:not(:disabled)) #status:not(.error){color:var(--accent)}
+.dropzone:focus-within{border-color:var(--accent)}
+.toolcard:focus-visible,.materialcard:focus-within{border-color:var(--accent)}
+@keyframes studio-hero-arrive{from{transform:translateY(9px);opacity:.88}to{transform:translateY(0);opacity:1}}
+@keyframes studio-note-arrive{from{transform:translateY(5px);opacity:.8}to{transform:translateY(0);opacity:1}}
+@keyframes studio-busy-track{from{transform:translateX(-110%)}to{transform:translateX(315%)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-visual{animation:studio-hero-arrive var(--motion-enter) var(--ease-out) both}
+ .hero-notes>span{animation:studio-note-arrive 320ms var(--ease-out) both}
+ .hero-notes>span:nth-child(2){animation-delay:65ms}
+ .hero-notes>span:nth-child(3){animation-delay:130ms}
+ button,.primary,.secondary{transition:background-color var(--motion-fast) var(--ease-ui),border-color var(--motion-fast) var(--ease-ui),color var(--motion-fast) var(--ease-ui),filter var(--motion-fast) var(--ease-ui),transform var(--motion-fast) var(--ease-ui)}
+ .toolcard,.materialcard{transition:transform var(--motion-standard) var(--ease-out),border-color var(--motion-fast) var(--ease-ui),background-color var(--motion-fast) var(--ease-ui)}
+ .card-icon,.toolcard .arrow,.recipe-action{transition:transform var(--motion-standard) var(--ease-out)}
+ .dropzone,.viewbar button,.maplist button,.mobile-tabs button,.slot-row button,.hero-spin{transition:background-color var(--motion-fast) var(--ease-ui),border-color var(--motion-fast) var(--ease-ui),color var(--motion-fast) var(--ease-ui),transform var(--motion-fast) var(--ease-ui)}
+ button:not(:disabled):active,.primary:active,.secondary:active{transform:translateY(1px) scale(.98)}
+ .studio:has(#cancel:not(:disabled)) .statusbar:has(#status)::before{width:32%;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:studio-busy-track 1.25s linear infinite}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .toolcard:hover,.materialcard:hover{transform:translateY(-3px)}
+ .toolcard:hover .card-icon{transform:scale(1.045)}
+ .toolcard:hover .arrow,.recipe-card:hover .recipe-action{transform:translateX(3px)}
+ .primary:hover,.secondary:hover{transform:translateY(-1px)}
+}
+@media(hover:none),(pointer:coarse){
+ .toolcard:hover,.materialcard:hover,.primary:hover,.secondary:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual,.hero-notes>span,.studio:has(#cancel:not(:disabled)) .statusbar:has(#status)::before{animation:none!important;transform:none!important;opacity:1}
+ button:active,.primary:active,.secondary:active,.toolcard:hover,.materialcard:hover{transform:none!important}
+}

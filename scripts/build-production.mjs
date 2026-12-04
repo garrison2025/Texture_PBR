@@ -19,5 +19,5 @@ const images=JSON.parse(await fs.readFile(dir+'/material-previews/manifest.json'
 const terms=dir+'/terms/index.html',licenses=dir+'/licenses/index.html';
 assert.ok((await fs.readFile(terms,'utf8')).includes('without royalties or required attribution'));
 assert.ok((await fs.readFile(licenses,'utf8')).includes('conditional royalty-free permission'));
-const email=release.verifiedContact;assert.match(email,/^[^\s<>&]+@[^\s<>&]+$/);const contact=dir+'/contact/index.html';await fs.writeFile(contact,(await fs.readFile(contact,'utf8')).replace('A verified contact address has not been configured.','Contact: '+xml(email)));
+const email=release.verifiedContact;assert.match(email,/^[^\s<>&]+@[^\s<>&]+$/);const contact=dir+'/contact/index.html';assert.ok((await fs.readFile(contact,'utf8')).includes('Contact: '+xml(email)),'Configured contact must match the verified production contact');
 await fs.writeFile('dist-workspace/robots.txt','User-agent: *\nDisallow: /\n');await fs.rm('dist-workspace/sitemap.xml',{force:true});console.log('Ad-free production artifacts generated; not deployed. '+indexed.length+' approved index paths. Verify DNS, HTTPS and host-specific redirects separately.');

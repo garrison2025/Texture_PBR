@@ -107,6 +107,7 @@ jobs:
           fi
       - run: node scripts/browser-smoke.mjs
       - run: node scripts/ui-accessibility-browser.mjs
+      - run: node scripts/motion-browser.mjs
       - name: Monthly representative contracts for all 50 features (no screenshots)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/feature-contract-browser.mjs --monthly
