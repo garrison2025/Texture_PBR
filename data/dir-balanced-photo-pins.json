@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "revision": "0fa9faa5d30a995edc62383c44b0d250ca766e3f",
+  "sourceRun": 47227149916,
+  "plaster": {
+    "artifact": 15785715596,
+    "object": "DIR_pms/15_PlasterPNG",
+    "selection": [
+      36,
+      130,
+      143,
+      45
+    ],
+    "files": {
+      "light_directions.txt": "4cc992edb1569fb151732e15950f0f1cf87870319a4072035b417667dbedb35d",
+      "light_intensities.txt": "c33594caa4036405b4dc9cfa198db76b6bec5a718ae26c28d17c3277e643cf52",
+      "filenames.txt": "eb00f98b461aad01573ee19823634d8e14e401390245056cfbeb58aac46b2c9d",
+      "mask.png": "4385ed582d966d87d4611c301220dba02db40987644084c7bc1bde39dd828f19",
+      "Normal_gt.mat": "e857c3eec816d4ce24481a23e6792347d0167d8460611cbcb816c78e71a25f0f",
+      "036.png": "d68887c78b4f8995b5e0eb0611721b598cdc1f8df313d7c55ff7431b592f7b86",
+      "130.png": "432e140ad97fb7c3ffdafdac1b8c8a24ff8f8518a38aa4ff38aec5cf97452d9d",
+      "143.png": "3d40ac6aefa92ce73f04e1b5497899e0483c21433cd27fa106c6f608e8fe9667",
+      "045.png": "01ddaa0ad2e5842a28da08fae790fc79d12e40629f7cd0e899bb16cc3c7b5854"
+    }
+  },
+  "snowman": {
+    "artifact": 15784825947,
+    "object": "DIR_pms/14_SnowmanPNG",
+    "selection": [
+      37,
+      130,
+      143,
+      44
+    ],
+    "files": {
+      "light_directions.txt": "d20868536f1e1ea92c0d6c1f10e04912c830f1222614d9f576e46e14ef5269a8",
+      "light_intensities.txt": "00d8fd1f34e00fc7484b3762ebd3e9a6aeebd0c46a8b5cd74aef67f80d369b6d",
+      "filenames.txt": "eb00f98b461aad01573ee19823634d8e14e401390245056cfbeb58aac46b2c9d",
+      "mask.png": "b30b8d3b183dcf66a7d2bcc456a203a44b41adfa811f899986bf1543d3abf7eb",
+      "Normal_gt.mat": "c42cd6fef08ef2c51072f57423ffb07dd86c0200683fa67118c9f52d66408de4",
+      "037.png": "2f9351697663ff3a28c96154385d473bac9d62442d1a8b44b0a030cfa2de5bf8",
+      "130.png": "d8744b8c37cd0b9c1e7a537bbab5e32127c1ca16a85c44a152708e825eaa212a",
+      "143.png": "151dc037b1b309b8eee67695322e7c904c76e6ec1c70d01dd35b8f350bd652fe",
+      "044.png": "126fae9df5bb3688a691a47d4fd78f9b6322474c834abf0ffc96c3840239e7c4"
+    }
+  }
+}
