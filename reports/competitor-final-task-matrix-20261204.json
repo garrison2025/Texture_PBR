@@ -17,6 +17,11 @@
           47253520231
         ],
         "scope": "36 same-input cases; known analytic directional truth; retain unequal reference settings and coverage caveats."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Current 36 inputs and 216 outputs with held-out calibration, independent normal truth. Not an overall quality or speed superiority claim.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -43,6 +48,11 @@
           47273380142
         ],
         "scope": "24 identical-model independent SVD comparisons; real licensed photos and same-input reference outputs; measured error remains high, self-made near-planar capture absent."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Licensed calibrated DIR real photos replace own capture; ideal analytic P95 0.43862 degrees and matched-model SVD. Research object errors remain about 37–42 degrees P95, non-cardinal lighting, no physical accuracy certification.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -62,6 +72,11 @@
           47260626745
         ],
         "scope": "GEGL independent and IMGonline observed five licensed CC0 crops; own quality metrics on exact inputs, no claim of self-made captures or full perceptual equivalence."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Five CC0 photo-derived categories, GEGL three repeats and observed IMGonline, recorded edge metrics, same-size center/alpha checks. No universal perceptual claim; licensed sources replace self-capture.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -80,6 +95,11 @@
           47260626745
         ],
         "scope": "Exact controlled broken seam/heatmap and non-square alpha repeat; named comparator remains partial."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Exact non-square alpha repeat, broken seam diagnostic independent truth.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -102,6 +122,11 @@
           47273380142
         ],
         "scope": "Three repeated independent Blender BVH stagger/herringbone mask comparisons, no original Architextures commercial output or visual equivalence claim."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Blender independent BVH geometry replaces restricted Architextures benchmark; no photographic appearance equivalence.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -122,6 +147,11 @@
           47273380142
         ],
         "scope": "Three repeated independent Blender BVH grid and stagger masks, measured geometric dimensions, no original Architextures visual equivalence."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Blender independent BVH geometry replaces restricted Architextures benchmark; no photographic appearance equivalence.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -140,6 +170,11 @@
           47277406080
         ],
         "scope": "MIT Materialize CLI three inputs/three repeats, actual Blender packed-profile render equivalence; no original Materialize or Vextrude full task. Stone/metal appearance differences retained."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "MIT Materialize CLI and Blender actual packed render independent reference, local lock and ZIP pass; original Materialize/Vextrude full comparison not asserted; appearance differences remain.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -160,6 +195,11 @@
           47273380142
         ],
         "scope": "Three exact independent Blender vector and mask repetitions, no ShaderMap native UI or paid comparator claim."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Blender independent vector and mask exact tests replace restricted ShaderMap.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -176,6 +216,11 @@
           46862087210
         ],
         "scope": "Actual local 76 valid outputs per repetition, invalid file isolation; unequal reference download workload, no performance superiority claim."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "Local complete workload three repeats and partial actual competitor events. No equivalent workload or speed claim.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     },
     {
@@ -194,6 +239,11 @@
           46841997577
         ],
         "scope": "MIT Free Texture Packer same-input reference and 20 exact atlas reconstructions plus Phaser runtime. Original TexturePacker blocked."
+      },
+      "approvedSubstitution20261204": {
+        "state": "ACCEPTED_WITHIN_SCOPE",
+        "scope": "MIT Free Texture Packer and actual Phaser import replace named restricted TexturePacker.",
+        "approval": "docs/competitor-alternative-approval-20261204.md"
       }
     }
   ],
@@ -227,12 +277,16 @@
       "note": "Legal user-input outputs commercial use; example redistribution separate."
     }
   ],
-  "productionGate": "NOT_RUN",
+  "productionGate": "PASS_APPROVED_SCOPED_ALTERNATIVES_ONLY",
   "substitutePolicy": {
     "source": "Frozen V2.3 §10.3 (explicit written substitute evidence, no self-quality gate bypass)",
-    "decision": "Accept already observed engineering subcontracts within evidence scope; retain original reference status and overall P0 gate pending missing scope or explicit operator acceptance of specific substitutions.",
+    "decision": "Operator approved scoped lawful independent evidence for unavailable named competitors and licensed real research photographs instead of own capture, in direct reply 可以 to the stated proposal. Competitor evidence gate accepted under amendment; no claim of original named comparison or physical accuracy. Physical mobile and native imports unchanged.",
     "originalBenchmarkStatesUnchanged": true,
-    "overallGateUnchanged": true,
-    "noRepeatUnless": "New material algorithm/source fingerprint, a true new evidence source, newly authorized original comparator, or concrete regression."
+    "overallGateUnchanged": false,
+    "noRepeatUnless": "New material algorithm/source fingerprint, a true new evidence source, newly authorized original comparator, or concrete regression.",
+    "operatorApproval": "APPROVED",
+    "approvedAt": "2026-12-04",
+    "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
+    "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03"
   }
 }

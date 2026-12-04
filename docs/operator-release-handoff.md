@@ -64,3 +64,8 @@ The frozen V2.3 §10.3 explicitly permits written alternative evidence for unava
 
 Minimum genuine external inputs: (1) original four-photo controlled capture plus calibration, and five self-made seam images under §10.3; (2) actual desktop/Android/iOS with browser/device/GPU metadata, output and performance observations under §5.6; (3) if native engine verified claims are desired, properly licensed Unity/Unreal editor runs (already P1 advisory, not a blocker). BrowserStack/TestingBot free programs require actual authorized access and eligibility; no paid account or credentials requested. Existing Chromium-only standalone quick diagnostic is downloadable from [run 47285851307](https://github.com/garrison2025/Texture_PBR/actions/runs/47285851307/artifacts/15817762179); WebKit local file I/O is unsupported in this diagnostic, use real website on Safari instead. This is not a substitute for full device/website acceptance. No new runtime route, cron, paid API, or source rights changes. Do not lower publication gates or imply official compatibility.
 
+
+
+## Operator approval superseding scope-only record — 2026-12-04
+
+The operator has explicitly approved lawful independent reference substitution and licensed real research photographs in place of self-capture. See docs/competitor-alternative-approval-20261204.md and the ten approved matrix rows. The competitor-evidence gate now passes **only within approved alternative scope**. Original named results, real-photo numerical errors and physical-device/native-editor statuses remain unchanged. No further repeat benchmark needed without source changes or a concrete regression. Source fingerprint and evidence guard fail closed on stale/missing approval. This does not authorize publication or indexing.

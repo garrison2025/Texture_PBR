@@ -10,7 +10,7 @@
   "states": {
     "materialNumerical": "PASS",
     "materialVisual": "PASS",
-    "coreCompetitors": "BLOCKED",
+    "coreCompetitors": "PASS",
     "US108SERP": "NOT_RUN",
     "productionHttpsIsolation": "BLOCKED",
     "productionRollback": "BLOCKED",
@@ -1829,6 +1829,20 @@
       "artifact": 15817762179,
       "artifactZipSHA256": "8dfc09ed161840c59359742f534af578121fca78ccb4a667f2ef2c652137595f",
       "scope": "Downloaded ZIP independently checked; actual Chromium quick 3 normal and 2 packed bundle tests, no HTTP requests, JSON saved; WebKit failed with file-origin I/O, not website regression. Full offline mode and physical devices NOT_RUN. Diagnostic branch remains separate, not production."
+    },
+    "approvedCompetitorAlternatives20261204": {
+      "state": "PASS_APPROVED_SCOPED_ALTERNATIVES_ONLY",
+      "approvedAt": "2026-12-04",
+      "operatorReply": "可以",
+      "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
+      "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+      "report": "reports/competitor-final-task-matrix-20261204.json",
+      "originalNamedComparisonComplete": false,
+      "ownCaptureRequired": false,
+      "physicalAccuracyCertified": false,
+      "physicalMobileWaived": false,
+      "nativeImportsWaived": false,
+      "scope": "V2.3 §10.3 written alternatives, 10 tasks. This is the competitor-evidence gate only, not physical certification or all named comparisons passed. Existing product functional, numerical, material-visual, physical-device, SEO, domain and publication gates unchanged."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

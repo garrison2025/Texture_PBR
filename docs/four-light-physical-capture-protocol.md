@@ -10,3 +10,8 @@ Reference: NormalMap-Online four directional lights and calibrated photometric s
 
 ## Current boundary
 Existing actual research photographs: balanced Plaster coverage 87.38%, mean 18.70°, P95 41.84°; Snowman 85.43%, 17.42°, 37.43° (run 47227149916). Not self-capture and not proof of full physical correctness. The self-capture gate remains open until genuine original image files and calibration metadata exist. No synthetic image may be described as a real photo.
+
+
+## Operator amendment 2026-12-04
+
+Licensed pinned real research photos are now an authorized test-input substitute for the own-capture requirement. See [approved amendment](competitor-alternative-approval-20261204.md). This protocol remains available for optional physical accuracy research; no actual self-capture or near-planar measured ROI is claimed. The ideal synthetic P95 gate remains mandatory and research photo errors remain disclosed. Actual-device performance gate is not waived.
