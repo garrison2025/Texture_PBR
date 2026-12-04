@@ -1239,10 +1239,10 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "cbbb3fa1c29ad50bf0fb13ad02e0347debbeddf7",
-      "run": 47296787942,
+      "commit": "853224629c892a33f4e8223e4cd4f1a4d676d349",
+      "run": 47301048447,
       "state": "PASS_APEX_AND_PREVIEW_REVISION_ASSETS",
-      "scope": "Prior main actual HTTPS apex and preview 52 paths, brand, canonicals, contact, motion control and noindex. No production isolation/index or email receipt claim."
+      "scope": "Prior actual HTTPS 52 paths and source hashes; noindex/ad-free."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1702,10 +1702,10 @@
       "onlineJob": 144826914423
     },
     "previousVerifiedPreviewDeployment": {
-      "commit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
-      "run": 47291971638,
-      "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "Online preview job succeeded; complete main run still pending at observation."
+      "commit": "cbbb3fa1c29ad50bf0fb13ad02e0347debbeddf7",
+      "run": 47296787942,
+      "state": "PASS_APEX_AND_PREVIEW_REVISION_ASSETS",
+      "scope": "Prior main actual HTTPS apex and preview 52 paths, brand, canonicals, contact, motion control and noindex. No production isolation/index or email receipt claim."
     },
     "mainMonthlyDispatch20261204": {
       "state": "CANCELLED_ATTENTION_REQUIRED",
@@ -1834,7 +1834,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1842,14 +1842,14 @@
       "physicalMobileWaived": false,
       "nativeImportsWaived": false,
       "scope": "V2.3 §10.3 written alternatives, 10 tasks. This is the competitor-evidence gate only, not physical certification or all named comparisons passed. Existing product functional, numerical, material-visual, physical-device, SEO, domain and publication gates unchanged.",
-      "snapshotRenewal": "docs/auto-hero-rotation-approval-20261204.md"
+      "snapshotRenewal": "docs/competitor-polish-release-approval-20261204.md"
     },
     "operatorMobileWaiver20261204": {
       "state": "WAIVED_BY_OPERATOR",
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
       "platforms": [
         "Android",
         "iOS"
@@ -1859,7 +1859,7 @@
       "desktopGPUWaived": false,
       "hostedReferenceRun": 47278961454,
       "scope": "Only Android and iOS actual physical-device acceptance no longer blocks publication for this approved source snapshot. Actual device state remains NOT_RUN. Desktop physical GPU/browser performance remains P1 unverified. No new public compatibility claim, no 8K unlock, no reduction of functional/resource/error checks.",
-      "snapshotRenewal": "docs/auto-hero-rotation-approval-20261204.md"
+      "snapshotRenewal": "docs/competitor-polish-release-approval-20261204.md"
     },
     "domainIndependentSEOReview20261204": {
       "state": "SEVEN_INDEPENDENT_TASK_INTENTS_ACCEPTED_INDEX_HOLD",
@@ -1905,7 +1905,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1914,7 +1914,7 @@
       "accountWideQuotaScope": "ACCOUNT_ADMINISTRATION_UNVERIFIED",
       "report": "reports/final-route-decisions-20261204.json",
       "scope": "Only approved practical closeout changes. Existing functional, material, output rights, hosted browser, isolation, domain, rollback and separate publication approval gates retained.",
-      "snapshotRenewal": "docs/auto-hero-rotation-approval-20261204.md"
+      "snapshotRenewal": "docs/competitor-polish-release-approval-20261204.md"
     },
     "finalRoutePolicy20261204": {
       "state": "COMPLETE_CANDIDATE_DECISIONS",
@@ -1967,6 +1967,43 @@
         "public/shell.mjs"
       ],
       "scope": "Hosted Chromium actual auto rotation, pause/resume with continuing pixel changes, offscreen stop/reentry, reduced motion, responsive layout, simulated CSS busy feedback and unchanged tool pixels. No physical frame-rate certification. Prior runtime algorithms unchanged."
+    },
+    "adFreePublicIndex20261204": {
+      "state": "APPROVED",
+      "approvedAt": "2026-12-04",
+      "operatorReply": "可以，按照你说的来",
+      "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
+      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "domain": "https://texturemaptools.com",
+      "ads": false,
+      "isolatedProduction": false,
+      "scope": "Operator approved opening indexing in prior audit. V2.3 §6.1 no-ad fallback: only Cloudflare main build, canonical apex, exact reviewed eligibility, noindex non-apex headers, ad-free same-origin. Does not waive actual isolated advertising production or rollback/mail receipt. Actual Cloudflare header/sitemap verification pending."
+    },
+    "competitorPolish20261204": {
+      "state": "PASS_TECHNICAL_CANDIDATE_OPERATOR_APPROVED",
+      "commit": "0a7f4a1e76bde34555f082235c3f090ec226e1e7",
+      "run": 47303992482,
+      "artifact": 15826405163,
+      "artifactDigest": "sha256:26e1a361fa9f97f496abb88e911f537d31348074eed623c8633ce11fec9eae89",
+      "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
+      "previousFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "changedBoundPaths": [
+        "public/editor.mjs",
+        "public/shell.mjs",
+        "public/studio.css",
+        "scripts/build.mjs",
+        "scripts/adfree-index.mjs",
+        "scripts/build-production.mjs",
+        "src/page-content.json"
+      ],
+      "scope": "Hosted browser motion, material switching, search, zoom/expand/Escape unchanged output, responsive layout and static indexing contract PASS; worker cleanup code and actual batch limit corrected; no material algorithm changes. Remaining work: complete route-specific actual output images, export/handoff affordances, atlas stats, further mobile improvements. No native hardware claim."
+    },
+    "contactRoutingProbe20261204": {
+      "state": "SENT_RECEIPT_UNVERIFIED",
+      "address": "contact@texturemaptools.com",
+      "subject": "Texture Map Tools contact routing test 20261204-1705",
+      "scope": "Authorized test sent from connected Gmail. Search found sent message only; no actual receipt confirmed. Do not infer delivery from MX or sent status."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

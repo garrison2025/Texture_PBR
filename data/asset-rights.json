@@ -345,8 +345,8 @@
     "reviewer": "Texture & PBR authorized project operator (self-identified in direct user confirmation)",
     "checkedAt": "2026-12-04",
     "scope": "source, mark, generated assets and commercial output grant",
-    "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
-    "approvalEvidence": "docs/auto-hero-rotation-approval-20261204.md — operator direct request 合并上线 for described auto-rotation, continuing prior conditional original-output grant. Candidate 47298070545."
+    "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+    "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md — operator approved the audit implementation, same original-output grant. Candidate run 47303992482."
   },
   "outputPolicy": {
     "status": "SCOPED_PERMISSION_IMPLEMENTED",

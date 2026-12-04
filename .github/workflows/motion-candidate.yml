@@ -1,7 +1,5 @@
 name: One-time motion candidate
 on:
-  push:
-    branches: [release/v23-competitor-polish-20261204]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +20,7 @@ jobs:
       - run: npx --no-install playwright install chromium
       - run: node scripts/motion-browser.mjs
       - run: node scripts/competitor-polish-browser.mjs
-      - run: node --input-type=module -e "import {applyAdFreeIndex} from './scripts/adfree-index.mjs';await applyAdFreeIndex()"
+      - run: CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
       - run: node scripts/check-adfree-index.mjs
       - name: Observe public domain binding (not a publication gate)
         run: node scripts/domain-binding-probe.mjs
