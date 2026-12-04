@@ -72,6 +72,39 @@ for(const [id,r] of Object.entries(pm)){
 }
 console.log('Live preview: '+allPaths.length+' HTML paths, all public source assets, 8 guide and 52 tool-example PNG payloads, 28 worked examples, 84 material manifest records and index safety. No browser or production certification.');
 
+
+// Check the external hosts independently of the existing ad-free fallback.
+// They are not readiness gates for the fallback and this does not exercise CMP/ads.
+async function auditHostingEndpoints(outer,workspaceValue){
+ const path='/normal-map-generator/?alias_probe=1';
+ const alias=new URL(path,'https://www.'+outer.hostname);
+ const target=new URL(path,outer);
+ const probe=async url=>fetch(url,{redirect:'manual',signal:AbortSignal.timeout(10000),headers:{'cache-control':'no-cache'}});
+ const reason=(e)=>typeof e.cause?.code==='string'?e.cause.code:(e.name||'FETCH_FAILED');
+ await Promise.all([
+  (async()=>{
+   try{
+    const r=await probe(alias),location=r.headers.get('location');
+    const permanent=[301,308].includes(r.status)&&Boolean(location)&&new URL(location,alias).href===target.href;
+    console.log('Apex www probe:',r.status,permanent?'PERMANENT_PATH_AND_QUERY_MATCH':'NOT_VERIFIED');
+    if(r.body)await r.body.cancel();
+   }catch(e){console.log('Apex www probe: NOT_VERIFIED',reason(e))}
+  })(),
+  (async()=>{
+   if(!workspaceValue){console.log('Workspace HTTPS probe: NOT_CONFIGURED');return}
+   try{
+    const workspace=new URL(workspaceValue);
+    if(workspace.protocol!=='https:'||workspace.origin===outer.origin){console.log('Workspace HTTPS probe: INVALID_DISTINCT_HTTPS_ORIGIN');return}
+    const r=await probe(new URL('/build-revision.json',workspace));
+    const reached=r.status===200;let same=false;
+    if(reached){try{await requirePreviewRevision(r,expectedCommit);same=true}catch{}}
+    else if(r.body)await r.body.cancel();
+    console.log('Workspace HTTPS probe:',r.status,same?'MATCHING_BUILD_REVISION':'NOT_VERIFIED','(not isolation, advertising, or CMP evidence)');
+   }catch(e){console.log('Workspace HTTPS probe: NOT_VERIFIED',reason(e))}
+  })()
+ ]);
+}
+
 if(configuredApex){
  const home=await request('/',configuredApex),html=await home.text();
  if(publicIndex)assert.doesNotMatch(home.headers.get('x-robots-tag')||'',/noindex/i);else assert.match(home.headers.get('x-robots-tag')||'',/noindex/i);
@@ -102,4 +135,5 @@ if(configuredApex){
  }
  console.log('Apex HTTP: real 404, no ads.txt, 60 PNG payload checksums and 28 worked-example download pages verified.');
  console.log('Configured apex HTTPS: matching revision/assets, 52 canonical HTML paths, brand, motion control, supplied contact and noindex safety verified. Mail receipt, isolated workspace and production index not certified.');
+ await auditHostingEndpoints(configuredApex,release.workspaceOrigin);
 }
