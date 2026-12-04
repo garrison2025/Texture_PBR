@@ -5,7 +5,7 @@ const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 // The approved snapshot covers the delivered grant, its production rewrite,
 // source/dependency notices and provenance assertions, not only runtime files.
-export const grantInputPaths=Object.freeze(['scripts/guide-examples.mjs','scripts/preview-png.mjs','src/catalog.json','docs/output-license-approval.md','scripts/build.mjs','scripts/build-production.mjs','scripts/build-isolated.mjs','src/page-content.json','THIRD_PARTY_NOTICES.md','package.json','package-lock.json']);
+export const grantInputPaths=Object.freeze(['scripts/guide-examples.mjs','scripts/tool-examples.mjs','scripts/preview-png.mjs','src/catalog.json','docs/output-license-approval.md','scripts/build.mjs','scripts/build-production.mjs','scripts/build-isolated.mjs','src/page-content.json','THIRD_PARTY_NOTICES.md','package.json','package-lock.json']);
 function canonical(v){
  if(Array.isArray(v))return v.map(canonical);
  if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));
@@ -49,12 +49,13 @@ export async function verifyDistributionRights(){
  const {sources,grantInputs,fingerprint,problems,ledger}=await sourceRightsInventory();
  const pm=await read('dist/material-previews/manifest.json'),gm=await read('dist/guide-examples/manifest.json');
  assert.equal(Object.keys(pm).length,84);assert.equal(Object.keys(gm.records).length,8);
+ const tm=await read('dist/tool-examples/manifest.json');assert.equal(Object.keys(tm.routes).length,7);assert.equal(Object.keys(tm.records).length,22);
  const expectedImages=[];
  for(const [id,r] of Object.entries(pm)){
   assert.equal(r.recipeId,id);assert.equal(r.license,'Original procedural sample; not scanned');assert.equal(r.source,'Original project-generated sample');
   for(const key of ['flat','sphere','flatSmall','sphereSmall'])expectedImages.push(r[key].slice(1));
  }
- for(const r of Object.values(gm.records)){assert.match(r.source,/Original deterministic diagnostic fixture/);expectedImages.push(r.url.slice(1))}
+ for(const r of [...Object.values(gm.records),...Object.values(tm.records)]){assert.match(r.source,/Original deterministic diagnostic fixture/);expectedImages.push(r.url.slice(1))}
  const images=[];
  async function walk(dir){
   for(const entry of await fs.readdir(dir,{withFileTypes:true})){
