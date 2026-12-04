@@ -10,8 +10,12 @@
         "03"
       ],
       "proposedTitle": "Free Normal Map Generator – Image to Normal Map Online",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "normal map generator",
+      "secondaryKeywords": [
+        "normal map creator",
+        "normalmap generator",
+        "generate normal map"
+      ],
       "candidateKeywords": [
         "normal map generator",
         "normal map creator",
@@ -57,9 +61,9 @@
         "normal map textures"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Free Normal Map Generator – Image to Normal Map Online",
       "plannedPrimaryKeyword": "normal map generator",
       "plannedSecondaryKeywords": [
@@ -67,9 +71,18 @@
         "normalmap generator",
         "generate normal map"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/normal-map-converter/",
@@ -78,21 +91,30 @@
         "05"
       ],
       "proposedTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair",
-      "primaryKeyword": null,
+      "primaryKeyword": "normal map converter",
       "secondaryKeywords": [],
       "candidateKeywords": [
         "normal map converter"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair",
       "plannedPrimaryKeyword": "normal map converter",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/bump-map-generator/",
@@ -100,8 +122,12 @@
         "06"
       ],
       "proposedTitle": "Bump Map Generator – Create Grayscale Bump Textures",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "bump map generator",
+      "secondaryKeywords": [
+        "bump map maker",
+        "bump map creator",
+        "generate bump map"
+      ],
       "candidateKeywords": [
         "bump map maker",
         "bump map generator",
@@ -115,9 +141,9 @@
         "bump map texture"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Bump Map Generator – Create Grayscale Bump Textures",
       "plannedPrimaryKeyword": "bump map generator",
       "plannedSecondaryKeywords": [
@@ -125,9 +151,18 @@
         "bump map creator",
         "generate bump map"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/height-map-generator/",
@@ -135,8 +170,10 @@
         "07"
       ],
       "proposedTitle": "Height Map Generator from Images – 16-bit PNG",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "image to height map",
+      "secondaryKeywords": [
+        "heightmap generator from image"
+      ],
       "candidateKeywords": [
         "heightmap",
         "heightmap generator",
@@ -153,17 +190,26 @@
         "height mapper"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Height Map Generator from Images – 16-bit PNG",
       "plannedPrimaryKeyword": "image to height map",
       "plannedSecondaryKeywords": [
         "heightmap generator from image"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Material relief from images only; do not target terrain, DEM, elevation or world generation."
+      "planningReason": "Material relief from images only; do not target terrain, DEM, elevation or world generation.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/displacement-map-generator/",
@@ -171,25 +217,36 @@
         "08"
       ],
       "proposedTitle": "Displacement Map Generator – Height & Normal Map Conversion",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "displacement map generator",
+      "secondaryKeywords": [
+        "convert normal map to displacement map"
+      ],
       "candidateKeywords": [
         "disp map",
         "convert normal map to displacement map",
         "displacement map generator"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Displacement Map Generator – Height & Normal Map Conversion",
       "plannedPrimaryKeyword": "displacement map generator",
       "plannedSecondaryKeywords": [
         "convert normal map to displacement map"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/roughness-map-generator/",
@@ -197,8 +254,10 @@
         "09"
       ],
       "proposedTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "roughness map generator",
+      "secondaryKeywords": [
+        "create roughness map"
+      ],
       "candidateKeywords": [
         "roughness map generator",
         "create roughness map",
@@ -206,9 +265,9 @@
         "roughness texture"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss",
       "plannedPrimaryKeyword": "roughness map generator",
       "plannedSecondaryKeywords": [
@@ -216,9 +275,18 @@
         "gloss map",
         "roughness texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/metallic-map-generator/",
@@ -226,21 +294,30 @@
         "10"
       ],
       "proposedTitle": "Metallic Map Generator – Edit Metalness Masks",
-      "primaryKeyword": null,
+      "primaryKeyword": "metalness map generator",
       "secondaryKeywords": [],
       "candidateKeywords": [
         "metalness map generator"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Metallic Map Generator – Edit Metalness Masks",
       "plannedPrimaryKeyword": "metalness map generator",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/specular-map-generator/",
@@ -248,26 +325,37 @@
         "11"
       ],
       "proposedTitle": "Specular Map Generator – Edit Specular Color & Intensity",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "specular map generator",
+      "secondaryKeywords": [
+        "make specular map online"
+      ],
       "candidateKeywords": [
         "make specular map online",
         "specular map generator",
         "specular map"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Specular Map Generator – Edit Specular Color & Intensity",
       "plannedPrimaryKeyword": "specular map generator",
       "plannedSecondaryKeywords": [
         "make specular map online",
         "specular map"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/ao-map-generator/",
@@ -283,13 +371,22 @@
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
       "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO.",
       "fallbackTitle": "Ambient Occlusion Map Generator – Approximate AO from Height",
       "plannedPrimaryKeyword": "ambient occlusion",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Height-based AO approximation, not a geometry baking or general educational tool."
+      "planningReason": "Height-based AO approximation, not a geometry baking or general educational tool.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/emission-map-generator/",
@@ -297,21 +394,30 @@
         "13"
       ],
       "proposedTitle": "Emission Map Generator – Create Emissive Texture Masks",
-      "primaryKeyword": null,
+      "primaryKeyword": "emission map generator",
       "secondaryKeywords": [],
       "candidateKeywords": [
         "emission map generator"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Emission Map Generator – Create Emissive Texture Masks",
       "plannedPrimaryKeyword": "emission map generator",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/albedo-map-generator/",
@@ -331,7 +437,7 @@
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
       "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo.",
       "fallbackTitle": "Albedo Map Generator – Reduce Lighting in Color Textures",
       "plannedPrimaryKeyword": "albedo map",
       "plannedSecondaryKeywords": [
@@ -339,9 +445,18 @@
         "diffusemap",
         "albedo image"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Photo de-lighting task; distinguish definitions and renderer tutorials."
+      "planningReason": "Photo de-lighting task; distinguish definitions and renderer tutorials.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/wood/",
@@ -349,8 +464,11 @@
         "15"
       ],
       "proposedTitle": "Free Wood Textures – Seamless Wood Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "wood texture",
+      "secondaryKeywords": [
+        "seamless wood texture",
+        "wood plank texture"
+      ],
       "candidateKeywords": [
         "wood texture",
         "wood texture pbr material",
@@ -393,9 +511,9 @@
         "wood trim texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Wood Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "wood texture",
       "plannedSecondaryKeywords": [
@@ -403,9 +521,18 @@
         "wood plank texture",
         "wood texture pbr material"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/brick/",
@@ -413,8 +540,11 @@
         "16"
       ],
       "proposedTitle": "Free Brick Textures – Seamless Brick Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "brick texture",
+      "secondaryKeywords": [
+        "brick wall texture",
+        "brickwork texture"
+      ],
       "candidateKeywords": [
         "brick texture",
         "brick wall texture",
@@ -435,9 +565,9 @@
         "grey brick texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Brick Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "brick texture",
       "plannedSecondaryKeywords": [
@@ -445,9 +575,18 @@
         "brickwork texture",
         "brick textures"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/stone/",
@@ -455,8 +594,11 @@
         "17"
       ],
       "proposedTitle": "Free Stone Textures – Seamless Stone Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "stone texture",
+      "secondaryKeywords": [
+        "sandstone texture",
+        "granite texture"
+      ],
       "candidateKeywords": [
         "stone texture",
         "sandstone texture",
@@ -476,9 +618,9 @@
         "stone texture tileable"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Stone Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "stone texture",
       "plannedSecondaryKeywords": [
@@ -486,9 +628,18 @@
         "granite texture",
         "stone wall texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/metal/",
@@ -496,8 +647,11 @@
         "18"
       ],
       "proposedTitle": "Free Metal Textures – Seamless Metal Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "metal texture",
+      "secondaryKeywords": [
+        "metallic texture",
+        "stainless steel texture"
+      ],
       "candidateKeywords": [
         "metal texture",
         "metallic texture",
@@ -533,9 +687,9 @@
         "stainless steel texture seamless"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Metal Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "metal texture",
       "plannedSecondaryKeywords": [
@@ -543,9 +697,18 @@
         "stainless steel texture",
         "metal textures"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/concrete/",
@@ -553,8 +716,10 @@
         "19"
       ],
       "proposedTitle": "Free Concrete Textures – Seamless Concrete Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "concrete texture seamless",
+      "secondaryKeywords": [
+        "concrete wall texture"
+      ],
       "candidateKeywords": [
         "microtopping texture seamless",
         "concrete texture seamless",
@@ -571,18 +736,27 @@
         "tileable concrete texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Concrete Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "concrete texture seamless",
       "plannedSecondaryKeywords": [
         "microtopping texture seamless",
         "concrete wall texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/fabric/",
@@ -590,8 +764,11 @@
         "20"
       ],
       "proposedTitle": "Seamless Fabric Textures – Free Fabric Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "fabric texture seamless",
+      "secondaryKeywords": [
+        "seamless fabric texture",
+        "linen texture"
+      ],
       "candidateKeywords": [
         "cloth texture",
         "fabric textures",
@@ -612,9 +789,9 @@
         "seamless fabric textures"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Fabric Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "fabric texture seamless",
       "plannedSecondaryKeywords": [
@@ -622,9 +799,18 @@
         "linen texture",
         "fabric textures"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/grass/",
@@ -632,8 +818,10 @@
         "21"
       ],
       "proposedTitle": "Free Grass Textures – Seamless Grass Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "grass texture",
+      "secondaryKeywords": [
+        "seamless grass texture"
+      ],
       "candidateKeywords": [
         "grass texture",
         "textured grass",
@@ -646,18 +834,27 @@
         "grass tile texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Grass Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "grass texture",
       "plannedSecondaryKeywords": [
         "seamless grass texture",
         "grass textures"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/carpet/",
@@ -665,8 +862,10 @@
         "22"
       ],
       "proposedTitle": "Free Carpet Textures – Seamless Carpet Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "carpet texture",
+      "secondaryKeywords": [
+        "rug texture seamless"
+      ],
       "candidateKeywords": [
         "carpet texture",
         "rug texture",
@@ -682,9 +881,9 @@
         "seamless carpet"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Carpet Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "carpet texture",
       "plannedSecondaryKeywords": [
@@ -692,9 +891,18 @@
         "rug texture seamless",
         "texture carpet"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/leather/",
@@ -702,26 +910,38 @@
         "23"
       ],
       "proposedTitle": "Free Leather Textures – Seamless Leather Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "leather texture",
+      "secondaryKeywords": [
+        "leather texture seamless",
+        "seamless leather texture"
+      ],
       "candidateKeywords": [
         "leather texture",
         "leather texture seamless",
         "seamless leather texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Leather Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "leather texture",
       "plannedSecondaryKeywords": [
         "leather texture seamless",
         "seamless leather texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/tile/",
@@ -729,8 +949,11 @@
         "24"
       ],
       "proposedTitle": "Free Tile Textures – Seamless Tile Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "tile floor texture",
+      "secondaryKeywords": [
+        "floor tile texture",
+        "ceramic tile texture"
+      ],
       "candidateKeywords": [
         "tile floor texture",
         "floor tile texture",
@@ -747,9 +970,9 @@
         "seamless terrazzo texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Tile Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "tile floor texture",
       "plannedSecondaryKeywords": [
@@ -757,9 +980,18 @@
         "ceramic tile texture",
         "seamless tile texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/asphalt/",
@@ -767,26 +999,37 @@
         "25"
       ],
       "proposedTitle": "Free Asphalt Textures – Seamless Asphalt Texture Generator",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "asphalt texture",
+      "secondaryKeywords": [
+        "asphalt texture seamless"
+      ],
       "candidateKeywords": [
         "asphalt texture",
         "asphalt texture seamless",
         "asphalt seamless texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
       "fallbackTitle": "Asphalt Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "asphalt texture",
       "plannedSecondaryKeywords": [
         "asphalt texture seamless",
         "asphalt seamless texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/textures/plastic/",
@@ -802,13 +1045,22 @@
       "evidenceGrade": "M",
       "intentReview": "HOLD",
       "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture.",
       "fallbackTitle": "Plastic Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "recycled plastic texture",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
-      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass."
+      "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
+      "finalReview": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/seamless-texture-generator/",
@@ -816,8 +1068,12 @@
         "27"
       ],
       "proposedTitle": "Seamless Texture Generator – Make Tileable Textures Online",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "seamless texture generator",
+      "secondaryKeywords": [
+        "seamless texture creator",
+        "seamless texture maker",
+        "make seamless texture"
+      ],
       "candidateKeywords": [
         "seamless texture generator",
         "4k seamless texture generator",
@@ -838,9 +1094,9 @@
         "tilable"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Seamless Texture Generator – Make Tileable Textures Online",
       "plannedPrimaryKeyword": "seamless texture generator",
       "plannedSecondaryKeywords": [
@@ -848,9 +1104,18 @@
         "seamless texture maker",
         "make seamless texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/texture-tiler/",
@@ -858,8 +1123,10 @@
         "28"
       ],
       "proposedTitle": "Image Tiler – Tile and Repeat Textures Online",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "texture tiler",
+      "secondaryKeywords": [
+        "image tiler"
+      ],
       "candidateKeywords": [
         "image to tiles",
         "tile image",
@@ -874,18 +1141,27 @@
         "tiles generator"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Image Tiler – Tile and Repeat Textures Online",
       "plannedPrimaryKeyword": "texture tiler",
       "plannedSecondaryKeywords": [
         "image tiler",
         "tiling textures"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Repeat existing image, not image splitting or tile retail."
+      "planningReason": "Repeat existing image, not image splitting or tile retail.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/seamless-texture-checker/",
@@ -893,8 +1169,10 @@
         "29"
       ],
       "proposedTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "seamless texture checker",
+      "secondaryKeywords": [
+        "seamless pattern check"
+      ],
       "candidateKeywords": [
         "seamless texture checker",
         "seamless pattern check",
@@ -902,18 +1180,27 @@
         "seamless checker"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats",
       "plannedPrimaryKeyword": "seamless texture checker",
       "plannedSecondaryKeywords": [
         "seamless pattern check",
         "seamless file checker"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/texture-blender/",
@@ -927,12 +1214,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "Texture Blender – Mix Textures with Masks & Layers",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -956,6 +1243,15 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     },
     {
@@ -970,12 +1266,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "Batch Texture Converter – Resize, Convert & Export ZIP",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -999,6 +1295,15 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     },
     {
@@ -1009,8 +1314,11 @@
         "38"
       ],
       "proposedTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "noise texture generator",
+      "secondaryKeywords": [
+        "noise map generator",
+        "perlin noise seamless"
+      ],
       "candidateKeywords": [
         "noise map generator",
         "noise texture generator",
@@ -1019,9 +1327,9 @@
         "seamless noise texture"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise",
       "plannedPrimaryKeyword": "noise texture generator",
       "plannedSecondaryKeywords": [
@@ -1029,9 +1337,18 @@
         "perlin noise seamless",
         "cloud noise texture"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/voronoi-generator/",
@@ -1047,13 +1364,22 @@
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
       "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation.",
       "fallbackTitle": "Voronoi Generator – Tileable Cells & Distance Fields",
       "plannedPrimaryKeyword": "voronoi tessellation generator",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/camouflage-pattern-generator/",
@@ -1061,8 +1387,12 @@
         "39"
       ],
       "proposedTitle": "Camouflage Pattern Generator – Custom Tileable Camo",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "camouflage pattern generator",
+      "secondaryKeywords": [
+        "camo generator",
+        "camouflage generator",
+        "camo maker"
+      ],
       "candidateKeywords": [
         "camo generator",
         "camouflage generator",
@@ -1073,9 +1403,9 @@
         "custom camouflage patterns"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Camouflage Pattern Generator – Custom Tileable Camo",
       "plannedPrimaryKeyword": "camouflage pattern generator",
       "plannedSecondaryKeywords": [
@@ -1083,9 +1413,18 @@
         "camouflage generator",
         "camo maker"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/pattern-generator/",
@@ -1107,11 +1446,11 @@
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
       "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator.",
       "fallbackTitle": "Pattern Generator – Repeating Grids & Checkerboards",
       "plannedPrimaryKeyword": "image pattern generator",
       "plannedSecondaryKeywords": [],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
       "planningReason": "Repeating grid/checkerboard only; generic hex SVG/graphic pattern demand remains held. Material-oriented hex floor intent has an existing alternative route /textures/tile/ with recipe tile-03.",
       "alternativeIntents": [
@@ -1121,7 +1460,16 @@
           "recipe": "tile-03",
           "status": "CONDITIONAL_NOT_APPROVED"
         }
-      ]
+      ],
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/texture-generator/",
@@ -1129,8 +1477,10 @@
         "42"
       ],
       "proposedTitle": "Procedural Texture Generator – Create Editable Textures",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "texture generator",
+      "secondaryKeywords": [
+        "texture maker"
+      ],
       "candidateKeywords": [
         "texture generator",
         "texture maker",
@@ -1139,17 +1489,26 @@
         "textures maker"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Procedural Texture Generator – Create Editable Textures",
       "plannedPrimaryKeyword": "texture generator",
       "plannedSecondaryKeywords": [
         "texture maker"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Procedural editable presets, not prompt-to-image or stock retrieval."
+      "planningReason": "Procedural editable presets, not prompt-to-image or stock retrieval.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/pbr-channel-packer/",
@@ -1163,12 +1522,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -1192,6 +1551,15 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     },
     {
@@ -1209,15 +1577,24 @@
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
       "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent.",
       "fallbackTitle": "Texture Atlas Packer – Pack Images with UV Metadata",
       "plannedPrimaryKeyword": "texture atlases",
       "plannedSecondaryKeywords": [
         "atlasing textures"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
-      "planningReason": "Packing local images and exporting UV metadata; distinguish informational intent."
+      "planningReason": "Packing local images and exporting UV metadata; distinguish informational intent.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/sprite-sheet-maker/",
@@ -1230,12 +1607,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -1259,6 +1636,15 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     },
     {
@@ -1272,12 +1658,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -1301,6 +1687,15 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     },
     {
@@ -1314,12 +1709,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "Texture Memory Calculator – GPU Formats & Mipmaps",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -1343,6 +1738,15 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     },
     {
@@ -1351,8 +1755,10 @@
         "49"
       ],
       "proposedTitle": "Free PBR Texture Generator – Create Material Maps Online",
-      "primaryKeyword": null,
-      "secondaryKeywords": [],
+      "primaryKeyword": "pbr texture generator",
+      "secondaryKeywords": [
+        "pbr generator"
+      ],
       "candidateKeywords": [
         "pbr generator",
         "pbr texture generator",
@@ -1361,9 +1767,9 @@
         "pbr mapping"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
       "fallbackTitle": "Free PBR Texture Generator – Create Material Maps Online",
       "plannedPrimaryKeyword": "pbr texture generator",
       "plannedSecondaryKeywords": [
@@ -1371,9 +1777,18 @@
         "pbr maps",
         "pbr map"
       ],
-      "planningStatus": "PROVISIONAL_NOT_APPROVED",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
-      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required."
+      "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
+      "finalReview": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
     },
     {
       "path": "/3d-material-preview/",
@@ -1386,12 +1801,12 @@
       "candidateKeywords": [],
       "evidenceGrade": "U",
       "intentReview": "PASS",
-      "indexable": false,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "indexable": true,
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "fallbackTitle": "3D Material Preview – View PBR Maps with Lighting & UVs",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
-      "planningStatus": "INDEPENDENT_TASK_REVIEW_COMPLETE_INDEX_HOLD",
+      "planningStatus": "FINAL_CANDIDATE_DECISION_DOMAIN_DEFERRED",
       "plannedIntent": "INDEPENDENT_TOOL_NO_VERIFIED_VOLUME",
       "planningReason": "Preserve the existing useful tool and review its independent quality without invented keyword metrics.",
       "independentTaskReview": {
@@ -1415,69 +1830,85 @@
           "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
+      },
+      "finalReview": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
       }
     }
   ],
   "auxiliaryPaths": [
     {
       "path": "/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/tools/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/textures/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/guides/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/guides/normal-maps/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/guides/seamless-textures/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/guides/pbr-maps/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/about/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/privacy/",
       "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "reason": "Policy page accessible through footer; no search acquisition target."
     },
     {
       "path": "/terms/",
       "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "reason": "Policy page accessible through footer; no search acquisition target."
     },
     {
       "path": "/licenses/",
-      "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
     },
     {
       "path": "/contact/",
       "indexable": false,
-      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
+      "reason": "Contact remains unconfigured until formal domain; noindex."
     }
-  ]
+  ],
+  "finalRouteDecisions": {
+    "state": "COMPLETE_CANDIDATE_POLICY",
+    "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
+    "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+    "actualUSRankVerified": false,
+    "checkedAt": "2026-12-04"
+  }
 }

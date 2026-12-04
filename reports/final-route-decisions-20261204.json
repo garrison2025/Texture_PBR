@@ -1,0 +1,782 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-04",
+  "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
+  "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+  "sourceCommit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
+  "scope": "Final domain-independent eligibility decisions, not live indexing approval. Historical 364 keyword inventory and 108 US review statuses unchanged.",
+  "counts": {
+    "indexable": 34,
+    "noindex": 6,
+    "auxIndexable": 9,
+    "auxNoindex": 3
+  },
+  "productRoutes": [
+    {
+      "path": "/normal-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "normal map generator",
+      "secondaryKeywords": [
+        "normal map creator",
+        "normalmap generator",
+        "generate normal map"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/normal-map-converter/",
+      "indexable": true,
+      "primaryKeyword": "normal map converter",
+      "secondaryKeywords": [],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/bump-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "bump map generator",
+      "secondaryKeywords": [
+        "bump map maker",
+        "bump map creator",
+        "generate bump map"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/height-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "image to height map",
+      "secondaryKeywords": [
+        "heightmap generator from image"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/displacement-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "displacement map generator",
+      "secondaryKeywords": [
+        "convert normal map to displacement map"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/roughness-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "roughness map generator",
+      "secondaryKeywords": [
+        "create roughness map"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/metallic-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "metalness map generator",
+      "secondaryKeywords": [],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/specular-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "specular map generator",
+      "secondaryKeywords": [
+        "make specular map online"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/ao-map-generator/",
+      "indexable": false,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/emission-map-generator/",
+      "indexable": true,
+      "primaryKeyword": "emission map generator",
+      "secondaryKeywords": [],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/albedo-map-generator/",
+      "indexable": false,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/wood/",
+      "indexable": true,
+      "primaryKeyword": "wood texture",
+      "secondaryKeywords": [
+        "seamless wood texture",
+        "wood plank texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/brick/",
+      "indexable": true,
+      "primaryKeyword": "brick texture",
+      "secondaryKeywords": [
+        "brick wall texture",
+        "brickwork texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/stone/",
+      "indexable": true,
+      "primaryKeyword": "stone texture",
+      "secondaryKeywords": [
+        "sandstone texture",
+        "granite texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/metal/",
+      "indexable": true,
+      "primaryKeyword": "metal texture",
+      "secondaryKeywords": [
+        "metallic texture",
+        "stainless steel texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/concrete/",
+      "indexable": true,
+      "primaryKeyword": "concrete texture seamless",
+      "secondaryKeywords": [
+        "concrete wall texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/fabric/",
+      "indexable": true,
+      "primaryKeyword": "fabric texture seamless",
+      "secondaryKeywords": [
+        "seamless fabric texture",
+        "linen texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/grass/",
+      "indexable": true,
+      "primaryKeyword": "grass texture",
+      "secondaryKeywords": [
+        "seamless grass texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/carpet/",
+      "indexable": true,
+      "primaryKeyword": "carpet texture",
+      "secondaryKeywords": [
+        "rug texture seamless"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/leather/",
+      "indexable": true,
+      "primaryKeyword": "leather texture",
+      "secondaryKeywords": [
+        "leather texture seamless",
+        "seamless leather texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/tile/",
+      "indexable": true,
+      "primaryKeyword": "tile floor texture",
+      "secondaryKeywords": [
+        "floor tile texture",
+        "ceramic tile texture"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/asphalt/",
+      "indexable": true,
+      "primaryKeyword": "asphalt texture",
+      "secondaryKeywords": [
+        "asphalt texture seamless"
+      ],
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/textures/plastic/",
+      "indexable": false,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture.",
+      "review": {
+        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/seamless-texture-generator/",
+      "indexable": true,
+      "primaryKeyword": "seamless texture generator",
+      "secondaryKeywords": [
+        "seamless texture creator",
+        "seamless texture maker",
+        "make seamless texture"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/texture-tiler/",
+      "indexable": true,
+      "primaryKeyword": "texture tiler",
+      "secondaryKeywords": [
+        "image tiler"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/seamless-texture-checker/",
+      "indexable": true,
+      "primaryKeyword": "seamless texture checker",
+      "secondaryKeywords": [
+        "seamless pattern check"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/texture-blender/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/batch-texture-converter/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/noise-texture-generator/",
+      "indexable": true,
+      "primaryKeyword": "noise texture generator",
+      "secondaryKeywords": [
+        "noise map generator",
+        "perlin noise seamless"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/voronoi-generator/",
+      "indexable": false,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/camouflage-pattern-generator/",
+      "indexable": true,
+      "primaryKeyword": "camouflage pattern generator",
+      "secondaryKeywords": [
+        "camo generator",
+        "camouflage generator",
+        "camo maker"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/pattern-generator/",
+      "indexable": false,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/texture-generator/",
+      "indexable": true,
+      "primaryKeyword": "texture generator",
+      "secondaryKeywords": [
+        "texture maker"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/pbr-channel-packer/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/texture-atlas-packer/",
+      "indexable": false,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "KEEP_NOINDEX",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/sprite-sheet-maker/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/texture-compressor/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/texture-memory-calculator/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/pbr-texture-generator/",
+      "indexable": true,
+      "primaryKeyword": "pbr texture generator",
+      "secondaryKeywords": [
+        "pbr generator"
+      ],
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion.",
+      "review": {
+        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    },
+    {
+      "path": "/3d-material-preview/",
+      "indexable": true,
+      "primaryKeyword": null,
+      "secondaryKeywords": [],
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
+      "review": {
+        "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
+        "decision": "INDEX_ON_APPROVED_PRODUCTION",
+        "reviewedAt": "2026-12-04",
+        "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
+        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+      }
+    }
+  ],
+  "auxiliaryPaths": [
+    {
+      "path": "/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/tools/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/textures/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/guides/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/guides/normal-maps/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/guides/seamless-textures/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/guides/pbr-maps/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/about/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/privacy/",
+      "indexable": false,
+      "reason": "Policy page accessible through footer; no search acquisition target."
+    },
+    {
+      "path": "/terms/",
+      "indexable": false,
+      "reason": "Policy page accessible through footer; no search acquisition target."
+    },
+    {
+      "path": "/licenses/",
+      "indexable": true,
+      "reason": "Distinct navigation, educational or project/rights information supports discovery; index only after separate production approval."
+    },
+    {
+      "path": "/contact/",
+      "indexable": false,
+      "reason": "Contact remains unconfigured until formal domain; noindex."
+    }
+  ]
+}

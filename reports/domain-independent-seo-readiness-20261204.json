@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "checkedAt": "2026-12-04",
-  "scope": "Seven independent U task intents and original visible examples validated in candidate; actual US SERP and overall index permission pending.",
+  "scope": "Historical independent U evidence retained; final candidate policy in reports/final-route-decisions-20261204.json; no production indexing authorization.",
   "sourceCommit": "65b26f94ddb2ab622750be9e6d25675791ad5247",
   "referenceRun": 47287993536,
   "baseline": {
@@ -19,66 +19,66 @@
     {
       "path": "/normal-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "normal map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/normal-map-converter/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "normal map converter",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/bump-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "bump map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/height-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "image to height map",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/displacement-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "displacement map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/roughness-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "roughness map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/metallic-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "metalness map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/specular-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "specular map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/ao-map-generator/",
@@ -86,15 +86,15 @@
       "taskIntent": "HOLD",
       "indexable": false,
       "primaryCandidate": "ambient occlusion",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO."
     },
     {
       "path": "/emission-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "emission map generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/albedo-map-generator/",
@@ -102,95 +102,95 @@
       "taskIntent": "HOLD",
       "indexable": false,
       "primaryCandidate": "albedo map",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo."
     },
     {
       "path": "/textures/wood/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "wood texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/brick/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "brick texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/stone/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "stone texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/metal/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "metal texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/concrete/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "concrete texture seamless",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/fabric/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "fabric texture seamless",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/grass/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "grass texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/carpet/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "carpet texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/leather/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "leather texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/tile/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "tile floor texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/asphalt/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "asphalt texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Category-specific original editable procedural recipe gallery, actual PNG downloads and material output tests support material acquisition without claims of scans."
     },
     {
       "path": "/textures/plastic/",
@@ -198,39 +198,39 @@
       "taskIntent": "HOLD",
       "indexable": false,
       "primaryCandidate": "recycled plastic texture",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture."
     },
     {
       "path": "/seamless-texture-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "seamless texture generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/texture-tiler/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "texture tiler",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/seamless-texture-checker/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "seamless texture checker",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/texture-blender/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -258,9 +258,9 @@
       "path": "/batch-texture-converter/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -287,10 +287,10 @@
     {
       "path": "/noise-texture-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "noise texture generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/voronoi-generator/",
@@ -298,15 +298,15 @@
       "taskIntent": "HOLD",
       "indexable": false,
       "primaryCandidate": "voronoi tessellation generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation."
     },
     {
       "path": "/camouflage-pattern-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "camouflage pattern generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/pattern-generator/",
@@ -314,23 +314,23 @@
       "taskIntent": "HOLD",
       "indexable": false,
       "primaryCandidate": "image pattern generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator."
     },
     {
       "path": "/texture-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "texture generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/pbr-channel-packer/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -360,15 +360,15 @@
       "taskIntent": "HOLD",
       "indexable": false,
       "primaryCandidate": "texture atlases",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent."
     },
     {
       "path": "/sprite-sheet-maker/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -396,9 +396,9 @@
       "path": "/texture-compressor/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -426,9 +426,9 @@
       "path": "/texture-memory-calculator/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
@@ -455,18 +455,18 @@
     {
       "path": "/pbr-texture-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "pbr texture generator",
-      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result."
+      "reason": "Historical keyword task matches the actual named tool, its distinct workflow and runnable sample; no current US ranking assertion."
     },
     {
       "path": "/3d-material-preview/",
       "grade": "U",
       "taskIntent": "PASS",
-      "indexable": false,
+      "indexable": true,
       "primaryCandidate": null,
-      "reason": "Independent task intent and original reproducible visible examples verified. Preview and production indexing approval remain disabled until overall publication review.",
+      "reason": "Independent task review and visible original worked example verified; no keyword metrics asserted.",
       "evidence": {
         "state": "PASS_TASK_INTENT_ONLY",
         "checkedAt": "2026-12-04",
