@@ -65,9 +65,9 @@ async function run(full){
    ensure();let w=full&&i%4===3?2048:512,h=w;
    const height=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)height[y*w+x]=.5+.18*Math.sin(x/w*18*Math.PI)+.18*Math.cos(y/h*10*Math.PI);
    const t=performance.now(),normal=engine.normalMap(height,w,h,3,false,'repeat',[w/512,h/512]),png=await codec.pngRGBA8(normal);
-   const d=await codec.decodeRGBA8(new Uint8Array(await png.arrayBuffer()));check(d&&d.width===w&&d.height===h,'Normal decode');
+   const d=await codec.decodeRGBA8(png);check(d&&d.width===w&&d.height===h,'Normal decode');
    let maxError=0;for(let j=0;j<d.data.length;j+=4*67)maxError=Math.max(maxError,Math.abs(Math.hypot(d.data[j]/127.5-1,d.data[j+1]/127.5-1,d.data[j+2]/127.5-1)-1));
-   check(maxError<=.012,'Normal length');report.normal.push({size:w,elapsedMs:performance.now()-t,sha256:await digest(await png.arrayBuffer()),sampledMaxNormalLengthError:maxError});
+   check(maxError<=.012,'Normal length');report.normal.push({size:w,elapsedMs:performance.now()-t,sha256:await digest(png),sampledMaxNormalLengthError:maxError});
    el('status').textContent='Normal checks '+(i+1);await sleep(10);
   }
   for(const size of full?[512,2048,4096]:[512])for(const target of ['unity-hdrp','unreal']){
