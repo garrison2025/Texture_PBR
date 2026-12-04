@@ -22,7 +22,13 @@
         47227149916,
         47256873222
       ],
-      "limitation": "Same-input balanced research photo recheck completed, 2 objects × 3 runs each product, 12 output PNG hashes verified; known non-cardinal calibration vs fixed defaults, self-made near-planar capture still absent."
+      "limitation": "Same-input balanced research photo recheck completed, 2 objects × 3 runs each product, 12 output PNG hashes verified; known non-cardinal calibration vs fixed defaults, self-made near-planar capture still absent.",
+      "supplemental20261204": {
+        "state": "PASS_SUPPLEMENTAL",
+        "run": 47273380142,
+        "report": "reports/legal-alternative-acceptance-20261204.json",
+        "observation": "Independent matched-model SVD on pinned real DIR data, 24 comparisons PASS; no self-made capture or original comparator equivalence."
+      }
     },
     {
       "task": "photo-seam",
@@ -53,14 +59,26 @@
       "runs": [
         46855608507
       ],
-      "limitation": "Independent geometry verified; reference commercial use/automation restricted."
+      "limitation": "Independent geometry verified; reference commercial use/automation restricted.",
+      "supplemental20261204": {
+        "state": "PASS_SUPPLEMENTAL",
+        "run": 47273380142,
+        "report": "reports/legal-alternative-acceptance-20261204.json",
+        "observation": "Actual Blender BVH independent geometry for stagger and herringbone, 3 repetitions each, exact mask."
+      }
     },
     {
       "task": "brick-tile",
       "reference": "Architextures",
       "state": "BLOCKED",
       "runs": [],
-      "limitation": "Independent geometry tests; no authorized equal-input reference output."
+      "limitation": "Independent geometry tests; no authorized equal-input reference output.",
+      "supplemental20261204": {
+        "state": "PASS_SUPPLEMENTAL",
+        "run": 47273380142,
+        "report": "reports/legal-alternative-acceptance-20261204.json",
+        "observation": "Actual Blender BVH independent brick stagger and tile grid, 3 repetitions each, exact mask."
+      }
     },
     {
       "task": "pbr",
@@ -77,7 +95,13 @@
       "reference": "ShaderMap",
       "state": "BLOCKED",
       "runs": [],
-      "limitation": "Local independent mask/GL-DX tests; noncommercial Basic license."
+      "limitation": "Local independent mask/GL-DX tests; noncommercial Basic license.",
+      "supplemental20261204": {
+        "state": "PASS_SUPPLEMENTAL",
+        "run": 47273380142,
+        "report": "reports/legal-alternative-acceptance-20261204.json",
+        "observation": "Actual Blender vector reference, GL/DX, edited channels and zero-mask preservation, 3 repetitions."
+      }
     },
     {
       "task": "batch",

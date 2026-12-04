@@ -1771,6 +1771,20 @@
       "issue": 95,
       "issueComment": "https://github.com/garrison2025/Texture_PBR/issues/95#issuecomment-7401981897",
       "scope": "Actual manual main run: all technical jobs successful, report intentionally fails for unprotected main. Existing issue updated without duplicate. No healthy schedule or account-wide budget claim."
+    },
+    "legalAlternative20261204": {
+      "state": "PASS_SUPPLEMENTAL_ONLY",
+      "report": "reports/legal-alternative-acceptance-20261204.json",
+      "runs": [
+        47273380142,
+        47273926665
+      ],
+      "fourLight": "24 matched-model comparisons: 0 RGB LSB, mask/confidence mismatch 0; physical truth errors remain",
+      "geometry": "4 patterns x 3; 774084 mask pixels, zero mismatches",
+      "normalEditor": "3 repetitions, zero channel differences and exact zero-mask protection",
+      "engine": "8 bundles x 3 actual Blender image imports; native Unity/Unreal NOT_RUN",
+      "browser": "Firefox/WebKit 512/2048/4096, three each, repeat-stable actual downloads; Firefox CPU fallback; 4 GiB/2 CPU Linux container, physicalMobile NOT_RUN",
+      "gateChanges": []
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

@@ -24,7 +24,9 @@ def texture(folder, name, source):
     require(len(objs)==1 and isinstance(objs[0],unreal.Texture2D),"Texture import failed: "+name)
     t=objs[0]
     t.set_editor_property("srgb",name=="base")
-    t.set_editor_property("compression_settings",unreal.TextureCompressionSettings.TC_NORMALMAP if name=="normal" else unreal.TextureCompressionSettings.TC_MASKS if name=="orm" else unreal.TextureCompressionSettings.TC_DEFAULT if name=="base" else unreal.TextureCompressionSettings.TC_GRAYSCALE)
+    expected_compression = unreal.TextureCompressionSettings.TC_NORMALMAP if name=="normal" else unreal.TextureCompressionSettings.TC_MASKS if name=="orm" else unreal.TextureCompressionSettings.TC_DEFAULT if name=="base" else unreal.TextureCompressionSettings.TC_GRAYSCALE
+    t.set_editor_property("compression_settings", expected_compression)
+    require(t.get_editor_property("compression_settings")==expected_compression,"Unexpected compression "+name)
     if name=="normal": t.set_editor_property("flip_green_channel",False)
     require(t.blueprint_get_size_x()==512 and t.blueprint_get_size_y()==512,"Dimension mismatch "+name)
     require(t.get_editor_property("srgb")==(name=="base"),"sRGB mismatch "+name)
@@ -77,6 +79,7 @@ try:
         b=capture(world,cap,category+"-lightB")
         require(sha(a)!=sha(b),"No rendered change under light rotation")
         require(ts["normal"].get_editor_property("flip_green_channel")==False,"DX green flipped twice")
+        require(ts["orm"].get_editor_property("compression_settings")==unreal.TextureCompressionSettings.TC_MASKS,"Packed ORM must use mask compression")
         levels.save_current_level()
         results.append({"category":category,"engine":unreal.SystemLibrary.get_engine_version(),"material":m.get_path_name(),"importedTextures":len(ts),"normalGreenFlip":False,"ormSRGB":ts["orm"].get_editor_property("srgb"),"inputSHA256":{n:sha(os.path.join(source,n+".png")) for n in ts},"captures":[a,b],"status":"ACTUAL_IMPORT_RENDER_OBSERVED_VISUAL_REVIEW_PENDING"})
     with open(os.path.join(out,"unreal-evidence.json"),"w",encoding="utf-8") as f:json.dump({"cases":results,"note":"Review render and green channel direction before PASS"},f,indent=2)
