@@ -21,7 +21,7 @@ try{
  await p.addInitScript(()=>{const workers=new Set(),urls=new Set(),W=window.Worker,create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);window.Worker=class extends W{constructor(...args){super(...args);workers.add(this)}terminate(){workers.delete(this);return super.terminate()}};URL.createObjectURL=(...args)=>{const u=create(...args);urls.add(u);return u};URL.revokeObjectURL=u=>{urls.delete(u);return revoke(u)};window.__bundleResources=()=>({workers:workers.size,urls:urls.size})});
  await p.goto(origin+'/textures/brick/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  report.renderer=await p.locator('#renderer-info').textContent();
- await p.locator('#advanced').click();await p.locator('#exportSize').selectOption('4096');await p.locator('#exportHeight').selectOption('0');await p.locator('#exportMap').selectOption('bundle');
+ await p.locator('.workspace-actions summary').click();await p.locator('#advanced').click();assert.equal(await p.locator('#advanced').getAttribute('aria-pressed'),'true');await p.locator('#exportSize').selectOption('4096');await p.locator('#exportHeight').selectOption('0');await p.locator('#exportMap').selectOption('bundle');
  // Two targets cover distinct packed alpha and DX conventions; repeat exact workload.
  for(const target of ['unity-hdrp','unreal']){
   await p.locator('#engineTarget').selectOption(target);
