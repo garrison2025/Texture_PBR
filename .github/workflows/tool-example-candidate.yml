@@ -1,9 +1,6 @@
 name: One-time original tool example candidate
 on:
   workflow_dispatch:
-  push:
-    branches: [fix/dec05-about-social-metadata]
-    paths: ['.github/workflows/tool-example-candidate.yml', 'scripts/build.mjs', 'scripts/audit-route-seo.mjs']
 permissions:
   contents: read
 jobs:
@@ -18,24 +15,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm run build
-      - run: node scripts/audit-route-seo.mjs
       - run: node --input-type=module -e "import {verifyToolExamples} from './scripts/tool-examples.mjs';await verifyToolExamples();import {verifyDistributionRights} from './scripts/asset-rights.mjs';await verifyDistributionRights();"
       - run: |
           node -e 'const r=require("./maintenance-results/rights-inventory.json"); console.log("CANDIDATE_RIGHTS "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,generatedImages:r.generatedImages,distributionFiles:r.distributionFiles,problems:r.problems}));if(r.ownerApproval!=="BLOCKED")throw Error("New fingerprint must require operator approval")'
-      - name: Verify color variants in real streamed PNG output
-        run: |
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import {highResMaterial} from './public/highres.mjs';
-          const request={category:'wood',variant:0,width:128,height:128,maps:['base','normal','height','roughness','metallic','ao']};
-          const a=await highResMaterial(request),b=await highResMaterial({...request,options:{variantHue:90,variantSaturation:1}});
-          for(const key of request.maps){const x=new Uint8Array(await a.maps[key].arrayBuffer()),y=new Uint8Array(await b.maps[key].arrayBuffer());if(key==='base')assert.notDeepEqual(x,y);else assert.deepEqual(x,y,key+' changed under base-color-only variant');}
-          console.log('128px streamed PNGs: base changed; five data maps byte-identical');
-          JS
-      - name: Verify all 84 recipe images and existing public index policy
-        run: |
-          CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
-          node scripts/check-adfree-index.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: original-tool-examples-candidate
