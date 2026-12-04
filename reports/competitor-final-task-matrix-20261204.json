@@ -10,7 +10,14 @@
       "runs": [
         47253520231
       ],
-      "limitation": "Matched current hashes; calibrated normals, coverage unequal; not whole PBR."
+      "limitation": "Matched current hashes; calibrated normals, coverage unequal; not whole PBR.",
+      "scopeDecision20261204": {
+        "decision": "ENGINEERING_CONTRACT_ACCEPTED",
+        "evidence": [
+          47253520231
+        ],
+        "scope": "36 same-input cases; known analytic directional truth; retain unequal reference settings and coverage caveats."
+      }
     },
     {
       "task": "four-light",
@@ -28,6 +35,14 @@
         "run": 47273380142,
         "report": "reports/legal-alternative-acceptance-20261204.json",
         "observation": "Independent matched-model SVD on pinned real DIR data, 24 comparisons PASS; no self-made capture or original comparator equivalence."
+      },
+      "scopeDecision20261204": {
+        "decision": "NUMERICAL_CONTRACT_ACCEPTED_PHYSICAL_EVIDENCE_OPEN",
+        "evidence": [
+          47256873222,
+          47273380142
+        ],
+        "scope": "24 identical-model independent SVD comparisons; real licensed photos and same-input reference outputs; measured error remains high, self-made near-planar capture absent."
       }
     },
     {
@@ -39,7 +54,15 @@
         47216683636,
         47260626745
       ],
-      "limitation": "CC0 photo-derived crops, observed IMGonline; self-capture absent; NormalMap AI automation terms restrict scripted access. GEGL same-source 5×3 supplemental comparison, exact controlled broken seam and repeat test passed; no self-capture or original full comparator certification."
+      "limitation": "CC0 photo-derived crops, observed IMGonline; self-capture absent; NormalMap AI automation terms restrict scripted access. GEGL same-source 5×3 supplemental comparison, exact controlled broken seam and repeat test passed; no self-capture or original full comparator certification.",
+      "scopeDecision20261204": {
+        "decision": "PARTIAL_CONTRACT_ACCEPTED_SELF_CAPTURE_OPEN",
+        "evidence": [
+          47003874568,
+          47260626745
+        ],
+        "scope": "GEGL independent and IMGonline observed five licensed CC0 crops; own quality metrics on exact inputs, no claim of self-made captures or full perceptual equivalence."
+      }
     },
     {
       "task": "tiling-detection",
@@ -50,7 +73,14 @@
         46853591661,
         47260626745
       ],
-      "limitation": "Transparent non-square exact repeat tested; broken-image heatmap full comparator missing. GEGL same-source 5×3 supplemental comparison, exact controlled broken seam and repeat test passed; no self-capture or original full comparator certification."
+      "limitation": "Transparent non-square exact repeat tested; broken-image heatmap full comparator missing. GEGL same-source 5×3 supplemental comparison, exact controlled broken seam and repeat test passed; no self-capture or original full comparator certification.",
+      "scopeDecision20261204": {
+        "decision": "ENGINEERING_CONTRACT_ACCEPTED_BY_INDEPENDENT_TRUTH",
+        "evidence": [
+          47260626745
+        ],
+        "scope": "Exact controlled broken seam/heatmap and non-square alpha repeat; named comparator remains partial."
+      }
     },
     {
       "task": "wood-layout",
@@ -65,6 +95,13 @@
         "run": 47273380142,
         "report": "reports/legal-alternative-acceptance-20261204.json",
         "observation": "Actual Blender BVH independent geometry for stagger and herringbone, 3 repetitions each, exact mask."
+      },
+      "scopeDecision20261204": {
+        "decision": "ENGINEERING_GEOMETRY_CONTRACT_ACCEPTED_BY_INDEPENDENT_TRUTH",
+        "evidence": [
+          47273380142
+        ],
+        "scope": "Three repeated independent Blender BVH stagger/herringbone mask comparisons, no original Architextures commercial output or visual equivalence claim."
       }
     },
     {
@@ -78,6 +115,13 @@
         "run": 47273380142,
         "report": "reports/legal-alternative-acceptance-20261204.json",
         "observation": "Actual Blender BVH independent brick stagger and tile grid, 3 repetitions each, exact mask."
+      },
+      "scopeDecision20261204": {
+        "decision": "ENGINEERING_GEOMETRY_CONTRACT_ACCEPTED_BY_INDEPENDENT_TRUTH",
+        "evidence": [
+          47273380142
+        ],
+        "scope": "Three repeated independent Blender BVH grid and stagger masks, measured geometric dimensions, no original Architextures visual equivalence."
       }
     },
     {
@@ -88,7 +132,15 @@
         46862197791,
         47255801089
       ],
-      "limitation": "Vextrude 1 reference run; independent MIT Materialize CLI 3 original inputs × 3 repeats, 108 actual output SHA256 checked, local lock/restore and ZIP pass. Original Materialize and Vextrude full comparison not certified."
+      "limitation": "Vextrude 1 reference run; independent MIT Materialize CLI 3 original inputs × 3 repeats, 108 actual output SHA256 checked, local lock/restore and ZIP pass. Original Materialize and Vextrude full comparison not certified.",
+      "scopeDecision20261204": {
+        "decision": "PARTIAL_CONTRACT_ACCEPTED_FULL_NAMED_COMPARISON_OPEN",
+        "evidence": [
+          47255801089,
+          47277406080
+        ],
+        "scope": "MIT Materialize CLI three inputs/three repeats, actual Blender packed-profile render equivalence; no original Materialize or Vextrude full task. Stone/metal appearance differences retained."
+      }
     },
     {
       "task": "normal-editor",
@@ -101,6 +153,13 @@
         "run": 47273380142,
         "report": "reports/legal-alternative-acceptance-20261204.json",
         "observation": "Actual Blender vector reference, GL/DX, edited channels and zero-mask preservation, 3 repetitions."
+      },
+      "scopeDecision20261204": {
+        "decision": "ENGINEERING_CONTRACT_ACCEPTED_BY_INDEPENDENT_TRUTH",
+        "evidence": [
+          47273380142
+        ],
+        "scope": "Three exact independent Blender vector and mask repetitions, no ShaderMap native UI or paid comparator claim."
       }
     },
     {
@@ -110,7 +169,14 @@
       "runs": [
         46862087210
       ],
-      "limitation": "Three executions; local 76 valid maps each, reference download events partial; no equal workload claim."
+      "limitation": "Three executions; local 76 valid maps each, reference download events partial; no equal workload claim.",
+      "scopeDecision20261204": {
+        "decision": "LOCAL_CONTRACT_ACCEPTED_REFERENCE_WORKLOAD_PARTIAL",
+        "evidence": [
+          46862087210
+        ],
+        "scope": "Actual local 76 valid outputs per repetition, invalid file isolation; unequal reference download workload, no performance superiority claim."
+      }
     },
     {
       "task": "atlas",
@@ -120,7 +186,15 @@
         46858152905,
         46841997577
       ],
-      "limitation": "MIT Free Texture Packer comparison three runs and Phaser actual import; original paid/noncommercial comparator not certified."
+      "limitation": "MIT Free Texture Packer comparison three runs and Phaser actual import; original paid/noncommercial comparator not certified.",
+      "scopeDecision20261204": {
+        "decision": "ENGINEERING_CONTRACT_ACCEPTED_BY_LEGAL_REFERENCE",
+        "evidence": [
+          46858152905,
+          46841997577
+        ],
+        "scope": "MIT Free Texture Packer same-input reference and 20 exact atlas reconstructions plus Phaser runtime. Original TexturePacker blocked."
+      }
     }
   ],
   "sources": [
@@ -153,5 +227,12 @@
       "note": "Legal user-input outputs commercial use; example redistribution separate."
     }
   ],
-  "productionGate": "NOT_RUN"
+  "productionGate": "NOT_RUN",
+  "substitutePolicy": {
+    "source": "Frozen V2.3 §10.3 (explicit written substitute evidence, no self-quality gate bypass)",
+    "decision": "Accept already observed engineering subcontracts within evidence scope; retain original reference status and overall P0 gate pending missing scope or explicit operator acceptance of specific substitutions.",
+    "originalBenchmarkStatesUnchanged": true,
+    "overallGateUnchanged": true,
+    "noRepeatUnless": "New material algorithm/source fingerprint, a true new evidence source, newly authorized original comparator, or concrete regression."
+  }
 }
