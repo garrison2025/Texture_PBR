@@ -63,13 +63,22 @@ export function repairCandidates(img,p={},images=[]){
 export function protectedPatch(img,mask,p={}){
  if(!mask||mask.width!==img.width||mask.height!==img.height||mask.heightField)throw Error('Protection requires a same-size 8-bit grayscale mask as the second image');
  if(img.width*img.height>4194304)throw Error('Protected patch is limited to 4 MP');
- const result=patchBothPlanned(img,Math.min(.12,p.blend??.15)).out;
+ const {out:result,plan}=patchBothPlanned(img,Math.min(.12,p.blend??.15));
+ const {width:w,height:h,data:input,heightField:inputHeight}=img,{data:output,heightField:outputHeight}=result,weights=mask.data;
+ const rx=plan.x.r,ry=plan.y.r;
  let protectedPixels=0;
- for(let j=0;j<img.width*img.height;j++){
-  const i=j*4,t=mask.data[i]/255*mask.data[i+3]/255;
-  if(t===1)protectedPixels++;
-  for(let k=0;k<4;k++)result.data[i+k]=Math.round(result.data[i+k]*(1-t)+img.data[i+k]*t);
-  if(result.heightField)result.heightField[j]=result.heightField[j]*(1-t)+img.heightField[j]*t;
+ // The patch passes only write the wrapped border bands. Count the full
+ // mask for the report, but blend only where the result can differ.
+ for(let y=0,j=0;y<h;y++){
+  const borderRow=y<ry||y>h-ry;
+  for(let x=0;x<w;x++,j++){
+   const i=j*4,gray=weights[i],alpha=weights[i+3];
+   if(gray===255&&alpha===255)protectedPixels++;
+   if(!gray||!alpha||!borderRow&&x>=rx&&x<=w-rx)continue;
+   const t=gray/255*alpha/255;
+   for(let k=0;k<4;k++)output[i+k]=Math.round(output[i+k]*(1-t)+input[i+k]*t);
+   if(outputHeight)outputHeight[j]=outputHeight[j]*(1-t)+inputHeight[j]*t;
+  }
  }
  return {out:result,extra:{maps:{patch:result},score:seamSampleScore(result),originalScore:seamSampleScore(img),protection:{protectedPixels,total:img.width*img.height}}};
 }
