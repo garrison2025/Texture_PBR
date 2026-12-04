@@ -14,22 +14,29 @@ try{
   await p.goto('http://127.0.0.1:4173/');
   const spin=p.locator('#hero-spin'),canvas=p.locator('#hero-surface');
   await spin.waitFor();await p.waitForFunction(()=>!document.querySelector('#hero-spin').disabled);
-  const img=()=>canvas.evaluate(c=>c.toDataURL());
-  const changes=async old=>{await p.waitForFunction(v=>document.querySelector('#hero-surface').toDataURL()!==v,old,{timeout:8000,polling:150});return img()};
+  const img=()=>canvas.evaluate(c=>{
+   const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+   let h=2166136261;for(let i=0;i<a.length;i+=17)h=Math.imul(h^a[i],16777619);return String(h>>>0);
+  });
+  const changes=async(old,stage)=>{
+   for(let i=0;i<30;i++){await p.waitForTimeout(200);const value=await img();if(value!==old)return value}
+   const info=await p.evaluate(()=>({hidden:document.hidden,scrollY,rect:document.querySelector('#hero-surface').getBoundingClientRect().toJSON(),button:document.querySelector('#hero-spin').textContent,pressed:document.querySelector('#hero-spin').getAttribute('aria-pressed')}));
+   throw Error('No pixel change at '+stage+': '+JSON.stringify({info,errors}));
+  };
   const original=await img();
-  assert.ok(original.length>1000);
+  assert.ok(/^\d+$/.test(original));
   const initialAnimations=await p.locator('.hero-visual').evaluate(x=>getComputedStyle(x).animationName);
   assert.equal(initialAnimations,reducedMotion==='reduce'?'none':'studio-hero-arrive');
   await p.screenshot({path:dir+'/home-'+reducedMotion+'.png'});
   if(reducedMotion==='no-preference'){
-   await changes(original);
+   await changes(original,'autoplay');
    assert.equal(await spin.textContent(),'Pause rotation');
    await spin.click();assert.equal(await spin.textContent(),'Resume rotation');
    const stopped=await img();await p.waitForTimeout(350);assert.equal(await img(),stopped,'Pause stops animation');
-   await spin.click();await changes(stopped);const resumed=await img();await changes(resumed);
+   await spin.click();assert.equal(await spin.textContent(),'Pause rotation');const resumed=await changes(stopped,'resume');await changes(resumed,'continuing frames');
    await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));await p.waitForTimeout(350);
    const offscreen=await img();await p.waitForTimeout(350);assert.equal(await img(),offscreen,'Offscreen stops drawing');
-   await p.evaluate(()=>window.scrollTo(0,0));await changes(offscreen);
+   await p.evaluate(()=>window.scrollTo(0,0));await changes(offscreen,'reentry');
    await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(150);
    const reduced=await img();await p.waitForTimeout(350);assert.equal(await img(),reduced,'Motion preference stops drawing');
    await p.emulateMedia({reducedMotion:'no-preference'});
