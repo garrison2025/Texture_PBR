@@ -5,3 +5,5 @@ CSS motion tokens, bounded hero entrance and hover/press feedback; real procedur
 Initial candidate run 47294975611 failed the changed-pixel assertion: first draw could occur at unchanged angle and trigger slow-frame cutoff. Start the first frame at a nonzero elapsed time, preserving the existing bounded stop policy. Retest required.
 
 Second candidate run 47295178221 again failed the changed-pixel assertion. Explicit activation now draws a nonzero orientation synchronously before scheduling optional frames. Slow devices may complete the first static step only. Follow-up arc is nonperiodic (.17 turns); cancellation test handles a renderer that already stopped. Retest required.
+
+Third candidate run 47295447617 advanced past rotation checks and failed on ambiguous statusbar selector (two elements). Scope processing feedback and browser assertions to the statusbar containing #status. This is a locator/UI scoping correction, not a passed full test.

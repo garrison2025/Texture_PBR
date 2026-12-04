@@ -38,11 +38,11 @@ try{
   // Simulate only the visual busy selector; do not misrepresent this as a real processing test.
   const cancel=p.locator('#cancel');
   await cancel.evaluate(x=>x.disabled=false);
-  const busy=await p.locator('.statusbar').evaluate(x=>({animation:getComputedStyle(x,'::before').animationName,content:getComputedStyle(x,'::before').content}));
+  const busy=await p.locator('.statusbar:has(#status)').evaluate(x=>({animation:getComputedStyle(x,'::before').animationName,content:getComputedStyle(x,'::before').content}));
   assert.equal(busy.animation,reducedMotion==='reduce'?'none':'studio-busy-track');
   assert.notEqual(busy.content,'none');
   await cancel.evaluate(x=>x.disabled=true);
-  assert.equal(await p.locator('.statusbar').evaluate(x=>getComputedStyle(x,'::before').content),'none');
+  assert.equal(await p.locator('.statusbar:has(#status)').evaluate(x=>getComputedStyle(x,'::before').content),'none');
   assert.equal(await result.evaluate(c=>c.toDataURL()),data,'Motion never alters preview pixels');
   assert.deepEqual(errors,[]);
   results.push({reducedMotion,heroChanged:true,stops:true,mobileNoOverflow:true,busySelector:busy.animation,pixelsUnchanged:true,pageErrors:errors});
