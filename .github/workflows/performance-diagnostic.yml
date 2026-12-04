@@ -1,0 +1,30 @@
+name: One-time V2.3 normal preview and export latency diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/final-core-maintenance-20261204]
+    paths: ['scripts/performance-diagnostic.mjs','.github/workflows/performance-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/performance-diagnostic.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: performance-diagnostic-evidence
+          path: performance-results/report.json
+          overwrite: true
+          retention-days: 14
