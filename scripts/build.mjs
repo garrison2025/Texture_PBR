@@ -65,7 +65,7 @@ function socialPreview(url){
  const example=workedExamples.records[preferred[url]||entry?.ids?.at(-1)];
  if(example)return {url:example.url,alt:example.caption};
  const guide=content.guideCopy.find(g=>url==='/guides/'+g.id+'/');
- const reference=guide&&guideExamples.records[guide.exampleIds[0]];
+ const reference=guide&&guideExamples[guide.exampleIds[0]];
  if(reference)return {url:reference.url,alt:reference.caption};
  const diagnostic={'/3d-material-preview/':'stone','/texture-memory-calculator/':'metal','/tools/':'brick','/guides/':'fabric','/textures/':'tile'};
  const fallback=recipes.find(r=>r.category===diagnostic[url])||recipes[0];
