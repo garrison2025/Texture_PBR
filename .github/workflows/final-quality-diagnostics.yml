@@ -1,0 +1,68 @@
+name: One-time V2.3 final quality diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/v23-final-quality-maintenance-20261204]
+    paths: ['scripts/final-ao-zip-diagnostic.mjs','scripts/final-seam-gegl-diagnostic.mjs','.github/workflows/final-quality-diagnostics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ao-zip:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/final-ao-zip-diagnostic.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ao-zip-diagnostic
+          path: ao-zip-results/
+          retention-days: 14
+          overwrite: true
+  seam-gegl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Test-only independent GEGL executable and PNG decoder
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'deb https://archive.ubuntu.com/ubuntu noble main universe\ndeb https://archive.ubuntu.com/ubuntu noble-updates main universe\ndeb https://security.ubuntu.com/ubuntu noble-security main universe\n' > "$RUNNER_TEMP/gegl-sources.list"
+          opts=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/gegl-sources.list" -o Dir::Etc::sourceparts=- -o Acquire::Retries=1 -o Acquire::https::Timeout=20)
+          sudo apt-get "${opts[@]}" update
+          sudo apt-get "${opts[@]}" install -y --no-install-recommends gegl python3-pil
+          gegl --exists gegl:tile-seamless
+      - name: Retrieve exact original lawful comparison fixtures
+        run: |
+          for category in wood brick fabric grass stone; do
+            gh run download 47003874568 --repo "$GITHUB_REPOSITORY" --name "photoderived-$category" --dir "retrieved-seam/photoderived-$category"
+          done
+      - run: node scripts/final-seam-gegl-diagnostic.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: seam-gegl-diagnostic
+          path: seam-gegl-results/
+          retention-days: 14
+          overwrite: true

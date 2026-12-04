@@ -134,3 +134,7 @@ See reports/release-evidence.json and docs/release-gates.md. No missing evidence
 
 ## Original-output rights — operator confirmation 2026-12-04
 The operator's explicit statement is preserved verbatim in docs/output-rights-operator-approval-20261204.md. The actual current preapproval inventory artifact 15805622394 confirms fingerprint 3f153d36da4488c4be8c086fb95dbdd91c090615b2eb013fe078867e6f6d258b and technical inventory PASS. Ledger ownerApproval recorded and rightsReview set PASS, subject to fresh CI verification. No other fingerprint-bound claims or legal text modified. This is an operator attestation, not independent legal clearance. All unrelated release gates remain unchanged.
+
+
+## V2.3 latest closeout audit — 2026-12-04
+Latest online preview b3c035f, run 47259131258 online-preview PASS; rights postapproval verified 15805777466 and latest main inventory 15804439095. Full competitor suite BLOCKED (partial actual evidence, not all required comparable tasks). One-time AO/4K ZIP and GEGL/controlled broken-seam diagnostics configured; no results asserted yet. Monthly notification now treats 80% artifact/time warnings or unknown telemetry as attention required; account-level quotas and branch administration not applied. US-specific Google/Bing pages again inaccessible on direct query; 108 rows remain pending; 40 HOLD. No domain purchased, physical device or self-capture provided. No fingerprint-bound code, grant or asset ledger changes; approved authorization remains intact.
