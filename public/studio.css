@@ -135,3 +135,6 @@
  .mobile-tabs button{min-height:44px;padding:5px 3px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
  .mobile-tabs .mobile-export{background:var(--accent-bg);color:var(--accent-ink);font-weight:700}
 }
+
+/* Clip the rounded frame without making it a scroll container. Sticky panel and mobile navigation follow document scrolling. */
+.studio{overflow:clip}

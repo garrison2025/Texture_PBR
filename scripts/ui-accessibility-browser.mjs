@@ -89,6 +89,10 @@ try{
  assert.equal(await p.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
  const quick=p.getByRole('button',{name:'Export current result',exact:true});assert.ok(await quick.isVisible());assert.equal(await quick.isEnabled(),await p.locator('#download').isEnabled());
  await p.getByRole('navigation',{name:'Workspace panels'}).getByRole('button',{name:'Settings',exact:true}).click();
+ const stickyNav=await panelsTop();
+ async function panelsTop(){return p.getByRole('navigation',{name:'Workspace panels'}).evaluate(x=>x.getBoundingClientRect().top)}
+ assert.ok(stickyNav>=-2&&stickyNav<=2,'Mobile shortcuts must remain at top after panel jump: '+stickyNav);
+ const [shortcutDownload]=await Promise.all([p.waitForEvent('download'),quick.click()]);assert.ok(shortcutDownload.suggestedFilename().endsWith('.png'));assert.equal(await shortcutDownload.failure(),null);
  await p.screenshot({path:dir+'/normal-mobile.png'});
  await p.setViewportSize({width:1440,height:960});await p.locator('#theme').click();await p.screenshot({path:dir+'/normal-light-desktop.png'});
  await p.locator('#theme').click();await p.screenshot({path:dir+'/normal-dark-desktop.png'});
@@ -98,6 +102,9 @@ try{
  await go('/seamless-texture-generator/');
  await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  assert.equal(await p.locator('.studio-grid .viewport').evaluate(x=>getComputedStyle(x).position),'sticky');
+ const sticky=await p.locator('.studio-grid .viewport').evaluate(x=>{const y=x.getBoundingClientRect().top+scrollY;window.scrollTo(0,y+60);return y});
+ await p.waitForFunction(()=>Math.abs(document.querySelector('.studio-grid .viewport').getBoundingClientRect().top-12)<2);
+ await p.evaluate(()=>window.scrollTo(0,0));
  const repairTip=p.getByText('Choose a repair method and width',{exact:true});await repairTip.click();assert.ok(await p.getByText('One fabric sample favored 15%',{exact:false}).isVisible());await repairTip.click();
  assert.ok((await canvasPosition()).top<520,'Long inspectors must not push the desktop result below the fold');
  await p.getByRole('button',{name:'Compare',exact:true}).click();
