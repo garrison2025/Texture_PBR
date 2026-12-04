@@ -1,0 +1,40 @@
+name: One-time verified preview tag and main monthly dispatch
+on:
+  push:
+    branches: [release/v23-final-maintenance-20261204]
+    paths: ['.github/workflows/preview-tag-monthly-dispatch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SNAPSHOT: 5bf6dee6409de487c99bddd457948d329ef0826d
+      TAG: preview-v2.3-20261204
+    steps:
+      - name: Verify exact successful main revision and online job, then create only the preview tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47264332276")"
+          jq -e --arg sha "$SNAPSHOT" '.head_sha==$sha and .head_branch=="main" and .conclusion=="success"' <<< "$run"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/144811156657" --jq '.conclusion' | grep -x success
+          old="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.sha' 2>/dev/null || true)"
+          if [[ -z "$old" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$SNAPSHOT" >/dev/null
+          elif [[ "$old" != "$SNAPSHOT" ]]; then echo "::error::Existing preview tag points elsewhere; never overwrite"; exit 1; fi
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.sha' | grep -x "$SNAPSHOT"
+      - name: Dispatch real current stable main monthly workflow once
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" = "$SNAPSHOT"
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?branch=main&event=workflow_dispatch&per_page=100" --jq "[.workflow_runs[] | select(.head_sha == \"$SNAPSHOT\")] | length")"
+          if [[ "$existing" == 0 ]]; then gh workflow run validate.yml --repo "$GITHUB_REPOSITORY" --ref main; else echo "Manual run already exists for snapshot"; fi
+          echo "Manual main audit requested; actual run conclusion must be verified separately."

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {readMonthlyHistory} from './monthly-history.mjs';
 
 export function monthlyHealth({validate,browser,online,repair,mainProtection,budgetState}){
  return validate==='success'&&browser==='success'&&online==='success'&&['success','skipped'].includes(repair)&&mainProtection==='PROTECTED'&&budgetState==='WITHIN_RUN_TARGET';
@@ -30,10 +31,12 @@ async function main(){
  const env=process.env,repo=env.GH_REPO||env.GITHUB_REPOSITORY,run=env.GITHUB_SERVER_URL+'/'+repo+'/actions/runs/'+env.GITHUB_RUN_ID;
  const healthy=monthlyHealth(report),title='Monthly texture audit requires attention';
  report.health=healthy?'PASS':'ATTENTION_REQUIRED';
- report.lastSuccessfulAt=healthy?report.checkedAt:null;
- report.lastSuccessfulAtScope='Current run only; historical successful report not inferred';
+ let prior;
+ try{prior=readMonthlyHistory(repo,env.GITHUB_RUN_ID,report.checkedAt,gh)}catch(e){prior={state:'UNVERIFIED',at:null,run:null,error:String(e.message).slice(0,500)}}
+ report.previousSuccess=prior;report.lastSuccessfulAt=prior.at;report.lastSuccessfulRun=prior.run;
+ report.lastSuccessfulAtScope='Successful main monthly-report job history; no inference from push or branch rehearsal';
  const body='Monthly audit: validate='+report.validate+' browser='+report.browser+' online='+report.online+' repair='+report.repair+' mainProtection='+report.mainProtection+' budget='+report.budgetState+'. '+run;
- try{report.notice=applyNotice({repo,title,healthy,body:healthy?'Monthly audit recovered: '+run:body})}catch(error){report.notice={action:'FAILED',error:String(error.message).slice(0,1000)};throw error}finally{await fs.writeFile('monthly-status/report.json',JSON.stringify(report,null,2)+'\n')}
+ try{report.notice=applyNotice({repo,title,healthy,body:healthy?'Monthly audit recovered: '+run:body});if(healthy){report.lastSuccessfulAt=report.checkedAt;report.lastSuccessfulRun=Number(env.GITHUB_RUN_ID)}}catch(error){report.notice={action:'FAILED',error:String(error.message).slice(0,1000)};throw error}finally{await fs.writeFile('monthly-status/report.json',JSON.stringify(report,null,2)+'\n')}
  if(!healthy)process.exitCode=1;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();

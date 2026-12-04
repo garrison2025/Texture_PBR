@@ -1239,12 +1239,13 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "b3c035f5fce2091a137d1eae3a2b471e759020ff",
-      "run": 47259131258,
-      "onlineCheckJob": 144793932580,
+      "commit": "5bf6dee6409de487c99bddd457948d329ef0826d",
+      "run": 47264332276,
+      "onlineCheckJob": 144811156657,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
       "cloudflareBuild": "success",
-      "scope": "Latest verified online preview only."
+      "deploymentId": "a05893f8-bdb1-480c-89f8-fc4e7b4f6273",
+      "scope": "Preview only, not formal dual origins"
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1401,8 +1402,8 @@
       "postApprovalArtifact": 15805777466,
       "postApprovalRun": 47257941069,
       "postApprovalCommit": "dd4d4400f82d0784018ee870d9ab7de690fe0b70",
-      "mainInventoryArtifact": 15804439095,
-      "mainCommit": "b3c035f5fce2091a137d1eae3a2b471e759020ff"
+      "mainInventoryArtifact": 15808340410,
+      "mainCommit": "5bf6dee6409de487c99bddd457948d329ef0826d"
     },
     "finalQualityDiagnostics20261204": {
       "state": "OBSERVED_CI_AND_SUPPLEMENTAL",
@@ -1663,6 +1664,20 @@
         "scope": "Five pinned CC0 photo-derived crops, not own raw photos; 8 existing edge-balance band settings per crop; selection on same sample, not independently validated universal default. Overlap methods crop; coordinate comparison unavailable for those. GEGL supplements IMGonline, does not replace restricted named competitors. No product source changed."
       },
       "scope": "Actual completed diagnostic run. No change to approved production code or grant. All mandatory external gates remain unchanged."
+    },
+    "monthlyRehearsal20261204": {
+      "run": 47263667815,
+      "commit": "6690c8a08024a71ce55fde7ee6bdc132bb4194af",
+      "state": "PASS_BRANCH_REHEARSAL",
+      "materialArtifact": 15808200417,
+      "featureArtifact": 15807878730,
+      "notificationArtifact": 15807133606,
+      "issue": 92,
+      "materials": 84,
+      "features": 50,
+      "routes": 40,
+      "runnerSeconds": 250,
+      "scope": "Actual branch rehearsal; scheduled main execution and account budget not certified."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
