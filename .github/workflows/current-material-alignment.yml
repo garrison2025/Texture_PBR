@@ -80,4 +80,5 @@ jobs:
         with:
           name: current-material-alignment
           path: alignment-results/
+          overwrite: true
           retention-days: 14

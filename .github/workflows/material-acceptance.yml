@@ -25,4 +25,6 @@ jobs:
         with:
           name: material-evidence-${{ matrix.category }}
           path: quality-results/
+          # A retry of a completed computation must replace its own prior artifact.
+          overwrite: true
           retention-days: 7
