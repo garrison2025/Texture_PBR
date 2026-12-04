@@ -1,7 +1,7 @@
 name: One-time verified preview tag and main monthly dispatch
 on:
   push:
-    branches: [release/v23-final-maintenance-20261204]
+    branches: [release/v23-main-monthly-retry-20261204]
     paths: ['.github/workflows/preview-tag-monthly-dispatch.yml']
   workflow_dispatch:
 permissions:
@@ -15,16 +15,16 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ github.token }}
-      SNAPSHOT: 5bf6dee6409de487c99bddd457948d329ef0826d
-      TAG: preview-v2.3-20261204
+      SNAPSHOT: 375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40
+      TAG: preview-v2.3-20261204-r2
     steps:
       - name: Verify exact successful main revision and online job, then create only the preview tag
         shell: bash
         run: |
           set -euo pipefail
-          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47264332276")"
+          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47270542413")"
           jq -e --arg sha "$SNAPSHOT" '.head_sha==$sha and .head_branch=="main" and .conclusion=="success"' <<< "$run"
-          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/144811156657" --jq '.conclusion' | grep -x success
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/144831821978" --jq '.conclusion' | grep -x success
           refs="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG")"
           jq -e 'type=="array"' <<< "$refs" >/dev/null
           old="$(jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref==$ref) | .object.sha' <<< "$refs")"
@@ -40,7 +40,7 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ github.token }}
-      SNAPSHOT: 5bf6dee6409de487c99bddd457948d329ef0826d
+      SNAPSHOT: 375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40
     steps:
       - name: Dispatch real current stable main monthly workflow once
         shell: bash
