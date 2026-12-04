@@ -219,3 +219,5 @@
 .canvasarea.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;align-items:start}.canvasarea.map-grid figure{margin:0;min-width:0;display:grid;gap:4px}.canvasarea.map-grid canvas{width:100%;height:auto;max-width:100%;object-fit:contain}.canvasarea.map-grid figcaption{font-size:12px;text-transform:capitalize;color:var(--muted)}.export-name input{width:100%;min-width:0}.export-name{margin-top:12px}
 
 .seam-candidate{width:100%}.seam-candidate button{width:100%;text-align:left}.atlas-inspector{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--border)}.atlas-inspector input{width:100%;min-width:0}.atlas-frame-list{max-height:260px;overflow:auto;display:grid;gap:6px}.atlas-frame-row{display:grid;gap:3px;padding:8px;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.atlas-frame-row small{color:var(--muted);font-size:11px}
+
+.channel-inputs{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.coverage-readout{padding:8px;border:1px solid var(--border);border-radius:8px}
