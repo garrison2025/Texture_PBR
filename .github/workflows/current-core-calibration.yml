@@ -2,7 +2,7 @@ name: One-time current 36-core calibrated comparison
 on:
   workflow_dispatch:
   push:
-    branches: [release/current-material-and-core-20261204]
+    branches: [release/current-material-and-core-20261204, release/final-core-maintenance-20261204]
     paths: ['scripts/core-normal-calibration.mjs','.github/workflows/current-core-calibration.yml']
 permissions:
   contents: read
@@ -10,7 +10,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -29,10 +29,32 @@ jobs:
           for category in leather asphalt; do
             gh run download 47068252342 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
           done
-          for category in grass; do
-            gh run download 47072172690 --repo "${{ github.repository }}" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
-          done
-          gh run download 47217713406 --repo "${{ github.repository }}" --name core-normal-wood --dir retrieved-core/core-normal-wood
+          if [[ "$GITHUB_REF_NAME" == release/final-core-maintenance-20261204 ]]; then
+            retry() { local n; for n in 1 2 3 4 5; do if "$@"; then return 0; fi; sleep $((n*5)); done; return 1; }
+            run=""
+            for n in $(seq 1 18); do
+              run="$(retry gh run list --repo "$GITHUB_REPOSITORY" --workflow core-normal-acceptance.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+              [[ "$run" =~ ^[0-9]+$ ]] && break
+              sleep 10
+            done
+            [[ "$run" =~ ^[0-9]+$ ]]
+            for n in $(seq 1 30); do
+              details="$(retry gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
+              [[ "$(jq -r .status <<< "$details")" == completed ]] && break
+              sleep 30
+            done
+            test "$(jq -r .conclusion <<< "$details")" = success
+            test "$(jq -r .head_sha <<< "$details")" = "$GITHUB_SHA"
+            test "$(jq -r .path <<< "$details" | cut -d@ -f1)" = .github/workflows/core-normal-acceptance.yml
+            for category in wood grass; do
+              retry gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "core-normal-$category" --dir "retrieved-core/core-normal-$category"
+            done
+            echo "FRESH_CORE_RUN=$run" >> "$GITHUB_ENV"
+            echo "FRESH_CORE_COMMIT=$GITHUB_SHA" >> "$GITHUB_ENV"
+          else
+            gh run download 47072172690 --repo "$GITHUB_REPOSITORY" --name core-normal-grass --dir retrieved-core/core-normal-grass
+            gh run download 47217713406 --repo "$GITHUB_REPOSITORY" --name core-normal-wood --dir retrieved-core/core-normal-wood
+          fi
       - run: node scripts/core-normal-calibration.mjs retrieved-core --current-sources
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

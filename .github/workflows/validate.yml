@@ -154,6 +154,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: read
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -168,6 +169,16 @@ jobs:
           test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
           current="$(git ls-remote origin refs/heads/main | cut -f1)"
           if [[ "$current" != "$GITHUB_SHA" ]]; then echo "::error::Main changed during audit; do not repair stale base"; exit 1; fi
+          # Optional repair only. Fail closed if account/repository telemetry is unavailable.
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > "$tmp/jobs.json" || ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > "$tmp/artifacts.json" || ! gh api "repos/$GITHUB_REPOSITORY/branches/main" > "$tmp/branch.json"; then
+            echo "::warning::Optional repair skipped: telemetry unavailable"
+            exit 0
+          fi
+          node --input-type=module -e 'import fs from "node:fs"; import {monthlyRepairDecision} from "./scripts/monthly-budget.mjs"; const d=process.argv[1],jobs=JSON.parse(fs.readFileSync(d+"/jobs.json")),a=JSON.parse(fs.readFileSync(d+"/artifacts.json")),b=JSON.parse(fs.readFileSync(d+"/branch.json")); const r=monthlyRepairDecision({jobs:jobs.total_count===jobs.jobs.length?jobs.jobs:null,protection:b.protected,artifactBytes:a.total_count===a.artifacts.length?a.artifacts.reduce((s,x)=>s+x.size_in_bytes,0):null}); console.log(JSON.stringify(r));' "$tmp" > "$tmp/decision.json"
+          cat "$tmp/decision.json"
+          if ! jq -e '.allow == true' "$tmp/decision.json" > /dev/null; then echo "::warning::Optional monthly repair suppressed by budget/protection guard"; exit 0; fi
           node scripts/route-inventory.mjs --write
           node scripts/route-inventory.mjs --check
           node --test test/route-inventory.test.mjs

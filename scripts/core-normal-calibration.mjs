@@ -9,7 +9,9 @@ import {encodePNG} from './preview-png.mjs';
 const root=process.argv[2]||'retrieved-core',out='calibrated-core-results';
 const sourceRun=47027910858,sourceCommit='233937c2722507b7de4923f02c541e89d1618b1a';
 const current=process.argv.includes('--current-sources');
-const sourceFor=c=>!current?{run:sourceRun,commit:sourceCommit}:c==='wood'?{run:47217713406,commit:'23389d7eaa7e283b8c95b032cc73c76b70e2e53e'}:c==='grass'?{run:47072172690,commit:'9ceab5f981ddf80f9a2e27be775ebdbfdaa76cdc'}:['leather','asphalt'].includes(c)?{run:47068252342,commit:'0dc7ef5ba07b7628c1e3f21ec3692b9b9fad91eb'}:{run:sourceRun,commit:sourceCommit};
+const freshRun=Number(process.env.FRESH_CORE_RUN||0),freshCommit=process.env.FRESH_CORE_COMMIT||'';
+if(freshRun){assert.ok(current&&Number.isSafeInteger(freshRun)&&/^[a-f0-9]{40}$/.test(freshCommit),'Invalid fresh core source');}
+const sourceFor=c=>freshRun&&['wood','grass'].includes(c)?{run:freshRun,commit:freshCommit}:!current?{run:sourceRun,commit:sourceCommit}:c==='wood'?{run:47217713406,commit:'23389d7eaa7e283b8c95b032cc73c76b70e2e53e'}:c==='grass'?{run:47072172690,commit:'9ceab5f981ddf80f9a2e27be775ebdbfdaa76cdc'}:['leather','asphalt'].includes(c)?{run:47068252342,commit:'0dc7ef5ba07b7628c1e3f21ec3692b9b9fad91eb'}:{run:sourceRun,commit:sourceCommit};
 const cat=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const wanted=cat.recipes.filter(x=>x.tier==='核心基准');assert.equal(wanted.length,36);
