@@ -30,9 +30,10 @@
       "state": "PARTIAL",
       "runs": [
         47003874568,
-        47216683636
+        47216683636,
+        47260626745
       ],
-      "limitation": "CC0 photo-derived crops, observed IMGonline; self-capture absent; NormalMap AI automation terms restrict scripted access."
+      "limitation": "CC0 photo-derived crops, observed IMGonline; self-capture absent; NormalMap AI automation terms restrict scripted access. GEGL same-source 5×3 supplemental comparison, exact controlled broken seam and repeat test passed; no self-capture or original full comparator certification."
     },
     {
       "task": "tiling-detection",
@@ -40,9 +41,10 @@
       "state": "OBSERVED_PARTIAL",
       "runs": [
         46854392934,
-        46853591661
+        46853591661,
+        47260626745
       ],
-      "limitation": "Transparent non-square exact repeat tested; broken-image heatmap full comparator missing."
+      "limitation": "Transparent non-square exact repeat tested; broken-image heatmap full comparator missing. GEGL same-source 5×3 supplemental comparison, exact controlled broken seam and repeat test passed; no self-capture or original full comparator certification."
     },
     {
       "task": "wood-layout",

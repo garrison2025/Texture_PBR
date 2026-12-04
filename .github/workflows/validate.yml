@@ -226,6 +226,15 @@ jobs:
           else
             echo "::warning::Unable to measure runner time; account usage not verified."
           fi
+          # Artifact storage and wall-time telemetry are both required for a healthy monthly report.
+          if gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > monthly-status/artifacts.json && jq -e '.total_count == (.artifacts|length)' monthly-status/artifacts.json > /dev/null; then
+            artifact_bytes=$(jq '[.artifacts[].size_in_bytes] | add // 0' monthly-status/artifacts.json)
+            jq --argjson n "$artifact_bytes" '. + {completedArtifactBytes:$n,artifactTargetBytes:52428800,artifactBudgetWarning:($n>=41943040)}' monthly-status/report.json > monthly-status/tmp.json
+            mv monthly-status/tmp.json monthly-status/report.json
+          else
+            echo "::warning::Artifact usage unverified."
+          fi
+          rm -f monthly-status/artifacts.json
           # Read actual branch protection state; no administrative mutation or account token required.
           protection=$(gh api "repos/$GH_REPO/branches/main" --jq '.protected' 2>/dev/null || true)
           case "$protection" in true) protection_state=PROTECTED;; false) protection_state=UNPROTECTED;; *) protection_state=UNVERIFIED;; esac
@@ -236,12 +245,16 @@ jobs:
           title='Monthly texture audit requires attention'
           issue=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Monthly texture audit requires attention")][0].number // empty')
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success && ( "$REPAIR" == success || "$REPAIR" == skipped ) && "$protection_state" == PROTECTED ]]; then
+          budget_state=UNVERIFIED
+          if jq -e 'has("budgetWarning") and has("artifactBudgetWarning")' monthly-status/report.json >/dev/null; then
+            if jq -e '.budgetWarning or .artifactBudgetWarning' monthly-status/report.json >/dev/null; then budget_state=WARNING; else budget_state=WITHIN_RUN_TARGET; fi
+          fi
+          if [[ "$VALIDATE" == success && "$BROWSER" == success && "$ONLINE" == success && ( "$REPAIR" == success || "$REPAIR" == skipped ) && "$protection_state" == PROTECTED && "$budget_state" == WITHIN_RUN_TARGET ]]; then
             if [[ -n "$issue" ]]; then gh issue close "$issue" --comment "Monthly audit recovered: $url"; fi
           elif [[ -n "$issue" ]]; then
-            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state. $url"
+            gh issue comment "$issue" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state budget=$budget_state. $url"
           else
-            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state. $url"
+            gh issue create --title "$title" --body "Monthly audit: validate=$VALIDATE browser=$BROWSER online=$ONLINE repair=$REPAIR mainProtection=$protection_state budget=$budget_state. $url"
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
