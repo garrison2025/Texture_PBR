@@ -128,9 +128,24 @@ void main(){
  draw(true);
  if(selector){selector.disabled=false;selector.onchange=()=>{pick(selector.value);hero.setAttribute('aria-label','Procedural '+sample+' PBR diagnostic sphere');draw(true)}}
  if(lighting){lighting.disabled=false;lighting.onchange=()=>{light=Number(lighting.value);draw(true)}}
- hero.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,angle};stop();hero.setPointerCapture(e.pointerId)});
- hero.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;angle=((drag.angle+(e.clientX-drag.x)/hero.clientWidth)%1+1)%1;draw()});
- for(const type of ['pointerup','pointercancel','lostpointercapture'])hero.addEventListener(type,()=>{if(drag){drag=null;sync()}});
+ let dragFrame=null;
+ function queueDragDraw(){
+  if(dragFrame!==null)return;
+  dragFrame=requestAnimationFrame(()=>{dragFrame=null;draw()});
+ }
+ hero.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,angle};stop();hero.setPointerCapture(e.pointerId)});
+ hero.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const width=hero.clientWidth;if(!width)return;
+  angle=((drag.angle+(e.clientX-drag.x)/width)%1+1)%1;
+  queueDragDraw();
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])hero.addEventListener(type,e=>{
+  if(drag?.id!==e.pointerId)return;
+  drag=null;sync();
+  // A visible final pointer position should reach the next paint before autoplay.
+  if(dragFrame!==null&&eligible()){stop();schedule(Math.max(83,interval))}
+ });
  if(spin){
   spin.disabled=false;
   spin.addEventListener('click',()=>{

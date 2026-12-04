@@ -66,6 +66,36 @@ try{
   await p.close();
  }
  const fallback=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});await fallback.addInitScript(()=>{const native=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl2'?null:native.call(this,type,...args)}});await fallback.goto('http://127.0.0.1:4173/');await fallback.waitForFunction(()=>!document.querySelector('#hero-spin').disabled);const cpu=await fallback.locator('#hero-surface').evaluate(c=>({renderer:c.dataset.renderer,width:c.width,height:c.height}));assert.equal(cpu.renderer,'cpu');assert.ok(cpu.width>=520);await fallback.screenshot({path:dir+'/home-cpu-fallback.png'});await fallback.close();
- await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_MOTION_CONTRACT_HOSTED',browser:browser.version(),results,cpuFallback:cpu,scope:'Native-resolution hero and CPU fallback, actual autoplay, pause/resume, offscreen suspension and reduced-motion cancellation, 390px layout, CSS state probe and unchanged result pixels. Not physical GPU or user timing evidence.'},null,2));
+ const slow=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await slow.addInitScript(()=>{
+  const context=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl2'?null:context.call(this,type,...args)};
+  const put=CanvasRenderingContext2D.prototype.putImageData;
+  CanvasRenderingContext2D.prototype.putImageData=function(...args){
+   if(this.canvas.id==='hero-surface')window.heroCpuDraws=(window.heroCpuDraws||0)+1;
+   return put.apply(this,args);
+  };
+ });
+ const cdp=await slow.context().newCDPSession(slow);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+ await slow.goto('http://127.0.0.1:4173/');await slow.waitForFunction(()=>!document.querySelector('#hero-spin').disabled);
+ const burst=await slow.evaluate(()=>{
+  const hero=document.querySelector('#hero-surface'),before=window.heroCpuDraws;
+  const pixel0=hero.toDataURL();
+  // Isolate drawing work from native input scheduling: enqueue events in one turn.
+  hero.setPointerCapture=()=>{};
+  const event=(type,x,id=9)=>hero.dispatchEvent(new PointerEvent(type,{pointerId:id,clientX:x,button:0,bubbles:true}));
+  event('pointerdown',10);
+  for(let i=1;i<=24;i++)event('pointermove',10+i*3);
+  event('pointerup',82,7); // A different pointer must not end the active drag.
+  event('pointermove',91);event('pointerup',91);
+  return {before,synchronousDraws:window.heroCpuDraws-before,pixel0};
+ });
+ assert.equal(burst.synchronousDraws,0,'Pointer bursts must not trigger full synchronous CPU renders');
+ await slow.waitForFunction(base=>window.heroCpuDraws>base,burst.before);
+ const drag=await slow.locator('#hero-surface').evaluate((hero,before)=>({renderer:hero.dataset.renderer,draws:window.heroCpuDraws-before}),burst.before);
+ const after=await slow.locator('#hero-surface').evaluate(hero=>hero.toDataURL());
+ assert.equal(drag.renderer,'cpu');assert.equal(drag.draws,1);assert.notEqual(after,burst.pixel0,'Final pointer offset paints after release');
+ await slow.close();
+ await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_MOTION_CONTRACT_HOSTED',browser:browser.version(),results,cpuFallback:cpu,slowCpuDrag:{viewport:390,cpuThrottle:4,pointerMoves:25,synchronousDraws:burst.synchronousDraws,renderedFrames:drag.draws,outputChanged:true},scope:'Native-resolution hero and CPU fallback, actual autoplay, pause/resume, offscreen suspension and reduced-motion cancellation, 390px layout, CSS state probe and unchanged result pixels. Not physical GPU or user timing evidence.'},null,2));
  console.log('Motion contract passed: visible-only automatic sample rotation, reduced motion, mobile layout, busy-state feedback and unchanged preview pixels.');
 }finally{await browser?.close();server.kill()}
