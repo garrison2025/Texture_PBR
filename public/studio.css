@@ -209,3 +209,7 @@
 .recipe-save[aria-pressed="true"],.gallery-controls button[aria-pressed="true"]{color:var(--accent)}
 .recipe-card[data-preview-view="flat"] .recipe-pair,.recipe-card[data-preview-view="sphere"] .recipe-pair{grid-template-columns:1fr}
 .recipe-pair img[hidden]{display:none!important}
+
+.recipe-exports{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--border);flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.recipe-exports a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;color:var(--accent);text-decoration:none}
+.recipe-exports a:focus-visible,.recipe-exports a:hover{border-color:var(--accent)}
