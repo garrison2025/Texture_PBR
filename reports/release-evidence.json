@@ -1834,7 +1834,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1849,7 +1849,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
       "platforms": [
         "Android",
         "iOS"
@@ -1905,7 +1905,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1973,7 +1973,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以，按照你说的来",
       "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
-      "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
       "domain": "https://texturemaptools.com",
       "ads": false,
       "isolatedProduction": false,
@@ -2004,6 +2004,17 @@
       "address": "contact@texturemaptools.com",
       "subject": "Texture Map Tools contact routing test 20261204-1705",
       "scope": "Authorized test sent from connected Gmail. Search found sent message only; no actual receipt confirmed. Do not infer delivery from MX or sent status."
+    },
+    "workedExamplesExportFlow20261204": {
+      "state": "PASS_TECHNICAL_CANDIDATE_OPERATOR_APPROVED",
+      "commit": "e7f4433d31f41463b4def329545cbe9d9a4994b4",
+      "run": 47306043428,
+      "artifact": 15826867168,
+      "artifactDigest": "sha256:3102b10feaf8e62003ab0625783b5c917bc6fe41ee6e759c06fad5af80b76e15",
+      "approvalEvidence": "docs/worked-examples-export-flow-approval-20261204.md",
+      "previousFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
+      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
+      "scope": "28 reproducible tool examples (52 original PNGs including 16-bit maps), 396 total generated images, 12 existing material category galleries, actual local handoff, export feedback, atlas utilization and RGBA8 memory, hosted browser interaction and static indexing tests. No new product routes or external ranking evidence. Actual domain rollout remains unverified."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

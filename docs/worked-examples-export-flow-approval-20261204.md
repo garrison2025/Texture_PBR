@@ -1,0 +1,5 @@
+# Worked examples and export flow — operator authorization
+
+Date: 2026-12-04. The operator replied “可以，按照你说的来” to the competitor optimization audit in this conversation. This implements the remaining requested tool examples, workflow handoff, output summary and atlas feedback, under the previously approved original-source and commercial output scope. No new rights representation, paid service, route or scheduled job is introduced.
+
+Candidate e7f4433d31f41463b4def329545cbe9d9a4994b4, run 47306043428, artifact 15826867168 (SHA-256 3102b10feaf8e62003ab0625783b5c917bc6fe41ee6e759c06fad5af80b76e15). All 28 worked examples and 52 PNGs decoded and verified, 396 generated images total. Hosted interaction and static ad-free index contracts passed. The old fingerprint e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c is superseded by a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18; prior policy decisions remain scoped as before. No actual search rankings, mobile hardware, mailbox receipt or public release success are claimed. Domain DNS and deployed revision must be verified separately.
