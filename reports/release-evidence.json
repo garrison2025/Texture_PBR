@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "asOf": "2026-12-04",
-  "validatedProductCommit": "14a96b23eb1e0b0fb9c9f267e11352593b142169",
+  "validatedProductCommit": "f33a8c1c9bf554cb5472b2b6f6bd0d86db329dfb",
   "productionDomain": null,
   "workspaceOrigin": null,
   "verifiedContact": null,
@@ -387,7 +387,7 @@
       "file": "reports/visual-review-third-refinement-observations-20261204.json",
       "sourceRun": 47236446490,
       "sourceCommit": "f33a8c1c9bf554cb5472b2b6f6bd0d86db329dfb",
-      "state": "APPEARANCE_OBSERVED_ALIGNMENT_PENDING",
+      "state": "ALIGNMENT_CONFIRMED_ONE_APPEARANCE_FAIL",
       "unchangedPreviouslyPassed": 81,
       "changed": 3,
       "appearanceObservation": "Walnut and copper improved; marble contour repeat remains. Fresh independent coordinate/normal verification required before six-axis promotion.",
@@ -524,21 +524,19 @@
       "state": "COMPETITOR_ASSISTED_REVIEW_COMPLETE_QUALITY_FAIL",
       "method": "COMPETITOR_ASSISTED_AI_V1",
       "operatorInstruction": "2026-12-04: 84种材质最终验收你直接对标竞品进行验证，不要人工验收",
-      "sourceRun": 47234535017,
-      "algorithmFingerprint": "cc0347cc5211bf450068c9f1c4b504f745db2c3794c9db7ac066b6b7cbbc91f1",
-      "imageDigest": "c0169d839daae02474cfe25b7cefe8e1c84d219f59d289c673cbc1a04dd5648b",
+      "sourceRun": 47236446490,
+      "algorithmFingerprint": "cb4ff044528b57f022ec8e575f8fcd0ca7b220fa5095097166738c36456484ba",
+      "imageDigest": "27759930e94c2e677264bdf6acb6833d23abbf03bd2323f0a5b4413f2decea90",
       "referenceRun": 47226385994,
       "referenceArtifact": 15784985108,
       "referenceRows": 19,
       "reviewed": 84,
-      "passed": 81,
-      "failed": 3,
+      "passed": 83,
+      "failed": 1,
       "failedIds": [
-        "wood-02",
-        "stone-06",
-        "metal-06"
+        "stone-06"
       ],
-      "scope": "Nine changed image pairs re-reviewed against actual reference renderings and prior outputs, six-map sheets inspected; remaining 75 verified byte-identical to reviewed prior images. All 168 PNG hashes independently recomputed. No scan or human signoff claim."
+      "scope": "81 byte-identical previously reviewed pairs, 3 actual changed pairs reviewed against references; fresh independent 84-recipe alignment passed."
     },
     "edgeBalanceAudit": {
       "run": 47007836142,
@@ -930,19 +928,19 @@
       "scope": "Both products actual 3 repeats on each pinned real photo set. Local uses actual calibrated directions/gains; reference fixed cardinal defaults. Same input bytes, unequal models; validity coverage and absolute scan error must be reported. No physical capture approval; poor Snowman coverage remains."
     },
     "currentCoordinateAlignment20261204": {
-      "run": 47234535040,
-      "artifact": 15789266701,
+      "run": 47238192456,
+      "artifact": 15790610411,
       "state": "PASS_CURRENT_COORDINATE_AND_ENCODING_CONTRACT",
-      "commit": "14a96b23eb1e0b0fb9c9f267e11352593b142169",
-      "sourceRun": 47234535017,
-      "algorithmFingerprint": "cc0347cc5211bf450068c9f1c4b504f745db2c3794c9db7ac066b6b7cbbc91f1",
-      "imageDigest": "c0169d839daae02474cfe25b7cefe8e1c84d219f59d289c673cbc1a04dd5648b",
+      "commit": "5a5d66eb04aae220d7a5d7699fda9f6e74051263",
+      "sourceRun": 47236446490,
+      "algorithmFingerprint": "cb4ff044528b57f022ec8e575f8fcd0ca7b220fa5095097166738c36456484ba",
+      "imageDigest": "27759930e94c2e677264bdf6acb6833d23abbf03bd2323f0a5b4413f2decea90",
       "recipeCount": 84,
       "scalarPixelsChecked": 88080384,
       "maxScalarLSB": 0,
       "normalSamples": 322392,
       "maxNormalDegrees": 0.3789123342832545,
-      "scope": "Independent scalar/normal coordinate and encoding verification; not measured physical scale or appearance certification."
+      "scope": "All 168 archived PNG hashes and current 84 recipe CRCs independently verified; coordinate contract, not measured appearance."
     },
     "currentCalibratedCoreNormal20261204": {
       "state": "OBSERVED_CALIBRATED_NUMERICAL_NOT_VISUAL_CERTIFICATION",
@@ -1049,7 +1047,7 @@
       }
     }
   },
-  "visualFile": "reports/visual-review-competitor-second-refinement-20261204.json",
+  "visualFile": "reports/visual-review-competitor-third-refinement-20261204.json",
   "keywordFile": "data/serp-review.json",
   "policyAmendment": {
     "approvedOn": "2026-12-02",
