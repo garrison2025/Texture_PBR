@@ -35,7 +35,8 @@ const hero=document.querySelector('#hero-surface');
 if(hero){
  const img=material('brick',256,256,42,0),spin=document.querySelector('#hero-spin'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  const context=hero.getContext('2d'),scratch=document.createElement('canvas');
- let angle=.4,frame=0,last=0,previous=0,visible=false,paused=false,active=false,interval=1000/24,scale=.75;
+ let angle=.4,frame=0,last=0,previous=0,paused=false,active=false,interval=1000/24,scale=.75;
+ const inView=()=>{const r=hero.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
  function draw(full=false){
   if(full){show(hero,shadeSphere(img,hero.width,hero.height,angle,.6));return}
   const w=Math.round(hero.width*scale),h=Math.round(hero.height*scale);
@@ -50,12 +51,12 @@ if(hero){
  }
  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;active=false;last=0;previous=0}
  function sync(){
-  label();const shouldRun=!!spin&&!paused&&!motion.matches&&!document.hidden&&visible;
+  label();const shouldRun=!!spin&&!paused&&!motion.matches&&!document.hidden&&inView();
   if(!shouldRun){stop();return}
-  if(!active){active=true;last=0;previous=0;frame=requestAnimationFrame(tick)}
+  if(!active){active=true;last=0;previous=0;angle=(angle+.0125)%1;draw();frame=requestAnimationFrame(tick)}
  }
  function tick(t){
-  frame=0;if(!active||paused||motion.matches||document.hidden||!visible){stop();return}
+  frame=0;if(!active||paused||motion.matches||document.hidden||!inView()){stop();return}
   if(!last||t-last>=interval-2){
    const dt=previous?Math.min(120,t-previous):interval;
    angle=(angle+dt/14000)%1;
@@ -73,7 +74,7 @@ if(hero){
    if(motion.matches){angle=(angle+.125)%1;draw(true);return}
    paused=!paused;sync();if(paused)draw(true);
   });
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:0});
+  const observer=new IntersectionObserver(()=>sync(),{threshold:0});
   observer.observe(hero);
   motion.addEventListener('change',()=>{sync();if(motion.matches)draw(true)});
   document.addEventListener('visibilitychange',sync);

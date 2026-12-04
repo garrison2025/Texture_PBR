@@ -15,20 +15,21 @@ try{
   const spin=p.locator('#hero-spin'),canvas=p.locator('#hero-surface');
   await spin.waitFor();await p.waitForFunction(()=>!document.querySelector('#hero-spin').disabled);
   const img=()=>canvas.evaluate(c=>c.toDataURL());
+  const changes=async old=>{await p.waitForFunction(v=>document.querySelector('#hero-surface').toDataURL()!==v,old,{timeout:8000,polling:150});return img()};
   const original=await img();
   assert.ok(original.length>1000);
   const initialAnimations=await p.locator('.hero-visual').evaluate(x=>getComputedStyle(x).animationName);
   assert.equal(initialAnimations,reducedMotion==='reduce'?'none':'studio-hero-arrive');
   await p.screenshot({path:dir+'/home-'+reducedMotion+'.png'});
   if(reducedMotion==='no-preference'){
-   await p.waitForFunction(old=>document.querySelector('#hero-surface').toDataURL()!==old,original,{timeout:5000});
+   await changes(original);
    assert.equal(await spin.textContent(),'Pause rotation');
    await spin.click();assert.equal(await spin.textContent(),'Resume rotation');
    const stopped=await img();await p.waitForTimeout(350);assert.equal(await img(),stopped,'Pause stops animation');
-   await spin.click();await p.waitForFunction(old=>document.querySelector('#hero-surface').toDataURL()!==old,stopped,{timeout:5000});
+   await spin.click();await changes(stopped);const resumed=await img();await changes(resumed);
    await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));await p.waitForTimeout(350);
    const offscreen=await img();await p.waitForTimeout(350);assert.equal(await img(),offscreen,'Offscreen stops drawing');
-   await p.evaluate(()=>window.scrollTo(0,0));await p.waitForFunction(old=>document.querySelector('#hero-surface').toDataURL()!==old,offscreen,{timeout:5000});
+   await p.evaluate(()=>window.scrollTo(0,0));await changes(offscreen);
    await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(150);
    const reduced=await img();await p.waitForTimeout(350);assert.equal(await img(),reduced,'Motion preference stops drawing');
    await p.emulateMedia({reducedMotion:'no-preference'});
