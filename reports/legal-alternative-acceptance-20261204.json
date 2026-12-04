@@ -1,0 +1,985 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-04",
+  "scope": "Supplemental test-only independent references; not original proprietary competitor certification, self-made photography, physical device or native Unity/Unreal acceptance.",
+  "originalTestCommit": "695354d581a860302edb63422203a14c65d9e028",
+  "firefoxRetryCommit": "2256f528908d5e56ce8bcfcae4a1486948c2fb1d",
+  "initialFirefox": {
+    "run": 47273380142,
+    "job": 144841156251,
+    "artifact": 15812775190,
+    "state": "FAIL_ENVIRONMENT_HOME_OWNERSHIP",
+    "resolution": "HOME=/root in test container; isolated retry"
+  },
+  "results": {
+    "plaster": {
+      "run": 47273380142,
+      "job": 144841156316,
+      "artifact": 15812486877,
+      "artifactZipSha256": "0e01950c3d49519e12111b13afb82418a6e3c7ad7529773c17afdc8cfc237938",
+      "source": "CI job JSON stdout; ZIP digest from upload metadata",
+      "detail": "Log contains repeat-0 sample for each policy; full three-repetition report in artifact; workflow success validates all repetitions.",
+      "report": {
+        "object": "DIR_pms/15_PlasterPNG",
+        "state": "PASS_INDEPENDENT_MATCHED_MODEL_NOT_PHYSICAL_CERTIFICATION",
+        "cases": [
+          {
+            "name": "linear-partial",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "6f4ea48c0158c1de9798ec0853beecdf4d71413755515ee336b1608d3789b434",
+                "referenceSHA256": "3c953cc930a250f5c35e3acb37cf48c2e2fd7c4114906c070b83af7614c18e8e",
+                "localMs": 256.245725,
+                "svdMs": 107.9362770000003,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 40587,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 38600,
+                  "coverage": 0.8737776168055053,
+                  "meanDegrees": 18.704593315333696,
+                  "p95Degrees": 41.83047246735643
+                },
+                "referenceTruth": {
+                  "valid": 38600,
+                  "coverage": 0.8737776168055053,
+                  "meanDegrees": 18.704593315333696,
+                  "p95Degrees": 41.83047246735643
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          },
+          {
+            "name": "linear-four",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "fec1fc09b8e71f0fd3ef4b4f2c172361a71a8f511a8d84d27bfb4d24702f9452",
+                "referenceSHA256": "abce992b59d66eb2553e7df49670c081cf37199e46d687b92e543468f1ddec34",
+                "localMs": 142.10283400000003,
+                "svdMs": 95.36272500000109,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 40416,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 38600,
+                  "coverage": 0.8737776168055053,
+                  "meanDegrees": 18.704593315333696,
+                  "p95Degrees": 41.83047246735643
+                },
+                "referenceTruth": {
+                  "valid": 38600,
+                  "coverage": 0.8737776168055053,
+                  "meanDegrees": 18.704593315333696,
+                  "p95Degrees": 41.83047246735643
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          },
+          {
+            "name": "srgb-partial",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "21261dae0d52a85ddb5692fdf3c607d126adffe41fe346bf55e96dfa4838e930",
+                "referenceSHA256": "2e657d8edbd283f6432df61615fd640a5c1acdb347140455fe243fb2c5dc5785",
+                "localMs": 136.57160599999997,
+                "svdMs": 127.67095299999909,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 21776,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 21574,
+                  "coverage": 0.4883647229264759,
+                  "meanDegrees": 23.242746835599565,
+                  "p95Degrees": 47.12478723304727
+                },
+                "referenceTruth": {
+                  "valid": 21574,
+                  "coverage": 0.4883647229264759,
+                  "meanDegrees": 23.242746835599565,
+                  "p95Degrees": 47.12478723304727
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          },
+          {
+            "name": "srgb-four",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "5cc2d8c393d934b42bb318ccaa5760dbb938029a76eaa9ee58c068621c2b7191",
+                "referenceSHA256": "7c2116ae636c395211535ce022abba9f9841e870f97e176e67ca8eaa130f45cb",
+                "localMs": 98.00685300000009,
+                "svdMs": 126.57814900000375,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 17262,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 17206,
+                  "coverage": 0.38948750452734515,
+                  "meanDegrees": 23.53369556961033,
+                  "p95Degrees": 46.36445187580135
+                },
+                "referenceTruth": {
+                  "valid": 17206,
+                  "coverage": 0.38948750452734515,
+                  "meanDegrees": 23.53369556961033,
+                  "p95Degrees": 46.36445187580135
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "snowman": {
+      "run": 47273380142,
+      "job": 144841156318,
+      "artifact": 15811318904,
+      "artifactZipSha256": "06d2e0ba534953a5153f5c71637f071bace41a7901a9a1834edad4c0456a2298",
+      "source": "CI job JSON stdout; ZIP digest from upload metadata",
+      "detail": "Log contains repeat-0 sample for each policy; full three-repetition report in artifact; workflow success validates all repetitions.",
+      "report": {
+        "object": "DIR_pms/14_SnowmanPNG",
+        "state": "PASS_INDEPENDENT_MATCHED_MODEL_NOT_PHYSICAL_CERTIFICATION",
+        "cases": [
+          {
+            "name": "linear-partial",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "536e0416babf499db6494946bd566d0a32621ebc04f2c5b03fc0e82c4d01d7c9",
+                "referenceSHA256": "88cedd0e47cb5fb2194b64fc1edd571892cecd5da221945eb043222d3364312d",
+                "localMs": 232.15562,
+                "svdMs": 114.70960599999813,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 20587,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 19825,
+                  "coverage": 0.8543049211410843,
+                  "meanDegrees": 17.42359730743103,
+                  "p95Degrees": 37.429690900686346
+                },
+                "referenceTruth": {
+                  "valid": 19825,
+                  "coverage": 0.8543049211410843,
+                  "meanDegrees": 17.42359730743103,
+                  "p95Degrees": 37.429690900686346
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          },
+          {
+            "name": "linear-four",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "2cca3fdacee188373b95dc68b3e58b6c272ee11270feeb2590d0ac17a1743ef8",
+                "referenceSHA256": "bd769beb3410faf2065c4c5b825e3381dd13809ca3e348a3340053103508e767",
+                "localMs": 147.72075800000005,
+                "svdMs": 104.19838099999623,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 20246,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 19624,
+                  "coverage": 0.8456433680944583,
+                  "meanDegrees": 17.35881702463485,
+                  "p95Degrees": 37.1873155470531
+                },
+                "referenceTruth": {
+                  "valid": 19624,
+                  "coverage": 0.8456433680944583,
+                  "meanDegrees": 17.35881702463485,
+                  "p95Degrees": 37.1873155470531
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          },
+          {
+            "name": "srgb-partial",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "1fcce62eb3527d22e486808f84554e571bd2f2b98344f5fbf8c347192913c335",
+                "referenceSHA256": "cb8e05daf7074f70b9900920e1b2ffb92e131082f1b25952689acc0b0909a0ca",
+                "localMs": 143.0466869999999,
+                "svdMs": 145.8533929999959,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 5410,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 5380,
+                  "coverage": 0.23183659398431442,
+                  "meanDegrees": 25.229936312255195,
+                  "p95Degrees": 58.586586361643405
+                },
+                "referenceTruth": {
+                  "valid": 5380,
+                  "coverage": 0.23183659398431442,
+                  "meanDegrees": 25.229936312255195,
+                  "p95Degrees": 58.586586361643405
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          },
+          {
+            "name": "srgb-four",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "localSHA256": "83e817cd1ca9af2d9c36a095315c231d7d08edc3c9fa7236b3aef0d10df9b316",
+                "referenceSHA256": "217f5c2778f5ff723d15b2bcc126c3153edf717ae169cc2952dfeb12fad7e5b8",
+                "localMs": 98.42591000000016,
+                "svdMs": 141.87625699999984,
+                "maskMismatch": 0,
+                "confidenceMismatch": 0,
+                "sharedPixels": 4199,
+                "maxChannelLSB": 0,
+                "agreementP95Degrees": 0.0000012074182697257333,
+                "localTruth": {
+                  "valid": 4179,
+                  "coverage": 0.18008273722313195,
+                  "meanDegrees": 21.40240722488172,
+                  "p95Degrees": 40.344467378208535
+                },
+                "referenceTruth": {
+                  "valid": 4179,
+                  "coverage": 0.18008273722313195,
+                  "meanDegrees": 21.40240722488172,
+                  "p95Degrees": 40.344467378208535
+                },
+                "passEquivalentNumerics": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "blender": {
+      "run": 47273380142,
+      "job": 144841155869,
+      "artifact": 15811804989,
+      "artifactZipSha256": "c9f74bf1bc2e97ac3b87af8a3d905f440d5b220fafbb39921c4569b6b22866b9",
+      "source": "CI job JSON stdout; ZIP digest from upload metadata",
+      "detail": null,
+      "report": {
+        "schema": 1,
+        "commit": "695354d581a860302edb63422203a14c65d9e028",
+        "blenderVersion": "4.5.17 LTS",
+        "scope": "Actual Blender mesh ray casts, vector editing and imported channel-packed texture samples using original fixtures. No original proprietary comparator or real Unity/Unreal certification. CPU reference only.",
+        "layout": [
+          {
+            "name": "brick-stagger",
+            "physicalCoverageMM": [
+              1206,
+              606
+            ],
+            "bodyMM": [
+              600,
+              300
+            ],
+            "jointMM": 3,
+            "rectangles": 14,
+            "repetitions": [
+              {
+                "localSHA256": "acf77bcbb3498cd7fc06eabc26b57026770ae23abfa850e290bcc6325656514d",
+                "referenceSHA256": "3d98f3c1186fb125d09aa13862c5f0437b8e8e088a0569c7416b29af17b7d550",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "acf77bcbb3498cd7fc06eabc26b57026770ae23abfa850e290bcc6325656514d",
+                "referenceSHA256": "3d98f3c1186fb125d09aa13862c5f0437b8e8e088a0569c7416b29af17b7d550",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "acf77bcbb3498cd7fc06eabc26b57026770ae23abfa850e290bcc6325656514d",
+                "referenceSHA256": "3d98f3c1186fb125d09aa13862c5f0437b8e8e088a0569c7416b29af17b7d550",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              }
+            ],
+            "pass": true
+          },
+          {
+            "name": "tile-grid",
+            "physicalCoverageMM": [
+              1206,
+              606
+            ],
+            "bodyMM": [
+              600,
+              300
+            ],
+            "jointMM": 3,
+            "rectangles": 16,
+            "repetitions": [
+              {
+                "localSHA256": "c7dea5584746b1d0dd98500268edcb7f4bc935289c6f6acec4da6bc7e9dd3a16",
+                "referenceSHA256": "e32c5d9f352a27387021a1130fa6ca0a90b798c0ad415d67cd03f109bd05d0f8",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "c7dea5584746b1d0dd98500268edcb7f4bc935289c6f6acec4da6bc7e9dd3a16",
+                "referenceSHA256": "e32c5d9f352a27387021a1130fa6ca0a90b798c0ad415d67cd03f109bd05d0f8",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "c7dea5584746b1d0dd98500268edcb7f4bc935289c6f6acec4da6bc7e9dd3a16",
+                "referenceSHA256": "e32c5d9f352a27387021a1130fa6ca0a90b798c0ad415d67cd03f109bd05d0f8",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              }
+            ],
+            "pass": true
+          },
+          {
+            "name": "wood-offset",
+            "physicalCoverageMM": [
+              1809,
+              406
+            ],
+            "bodyMM": [
+              600,
+              200
+            ],
+            "jointMM": 3,
+            "rectangles": 18,
+            "repetitions": [
+              {
+                "localSHA256": "2addee3722b3856291e13504c6c3dc885b0f7f58b2b4d8594ad15d16ccd347e2",
+                "referenceSHA256": "fa8d9d8db4ff189fa88600a6769dd5243b4731a0dad584af9c178c7befc2e0ac",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "2addee3722b3856291e13504c6c3dc885b0f7f58b2b4d8594ad15d16ccd347e2",
+                "referenceSHA256": "fa8d9d8db4ff189fa88600a6769dd5243b4731a0dad584af9c178c7befc2e0ac",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "2addee3722b3856291e13504c6c3dc885b0f7f58b2b4d8594ad15d16ccd347e2",
+                "referenceSHA256": "fa8d9d8db4ff189fa88600a6769dd5243b4731a0dad584af9c178c7befc2e0ac",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              }
+            ],
+            "pass": true
+          },
+          {
+            "name": "wood-herringbone",
+            "physicalCoverageMM": [
+              1200,
+              1200
+            ],
+            "bodyMM": [
+              597,
+              197
+            ],
+            "jointMM": 3,
+            "rectangles": 27,
+            "repetitions": [
+              {
+                "localSHA256": "73d2bc36cb3b6a40db6e809e37639333d7320380f4a7adb305c70555dd07f50c",
+                "referenceSHA256": "5076f62e32e19f0db0442c7c3db7461261aa0954a42d521ee16db86df1241e85",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "73d2bc36cb3b6a40db6e809e37639333d7320380f4a7adb305c70555dd07f50c",
+                "referenceSHA256": "5076f62e32e19f0db0442c7c3db7461261aa0954a42d521ee16db86df1241e85",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              },
+              {
+                "localSHA256": "73d2bc36cb3b6a40db6e809e37639333d7320380f4a7adb305c70555dd07f50c",
+                "referenceSHA256": "5076f62e32e19f0db0442c7c3db7461261aa0954a42d521ee16db86df1241e85",
+                "maskMismatchPixels": 0,
+                "pixels": 64507
+              }
+            ],
+            "pass": true
+          }
+        ],
+        "normal": [
+          {
+            "repeat": 0,
+            "dxMismatchComponents": 0,
+            "maxEditLSB": 0,
+            "zeroMaskPixels": 3569,
+            "zeroMaskMismatchComponents": 0,
+            "localEditSHA256": "2f9986db8eec3673d5b19e037bc537c8d49c687cc02f947c679edade1318cec3",
+            "referenceEditSHA256": "dd8634ae030520cc45b2fee9417a7b11e25d85a6d0021652bda7022b7cb1d2e7",
+            "pass": true
+          },
+          {
+            "repeat": 1,
+            "dxMismatchComponents": 0,
+            "maxEditLSB": 0,
+            "zeroMaskPixels": 3569,
+            "zeroMaskMismatchComponents": 0,
+            "localEditSHA256": "2f9986db8eec3673d5b19e037bc537c8d49c687cc02f947c679edade1318cec3",
+            "referenceEditSHA256": "dd8634ae030520cc45b2fee9417a7b11e25d85a6d0021652bda7022b7cb1d2e7",
+            "pass": true
+          },
+          {
+            "repeat": 2,
+            "dxMismatchComponents": 0,
+            "maxEditLSB": 0,
+            "zeroMaskPixels": 3569,
+            "zeroMaskMismatchComponents": 0,
+            "localEditSHA256": "2f9986db8eec3673d5b19e037bc537c8d49c687cc02f947c679edade1318cec3",
+            "referenceEditSHA256": "dd8634ae030520cc45b2fee9417a7b11e25d85a6d0021652bda7022b7cb1d2e7",
+            "pass": true
+          }
+        ],
+        "engine": [
+          {
+            "target": "unity-standard",
+            "category": "brick",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "06f696dcbc23b9ccdc7ebcea2abeb4661ce5716142655d46677c6ee62b8a947e",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "06f696dcbc23b9ccdc7ebcea2abeb4661ce5716142655d46677c6ee62b8a947e",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "06f696dcbc23b9ccdc7ebcea2abeb4661ce5716142655d46677c6ee62b8a947e",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unity-urp",
+            "category": "brick",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "06f696dcbc23b9ccdc7ebcea2abeb4661ce5716142655d46677c6ee62b8a947e",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "06f696dcbc23b9ccdc7ebcea2abeb4661ce5716142655d46677c6ee62b8a947e",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "06f696dcbc23b9ccdc7ebcea2abeb4661ce5716142655d46677c6ee62b8a947e",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unity-hdrp",
+            "category": "brick",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4e7d2bc901d570f8bdb09da2231618b881f732491f4e0912c6393bcf69c1e71d",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4e7d2bc901d570f8bdb09da2231618b881f732491f4e0912c6393bcf69c1e71d",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4e7d2bc901d570f8bdb09da2231618b881f732491f4e0912c6393bcf69c1e71d",
+                "normalSHA256": "0b4d88cf8cdd32ea961ae7fc7b3578a2bfcd39a55ecd72d3f703b51ab12fcf46",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unreal",
+            "category": "brick",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 0,
+                "normalMaxError": 1.1920928955078125e-7,
+                "packedSHA256": "7d57dd3781dc149613494019654ef3a60c9ee8eb1c03c606e2088d2c22cebcf7",
+                "normalSHA256": "c15d9839b93a30e31414df147879582ff2e578271c0c87bc0400c3793dac25fd",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 0,
+                "normalMaxError": 1.1920928955078125e-7,
+                "packedSHA256": "7d57dd3781dc149613494019654ef3a60c9ee8eb1c03c606e2088d2c22cebcf7",
+                "normalSHA256": "c15d9839b93a30e31414df147879582ff2e578271c0c87bc0400c3793dac25fd",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 0,
+                "normalMaxError": 1.1920928955078125e-7,
+                "packedSHA256": "7d57dd3781dc149613494019654ef3a60c9ee8eb1c03c606e2088d2c22cebcf7",
+                "normalSHA256": "c15d9839b93a30e31414df147879582ff2e578271c0c87bc0400c3793dac25fd",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unity-standard",
+            "category": "metal",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4b68e7a4988eb3427b98b3f48e407587fa23d949ea5ddaece710f1f857000233",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4b68e7a4988eb3427b98b3f48e407587fa23d949ea5ddaece710f1f857000233",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4b68e7a4988eb3427b98b3f48e407587fa23d949ea5ddaece710f1f857000233",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unity-urp",
+            "category": "metal",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4b68e7a4988eb3427b98b3f48e407587fa23d949ea5ddaece710f1f857000233",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4b68e7a4988eb3427b98b3f48e407587fa23d949ea5ddaece710f1f857000233",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "4b68e7a4988eb3427b98b3f48e407587fa23d949ea5ddaece710f1f857000233",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unity-hdrp",
+            "category": "metal",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "cbe6600bd042be708565c945fb2107aa9dc033d03cd956c685fd3d6f1a08ad58",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "cbe6600bd042be708565c945fb2107aa9dc033d03cd956c685fd3d6f1a08ad58",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 8.940696716308594e-8,
+                "normalMaxError": 0,
+                "packedSHA256": "cbe6600bd042be708565c945fb2107aa9dc033d03cd956c685fd3d6f1a08ad58",
+                "normalSHA256": "b2e4108a4ff64b56eb1216175c74c8afa9e3d25dedd2ba11332fe14e8666ff57",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          },
+          {
+            "target": "unreal",
+            "category": "metal",
+            "repetitions": [
+              {
+                "repeat": 0,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 0,
+                "normalMaxError": 5.960464477539063e-8,
+                "packedSHA256": "d10e11e47e18fc209acd1c057d30626f17d34d39d0d3fd29da4aaaef5b3328df",
+                "normalSHA256": "81c91428e34539304ffa40e29bb8541ba40cfd1d21b3ef740b03863e266a35ab",
+                "pass": true
+              },
+              {
+                "repeat": 1,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 0,
+                "normalMaxError": 5.960464477539063e-8,
+                "packedSHA256": "d10e11e47e18fc209acd1c057d30626f17d34d39d0d3fd29da4aaaef5b3328df",
+                "normalSHA256": "81c91428e34539304ffa40e29bb8541ba40cfd1d21b3ef740b03863e266a35ab",
+                "pass": true
+              },
+              {
+                "repeat": 2,
+                "importedMaps": 7,
+                "sampledPixels": 262144,
+                "packedMaxError": 0,
+                "normalMaxError": 5.960464477539063e-8,
+                "packedSHA256": "d10e11e47e18fc209acd1c057d30626f17d34d39d0d3fd29da4aaaef5b3328df",
+                "normalSHA256": "81c91428e34539304ffa40e29bb8541ba40cfd1d21b3ef740b03863e266a35ab",
+                "pass": true
+              }
+            ],
+            "pass": true,
+            "actualNativeEditorImport": "NOT_RUN",
+            "actualReferenceImport": "Blender"
+          }
+        ],
+        "state": "PASS_SUPPLEMENTAL"
+      }
+    },
+    "webkit": {
+      "run": 47273380142,
+      "job": 144841156248,
+      "artifact": 15812576607,
+      "artifactZipSha256": "1d38c3af6ca4eabd756d6f46d16cdc4c757962048c50dedd81cec114a1cd5f64",
+      "source": "CI job JSON stdout; ZIP digest from upload metadata",
+      "detail": null,
+      "report": {
+        "commit": "695354d581a860302edb63422203a14c65d9e028",
+        "engine": "webkit",
+        "physicalDevice": false,
+        "scope": "Real browser process, Linux resource-limited software/virtual GPU, not mobile hardware or native engine.",
+        "cases": [
+          {
+            "size": 512,
+            "inputSHA256": "cdd4f07119d8c9fcef48daa77cfde2205d8dc37bfe604ea9d9195983295190a5",
+            "runs": [
+              {
+                "elapsedMs": 1394.2914919999998,
+                "sha256": "1fdec1035e825ae4e45786923243ebf06d0b90793c25a40e2906b7e9690b020f",
+                "bytes": 9594,
+                "maxNormalLengthError": 0.004067085042079421
+              },
+              {
+                "elapsedMs": 350.8306269999998,
+                "sha256": "1fdec1035e825ae4e45786923243ebf06d0b90793c25a40e2906b7e9690b020f",
+                "bytes": 9594,
+                "maxNormalLengthError": 0.004067085042079421
+              },
+              {
+                "elapsedMs": 250.60010300000022,
+                "sha256": "1fdec1035e825ae4e45786923243ebf06d0b90793c25a40e2906b7e9690b020f",
+                "bytes": 9594,
+                "maxNormalLengthError": 0.004067085042079421
+              }
+            ],
+            "repeatStable": true
+          },
+          {
+            "size": 2048,
+            "inputSHA256": "d2029ebbc8992105b471e9ebd995fe551ee8cc9e6ba07f430aecebe7a33deefa",
+            "runs": [
+              {
+                "elapsedMs": 1020.4081350000001,
+                "sha256": "bc299b90d6a1f1b567d9186e5e34bea8631d6058a2a6be1915c1dea20672630a",
+                "bytes": 627445,
+                "maxNormalLengthError": 0.00019990312586770642
+              },
+              {
+                "elapsedMs": 1028.7743280000004,
+                "sha256": "bc299b90d6a1f1b567d9186e5e34bea8631d6058a2a6be1915c1dea20672630a",
+                "bytes": 627445,
+                "maxNormalLengthError": 0.00019990312586770642
+              },
+              {
+                "elapsedMs": 1068.6634950000007,
+                "sha256": "bc299b90d6a1f1b567d9186e5e34bea8631d6058a2a6be1915c1dea20672630a",
+                "bytes": 627445,
+                "maxNormalLengthError": 0.00019990312586770642
+              }
+            ],
+            "repeatStable": true
+          },
+          {
+            "size": 4096,
+            "inputSHA256": "288579bbed8bf545c1c85e0571a92e35b6f7337669f05e1d5ab104e0fcc7247c",
+            "runs": [
+              {
+                "elapsedMs": 2784.3442729999997,
+                "sha256": "b6ce1269e41360522955c4dc2a56b3b180417fbb79626ab9ec0ad4b78a71626b",
+                "bytes": 2580805,
+                "maxNormalLengthError": 0.00007689054642101567
+              },
+              {
+                "elapsedMs": 2721.1544059999997,
+                "sha256": "b6ce1269e41360522955c4dc2a56b3b180417fbb79626ab9ec0ad4b78a71626b",
+                "bytes": 2580805,
+                "maxNormalLengthError": 0.00007689054642101567
+              },
+              {
+                "elapsedMs": 2760.376316,
+                "sha256": "b6ce1269e41360522955c4dc2a56b3b180417fbb79626ab9ec0ad4b78a71626b",
+                "bytes": 2580805,
+                "maxNormalLengthError": 0.00007689054642101567
+              }
+            ],
+            "repeatStable": true
+          }
+        ],
+        "version": "27.2",
+        "capabilities": {
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "hardwareConcurrency": 4,
+          "webgl2": true,
+          "maxTextureSize": 16384,
+          "renderer": "Apple GPU"
+        },
+        "siteRenderer": "WebGL2 · GGX diagnostic preview · diagnostic lighting, not measured material",
+        "state": "PASS_HOSTED_BROWSER_NOT_PHYSICAL_DEVICE"
+      }
+    },
+    "firefox": {
+      "run": 47273926665,
+      "job": 144842961685,
+      "artifact": 15811194754,
+      "artifactZipSha256": "022fefece0351abee21fdaa433d17203458aa843220e0052172b971fe920d18a",
+      "source": "CI job JSON stdout; ZIP digest from upload metadata",
+      "detail": null,
+      "report": {
+        "commit": "2256f528908d5e56ce8bcfcae4a1486948c2fb1d",
+        "engine": "firefox",
+        "physicalDevice": false,
+        "scope": "Real browser process, Linux resource-limited software/virtual GPU, not mobile hardware or native engine.",
+        "cases": [
+          {
+            "size": 512,
+            "inputSHA256": "cdd4f07119d8c9fcef48daa77cfde2205d8dc37bfe604ea9d9195983295190a5",
+            "runs": [
+              {
+                "elapsedMs": 272.09034599999995,
+                "sha256": "81d96eaa8a0e0808c8eaf74a25a52cc8d9639fd5f4f12a54d8b0f92527c1971e",
+                "bytes": 14970,
+                "maxNormalLengthError": 0.004067085042079421
+              },
+              {
+                "elapsedMs": 233.4544380000002,
+                "sha256": "81d96eaa8a0e0808c8eaf74a25a52cc8d9639fd5f4f12a54d8b0f92527c1971e",
+                "bytes": 14970,
+                "maxNormalLengthError": 0.004067085042079421
+              },
+              {
+                "elapsedMs": 224.34174399999984,
+                "sha256": "81d96eaa8a0e0808c8eaf74a25a52cc8d9639fd5f4f12a54d8b0f92527c1971e",
+                "bytes": 14970,
+                "maxNormalLengthError": 0.004067085042079421
+              }
+            ],
+            "repeatStable": true
+          },
+          {
+            "size": 2048,
+            "inputSHA256": "d2029ebbc8992105b471e9ebd995fe551ee8cc9e6ba07f430aecebe7a33deefa",
+            "runs": [
+              {
+                "elapsedMs": 975.567004,
+                "sha256": "dee5360a3571e777162f97b26120785f2a834bb6e884abc372f1b9537d988137",
+                "bytes": 383421,
+                "maxNormalLengthError": 0.00019990312586770642
+              },
+              {
+                "elapsedMs": 972.1917720000006,
+                "sha256": "dee5360a3571e777162f97b26120785f2a834bb6e884abc372f1b9537d988137",
+                "bytes": 383421,
+                "maxNormalLengthError": 0.00019990312586770642
+              },
+              {
+                "elapsedMs": 976.5850639999999,
+                "sha256": "dee5360a3571e777162f97b26120785f2a834bb6e884abc372f1b9537d988137",
+                "bytes": 383421,
+                "maxNormalLengthError": 0.00019990312586770642
+              }
+            ],
+            "repeatStable": true
+          },
+          {
+            "size": 4096,
+            "inputSHA256": "288579bbed8bf545c1c85e0571a92e35b6f7337669f05e1d5ab104e0fcc7247c",
+            "runs": [
+              {
+                "elapsedMs": 3917.8092240000005,
+                "sha256": "6eb9214f1260ccc0988e66ce7a8b447be7860ce4c8a16e3a1d241ffd6c9ae136",
+                "bytes": 1924063,
+                "maxNormalLengthError": 0.00007689054642101567
+              },
+              {
+                "elapsedMs": 3946.902241,
+                "sha256": "6eb9214f1260ccc0988e66ce7a8b447be7860ce4c8a16e3a1d241ffd6c9ae136",
+                "bytes": 1924063,
+                "maxNormalLengthError": 0.00007689054642101567
+              },
+              {
+                "elapsedMs": 3934.316423000002,
+                "sha256": "6eb9214f1260ccc0988e66ce7a8b447be7860ce4c8a16e3a1d241ffd6c9ae136",
+                "bytes": 1924063,
+                "maxNormalLengthError": 0.00007689054642101567
+              }
+            ],
+            "repeatStable": true
+          }
+        ],
+        "version": "159.0",
+        "capabilities": {
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "hardwareConcurrency": 4,
+          "webgl2": false,
+          "maxTextureSize": null,
+          "renderer": null
+        },
+        "siteRenderer": "CPU GGX fallback · WebGL2 unavailable · diagnostic lighting, not measured material",
+        "state": "PASS_HOSTED_BROWSER_NOT_PHYSICAL_DEVICE"
+      }
+    }
+  }
+}
