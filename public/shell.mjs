@@ -91,9 +91,35 @@ if(hero){
  }
 }
 
+// Local-only gallery preferences: recipe identifiers, never imported images or project data.
+const savedRecipeKey='texturemaptools.saved-recipes.v1';
+let savedRecipes=new Set(),storageAvailable=true;
+try{const value=JSON.parse(localStorage.getItem(savedRecipeKey)||'[]');if(Array.isArray(value))savedRecipes=new Set(value.filter(x=>typeof x==='string'&&/^[a-z]+-\d{2}$/.test(x)).slice(0,84))}catch{storageAvailable=false}
 for(const gallery of document.querySelectorAll('[data-material-search]')){
  const input=gallery.querySelector('input[type=search]'),status=gallery.querySelector('[data-material-count]'),scope=gallery.closest('.recipe-gallery')||gallery.parentElement;
  const cards=[...scope.querySelectorAll('.materialcard')];if(!input||!status||!cards.length)continue;
- const filter=()=>{const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let count=0;for(const card of cards){card.hidden=!terms.every(t=>card.textContent.toLowerCase().includes(t));if(!card.hidden)count++}status.textContent=count+' of '+cards.length+' results'};
+ const recipes=cards.filter(card=>card.classList.contains('recipe-card')).map(card=>{
+  const link=card.querySelector('a[href*="?recipe="]'),key=link&&new URL(link.href,location.href).searchParams.get('recipe');
+  return {card,key,images:[...card.querySelectorAll('.recipe-pair img')],name:card.querySelector('strong')?.textContent||'recipe'}
+ }).filter(x=>x.key&&/^[a-z]+-\d{2}$/.test(x.key));
+ let savedOnly=false,view='both',savedButton,storageNote;
+ const filter=()=>{const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let count=0;for(const card of cards){const recipe=recipes.find(r=>r.card===card);card.hidden=!terms.every(t=>card.textContent.toLowerCase().includes(t))||savedOnly&&(!recipe||!savedRecipes.has(recipe.key));if(!card.hidden)count++}status.textContent=count+' of '+cards.length+' results'};
+ if(recipes.length){
+  const controls=document.createElement('div');controls.className='gallery-controls';
+  const viewLabel=document.createElement('label');viewLabel.textContent='Preview ';
+  const select=document.createElement('select');select.setAttribute('aria-label','Material preview view');
+  for(const [value,label] of [['both','Flat + 3D'],['flat','Flat texture'],['sphere','3D sphere']]){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)}
+  viewLabel.append(select);controls.append(viewLabel);
+  savedButton=document.createElement('button');savedButton.type='button';savedButton.setAttribute('aria-pressed','false');savedButton.textContent='Saved only';savedButton.addEventListener('click',()=>{savedOnly=!savedOnly;savedButton.setAttribute('aria-pressed',String(savedOnly));filter()});controls.append(savedButton);
+  storageNote=document.createElement('span');storageNote.className='muted';storageNote.setAttribute('role','status');controls.append(storageNote);gallery.append(controls);
+  const updateNote=()=>{storageNote.textContent=storageAvailable?'Saved on this browser':'Saved for this session only (local storage unavailable)'};
+  for(const recipe of recipes){
+   const button=document.createElement('button');button.type='button';button.className='recipe-save';
+   const sync=()=>{const saved=savedRecipes.has(recipe.key);button.textContent=saved?'★ Saved':'☆ Save';button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',(saved?'Unsave ':'Save ')+recipe.name)};
+   button.addEventListener('click',()=>{if(savedRecipes.has(recipe.key))savedRecipes.delete(recipe.key);else savedRecipes.add(recipe.key);try{localStorage.setItem(savedRecipeKey,JSON.stringify([...savedRecipes]))}catch{storageAvailable=false}sync();updateNote();filter()});recipe.card.append(button);sync();
+  }
+  select.addEventListener('change',()=>{view=select.value;for(const recipe of recipes){recipe.card.dataset.previewView=view;recipe.images.forEach((img,i)=>{img.hidden=view==='flat'&&i===1||view==='sphere'&&i===0})}});
+  updateNote();
+ }
  input.addEventListener('input',filter);filter();
 }
