@@ -10,15 +10,24 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
  await p.reload();await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();await p.locator('#recipe-library summary').click();
  assert.ok(await p.locator('#preset-choice option').filter({hasText:'Browser regression'}).count());assert.equal(await p.locator('#recipe-favorites option').count(),2);
  await p.locator('#preset-choice').selectOption('0');await p.locator('#preset-apply').click();await p.locator('#preset-status').filter({hasText:'Applied local recipe'}).waitFor();
+ await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ const initialBase=await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL());
+ await p.locator('#maplist button').filter({hasText:/^normal$/}).click();const initialNormal=await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL());
+ await p.locator('#variantHue').fill('90');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ await p.locator('#maplist button').filter({hasText:/^base$/}).click();assert.notEqual(await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL()),initialBase);
+ await p.locator('#maplist button').filter({hasText:/^normal$/}).click();assert.equal(await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL()),initialNormal,'Color variant must not alter data maps');
+ const beforeLight=await p.locator('#sphere:visible, #sphere-fallback:visible').evaluate(c=>c.toDataURL());await p.locator('#lightPreset').selectOption('studio');assert.notEqual(await p.locator('#sphere:visible, #sphere-fallback:visible').evaluate(c=>c.toDataURL()),beforeLight);
+ await p.goto('http://127.0.0.1:4173/textures/wood/?recipe=wood-01&params='+encodeURIComponent(JSON.stringify({variantHue:90,variantSaturation:1})));await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();assert.equal(await p.locator('#variantHue').inputValue(),'90');
+
  await p.goto('http://127.0.0.1:4173/normal-map-generator/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  const canvas=p.locator('#canvasarea canvas').first(),before=await canvas.evaluate(c=>c.toDataURL());
  await p.locator('#zoom-in').click();assert.equal(await p.locator('#zoom-reset').textContent(),'125%');await p.locator('#canvas-expand').click();assert.equal(await p.locator('#canvas-expand').getAttribute('aria-pressed'),'true');await p.keyboard.press('Escape');assert.equal(await p.locator('#canvas-expand').getAttribute('aria-pressed'),'false');assert.equal(await canvas.evaluate(c=>c.toDataURL()),before);
  await p.screenshot({path:dir+'/editor.png'});
  await p.locator('.workflow-next summary').click();await p.locator('#handoff-next').selectOption('/texture-tiler/');await p.locator('#handoff-open').click();await p.waitForURL('**/texture-tiler/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();await p.locator('.workflow-next summary').click();await p.locator('#workflow-load').click();await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();assert.ok((await p.locator('#export-summary').textContent()).includes('px'));
  await p.goto('http://127.0.0.1:4173/normal-map-converter/');await p.locator('#maplist').filter({hasText:'Normal output: DirectX'}).waitFor();
- const dxSurface=await p.locator('#sphere').evaluate(c=>c.toDataURL());
+ const dxSurface=await p.locator('#sphere:visible, #sphere-fallback:visible').evaluate(c=>c.toDataURL());
  await p.locator('#flip').uncheck();await p.locator('#maplist').filter({hasText:'Normal output: OpenGL'}).waitFor();
- assert.equal(await p.locator('#sphere').evaluate(c=>c.toDataURL()),dxSurface,'GL/DX equivalent normals must render identically');
+ assert.equal(await p.locator('#sphere:visible, #sphere-fallback:visible').evaluate(c=>c.toDataURL()),dxSurface,'GL/DX equivalent normals must render identically');
  await p.goto('http://127.0.0.1:4173/pbr-texture-generator/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
  await p.getByRole('button',{name:'Lock normal',exact:true}).click();
  const prior=await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL());
@@ -37,5 +46,5 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
  await p.screenshot({path:dir+'/relief.png'});
  await p.goto('http://127.0.0.1:4173/seamless-texture-generator/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();assert.ok(await p.getByRole('button',{name:'Compare blend candidate',exact:true}).count());await p.getByRole('button',{name:'Compare edge-balance candidate',exact:true}).click();assert.equal(await p.getByRole('button',{name:'Compare edge-balance candidate',exact:true}).getAttribute('aria-pressed'),'true');
  await p.goto('http://127.0.0.1:4173/texture-atlas-packer/');await p.locator('.atlas-stats progress').waitFor();assert.ok(Number(await p.locator('.atlas-stats progress').getAttribute('value'))>0);assert.match(await p.locator('.atlas-stats').textContent(),/RGBA8 storage:/);await p.screenshot({path:dir+'/atlas.png'});await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:dir+'/mobile.png',fullPage:true});assert.deepEqual(errors,[]);
- await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, GL/DX equivalent lighting, PBR cancellation and locked map staleness, height relief strength, manual map preservation, local recipe persistence, seam candidate selection and mobile overflow. Not native hardware performance.'},null,2));
+ await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, GL/DX equivalent lighting, PBR cancellation and locked map staleness, height relief strength, manual map preservation, local recipe persistence, unchanged normal under base-color variations, procedural lighting, shared parameters, seam candidate selection and mobile overflow. Not native hardware performance.'},null,2));
 }finally{await browser?.close();server.kill()}
