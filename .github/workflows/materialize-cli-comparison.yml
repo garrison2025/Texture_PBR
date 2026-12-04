@@ -1,0 +1,64 @@
+name: One-time independent Materialize CLI PBR comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/final-competitor-rights-photo-20261204]
+    paths: ['scripts/materialize-cli-comparison.mjs','.github/workflows/materialize-cli-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify or install temporary Mesa CPU Vulkan adapter
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          if ! compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json' >/dev/null || ! ldconfig -p | grep 'libvulkan.so.1' >/dev/null; then
+            # Use the official HTTPS mirror only, rather than runner's intermittent Azure mirror.
+            printf 'deb https://archive.ubuntu.com/ubuntu noble main universe\ndeb https://archive.ubuntu.com/ubuntu noble-updates main universe\ndeb https://security.ubuntu.com/ubuntu noble-security main universe\n' > "$RUNNER_TEMP/mesa-sources.list"
+            opts=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/mesa-sources.list" -o Dir::Etc::sourceparts=- -o Acquire::Retries=1 -o Acquire::https::Timeout=20)
+            sudo apt-get "${opts[@]}" update
+            sudo apt-get "${opts[@]}" install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers
+          fi
+          icd="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name 'lvp_icd*.json' -print -quit)"
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          echo "Reference runs on Mesa software Vulkan, not a real GPU."
+      - name: Isolated test-only reference source and license
+        run: |
+          set -euo pipefail
+          git clone --no-tags https://github.com/maikramer/Materialize-CLI.git "$RUNNER_TEMP/materialize-cli"
+          git -C "$RUNNER_TEMP/materialize-cli" checkout --detach 807ca8663feb665b569919b03334e1ccc7753e7f
+          test "$(git -C "$RUNNER_TEMP/materialize-cli" rev-parse HEAD)" = 807ca8663feb665b569919b03334e1ccc7753e7f
+          grep -q '^MIT License' "$RUNNER_TEMP/materialize-cli/LICENSE"
+          mkdir -p materialize-cli-results
+          cp "$RUNNER_TEMP/materialize-cli/LICENSE" materialize-cli-results/reference-LICENSE
+          cd "$RUNNER_TEMP/materialize-cli"
+          cargo build --release
+          cp Cargo.lock "$GITHUB_WORKSPACE/materialize-cli-results/reference-Cargo.lock"
+      - name: Temporary PNG decoder for independent verification
+        run: |
+          python3 -m venv "$RUNNER_TEMP/image-venv"
+          "$RUNNER_TEMP/image-venv/bin/pip" install --only-binary=:all: --disable-pip-version-check Pillow==11.3.0
+      - name: Compare actual independent maps, export and lock restoration
+        run: |
+          set -euo pipefail
+          export PYTHON="$RUNNER_TEMP/image-venv/bin/python"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+          node scripts/materialize-cli-comparison.mjs "$RUNNER_TEMP/materialize-cli/target/release/materialize-cli"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: materialize-cli-comparison
+          path: materialize-cli-results/
+          retention-days: 14
+          overwrite: true
