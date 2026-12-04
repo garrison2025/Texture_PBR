@@ -3,11 +3,12 @@
 import assert from 'node:assert/strict';
 export const OPTIONAL_ENGINE_IMPORTS=Object.freeze(['unityStandard','unityURP','unityHDRP','unreal']);
 export const REQUIRED_STATES=Object.freeze(['materialNumerical','materialVisual','coreCompetitors','US108SERP','productionHttpsIsolation','productionRollback','physicalMobile','webkit','phaser','engineExportContract','rightsReview']);
-export function classifyReleaseStates(states,{mobileWaiverApproved=false}={}){
+export function classifyReleaseStates(states,{mobileWaiverApproved=false,practicalCloseoutApproved=false}={}){
  assert.ok(states&&typeof states==='object'&&!Array.isArray(states));
  const problems=[],advisories=[];
  for(const key of REQUIRED_STATES){
-  if(key==='physicalMobile'&&states[key]==='NOT_RUN'&&mobileWaiverApproved){advisories.push('physicalMobile: NOT_RUN (Android/iOS physical-device acceptance waived by operator; hosted evidence only)');advisories.push('physicalDesktopGPU: NOT_RUN (P1 real desktop browser/adapter performance remains unverified; not waived)');continue;}
+  if(key==='US108SERP'&&states[key]==='NOT_RUN'&&practicalCloseoutApproved){advisories.push('US108SERP: NOT_RUN (full current US ranking review waived by operator; historical data only)');continue;}
+  if(key==='physicalMobile'&&states[key]==='NOT_RUN'&&mobileWaiverApproved){advisories.push('physicalMobile: NOT_RUN (Android/iOS physical-device acceptance waived by operator; hosted evidence only)');advisories.push('physicalDesktopGPU: NOT_RUN (P1 real desktop browser/adapter performance remains unverified; '+(practicalCloseoutApproved?'optional under approved closeout':'not waived')+')');continue;}
   if(states[key]!=='PASS')problems.push(key+': '+(states[key]??'MISSING'));
  }
  for(const key of OPTIONAL_ENGINE_IMPORTS){

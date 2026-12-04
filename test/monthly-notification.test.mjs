@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {monthlyHealth,notificationPlan,applyNotice} from '../scripts/monthly-notification.mjs';
 const good={validate:'success',browser:'success',online:'success',repair:'skipped',mainProtection:'PROTECTED',budgetState:'WITHIN_RUN_TARGET'};
-test('monthly health fails closed on each missing, failed or unverified condition',()=>{
+test('monthly technical health fails closed on required checks and budget, branch protection is advisory',()=>{
  assert.equal(monthlyHealth(good),true);
+ assert.equal(monthlyHealth({...good,mainProtection:'UNPROTECTED'}),true);assert.equal(monthlyHealth({...good,mainProtection:'UNVERIFIED'}),true);
  for(const k of Object.keys(good)){assert.equal(monthlyHealth({...good,[k]:undefined}),false,k);assert.equal(monthlyHealth({...good,[k]:'failure'}),false,k)}
 });
 test('exact issue dedup, recovery and duplicate rejection',()=>{

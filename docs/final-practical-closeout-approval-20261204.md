@@ -1,0 +1,11 @@
+# Operator-approved final practical closeout — 2026-12-04
+
+Direct reply **可以** to proposed final standards: 取消108个关键词全量SERP强制验收；完成40个产品路由SEO及GEO最终决策；分支保护降为非阻塞项；免费额度保护纳入统一账户管理；保留每月一次GitHub自动维护；取消剩余物理GPU及原生引擎专项验收。 Do not add new acceptance tasks. Formal domain deferred.
+
+Amend V2.3 §7.1, §7.7 and relevant release/maintenance gates only as stated. Preserve 364 original keywords and 108 historical high-value rows, no fabricated ranks, current CPC/KD/volume or observed results. Existing strict capture/import validation remains available, but unrun reviews are advisory. Invalid submitted evidence still fails validation. Complete candidate route decisions using actual local task, existing static content, working samples, original downloads and archived regression; seven U routes have explicit worked examples. Six ambiguous routes remain functional but noindex; no claim of fresh SERP. See reports/final-route-decisions-20261204.json. Candidate eligibility is not actual indexing or permission to publish. Formal domain/workspace/contact, HTTPS isolation, rollback and separate publication approval remain mandatory for production. Preview remains noindex/ad-free.
+
+Desktop GPU and native editor tests not required to close development; actual observations stay NOT_RUN. Android/iOS prior waiver preserved. Hosted browser/functional/material, engine output payload checks, original output rights and resource budgets remain mandatory. No stronger compatibility claims.
+
+Main protection is an administrative advisory; monthly technical health no longer fails only for absent branch protection. Optional automated repair still requires verified protection and available repository budget; never auto-merge. Actual failures, unverified repository budget telemetry or exhausted budget still fail/notify. Account-wide billing/Cloudflare free plan controls remain unified account-administration tasks, not a verified setting or per-site completion claim.
+
+Source fingerprint 2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1. No runtime change, no paid dependency, no additional cron. All prior exact approval evidence retained. This amendment does not certify real search ranking, physical accuracy, hardware, account settings or production deployment.

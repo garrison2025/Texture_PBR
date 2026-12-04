@@ -1239,11 +1239,10 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "b5bac159f082b2b2b261427beacd3801220389f6",
-      "run": 47287239989,
-      "onlineCheckJob": 144886768201,
+      "commit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
+      "run": 47291971638,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "PR102 merged and main validate/material-quality/browser-smoke/online-preview passed; no production claim."
+      "scope": "Online preview job succeeded; complete main run still pending at observation."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1703,10 +1702,11 @@
       "onlineJob": 144826914423
     },
     "previousVerifiedPreviewDeployment": {
-      "commit": "13b0c54638457510056951042932b44e00c22cae",
-      "run": 47284191582,
+      "commit": "b5bac159f082b2b2b261427beacd3801220389f6",
+      "run": 47287239989,
+      "onlineCheckJob": 144886768201,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "PR100 merged; actual main validate/material-quality/browser-smoke/online-preview succeeded, preview only."
+      "scope": "PR102 merged and main validate/material-quality/browser-smoke/online-preview passed; no production claim."
     },
     "mainMonthlyDispatch20261204": {
       "state": "CANCELLED_ATTENTION_REQUIRED",
@@ -1898,6 +1898,31 @@
         "scripts/tool-examples.mjs"
       ],
       "scope": "Independent archived source hash comparison, not new hardware or native-engine certification."
+    },
+    "operatorPracticalCloseout20261204": {
+      "state": "APPROVED",
+      "approvedAt": "2026-12-04",
+      "operatorReply": "可以",
+      "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
+      "sourceFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "fullUS108SERPRequired": false,
+      "actualUSRankVerified": false,
+      "desktopGPURequired": false,
+      "nativeImportsRequired": false,
+      "branchProtectionRequiredForMonthlyHealth": false,
+      "accountWideQuotaScope": "ACCOUNT_ADMINISTRATION_UNVERIFIED",
+      "report": "reports/final-route-decisions-20261204.json",
+      "scope": "Only approved practical closeout changes. Existing functional, material, output rights, hosted browser, isolation, domain, rollback and separate publication approval gates retained."
+    },
+    "finalRoutePolicy20261204": {
+      "state": "COMPLETE_CANDIDATE_DECISIONS",
+      "report": "reports/final-route-decisions-20261204.json",
+      "indexable": 34,
+      "noindex": 6,
+      "auxIndexable": 9,
+      "auxNoindex": 3,
+      "actualUSRankVerified": false,
+      "productionIndexApproved": false
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
