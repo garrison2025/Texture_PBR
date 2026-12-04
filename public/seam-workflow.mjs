@@ -33,8 +33,26 @@ export function repairCandidates(img,p={},images=[]){
  const prepared=preprocessSeam(img,p);
  const manual=(value,size)=>{const n=Number(value??0);if(!Number.isFinite(n)||!Number.isInteger(n)||Math.abs(n)>size)throw Error('Manual offset must be a whole pixel within the cropped dimension');return n};
  const offset=p.autoOffset?chooseOffset(prepared):{x:manual(p.seamOffsetX,prepared.width),y:manual(p.seamOffsetY,prepared.height)};
- const source=offsetImage(prepared,offset.x,offset.y),maps={},candidateErrors={};
- const run=(key,fn)=>{if(p.seamOnlySelected&&key!==(p.repairMode||'blend'))return;try{maps[key]=fn()}catch(e){candidateErrors[key]=String(e.message||e)}};
+ const source=offsetImage(prepared,offset.x,offset.y),maps={},candidateErrors={},candidateMetrics={};
+ const run=(key,fn)=>{
+  if(p.seamOnlySelected&&key!==(p.repairMode||'blend'))return;
+  const started=performance.now();try{
+   const im=maps[key]=fn();
+   // Center preservation is comparable only on equal-size, aligned pixels.
+   let delta=null;
+   if(im.width===source.width&&im.height===source.height){
+    let sum=0,count=0;
+    const x0=Math.floor(im.width*.25),x1=Math.ceil(im.width*.75),y0=Math.floor(im.height*.25),y1=Math.ceil(im.height*.75),step=Math.max(1,Math.floor(Math.max(im.width,im.height)/128));
+    for(let y=y0;y<y1;y+=step)for(let x=x0;x<x1;x+=step){
+     const i=y*im.width+x;
+     if(im.heightField&&source.heightField){sum+=Math.abs(im.heightField[i]-source.heightField[i]);count++}
+     else for(let c=0;c<3;c++){sum+=Math.abs(im.data[i*4+c]-source.data[i*4+c])/255;count++}
+    }
+    delta=count?sum/count:null;
+   }
+   candidateMetrics[key]={width:im.width,height:im.height,edgeDifference:seamSampleScore(im),centerSampleDifference:delta,elapsedMs:performance.now()-started};
+  }catch(e){candidateErrors[key]=String(e.message||e)}
+ };
  run('blend',()=>{if(source.heightField)throw Error('Fast blend cannot preserve this 16-bit scalar; choose patch, cut or structure');return seamless(source,p.blend)});
  run('edge-balance',()=>{if(source.heightField)throw Error('Edge balance cannot preserve this 16-bit scalar; choose patch, cut or structure');return edgeBalance(source,p.blend)});
  let graph=null,structure=null,patch=null;
@@ -55,7 +73,7 @@ export function repairCandidates(img,p={},images=[]){
    maps['aligned-'+(i+1)]=selected==='cut'?graphAligned(aligned,graph.plan,kind):selected==='structure'?applyAlignedRepair(aligned,structure.plan,kind):patchAligned(aligned,patch.plan,kind);
   }
  }
- return {out:maps[selected],extra:{maps,candidateErrors,score:seamSampleScore(maps[selected]),originalScore:seamSampleScore(img),offset,alignedMethod}};
+ return {out:maps[selected],extra:{maps,candidateErrors,candidateMetrics,score:seamSampleScore(maps[selected]),originalScore:seamSampleScore(img),offset,alignedMethod}};
 }
 
 export function repairWorkflow(img,p={},images=[]){

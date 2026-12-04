@@ -1834,7 +1834,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
+      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1849,7 +1849,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
+      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
       "platforms": [
         "Android",
         "iOS"
@@ -1905,7 +1905,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
+      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1973,7 +1973,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以，按照你说的来",
       "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
-      "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
+      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
       "domain": "https://texturemaptools.com",
       "ads": false,
       "isolatedProduction": false,
@@ -2015,6 +2015,20 @@
       "previousFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
       "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
       "scope": "28 reproducible tool examples (52 original PNGs including 16-bit maps), 396 total generated images, 12 existing material category galleries, actual local handoff, export feedback, atlas utilization and RGBA8 memory, hosted browser interaction and static indexing tests. No new product routes or external ranking evidence. Actual domain rollout remains unverified."
+    },
+    "competitorUpgrade20261205": {
+      "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+      "previousFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
+      "candidateCommit": "7dd2b5fde9a0185e9121534321f6710a81532595",
+      "browserRun": 47445446082,
+      "staticCandidateRun": 47445446087,
+      "approvalEvidence": "docs/competitor-upgrade-20261205.md",
+      "scope": "Specific 14-task upgrade; existing conditional grant and ad-free per-route policy unchanged",
+      "candidateBrowser": "PASS",
+      "candidateMaterialQuality": "PASS",
+      "candidateStaticAndStreamedColorVariant": "PASS",
+      "candidatePublication": "BLOCKED_STALE_SNAPSHOT",
+      "externalConfiguration": "UNVERIFIED"
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

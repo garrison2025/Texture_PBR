@@ -343,10 +343,10 @@
   "ownerApproval": {
     "status": "APPROVED",
     "reviewer": "Texture & PBR authorized project operator (self-identified in direct user confirmation)",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "scope": "source, mark, generated assets and commercial output grant",
-    "sourceFingerprint": "a2a5ee3f5864579a179123dc65be32d1f4e4b943b2084163e27a7adae1de9b18",
-    "approvalEvidence": "docs/worked-examples-export-flow-approval-20261204.md — same operator authorization and original-output grant; technical candidate run 47306043428."
+    "sourceFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
+    "approvalEvidence": "docs/competitor-upgrade-20261205.md — scoped operator release authorization, existing conditional output grant unchanged; candidate runs 47445446082 and 47445446087."
   },
   "outputPolicy": {
     "status": "SCOPED_PERMISSION_IMPLEMENTED",

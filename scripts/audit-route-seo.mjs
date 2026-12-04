@@ -16,10 +16,23 @@ for(const r of catalog.routes){
  assert.ok(html.includes('id="editor"')&&html.includes('data-related-tools'));
  const img=[...html.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]);
  for(const tag of img){assert.match(tag,/\balt="[^"]+"/);assert.match(tag,/\bwidth="\d+"/);assert.match(tag,/\bheight="\d+"/)}
+ const og=capture(/<meta property="og:image" content="([^"]+)">/g,'OG image'),ogAlt=capture(/<meta property="og:image:alt" content="([^"]+)">/g,'OG image alt'),twitter=capture(/<meta name="twitter:image" content="([^"]+)">/g,'Twitter image');
+ assert.equal(twitter,og,r.path+' social image mismatch');
+ assert.notEqual(ogAlt,'undefined');
+ const previewURL=new URL(og);
+ assert.equal(previewURL.origin,new URL(process.env.SITE_URL||'https://texturemaptools.com').origin);
+ assert.match(previewURL.pathname,/^\/(?:material-previews|tool-examples|guide-examples)\/[a-z0-9-]+\.png$/);
+ assert.ok((await fs.stat('dist'+previewURL.pathname)).isFile(),r.path+' social image missing');
+ if(r.path.startsWith('/textures/'))assert.ok(previewURL.pathname.includes('/'+r.path.split('/')[2]+'-'),r.path+' wrong material preview');
  const candidate=serp.filter(s=>s.route===r.path);
- records.push({path:r.path,featureIds:r.ids,title,h1,description,steps,staticImages:img.length,htmlSHA256:hash(html),staticTechnicalState:'PASS',highValueKeywords:candidate.length,verifiedDeviceSERP:candidate.filter(s=>['PASS','HOLD','EXCLUDED'].includes(s.state)&&s.device&&s.checkedAt&&s.organicResults.length>=10).length,indexable:decision.indexable,intentReview:decision.intentReview,actualIndexEligibility:'NOT_CERTIFIED'});
+ records.push({path:r.path,featureIds:r.ids,title,h1,description,steps,staticImages:img.length,ogImage:og,ogImageAlt:ogAlt,htmlSHA256:hash(html),staticTechnicalState:'PASS',highValueKeywords:candidate.length,verifiedDeviceSERP:candidate.filter(s=>['PASS','HOLD','EXCLUDED'].includes(s.state)&&s.device&&s.checkedAt&&s.organicResults.length>=10).length,indexable:decision.indexable,intentReview:decision.intentReview,actualIndexEligibility:'NOT_CERTIFIED'});
 }
 assert.equal(records.length,40);for(const field of ['title','h1','description'])assert.equal(new Set(records.map(x=>x[field])).size,40,'Duplicate '+field);
+const byRoute=Object.fromEntries(records.map(r=>[r.path,r.ogImage]));
+for(const [route,expected] of [['/normal-map-generator/','/tool-examples/'],['/height-map-generator/','/tool-examples/height-wave.png'],['/pbr-texture-generator/','/tool-examples/pbr-example-normal.png']])assert.ok(byRoute[route].includes(expected),route+' missing relevant social preview');
+assert.ok(new Set(records.map(r=>r.ogImage)).size>=25,'Too many repeated generic social images');
+const about=await fs.readFile('dist/about/index.html','utf8');
+for(const heading of ['Who the tools are for','Original procedural materials and exports','Local processing and privacy','Understand the output','Usage rights and contact'])assert.ok(about.includes('<h2>'+heading+'</h2>'),'Incomplete About section '+heading);
 await fs.mkdir('seo-results',{recursive:true});
 await fs.writeFile('seo-results/route-audit.json',JSON.stringify({schema:1,commit:process.env.GITHUB_SHA||null,scope:'Static build metadata, headings, instructions, images, and route evidence. No SERP, production domain, content quality or actual indexing certification.',records},null,2));
 console.log('40/40 static SEO checks passed. Actual intent and index eligibility remain separately gated.');

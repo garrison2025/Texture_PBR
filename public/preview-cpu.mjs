@@ -18,7 +18,13 @@ export function shadeDiagnostic(maps,w=192,h=192,settings={}){
   const a=[0,1,2].map(c=>lin(get('base',u,v,c,.6))),nx=get('normal',u,v,0,.5)*2-1,ny=get('normal',u,v,1,.5)*2-1,nz=get('normal',u,v,2,1)*2-1;
   const n=settings.normalOn===false?[sx,sy,sz]:unit(t[0]*nx+bt[0]*ny+sx*nz,t[1]*nx+bt[1]*ny+sy*nz,t[2]*nx+bt[2]*ny+sz*nz),r=clamp(get('roughness',u,v,0,.6)*roughScale/.6,.045,1),metal=get('metallic',u,v,0,0),ao=settings.aoOn===false?1:get('ao',u,v,0,1),nv=Math.max(n[2],.001),nl=Math.max(dot(n,L),0),nh=Math.max(dot(n,H),0),vh=Math.max(H[2],0),a2=r**4,den=nh*nh*(a2-1)+1,D=a2/(pi*den*den+.00001),k=(r+1)**2/8,G=nv/(nv*(1-k)+k)*nl/(nl*(1-k)+k);
   if(settings.solo>0){const raw=[0,1,2].map(c=>get('base',u,v,c,.6)),s=settings.solo===1?raw:settings.solo===2?[(nx+1)/2,(ny+1)/2,(nz+1)/2]:Array(3).fill(settings.solo===3?get('roughness',u,v,0,.6):settings.solo===4?metal:settings.solo===5?get('ao',u,v,0,1):get('height',u,v,0,.5));out.data.set([...s.map(v=>Math.round(v*255)),255],i);continue}
-  for(let c=0;c<3;c++){const f0=.04*(1-metal)+a[c]*metal,F=f0+(1-f0)*(1-vh)**5,value=(((1-F)*(1-metal)*a[c]/pi+D*G*F/Math.max(4*nv*nl,.001))*nl*settings.direct+ao*(a[c]*(1-metal)*.2+f0*.12)*settings.ambient)*exposure;out.data[i+c]=255*Math.max(0,value/(1+value))**(1/2.2)}
+  let env=0;
+  if(settings.environment){const R=[2*n[0]*n[2],2*n[1]*n[2],2*n[2]*n[2]-1],power=48+(2-48)*r;
+   if(settings.environment===1)env=Math.max(0,1-Math.abs(R[0]-.38))**power*Math.max(0,.7+.3*R[1])+.65*Math.max(0,1-Math.abs(R[0]+.58))**power;
+   else if(settings.environment===2)env=.18+.85*Math.max(0,R[1])+.5*Math.max(0,dot(R,unit(.4,.8,.3)))**power;
+   else env=1.6*Math.max(0,1-Math.abs(R[0]-.15))**(power*1.5)*Math.max(0,1-Math.abs(R[1])*.45);
+  }
+  for(let c=0;c<3;c++){const f0=.04*(1-metal)+a[c]*metal,F=f0+(1-f0)*(1-vh)**5,Fenv=f0+(1-f0)*(1-nv)**5,value=(((1-F)*(1-metal)*a[c]/pi+D*G*F/Math.max(4*nv*nl,.001))*nl*settings.direct+ao*(a[c]*(1-metal)*.2+f0*.12)*settings.ambient+ao*Fenv*env*(1-.45*r))*exposure;out.data[i+c]=255*Math.max(0,value/(1+value))**(1/2.2)}
   out.data[i+3]=255;
  }return out;
 }
