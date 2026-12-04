@@ -17,9 +17,9 @@ public static class TexturePbrAcceptance {
  static Texture2D Import(string source,string dest,string key){
   File.Copy(source,dest,true);AssetDatabase.ImportAsset(dest,ImportAssetOptions.ForceSynchronousImport);
   var imp=AssetImporter.GetAtPath(dest) as TextureImporter;Require(imp!=null,"No importer "+key);
-  imp.textureType=key=="normal"?TextureImporterType.NormalMap:TextureImporterType.Default;imp.sRGBTexture=key=="base";imp.mipmapEnabled=false;imp.isReadable=true;imp.textureCompression=TextureImporterCompression.Uncompressed;imp.npotScale=TextureImporterNPOTScale.None;imp.maxTextureSize=2048;imp.alphaSource=TextureImporterAlphaSource.FromInput;imp.alphaIsTransparency=false;imp.SaveAndReimport();
+  imp.textureType=key=="normal"?TextureImporterType.NormalMap:TextureImporterType.Default;imp.flipGreenChannel=false;imp.sRGBTexture=key=="base";imp.mipmapEnabled=false;imp.isReadable=true;imp.textureCompression=TextureImporterCompression.Uncompressed;imp.npotScale=TextureImporterNPOTScale.None;imp.maxTextureSize=2048;imp.alphaSource=TextureImporterAlphaSource.FromInput;imp.alphaIsTransparency=false;imp.SaveAndReimport();
   var tex=AssetDatabase.LoadAssetAtPath<Texture2D>(dest);Require(tex!=null&&tex.width==512&&tex.height==512,"Imported dimensions "+key);
-  Require(imp.sRGBTexture==(key=="base"),"Wrong sRGB "+key);Require(key!="normal"||imp.textureType==TextureImporterType.NormalMap,"Wrong normal type");return tex;
+  Require(imp.sRGBTexture==(key=="base"),"Wrong sRGB "+key);Require(key!="normal"||(imp.textureType==TextureImporterType.NormalMap&&!imp.flipGreenChannel),"Wrong normal import convention or double Y flip");Require(!imp.mipmapEnabled&&imp.npotScale==TextureImporterNPOTScale.None&&imp.textureCompression==TextureImporterCompression.Uncompressed,"Unexpected texture resampling/compression");return tex;
  }
  static void Set(Material m,string key,Texture2D t){Require(m.HasProperty(key),"Missing property "+key);m.SetTexture(key,t);Require(m.GetTexture(key)==t,"Binding failed "+key);}
  static void Float(Material m,string k,float v){if(m.HasProperty(k))m.SetFloat(k,v);}
