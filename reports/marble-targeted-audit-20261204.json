@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sourceCommit": "f142b77d1a996e8555fb297d0050b082a5a12c59",
+  "checkedAt": "2026-12-04",
+  "recipe": "stone-06",
+  "method": "Fetched exact committed JavaScript module sources, loaded dependency modules in isolated JavaScript runtime, ran unmodified structuredMaterial/structuredMaps exports. Generated actual 576x384 flat/sphere/3x3 and six-map sheets at seed 42; independent Scharr and scalar comparison at two seeds. This is a targeted supplemental audit, not the current full GitHub material audit.",
+  "results": [
+    {
+      "seed": 42,
+      "size": 512,
+      "maxNormalQuantization": 0.0001383987273944065,
+      "maxNormalAngle": 0.3155177607661634,
+      "scalarMaxLSB": 0,
+      "edgeDifference": 0.003977736928104576,
+      "hashes": {
+        "base": 3628314375,
+        "height": 3495996878,
+        "normal": 159738833,
+        "roughness": 3276877710,
+        "metallic": 3694757926,
+        "ao": 3878037593
+      }
+    },
+    {
+      "seed": 137,
+      "size": 512,
+      "maxNormalQuantization": 0.00007689054642101567,
+      "maxNormalAngle": 0.31626364765397563,
+      "scalarMaxLSB": 0,
+      "edgeDifference": 0.003989225898692811,
+      "hashes": {
+        "base": 3435340278,
+        "height": 2920054479,
+        "normal": 2187561535,
+        "roughness": 4049994539,
+        "metallic": 3694757926,
+        "ao": 2737350211
+      }
+    }
+  ],
+  "visual": {
+    "method": "COMPETITOR_ASSISTED_AI_V1",
+    "referenceIds": [
+      "Marble012"
+    ],
+    "scores": {
+      "structure": 2,
+      "seams": 1,
+      "apparentProportion": 1,
+      "color": 2,
+      "normalDirection": 2,
+      "alignment": 2
+    },
+    "total": 10,
+    "status": "PASS_TARGETED_512",
+    "observation": "Actual new sheet shows dispersed gray mineral clouds, broken veins and smoother mineral transitions; prior isolated closed contours removed. Tile recurrence still visible, scale not physically measured. Flat polished normal and height appropriate for procedural polished marble."
+  },
+  "limitations": [
+    "2048 two-seed local execution timed out; no result claimed.",
+    "Current full source-bound material audit and independent 84-recipe archive missing. Do not substitute this supplemental report for release gate.",
+    "Image sheets inspected directly in execution output; no archived PNG SHA256 claimed."
+  ]
+}

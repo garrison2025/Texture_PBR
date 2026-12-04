@@ -1,4 +1,4 @@
-import {mod,hash,noise,anisotropicNoise} from './engine.mjs';
+import {mod,hash,noise,anisotropicNoise,fbm} from './engine.mjs';
 // Orthogonal herringbone: diagonal bands of L horizontal and L vertical unit cells.
 // The repeat grid is an integer multiple of 2L on both axes. Coordinates describe
 // the true rectangular board; this is a normalized pattern, not physical layout sizing.
@@ -23,9 +23,10 @@ function walnutFiber(u,v,salt,frequency){
  const phase=tau*(n*cross+.72*(slow-.5)+.18*(growth-.5));
  const band=.5+.5*Math.sin(phase),late=band**5,earlywood=(1-band)**2;
  const fibre=anisotropicNoise(cross,v,salt+103,n*10,4);
+ const density=anisotropicNoise(cross,v,salt+181,Math.max(3,Math.round(n*.7)),2);
  const vessel=anisotropicNoise(cross,v,salt+127,n*17,7);
  const pores=Math.max(0,1-vessel*2.1)**3*(.35+.65*earlywood);
- return Math.max(0,Math.min(1,.22+.24*slow+.26*fibre+.32*late*(.48+.52*growth)-.32*pores));
+ return Math.max(0,Math.min(1,.22+.24*slow+.26*fibre+.32*late*(.43+.47*growth+.10*density)-.32*pores));
 }
 // Seeded curved fibers and multi-scale growth-band perturbations, continuous within a board.
 export function woodFiber(u,v,seed,frequency,variant,idx=0){
@@ -42,16 +43,18 @@ export function woodFiber(u,v,seed,frequency,variant,idx=0){
   const fibers=anisotropicNoise(cross,v,salt+103,frequency*(ash?5:6),ash?9:17);
   const vessels=anisotropicNoise(cross,v,salt+151,frequency*(ash?8:7),ash?13:24);
   const pores=Math.max(0,1-vessels*(ash?2.15:2.75))**3;
-  return Math.max(0,Math.min(1,.23+.22*groups+.20*bands+.27*fibers
-   +latewood*(ash?.22:.12)*(.28+.72*bands)-pores*(ash?.37:.14)));
+  const irregular=anisotropicNoise(cross,v,salt+171,Math.round(frequency*.83),ash?4:7);
+  return Math.max(0,Math.min(1,.23+.22*groups+.20*bands+.23*fibers+.04*irregular
+   +latewood*(ash?.22:.12)*(.28+.72*bands)-pores*(ash?.40:.15)));
  }
  const streak=anisotropicNoise(u,v,salt+31,96,4),growth=(anisotropicNoise(u,v,salt+43,13,3)-.5)*.18;
  const phase=(cross+growth*.08)*frequency+.17*streak;
  const latewood=(.5+.5*Math.sin(2*Math.PI*phase))**1.65;
  if(variant===3){
-  const fiber=anisotropicNoise(cross,v,salt+103,frequency*4,4),long=anisotropicNoise(cross,v,salt+127,Math.max(4,frequency),2);
-  const vessel=anisotropicNoise(cross,v,salt+151,frequency*8,5),pore=Math.max(0,1-vessel*2.6)**3;
-  return Math.max(0,Math.min(1,.19+.31*latewood+.33*fiber+.19*long-.20*pore));
+  const x=cross+.095*(noise(u,v,salt+81,3)-.5),long=anisotropicNoise(x,v,salt+127,Math.max(4,frequency),2);
+  const band=(.5+.5*Math.cos(2*Math.PI*(frequency*x+1.1*(long-.5))))**3;
+  const fiber=anisotropicNoise(x,v,salt+103,frequency*5,4),vessel=anisotropicNoise(x,v,salt+151,frequency*9,5),pore=Math.max(0,1-vessel*2.6)**3;
+  return Math.max(0,Math.min(1,.19+.38*band*(.45+.55*long)+.29*fiber+.19*long-.20*pore));
  }
  return .14+.72*latewood+.12*streak;
 }
@@ -60,8 +63,9 @@ export function bladeField(u,v,seed,cells=36,variant=0){
  const x=u*cells,y=v*cells,i=Math.floor(x),j=Math.floor(y);let best=0,tone=0;
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
  const ix=i+dx,iy=j+dy,a=mod(ix,cells),b=mod(iy,cells),cx=ix+.12+.76*hash(a,b,seed),cy=iy+.12+.76*hash(a,b,seed+11),theta=hash(a,b,seed+27)*Math.PI*2,co=Math.cos(theta),si=Math.sin(theta),X=(x-cx)*co+(y-cy)*si,Y=-(x-cx)*si+(y-cy)*co;
- const length=(variant===0?.48:variant===1||variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(variant===5?.105:variant===0?.19:.15)*(.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
- if(t<0||t>1)continue;const bend=(variant===5?.88:.36)*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),cross=Math.abs(X-bend)/width,z=Math.max(0,1-cross)*(variant===5?1-.16*Math.min(1,cross*2):1)*Math.sin(Math.PI*t)**.35;
+ const organic=variant===1||variant===3||variant===4;
+ const length=variant===1||variant===4?.68+1.03*hash(a,b,seed+37)**1.15:organic?.38+1.25*hash(a,b,seed+37)**1.6:(variant===0?.48:variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(variant===1||variant===4?.20:organic?.12:variant===5?.105:variant===0?.19:.15)*(organic?.50+1.05*hash(a,b,seed+41):.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
+ if(t<0||t>1)continue;const bend=(organic?1.35:variant===5?.88:.36)*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),cross=Math.abs(X-bend)/width,z=Math.max(0,1-cross)*(variant===5?1-.16*Math.min(1,cross*2):1)*Math.sin(Math.PI*t)**.35;
  if(z>best){best=z;tone=hash(a,b,seed+67)}
  }return {blade:best,tone};
 }
@@ -147,13 +151,14 @@ export function endGrainField(u,v,seed,frequency=18){
  return {grain:Math.max(0,Math.min(1,grain)),split,ringRadius:radius,ringPhase:phase};
 }
 export function knotField(u,v,seed){
- const n=4,m=3,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
+ const n=3,m=3,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
- const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.42)continue;
+ const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.48)continue;
  const dx=x-ix-i-.13-.74*hash(a,b,seed+23),dy=y-iy-j-.13-.74*hash(a,b,seed+31),angle=(hash(a,b,seed+45)-.5)*.85,co=Math.cos(angle),si=Math.sin(angle);
- const X=dx*co+dy*si,Y=dy*co-dx*si,r=X*X+Y*Y*(.30+.48*hash(a,b,seed+57)),size=.08+.17*hash(a,b,seed+59)**2,t=Math.sqrt(r)/size;
- const support=Math.max(0,1-(dx*dx+dy*dy)/.78),core=Math.max(0,1-t*t),rim=Math.exp(-(((t-1.12)/.24)**2))*support;
- eye=Math.max(eye,(.45+.50*hash(a,b,seed+61))*(.87*core+.13*rim));bend+=(dx/n)*support*support*(.22+.38*hash(a,b,seed+41));
+ const X=dx*co+dy*si,Y=dy*co-dx*si,r=X*X+Y*Y*(.30+.48*hash(a,b,seed+57)),size=.065+.20*hash(a,b,seed+59)**2,t=Math.sqrt(r)/size;
+ const support=Math.max(0,1-(dx*dx+dy*dy)/.72),core=Math.max(0,1-t*t),rim=Math.exp(-(((t-1.12)/.24)**2))*support;
+ const rings=(.5+.5*Math.cos(2*Math.PI*(t*2.1+.18*noise(u,v,seed+101,17))))*Math.exp(-t*t*.75)*support;
+ eye=Math.max(eye,(.45+.50*hash(a,b,seed+61))*(.72*core+.15*rim+.13*rings));bend+=(dx/n)*support**4*(.48+.45*hash(a,b,seed+41));
  }return {eye,bend};
 }
 // Tileable stockinette/Rib cross-section. Each stitch has converging legs and
@@ -192,16 +197,19 @@ export function pileField(u,v,seed,n,shag=false){
 // A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
- // Integer-period shear + independent two-axis domain warps. No regular
- // phase sweep: mineral concentration is an irregular multi-scale field.
- const q=Math.max(1,Math.round(freq/6)),w1=noise(u,v,seed+12,3*q),w2=noise(u,v,seed+23,4*q);
- const x=u+.36/q*(w1-.5)+.13/q*(noise(u,v,seed+33,7*q)-.5),y=v+.32/q*(w2-.5)+.09/q*(noise(u,v,seed+39,9*q)-.5);
- const a=anisotropicNoise(x+y,y,seed+47,5*q,4*q),b=anisotropicNoise(x-y,y,seed+53,8*q,7*q),c=anisotropicNoise(x,y,seed+61,19*q,17*q);
- const orientation=.28+.44*noise(u,v,seed+69,3*q),field=(.85-orientation)*a+orientation*b+.15*noise(x,y,seed+67,5*q),level=.46+.17*(noise(u,v,seed+71,4*q)-.5),d=Math.abs(field-level),wide=.022+.047*noise(u,v,seed+73,5*q);
- const broad=Math.exp(-((d/wide)**2))*(.25+.75*noise(u,v,seed+79,3*q));
- const core=Math.exp(-((d/(.006+.015*noise(u,v,seed+83,11*q)))**2));
- const detail=Math.exp(-((Math.abs(.63*b+.29*a+.08*c-.53)/.014)**2))*Math.max(0,Math.min(1,(broad-.15)*1.2));
- return {vein:Math.min(1,.55*broad+.36*core+.18*detail),cloud:.52*noise(u,v,seed+101,4*q)+.30*noise(x,y,seed+103,9*q)+.18*c};
+ const q=Math.max(1,Math.round(freq/6)),clamp=x=>Math.max(0,Math.min(1,x)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+ // Mineral aggregations at several scales, instead of a single closed level-set contour.
+ const x=u+.18/q*(noise(u,v,seed+12,3*q)-.5)+.07/q*(noise(u,v,seed+33,11*q)-.5),y=v+.15/q*(noise(u,v,seed+23,4*q)-.5)+.07/q*(noise(u,v,seed+35,13*q)-.5);
+ const field=.48*anisotropicNoise(x,y,seed+47,5*q,7*q)+.34*noise(x,y,seed+53,13*q)+.18*noise(x,y,seed+55,37*q);
+ const fine=.55*noise(x,y,seed+57,41*q)+.45*noise(x,y,seed+61,83*q);
+ const band=.52*anisotropicNoise(x,y,seed+71,4*q,7*q)+.31*noise(x,y,seed+73,11*q)+.17*noise(x,y,seed+75,29*q);
+ const deposits=smooth(.44,.68,field+.09*(fine-.5)),cloudMass=smooth(.32,.63,band),crystal=smooth(.35,.72,fine);
+ const p=.64*anisotropicNoise(x,y,seed+83,7*q,5*q)+.36*noise(x,y,seed+87,19*q),d=Math.abs(p-.52),width=.009+.012*noise(u,v,seed+89,17*q);
+ const broken=Math.exp(-((d/width)**2))*smooth(.40,.66,field)*(.38+.62*crystal);
+ const secondary=Math.exp(-((Math.abs(band-.52)/.034)**2))*smooth(.46,.71,field)*.30;
+ const vein=clamp(.68*deposits*(.30+.70*cloudMass)*(.5+.5*crystal)+.30*broken+secondary);
+ const cloud=clamp(.68+.22*(fine-.5)-.28*cloudMass+.18*(noise(x,y,seed+101,23*q)-.5));
+ return {vein,cloud};
 }
 // Dense, overlapping compact-support long-pile tufts. Each clump has
 // directional, curved combed fibres; no bright single-pixel scribbles.
@@ -210,9 +218,9 @@ export function shagTuftField(u,v,seed,n){
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
   const a=mod(ix+i,n),b=mod(iy+j,n),dx=x-ix-i-.23-.54*hash(a,b,seed),dy=y-iy-j-.23-.54*hash(a,b,seed+9);
   const angle=hash(a,b,seed+23)*Math.PI*2,co=Math.cos(angle),si=Math.sin(angle),X=dx*co+dy*si,Y=-dx*si+dy*co;
-  const long=.76+.23*hash(a,b,seed+31),wide=.22+.25*hash(a,b,seed+39),curve=Y-(.10+.15*hash(a,b,seed+63))*Math.sin((2.4+1.4*hash(a,b,seed+65))*X+angle),d=(X/long)**2+(curve/wide)**2;
+  const long=.68+.38*hash(a,b,seed+31),wide=.31+.20*hash(a,b,seed+39),curve=Y-(.12+.15*hash(a,b,seed+63))*Math.sin((2.4+1.4*hash(a,b,seed+65))*X+angle),d=(X/long)**2+(curve/wide)**2;
   if(d>=1)continue;
-  const envelope=(1-d)**1.5,fringe=.5+.5*Math.cos(2*Math.PI*(curve*(8+4*hash(a,b,seed+47))+.10*Math.sin(X*5)));
+  const envelope=(1-d)**.72,fringe=.5+.5*Math.cos(2*Math.PI*(curve*(12+5*hash(a,b,seed+47))+.16*Math.sin(X*5+angle)));
   const strength=.65+.35*hash(a,b,seed+59);
   height=Math.max(height,envelope*strength*(.77+.23*fringe));tone+=envelope*hash(a,b,seed+51);fiber+=envelope*fringe;weight+=envelope;
  }
@@ -224,13 +232,13 @@ export function cloverField(u,v,seed,n){
  for(let cy=-1;cy<=1;cy++)for(let cx=-1;cx<=1;cx++){
   const a=mod(ix+cx,n),b=mod(iy+cy,n),density=hash(a,b,seed+3);if(density<.28)continue;
   const dx=X-ix-cx-.28-.44*hash(a,b,seed+7),dy=Y-iy-cy-.28-.44*hash(a,b,seed+11);
-  const scale=.82+.28*hash(a,b,seed+19);if(dx*dx+dy*dy>.25*scale*scale)continue;
+  const scale=.72+.38*hash(a,b,seed+19);if(dx*dx+dy*dy>.31*scale*scale)continue;
   const angle=hash(a,b,seed+29)*Math.PI*2;
   for(let j=0;j<3;j++){
    const t=angle+j*2*Math.PI/3,co=Math.cos(t),si=Math.sin(t),x=(dx*co+dy*si)/scale,y=(-dx*si+dy*co)/scale;
-   const q=(x-.245)/.205,s=y/.167,notch=.48*Math.exp(-105*y*y-175*(x-.43)**2);
+   const q=(x-.275)/.225,s=y/.175,notch=.65*Math.exp(-115*y*y-210*(x-.47)**2);
    const outline=q*q+s*s+notch,leaf=Math.max(0,Math.min(1,(1-outline)*9));
-   const vein=leaf*Math.exp(-420*y*y)*Math.max(0,1-Math.abs(q));
+   const vein=leaf*(.70*Math.exp(-420*y*y)+.30*Math.exp(-180*(Math.abs(y)-.34*Math.max(0,x-.15))**2))*Math.max(0,1-Math.abs(q));
    if(leaf>mask){mask=leaf;rib=vein;tone=hash(a,b,seed+31)}
   }
  }

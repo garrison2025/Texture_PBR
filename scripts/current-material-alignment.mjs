@@ -5,8 +5,16 @@ import {structuredMaterial,structuredMaps} from '../public/recipes.mjs';
 import {crc32} from '../public/codecs.mjs';
 import {visualEvidenceDigest} from './material-evidence.mjs';
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8')),release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8'));
-const manifest=release.evidence.visualImageManifest,audit=release.evidence.lastCompleteMaterialAudit,root='retrieved-material',rows=[],visual=[];
-assert.equal(manifest.sourceRun,47217581570);
+const sourceRun=Number(process.env.MATERIAL_SOURCE_RUN||release.evidence.visualImageManifest?.sourceRun);
+const auditCommit=process.env.MATERIAL_AUDIT_COMMIT||release.evidence.lastCompleteMaterialAudit?.commit;
+const hashInput=createHash('sha256');
+for(const name of ['recipes.mjs','recipes-extra.mjs','material-shapes.mjs','geometry.mjs','engine.mjs'])hashInput.update(await fs.readFile('public/'+name));
+const fingerprint=hashInput.digest('hex'),existing=process.env.MATERIAL_SOURCE_RUN?null:release.evidence.visualImageManifest;
+assert.ok(Number.isSafeInteger(sourceRun)&&sourceRun>0,'Invalid material source run');
+assert.match(auditCommit||'',/^[a-f0-9]{40}$/);
+if(existing){assert.equal(existing.sourceRun,sourceRun);assert.equal(existing.algorithmFingerprint,fingerprint);}
+const manifest={state:'VERIFIED_IMAGE_DIGESTS',sourceRun,algorithmFingerprint:fingerprint,recipeCount:catalog.recipes.length,imageDigest:existing?.imageDigest||null};
+const audit={commit:auditCommit},root='retrieved-material',rows=[],visual=[];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const percentile=(a,q)=>{const sorted=[...a].sort((x,y)=>x-y);return sorted[Math.min(sorted.length-1,Math.floor(sorted.length*q))]};
 function independentNormal(field,w,h,x,y){
@@ -25,10 +33,12 @@ function neighborStats(im){
 }
 for(const category of [...new Set(catalog.recipes.map(x=>x.category))]){
  const dir=root+'/material-evidence-'+category+'/'+category,report=JSON.parse(await fs.readFile(dir+'/report.json','utf8'));
- assert.equal(report.commit,audit.commit);assert.equal(report.generatorFingerprint,manifest.algorithmFingerprint);
+ assert.equal(report.category,category);assert.equal(report.commit,audit.commit);assert.equal(report.generatorFingerprint,manifest.algorithmFingerprint);
  for(const v of report.visual){assert.equal(hash(await fs.readFile(dir+'/'+v.evidence)),v.evidenceSHA256);assert.equal(hash(await fs.readFile(dir+'/'+v.channelEvidence)),v.channelEvidenceSHA256);visual.push(v)}
  const recipes=catalog.recipes.filter(x=>x.category===category);
  assert.equal(report.numerical.length,recipes.length*4);
+ assert.deepEqual(report.visual.map(v=>v.id).sort(),recipes.map(r=>r.id).sort());
+ for(const r of recipes)for(const seed of [42,137])for(const size of [512,2048])assert.equal(report.numerical.filter(v=>v.id===r.id&&v.seed===seed&&v.size===size).length,1,r.id+' missing or duplicate audit combination');
  for(const r of recipes){
   const w=512,h=512,seed=42,variant=Number(r.id.split('-').at(-1))-1,im=structuredMaterial(category,w,h,seed,variant),maps=structuredMaps(im),record=report.numerical.find(x=>x.id===r.id&&x.seed===seed&&x.size===512);
   assert.ok(record,r.id);assert.deepEqual(Object.keys(maps).sort(),['ao','base','height','metallic','normal','roughness']);
@@ -42,6 +52,8 @@ for(const category of [...new Set(catalog.recipes.map(x=>x.category))]){
   rows.push({id:r.id,seed,size:w,sourceCRC32:record.hashes,scalarPixelsChecked:4*w*h,maxScalarErrors,normalSamples:angular.length,wrappedBorderSamples:border.length,normalP95Degrees:percentile(angular,.95),normalMaxDegrees:Math.max(...angular),borderP95Degrees:percentile(border,.95),channelNeighborStats:channels,nominalCoverageMm:im.coverageMm||null,nominalFeatureScale:im.featureScale||null,physicalOrVisualSignoff:false});
  }
 }
-assert.equal(rows.length,84);assert.equal(visual.length,84);assert.equal(visualEvidenceDigest(visual),manifest.imageDigest);
+assert.equal(rows.length,84);assert.equal(visual.length,84);assert.equal(new Set(visual.map(v=>v.id)).size,84);
+const digest=visualEvidenceDigest(visual);assert.match(digest||'',/^[a-f0-9]{64}$/);if(existing)assert.equal(digest,manifest.imageDigest);manifest.imageDigest=digest;
 await fs.mkdir('alignment-results',{recursive:true});
+await fs.writeFile('alignment-results/candidate-manifest.json',JSON.stringify({...manifest,auditCommit,scope:'Independently verified archived image hashes and current coordinate contract; not visual quality signoff.'},null,2));
 await fs.writeFile('alignment-results/visual-review-template.json',JSON.stringify({schema:1,algorithmFingerprint:manifest.algorithmFingerprint,sourceRun:manifest.sourceRun,records:visual.map(v=>({id:v.id,status:'NOT_REVIEWED',algorithmFingerprint:manifest.algorithmFingerprint,evidenceSHA256:v.evidenceSHA256,channelEvidenceSHA256:v.channelEvidenceSHA256}))},null,2));await fs.writeFile('alignment-results/report.json',JSON.stringify({schema:1,state:'PASS_CURRENT_COORDINATE_AND_ENCODING_CONTRACT',testedCommit:process.env.GITHUB_SHA||null,sourceRun:manifest.sourceRun,algorithmFingerprint:manifest.algorithmFingerprint,imageDigest:manifest.imageDigest,recipeCount:rows.length,scalarPixelsChecked:rows.reduce((s,r)=>s+r.scalarPixelsChecked,0),normalSamples:rows.reduce((s,r)=>s+r.normalSamples,0),maxNormalDegrees:Math.max(...rows.map(r=>r.normalMaxDegrees)),maxScalarLSB:Math.max(...rows.flatMap(r=>Object.values(r.maxScalarErrors))),scope:'Same 84 seed-42 512px original byte outputs; every scalar pixel checked against its coordinate in original fields; independent Scharr convolution sampled interiors and all wrap edges; all 168 archived PNG hashes verified. Boundary metrics observed, not perceptual pass. No measured material, human appearance or physical-device claim.',rows},null,2));console.log('CURRENT_ALIGNMENT_PASS '+JSON.stringify({recipes:rows.length,normalSamples:rows.reduce((s,r)=>s+r.normalSamples,0),maxNormalDegrees:Math.max(...rows.map(r=>r.normalMaxDegrees)),scalarPixelsChecked:rows.reduce((s,r)=>s+r.scalarPixelsChecked,0),imageDigest:manifest.imageDigest}));

@@ -16,6 +16,9 @@ const verifyMissing=async path=>{
  assert.equal(r.status,404,path+' should return a real HTTP 404');
  assert.match(await r.text(),/<h1>Page not found<\/h1>/);
 };
+const configuredWait=Number(process.env.PREVIEW_DEPLOY_WAIT_MS||150000);
+assert.ok(Number.isSafeInteger(configuredWait)&&configuredWait>=150000&&configuredWait<=900000,'Invalid preview deployment wait budget');
+const deadline=Date.now()+configuredWait;
 for(let attempt=0;;attempt++){
  try{
   await requirePreviewRevision(await request('/build-revision.json'),expectedCommit);
@@ -23,7 +26,7 @@ for(let attempt=0;;attempt++){
   await Promise.all(['/sitemap.xml','/ads.txt','/__release-check-missing-route__/'].map(verifyMissing));
   for(const name of assets)console.log('Asset matches repository:',name);
   break;
- }catch(e){if(attempt>=9)throw e;console.log('Deployment not yet consistent:',e.message);await new Promise(r=>setTimeout(r,15000))}
+ }catch(e){if(Date.now()>=deadline)throw e;console.log('Deployment not yet consistent:',e.message);await new Promise(r=>setTimeout(r,Math.min(15000,Math.max(0,deadline-Date.now()))))}
 }
 const seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
 const allPaths=[...new Set([...seo.auxiliaryPaths.map(r=>r.path),...catalog.routes.map(r=>r.path)])];

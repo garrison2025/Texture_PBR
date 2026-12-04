@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "state": "VERIFIED_FINAL_ARCHIVES",
+  "sourceRun": 47239752539,
+  "sourceCommit": "f142b77d1a996e8555fb297d0050b082a5a12c59",
+  "checkedAt": "2026-12-04",
+  "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+  "imageDigest": "0235ea2119fc9cb4d65a46d9fe867d7444536f0511bea4b5cdd8be50b72abced",
+  "recipeCount": 84,
+  "imageCount": 168,
+  "numericalCount": 336,
+  "unchangedNumericalCount": 332,
+  "unchangedImagePairs": 83,
+  "changedRecipes": [
+    "stone-06"
+  ],
+  "archives": [
+    {
+      "category": "carpet",
+      "artifact": 15791550584,
+      "zipSHA256": "038c66dbd166c870effe699b3dad616cb7d6930da344c52f61a20191b63d367f",
+      "numericalCount": 24,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "leather",
+      "artifact": 15791525789,
+      "zipSHA256": "e1d66a706e42b3b2d247fee58fcc095cecee960071d569015b015e853e540793",
+      "numericalCount": 24,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "grass",
+      "artifact": 15791452486,
+      "zipSHA256": "2f3af61d3e1e75e9e317c7466a397472aeb71d1ed08c3f54c0d6fc7f2eca0051",
+      "numericalCount": 24,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "wood",
+      "artifact": 15792545721,
+      "zipSHA256": "940e54b528770093f81d7f8e61c21a587ed02eefc703d325e159c3651cc06754",
+      "numericalCount": 48,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "stone",
+      "artifact": 15791258024,
+      "zipSHA256": "d09642cec5560d2cffbede18c91348e9dcb7532cef36c9dcccadb9068c07e535",
+      "numericalCount": 32,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "brick",
+      "artifact": 15791202157,
+      "zipSHA256": "e244f74899a9ed5660d574624563b2e0488309ef767e99159a75cd6dbfc5f859",
+      "numericalCount": 32,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "concrete",
+      "artifact": 15791147469,
+      "zipSHA256": "0b407d92c681bfee41f56afd8e7eeb4ffa8c1c9700739cfee3033ce470c47ef9",
+      "numericalCount": 24,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "plastic",
+      "artifact": 15790991647,
+      "zipSHA256": "871a23adbfded8a17097b89b0a9099c1d60fade8135ebb0a51f261634609f970",
+      "numericalCount": 16,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "metal",
+      "artifact": 15790887226,
+      "zipSHA256": "95cb51781ed12dff41bde8ede24a426788a908fd693d9f7d6bee7f5094d3a646",
+      "numericalCount": 32,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "tile",
+      "artifact": 15790766991,
+      "zipSHA256": "06f9f1b2b506fef2ef6dd302f3e12bc6d7c4d954f70251e6335cb066c39ddc94",
+      "numericalCount": 32,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "fabric",
+      "artifact": 15790069916,
+      "zipSHA256": "29515b08e0b962ad937be8cb45edccc45ee50307981eb9754c7010d104373055",
+      "numericalCount": 32,
+      "fourKMapReports": 6
+    },
+    {
+      "category": "asphalt",
+      "artifact": 15789648360,
+      "zipSHA256": "f10996fe7a51d2ff3036b91617bf5a7225be00a0f25273adbdde8e79c2147c53",
+      "numericalCount": 16,
+      "fourKMapReports": 6
+    }
+  ],
+  "independentRun": 47242628564,
+  "limitations": [
+    "Numerical and appearance gates passed for current source; separate competitor, physical-device, rights and production gates remain unchanged."
+  ]
+}

@@ -1,0 +1,2298 @@
+{
+  "schema": 1,
+  "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+  "sourceRun": 47239752539,
+  "records": [
+    {
+      "id": "wood-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "c3d82162604a8bc9d2a03b1aac4fec2d7d1d77aedf83de6c08fffeebe42fe02c",
+      "channelEvidenceSHA256": "5abc6f11a741211ab64f872ab860c7a86a789a0d9ca9fe92b250e24d8dca3cc6",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Oak board grid and fiber direction recognizable; repeated joints are intentional, not scan-scale measured.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "eb2d1a9ef1033ef50838c4be11d88afc03de81fa1aacfde68bfd19463ae14784",
+      "channelEvidenceSHA256": "e85f7fe38d34105615abcc67d914ce1fad0f91adedd76d6f2ded7c7728bf8014",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Directional long grain and varying darker growth transitions now legible, rather than isolated sinusoidal ridges. Full-tile recurrence remains visible; scale not measured.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "65265366e2dec88f5b0e3c72e5f3af3ddf780e8bf757ac7c92921fa56b8edb7a",
+      "channelEvidenceSHA256": "0bddb3f50037be0b9648c527c850a23d57969111750e7d01dd4d995f962541f6",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Transverse concentric rings now clear; pith repeats at 3x3 scale and size is nominal.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "b32b88f2a26b542fed76456867593e27b04964094806efef7875c797953f0c1c",
+      "channelEvidenceSHA256": "dd6dc82ffb8a82c286fa050d81b7c906ecd237a13c7fa65935bb5db1cd6549b7",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Knot eyes, variable knot spacing, displaced fine grain and contrasting natural pale wood are now clearly recognizable; visible repeated motif and nominal scale remain limitations.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "6c7ae89141aad7ceef28e8a85b616c30eb8c7e0d4f4f60e8f1cb969c0539e91e",
+      "channelEvidenceSHA256": "f3f97e444625023ac4dbae9eb73e2f0dfa363c741af118aa08d829ab30ce2b4b",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Former beige blur has distinctly elongated longitudinal pigmentation and a more credible muted ash palette; grain groups remain simplified, no visible hard join.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "5217527cab33fadadf71baf4496c21e9c00a5ee31b398f7364f85f65a01402ac",
+      "channelEvidenceSHA256": "2671b22bc672b5d5924bb395af2d5bc6c7dda2a149773d223b7e292cfde13441",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Finer longitudinal fibers and a pale, desaturated birch-like palette replace the previous soft mottled surface. Growth geometry remains simplified, no hard join observed.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-07",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "0f64c63f98ae85f365e463f116d92c670dc417c090d926a94298f2e170c1c485",
+      "channelEvidenceSHA256": "7390fa4a71df127c1a2886ea828e1f914edbdc3282054d4eccdc1964ab49a6fe",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Gray weathered board structure clear; recurring grain and joints still conspicuous.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-08",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "0b8aff132c20167fa7236cf8fd056b03e993b164d035d959c0ce31c75f937c01",
+      "channelEvidenceSHA256": "66d2fba13c37938ec6b397af197b338c498d06ebfb2ee284bd6aa32b1a7becf8",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Square parquet and alternating grain recognizable; model-defined block ratio.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-09",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "9637ea35c74b638617ad8f6361534dff405a05a127c9ad5cf524f97282c00136",
+      "channelEvidenceSHA256": "ce9f698280ce60696ad449e35d70e2314dc30e51c668fb45084e58ae13f1355a",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Interlocking right-angle herringbone and board proportions readable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-10",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "5887a0de49c6eda729a9c66ef14122b0bf9fa38ea92f42ae30a4fc09602131dc",
+      "channelEvidenceSHA256": "6fda3c8fd9ff05c7166a1fb9b2657ab53b8f770944e855158a50e51ba272cd8d",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Chevron joints and repeated mitres readable at repeated view.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-11",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "19021651924ec6dc583d6fd9e816574b31b47a3a1e886580e726943bed70b33a",
+      "channelEvidenceSHA256": "0eb25b84d4b0b888874c4548fc48a63f06fac3837497f8696d0310b473b10b3f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Staggered short boards with clear consistent joints.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "wood-12",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "dd0455681f5775e78f4f8bf57f04a6ab517c4f8ad87a8c0de887a1a0603b235b",
+      "channelEvidenceSHA256": "737424d92738d74c45b7398637102755cd9e2952936e1914bc359d6e368ab1db",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Wood099",
+        "WoodFloor064"
+      ],
+      "visualEvidence": "Sawn plank grid clear; saw texture subtle; nominal coverage.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "1535a6d889b2e9d811e43426066909b00906fc22be91d06bb28716feeca9ed51",
+      "channelEvidenceSHA256": "5361e6b9865b316edf453819cf906e10d27a6764e7591a2befb56395a07f4e30",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Running bond reads clearly; correct modeled repeating courses.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "82efedc435826b2deafd4151702db61ff8aa002b9d198b3b77cc9bee9715402a",
+      "channelEvidenceSHA256": "e859715ecadbb205d6a7a0678f660d778514afee431c9b36929d59a8dfd13c5b",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Header/stretcher contrast subtle at overview, but modeled Flemish arrangement and proportions retained.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "cc3891660f1c63f6ca39d35ed6b6aab1688ffa889fdb330ee2c12818d107c248",
+      "channelEvidenceSHA256": "0859a8018ba6c85c8477f11d9bdc7769789d3ec0b53aefc2c6f44f25787b5b8f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Worn staggered bricks read clearly; edge damage less irregular than reference.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "1a4ec04b48ac2266d922d6da636dd2cd8cdcaa600959758e946d15a9211cc124",
+      "channelEvidenceSHA256": "e933c69f1d623b33a3d7bbd224be78c9302eccac6d7d33e8b2457901b0c40456",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Stack bond aligns continuous vertical joints.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "47df0669865f05419f8f406104d69838a24f134c4dd57b4c04f8be2f9439f249",
+      "channelEvidenceSHA256": "74ab58f70bc9dfb0fcd5848ac2379304f754296e1c5eb6806deeee5167eac290",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "English bond course distinction subtle; model geometry remains consistent.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "4592b49180a2d7f57a3cf4f198c8e510286eba9fe52ae781ccaa9c36e5c6128f",
+      "channelEvidenceSHA256": "83facd1019681fa24a3bed4c66c8f03e7eb6b933df6007eae87175970fd5e959",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Header bond reads weaker at overview; repeated module proportions and color credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-07",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "a565b462f7d366e3784ec73f00cd7e2101a9e112b367c5b973717bdda9fc7085",
+      "channelEvidenceSHA256": "a7cdcec40481bba50bb2ceb3dbe9fd711c74a99b61648a3fd54670b76db44beb",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Basketweave modules and alternating orientations visible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "brick-08",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "9444386bfb298e9dcda833fe5b8402a6a0974759780282c24b82fcbf32c10e59",
+      "channelEvidenceSHA256": "4009c096cfd87333c89267171b1ab68b6e8eacfa387767e6486ff81eec79baf2",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A"
+      ],
+      "visualEvidence": "Interlocking herringbone paving clear.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "68d573d8c555c8c1c514e35b2c1a736933faa3da5ed6b06a4ed19803e2a39a91",
+      "channelEvidenceSHA256": "7bbd83d8d14f0961caca43a65b70d78ec51bd188c2f12d42ea3d9cec99aeb054",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Individual irregular cobble faces and dark joints; simpler than reference stone masonry.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "82100a17a2c751681495ba013f081c3f48e5161d315e72b804d87e2273b87739",
+      "channelEvidenceSHA256": "6785ffa7f33b6d73ae1a84957f493751e91eb52ff69410416a6f78299e107bac",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Granular gray mineral field recognizable as granite; nominal particle size.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "510b55976f08dde3a2c8315a6c33b8c40cebe8fef688e8687133c7e4da0af9c3",
+      "channelEvidenceSHA256": "7ef9d119aece15d28708f060c659c44e9bd341ad2ec5f8e6a566287e96b266c5",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Slate-like dark granular surface but laminar details weak at overview.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "d18e7aa0b8a1bf59e462491d88819ad992bfbd61924b16d7d4e62648167abffb",
+      "channelEvidenceSHA256": "9ee969233d5279b7b8e3ea9dfe36641135ee4d2c0b92f95af1abe2843952295f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Pale porous limestone-like surface; limited mineral variety.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "2abf746e2b9d5d51410c9543920c57bc490c5120f6ed628fac3e88fa8215bcd4",
+      "channelEvidenceSHA256": "b6b5b6e86e3e55b367dc05501069185f46d29a9065f8cab775d504ceff10dc51",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Warm sediment-like grains, strata subtle.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "152af4397cb46be3fb1e4ca49ecc18b7712ad3388229a05aef68b05a7460a3dd",
+      "channelEvidenceSHA256": "3754a32d6745db5221eb7b23689f706ce254b34f083a4c446ea9a111268c78d4",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Marble012"
+      ],
+      "visualEvidence": "Actual updated flat, CPU GGX sphere and 3x3 sheet shows diffuse gray mineral deposits and fragmented veins; prominent old closed contours removed. Compared with Marble012. Tile recurrence remains; no measured material claimed.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Marble max independent angular error 0.3156912058999492 degrees; actual two-seed 512/2048 numerical and updated visual sheets passed.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-07",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "628e2e3b0447b18a5713dfe2bba91ab59a001c51a1bb377bed7f2608920be2ef",
+      "channelEvidenceSHA256": "9f076514aea81364d2219d8857436642b114550616542f151788def12d5c3909",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Large irregular slabs and stable joints; regular polygons simplified.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "stone-08",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "3a8bdef1534d0f93dee025061d4a460a6c612f868ac5eda2ed67ec0f35e4d740",
+      "channelEvidenceSHA256": "33f0eb4881424046624e8e0c863b7d41d619195ec6095e4eaaa3e2d7bb609352",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Bricks113A",
+        "Marble012"
+      ],
+      "visualEvidence": "Dry stone courses read as horizontal courses but blocks are rather rectangular.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "ce196ba140b8c15c8b1184e891aad92b6dc959572adef03f74fcaec46868a53c",
+      "channelEvidenceSHA256": "03a1b856b5eee9832eaaab027afbb0ff997c1fdd4bbb6565979a8166a1dbd219",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Directional steel brushing and highlight recognizable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "d5d894b7d92359e6611d1f1042a00df8c070bee26202a18c34e1c007e58ef4eb",
+      "channelEvidenceSHA256": "00329f824c72635f03ee8b0beb93ccc1eaf3371baec7edcbcc40eaf3e42ca905",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Oxidized iron color/material transition evident; patches recur more uniformly than Metal064.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "3f158033fc3347685237cf1753832b9b28d25182de4c170446bbb2d6919b18d6",
+      "channelEvidenceSHA256": "17c4a5dff81b7185a52560c1a88f3e0b1bd665c3d484c5ddb23cef5ad2aad58d",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Hammered facets visible in sphere and field.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "7591d3da74caad6003670c27f51f876ebf6f3aaf9cfed369512674787272fb93",
+      "channelEvidenceSHA256": "6afffee7cf6704587f70879c5a54e0d7a9854358f0e1779fdf8cf679d1304f07",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Polished highlight and low roughness readable, different lighting prevents quantitative gloss match.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "79b2f56c47a56cb46d224c4954171c762fd1a24ef7c3b409432f68ce09fef259",
+      "channelEvidenceSHA256": "22c094201fc8fdd64d7142163c2da288ac513905e3213751e52292e2685bd67f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Cross brushing is visible; model-scale scratches.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "8dc3db22f723e2c49264c6522423e7b2b305305393d724b1ec8f303dcaab52db",
+      "channelEvidenceSHA256": "36ffd5800f0b90f03c09e941927a72e3741e8d45a06c0858834a2bb0dfedbd23",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Multiscale fine corrosion and oxidized regions visibly separate from copper-colored substrate, more credible oxidation boundaries; material tile repeats and category references are not exact copper scans.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-07",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "b8b178a0def7c4dc5b4c37c903931ed4fc7ae19c3a59952e1e9115b60fdb4db0",
+      "channelEvidenceSHA256": "9251f54cd3faef6e2c3d3b1b3d597b367e99a88ece161d3ef61f2c8efdb62b1d",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Cast rough metal recognizable; particle scale nominal.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "metal-08",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "af4e0fd1762422b06977a6826ffdf53d23f8b152f7e2191af12912481bc7f746",
+      "channelEvidenceSHA256": "e156169f9b8e9c2daebdf8b08f1d0d6900a6c4588720ca9228821c3e10f614fa",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Metal064",
+        "Metal063"
+      ],
+      "visualEvidence": "Repeated diamond treads and aligned relief clearly recognizable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "concrete-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "1b9b1f31a428d2f0f8ea718b24afe006db9b1307c4b80c3cce50cd28b8bf68cd",
+      "channelEvidenceSHA256": "8b2a6f02b6483ce03702c3385640907764eda7848c0ad23b6231620badb6c248",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049"
+      ],
+      "visualEvidence": "Fine cast concrete pores and neutral color credible, smoother than aggregate reference.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "concrete-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "c4c13d722466ae8f9cd205af5c81c1589f7d9e5031813e8a2eb5f8fff2696894",
+      "channelEvidenceSHA256": "1d287515b59384c97900cbea098f2b9232d300ec73dc1ac7987230e73375897c",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049"
+      ],
+      "visualEvidence": "Fine polished concrete with distinct gloss response.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "concrete-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "1d99fcee78d10ed6d96d3358846d09ff85b4135bb1767a368911c650b1d0360d",
+      "channelEvidenceSHA256": "f9134f44a0e9a93f88baecbc79b71f2f5da2adab0569c5954abb578e80234c49",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049"
+      ],
+      "visualEvidence": "Exposed coarse aggregate and neutral matrix resemble Concrete049 category.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "concrete-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "6fa2f026ef5d5ed5e39f401590ad4d250b696392deb7f2d9b23c8b49d6b2d3f7",
+      "channelEvidenceSHA256": "4929fe053f071dff2a19d73e718f03c086d7850f05ec8cc9b4d61e26916f3b3a",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 1,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049"
+      ],
+      "visualEvidence": "Straight board-form joints and vertical form grain now visibly distinct from mottled cement; scan roughness and scale remain approximate.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "concrete-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "b4d43532dd7b2878e2ee67b76ad9a3c738fd6696ef0a67b44679c56397312626",
+      "channelEvidenceSHA256": "d78ee4d3cc15e0422aebb8773860aaa82f68cc718dc1169b46892f920de4205f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049"
+      ],
+      "visualEvidence": "Broad trowel-like microcement variation credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "concrete-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "bc3bf8fa0edba79bf7aed24b2f8719aef7efb4c327d9e92131cd26951f65b1f9",
+      "channelEvidenceSHA256": "d62da1ba3be381897a27586d02c340834c991c66d47fbc254dd08b02f7536f20",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049"
+      ],
+      "visualEvidence": "Crack network distinguishable from flat surrounding concrete.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "83a1d1337483d8acd2a3090936d0e8503756de4ffb853c823abcc602ab0898a5",
+      "channelEvidenceSHA256": "2fff85d824d70284ab01e9a87e383d57f27958c8b6948e9a9a68bf267ab2ee32",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Plain weave grid and matte cloth response recognizable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "7942deee745a599a4bab9df173d64f08c69859ee474892fc9f4b940db30630ec",
+      "channelEvidenceSHA256": "fb5f90d3f9d59ba32c679a5a9e68f70aebec822edca21c75d1ced84307d66afe",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Diagonal twill relief discernible in sphere; nominal thread pitch.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "db87f8796dd61ffb25f0db07882a14387a8560d845a67cab409011754f26a905",
+      "channelEvidenceSHA256": "fb2efb2500917eb2668038907471822c02eec191524d87f9b670f893dc5efbb7",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Knit ribs/loops subtle in reduced view; cloth color credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "ebc9a10b723d3cea7dec3fcc9c43adb83e4937d9ff604b2023bf84ae1ee09563",
+      "channelEvidenceSHA256": "14a6b7961f1429a8f7c966aa782de8c3bbcb7368b1dc3ac4c322dc6cc4eb158f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 1,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Warp/weft yarns now both recognizable, with varying thickness and woven crossing geometry; periodic grid still stylized.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "73f1b14e119963d7da1d795e285bbc5d65cc163019ee728b0c9127c1c5b96915",
+      "channelEvidenceSHA256": "3f349b4e3455601101c8313930e5702cc93bf230ffff56b4bec0689458cb8d08",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Satin surface response and regular threads visible; renderer lighting differs from reference.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "9367848d0389bca7d538579045f6766e6e3f39a481616a2b20f4200a6e977879",
+      "channelEvidenceSHA256": "651cb1be39732bdbc7026e2c5bea8fb2179b6f56a1c0c1c82cd474a24f9164f0",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Basket weave blocks recognizable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-07",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "5a260acf31603d09bb1bd3284787c7994b1e79394521834b47e44db0fed44619",
+      "channelEvidenceSHA256": "0751599b0d4be854fd823acfc69d09358285c2351b8bd627258d3d89281b5d54",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Canvas weave reads close to plain weave; coarse thread distinction subtle.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "fabric-08",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "645b01e3de2c46acd4167c72dfd7027b6c414e62b6ee846d803e73e03800dcd8",
+      "channelEvidenceSHA256": "996c930bff82e56d75c09ad5cd81eaef9e5aeaf8385e6f7ab7999e9953ee0c3a",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Fabric087",
+        "Fabric019"
+      ],
+      "visualEvidence": "Parallel rib-knit ridges visible in sphere.",
+      "physicalScaleEvidence": "Nominal procedural coverage 200 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "grass-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "119f19c327a4f8ee316174eaa9be4ceb70e5392b388e4c6bd5955256f33f3854",
+      "channelEvidenceSHA256": "c69bf43d56d574a22685d7e5767f2d1ca4ddddaf5cba0690160c1af4ef3a143c",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Grass005",
+        "Grass004"
+      ],
+      "visualEvidence": "Dense fine green lawn resembles Grass005 category, nominal blade size.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "grass-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "4b05107ced51703ab9121c25e937c3b710416012dfda15a8360fa8bc58e4cfcb",
+      "channelEvidenceSHA256": "232bd1836f4d5f13e3425a9497147746aa8b2ec83553f6ee1c9ccf5a878adf5d",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 1,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Grass005",
+        "Grass004"
+      ],
+      "visualEvidence": "Dense overlapping curved leaves now read as continuous grass instead of sparse isolated strokes; visible leaf shapes and hue remain more stylized than the scan.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "grass-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "a6d89b186c024afa06b854cd877a891e1883d0dd0bfbfa4a1ee5aba6c83949ce",
+      "channelEvidenceSHA256": "70f14d6d7288efdb12b27c60bba2691be4524cf9dbf3d3a59af90405f9c16508",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Grass005",
+        "Grass004"
+      ],
+      "visualEvidence": "Dry yellow-brown vegetation and soil variation recognizable, stylized.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "grass-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "22be6e27b1af564533a17856720bff0f009fc5f01bc10bb9c28070e967cb4fa5",
+      "channelEvidenceSHA256": "84fac8ffb48c17ef2a3dff5bffbecb6eae325d90989bcc234b0990c48ce37413",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 1,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Grass005",
+        "Grass004"
+      ],
+      "visualEvidence": "Recognizable clover leaf groups now visible among smaller blades; clustered distribution and scale remain stylized.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "grass-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "ee63db6b10928e9ad1088f0320016e3c5f8a5c85a8184e3539d6e3213065dafd",
+      "channelEvidenceSHA256": "c4febabd915f9f7d07e83b8e0cf5d0d5f433978f4344181b58698d8eb651d58a",
+      "scores": {
+        "structure": 2,
+        "seams": 1,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Grass005",
+        "Grass004"
+      ],
+      "visualEvidence": "More densely covered, irregular blades and softened low-cover patches read as the intended patchy turf; repeat remains recognizable, muted dark green and brown are plausible for patchy grass.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "grass-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "79d61881818465d558dc55cf0b571b0750388baa4b0126904e6d6bf91a355c1f",
+      "channelEvidenceSHA256": "0d033c0c6d6e28e2a2f9cfbebb268b2940537b5de376635bc3e87e4393a8b8bf",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Grass005",
+        "Grass004"
+      ],
+      "visualEvidence": "Dense fescue green cover credible, long individual blade structure subtle.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "carpet-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "6f7ead7e5fc4d55886e93b0e811610e60c6fcce134b160f21ed1482a172c43c3",
+      "channelEvidenceSHA256": "cd1e4da95806120e67416ccc880216a0677b0f76ec9c8e3bff90ea9900859c35",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Carpet016",
+        "Fabric045"
+      ],
+      "visualEvidence": "Loop pile texture visible but loops regular and small in overview.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "carpet-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "326c7d8b6939e521ebe4ae157775a9333ae9aee75c828af824eca794175b2cfc",
+      "channelEvidenceSHA256": "81c6162689c0026407109d6e1f9f63d616798c438c0b3eb69b70b8a852d80ca3",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Carpet016",
+        "Fabric045"
+      ],
+      "visualEvidence": "Cut pile fine matte fabric-like field credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "carpet-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "36425be92bc0defa01b4915a83d8109bbd173f16dc35a8bf4de9b0d575a59fe6",
+      "channelEvidenceSHA256": "54edeca17166a09fecd1756e6701377a36db6234a180f463a771faac17047319",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Carpet016",
+        "Fabric045"
+      ],
+      "visualEvidence": "Directional woven rug structure visible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "carpet-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "271fce38f0e94b38f2269347705fb7b68bfb2863febd76f94261ce8090bbc650",
+      "channelEvidenceSHA256": "b641a5caade39f8ee1927dae800a73cdc8b07ec70cae32bf3929a82d44bd3de7",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 1,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Carpet016",
+        "Fabric045"
+      ],
+      "visualEvidence": "Broader overlapping pile and distinct fine fiber ridges replace isolated bright outlines. No hard repeat seam observed; fiber scale and color still more stylized than reference.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "carpet-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "a5ab8d2f072c68407cf33c47964bf8af8a7ba2691245599c703237e337d51a4b",
+      "channelEvidenceSHA256": "ec13c85dbc94960f4f3afdaa23ad98f36db5707c9fb5d69046e92d19250be324",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Carpet016",
+        "Fabric045"
+      ],
+      "visualEvidence": "Ribbed carpet channels visible in sphere.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "carpet-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "d935f1d2a11b3686ceb9962812ef8f97c1407c2a4ffb0f21d0aa928f039e6710",
+      "channelEvidenceSHA256": "e1ff3982551354c85612f7c3da8a8f1b57f3508307fdb4e929af6fdfa42de549",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Carpet016",
+        "Fabric045"
+      ],
+      "visualEvidence": "Diagonal tufted motif readable; pile depth weak.",
+      "physicalScaleEvidence": "Nominal procedural coverage 500 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "leather-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "591a88267f76daa0a2260c62d48bf88fdcd97a3d4bac4c1bb6f20736df258783",
+      "channelEvidenceSHA256": "ec112fd61bf4f7fce784ca6e3efae90951253411885125a41e2547bda22c01e2",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Leather037"
+      ],
+      "visualEvidence": "Fine leather pores and warm matte base plausible vs Leather037.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "leather-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "b32425f9a91a47c3de5daf56943af77295168ae66b9a6c7cda4930ec397c8809",
+      "channelEvidenceSHA256": "5404f9ee7b5f8f7df6c591eba5da5e6d2b355b73da038febbc37e5550f1d0760",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Leather037"
+      ],
+      "visualEvidence": "Pebbled cells subtler than reference leather grain; color and continuity credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "leather-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "24b721de4adad5a6ce82d41b99ce22c2f69f7cdf73b603e9c7e017c8b5b2a7f4",
+      "channelEvidenceSHA256": "a403f909b96ed293bb95b811add5ccf048bed3eeec6cceee76dc9ef1d37161a1",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Leather037"
+      ],
+      "visualEvidence": "Creases distinguishable from underlying fine grain.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "leather-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "bbf2f4c915f39747b0a18306c878ce84fea513f15e371bd0abe77b6acbf290f1",
+      "channelEvidenceSHA256": "59dcb5dbb92a00bf00bdebc391ff6f12ec58460f1ed3ddfee823ec4afebbedd0",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Leather037"
+      ],
+      "visualEvidence": "Suede-like mottled nap, directional fiber detail subtle.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "leather-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "670b9ab6e36281011fd56e01614d1d88e8094ffc486ae409519fc0526902b8dd",
+      "channelEvidenceSHA256": "9514c96abc099fc88d768cf7d1d20fb6b2be1f250b21be08ea1147429ee59385",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Leather037"
+      ],
+      "visualEvidence": "Embossed pattern apparent but shallow at overview.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "leather-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "4289400ecacbef181f6f9f6f64a9ebe979b25d2bb842564e2c58c9c0f3c2cd5b",
+      "channelEvidenceSHA256": "f1067fbeaa484e6fd8fb6e50958a6aa30205a088d01d417b31ff8cea1770b43a",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Leather037"
+      ],
+      "visualEvidence": "Crack network visible and plausible aged leather tone.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "78b6db2357eb1c7ce0190f1b912012d41523f23a598815d2c781f7d906ce4a95",
+      "channelEvidenceSHA256": "55964e3b651f531011d4cf0e52715c582ce63d042a6219d67ebd3cb4a053e07b",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Square ceramic grid and stable joints compare well with tiled reference layout.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "82780ef2127afca0cfeafe25f3eb904d720b996d3515fe6e21acb32273d0f1df",
+      "channelEvidenceSHA256": "d8556de9a046667031aa64e4c8c6d1e5bb5e2280f9e963416fc4abfd12d2c0df",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Herringbone tile arrangement readable and repeated coherently.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "46121063208a06b621842d3679376c985e5a2468d60beae886924fb8028c2c4d",
+      "channelEvidenceSHA256": "da97631d862f37454a32795bea9c3369509768963d81a5b4537f06d8add06b79",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Hexagonal cell shape and proportion clear.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "7c9dd08a56465af20b8e34b6f31ab069cd82a75dc0ebbe5c90b47dee3ce6199f",
+      "channelEvidenceSHA256": "d5c2f9f8ba05671d92a74db424e74d05b62ba9f90e12a638eb97d84148b2c5d4",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Offset rectangular subway courses recognizable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-05",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "4adfd66bf975ca33781ea26508afa12f540b90c9187c561c4d478342cd877c62",
+      "channelEvidenceSHA256": "ee00a9f4b58bfb9922c27ec0dd5d7a0fb5b82144fe2d950068b891fa1341b091",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Chevron tile joints and directional motif coherent.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-06",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "43ae6b81ad19f1b5d4913d8a27642f24d6b39bf850c790663347d48c59695c6f",
+      "channelEvidenceSHA256": "a96941dae260e962ed27b1cb194ba3c50f321c6456f11b30d9584c29318806f8",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Basketweave modules readable.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-07",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "4a21a81ac4743661fecd237f50e9cd85302768957477c2b48d14e3291e151f75",
+      "channelEvidenceSHA256": "2f776ea900396cd94f5a7959effba1ca786061c3d367c75d4935b91961fc3e3d",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Terrazzo chips and grid recognizable, chips more uniform than natural aggregate.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "tile-08",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "3ea0429e009169f48b5aeb3bdc4b9dbd45e5d777de3ed64fa1838160ece8f0d6",
+      "channelEvidenceSHA256": "35e5bbc69691fe177087da7187e16da6f6b1bfb130795333f593684c8e1257e5",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 2,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 12,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Tiles141"
+      ],
+      "visualEvidence": "Octagon-and-dot geometry and color separation clear.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "asphalt-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "af0bfa782fd4f50b6d4e249b69b05627a9ca035cd24f19c0e0b9f283ba37e73a",
+      "channelEvidenceSHA256": "bbcf6c4e7fc8ecb50bd90279925dbde5a55f703055d87b7edcaf3a36c4ceb463",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049",
+        "Asphalt033"
+      ],
+      "visualEvidence": "Fine aggregate and dark binder credible vs Asphalt033.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "asphalt-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "986cec171178e7154910c80736747efc36ff4322448661c99d4ece786123fc37",
+      "channelEvidenceSHA256": "99f77a54c30cd5242b9d724696ad778a54d418e370f8342a4936cb2750d154be",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049",
+        "Asphalt033"
+      ],
+      "visualEvidence": "Coarser aggregate than fine recipe with recognizable relief.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "asphalt-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "033749e1f3ee5401af26804c82d5a86ab1062b5da2f75edff9ab44dab5ca5fb3",
+      "channelEvidenceSHA256": "49da434283c29958750131947e5073278ccb8ce9f11684f0365434210154d24d",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049",
+        "Asphalt033"
+      ],
+      "visualEvidence": "Weathering difference subtle but dark pavement color and coverage credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "asphalt-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "a2a6b85656cc4e65aa03b796c61d9976cb8cedfe3d9247cb1a868d9ef23453fa",
+      "channelEvidenceSHA256": "7789f701f8fc912f2bb7ad2b60bc5cb4e8b1e63c041dbad4c2982513bf3bd543",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Concrete049",
+        "Asphalt033"
+      ],
+      "visualEvidence": "Patch contrasts visible; edges more regular than natural repair.",
+      "physicalScaleEvidence": "Nominal procedural coverage 1000 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "plastic-01",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "caf65b526a0a6d006357f42b02069dee373e4741d576ba6326ea901c942c486c",
+      "channelEvidenceSHA256": "7f0165d712bb8f8d4acbffd138bdd0851169e5049e5b6377dac4dbff11319995",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Plastic013A"
+      ],
+      "visualEvidence": "Matte polymer appearance consistent with Plastic013A category.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "plastic-02",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "0a3d5ba160caa471bdc5354d08181e9ae0fd56fad23fb74e9aa05cf8cbdd9c5c",
+      "channelEvidenceSHA256": "08942d11ab051954cbbe4963b15e3c8e96e6ce1d41f0d7858f9584c61f919f8e",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Plastic013A"
+      ],
+      "visualEvidence": "Glossy specular highlight distinct from matte recipe.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "plastic-03",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "a5606b569c4df6cb2ab98ff073c989d1928140e8422e0c423a34d87eb3bf3bad",
+      "channelEvidenceSHA256": "ff1727b7460762ab37a900793316e379ade6b13c03c056e08c2fe7cc148cc84f",
+      "scores": {
+        "structure": 2,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 11,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Plastic013A"
+      ],
+      "visualEvidence": "Recycled speckle visibly separated from matrix.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    },
+    {
+      "id": "plastic-04",
+      "status": "PASS",
+      "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
+      "evidenceSHA256": "7182e2149e5444179ea26506820bdf0bd8166b95b2439bdfb9757eaa344a5634",
+      "channelEvidenceSHA256": "25eb97acad649e0cc70435c46ca8a319d878214715a8f3b1ef93a0367588fd21",
+      "scores": {
+        "structure": 1,
+        "seams": 2,
+        "apparentProportion": 1,
+        "color": 2,
+        "normalDirection": 2,
+        "alignment": 2
+      },
+      "total": 10,
+      "reviewer": "ChatGPT automated competitor-assisted visual assessment (not human)",
+      "checkedAt": "2026-12-04",
+      "referenceIds": [
+        "Plastic013A"
+      ],
+      "visualEvidence": "Injection-mold flow marks weak but smooth polymer surface credible.",
+      "physicalScaleEvidence": "Nominal procedural coverage 300 mm; apparent proportion reviewed, not a measured real-world surface. Structured model geometry where applicable.",
+      "normalAndAlignmentEvidence": "Run 47242628564, artifact 15792226610: 3838 independent normal samples per recipe, all four scalar fields exact at every pixel, verified source CRC32 and actual image hashes. Actual image pair and all four numerical CRC sets are unchanged from the earlier approved review.",
+      "limitations": "Category reference lighting, color and material origin differ; no identical material scan or measured proportion equivalence."
+    }
+  ],
+  "reviewMethod": "COMPETITOR_ASSISTED_AI_V1",
+  "reviewPolicy": "COMPETITOR_ASSISTED_AI_V1 operator-authorized; all 84 current exact image pairs bound to full successful source audit and independent current coordinate/encoding run. 83 image pairs identical to prior accepted review; latest marble actually inspected, six-axis threshold unchanged. Apparent proportions not physical measurements.",
+  "referenceRun": 47226385994,
+  "referenceArtifact": 15784985108,
+  "imageDigest": "0235ea2119fc9cb4d65a46d9fe867d7444536f0511bea4b5cdd8be50b72abced",
+  "referenceManifest": [
+    {
+      "category": "wood",
+      "id": "Wood099",
+      "page": "https://ambientcg.com/a/Wood099",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Wood099.png",
+      "sha256": "09770584b40254eddfe740c64bed789ba737d7179038548d357a592fef9b7b48"
+    },
+    {
+      "category": "wood",
+      "id": "WoodFloor064",
+      "page": "https://ambientcg.com/a/WoodFloor064",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/WoodFloor064.png",
+      "sha256": "296525bcddb124664a8a3a054d2bbf01013bfaa5008b2f595e3bb4315c7b936b"
+    },
+    {
+      "category": "brick",
+      "id": "Bricks113A",
+      "page": "https://ambientcg.com/a/Bricks113A",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bricks113A.png",
+      "sha256": "bdd87b9e965ceae8119c29f5fc6969e455bd98f2c2696f672334eb0071bf8ded"
+    },
+    {
+      "category": "stone",
+      "id": "Bricks113A",
+      "page": "https://ambientcg.com/a/Bricks113A",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bricks113A.png",
+      "sha256": "bdd87b9e965ceae8119c29f5fc6969e455bd98f2c2696f672334eb0071bf8ded"
+    },
+    {
+      "category": "stone",
+      "id": "Marble012",
+      "page": "https://ambientcg.com/a/Marble012",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Marble012.png",
+      "sha256": "9d1759f2bf843209d95387f98e0c58694d2c86cf380c4ba609c8c29538c023c8"
+    },
+    {
+      "category": "metal",
+      "id": "Metal064",
+      "page": "https://ambientcg.com/a/Metal064",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Metal064.png",
+      "sha256": "85299c255a8026c088cad09441ae70cf4050d32a87b76f59245a4d98e8421985"
+    },
+    {
+      "category": "metal",
+      "id": "Metal063",
+      "page": "https://ambientcg.com/a/Metal063",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Metal063.png",
+      "sha256": "3038d3d296f22f45c8724e185bad9aec8ffe7f2fb76efeeb2cec83d5ad250d2f"
+    },
+    {
+      "category": "concrete",
+      "id": "Concrete049",
+      "page": "https://ambientcg.com/a/Concrete049",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Concrete049.png",
+      "sha256": "d3a97ca566ef63fabee5e2cd2202a7f815149ff40478d59b85f735311dbf4b78"
+    },
+    {
+      "category": "fabric",
+      "id": "Fabric087",
+      "page": "https://ambientcg.com/a/Fabric087",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric087.png",
+      "sha256": "81a388133c764a867e2cf31b61e001c54551ca16a3ae9b5d6bda3b60ae5344a6"
+    },
+    {
+      "category": "fabric",
+      "id": "Fabric019",
+      "page": "https://ambientcg.com/a/Fabric019",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric019.png",
+      "sha256": "20e87acd4a80f21a76c6107c706a603136546689d56d788ab03ced56eb010db9"
+    },
+    {
+      "category": "grass",
+      "id": "Grass005",
+      "page": "https://ambientcg.com/a/Grass005",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass005.png",
+      "sha256": "45c6c37da014b346751aa4ffad47be27360423cd838feedeeddc7771765c7a9d"
+    },
+    {
+      "category": "grass",
+      "id": "Grass004",
+      "page": "https://ambientcg.com/a/Grass004",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass004.png",
+      "sha256": "ec4ecc43bbfac6dd9e92f11aee2def6b12322b9cc0f15f94d68d1d037ca3cbe4"
+    },
+    {
+      "category": "carpet",
+      "id": "Carpet016",
+      "page": "https://ambientcg.com/a/Carpet016",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet016.png",
+      "sha256": "04f1848eed195f9e1ce91013e639ec244305ed5d29a23477a82c167b5d653d71"
+    },
+    {
+      "category": "carpet",
+      "id": "Fabric045",
+      "page": "https://ambientcg.com/a/Fabric045",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric045.png",
+      "sha256": "c435fe7823a868807f8ca125657897f376c32ac953f1532c00a6c4d5970c9b53"
+    },
+    {
+      "category": "leather",
+      "id": "Leather037",
+      "page": "https://ambientcg.com/a/Leather037",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather037.png",
+      "sha256": "a7aa3c683f6183162bd5f92d289b6f7eaa3dd7626212f38d636a66b2260192a8"
+    },
+    {
+      "category": "tile",
+      "id": "Tiles141",
+      "page": "https://ambientcg.com/a/Tiles141",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Tiles141.png",
+      "sha256": "75a5fd87f15920d1ddf6d4763ab94259a2551daa8ff689eb3f385e02af58b62a"
+    },
+    {
+      "category": "asphalt",
+      "id": "Concrete049",
+      "page": "https://ambientcg.com/a/Concrete049",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Concrete049.png",
+      "sha256": "d3a97ca566ef63fabee5e2cd2202a7f815149ff40478d59b85f735311dbf4b78"
+    },
+    {
+      "category": "asphalt",
+      "id": "Asphalt033",
+      "page": "https://ambientcg.com/a/Asphalt033",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Asphalt033.png",
+      "sha256": "02334a2240a74df4adf8bf7dcd9e5558cbe088ac0d006ad49e94590b6e74c707"
+    },
+    {
+      "category": "plastic",
+      "id": "Plastic013A",
+      "page": "https://ambientcg.com/a/Plastic013A",
+      "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Plastic013A.png",
+      "sha256": "cfa24f9d866b747ccb1fa81efba37029a638e1ed77e8241b790fdeed7695b6dd"
+    }
+  ]
+}

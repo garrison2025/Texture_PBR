@@ -110,3 +110,10 @@ See reports/release-evidence.json and docs/release-gates.md. No missing evidence
 - AI-assisted competitor review per operator instruction: actual ambientCG category reference snapshot run 47226385994, artifact 15784985108, 19 images across 12 categories, current 168 image digests bound. All 84 evaluated, 72 pass, 12 fail, six-axis threshold unchanged. No mandatory human material signoff. Do not claim 84/84 quality PASS.
 - Actual real-photo exposure weighted experiment run 47226017563: poorer coverage/error for both real linear luma samples; reject candidate runtime change.
 - Balanced acquisition protocol run 47227149916: Plaster linear luma 87.38% coverage, mean 18.70°, P95 41.84°; Snowman 85.43%, 17.42°, 37.43°. New selected light captures, not equal-input algorithm improvement. Separate scan truth and real acquisition data, not a self-made photo or universal physical pass.
+
+
+## Final current material acceptance — 2026-12-04
+
+- Full current audit [47239752539](https://github.com/garrison2025/Texture_PBR/actions/runs/47239752539) succeeded on attempt 2, all 12 category jobs; 336 numerical combinations and 12 4K six-map report sets. Final wood artifact 15792545721. Actual 168 PNG hashes recomputed; digest 0235ea2119fc9cb4d65a46d9fe867d7444536f0511bea4b5cdd8be50b72abced.
+- Independent [47242628564](https://github.com/garrison2025/Texture_PBR/actions/runs/47242628564), artifact 15792226610: 88,080,384 scalar pixels (0 LSB error), 322,392 normal samples (max 0.378912°). Same source inputs. Current AI-assisted competitor visual review **84/84 PASS**, all six criteria retained; no physical scale or human certification. Source f142b77d1a996e8555fb297d0050b082a5a12c59. See reports/visual-review-final-20261204.json and reports/material-final-archive-manifest-20261204.json.
+- Previous main aabfe079 online verification passed [47233974534](https://github.com/garrison2025/Texture_PBR/actions/runs/47233974534). New preview merge/deployment and other production gates are separate. US SERP, complete same-input competitor acceptance, physical devices, rights, formal domain/HTTPS/rollback remain open.
