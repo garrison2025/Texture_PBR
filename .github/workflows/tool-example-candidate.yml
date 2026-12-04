@@ -1,12 +1,15 @@
 name: One-time original tool example candidate
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/hd-material-preview]
+    paths: ['.github/workflows/tool-example-candidate.yml']
 permissions:
   contents: read
 jobs:
   examples:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -18,10 +21,17 @@ jobs:
       - run: node --input-type=module -e "import {verifyToolExamples} from './scripts/tool-examples.mjs';await verifyToolExamples();import {verifyDistributionRights} from './scripts/asset-rights.mjs';await verifyDistributionRights();"
       - run: |
           node -e 'const r=require("./maintenance-results/rights-inventory.json"); console.log("CANDIDATE_RIGHTS "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,generatedImages:r.generatedImages,distributionFiles:r.distributionFiles,problems:r.problems}));if(r.ownerApproval!=="BLOCKED")throw Error("New fingerprint must require operator approval")'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install chromium
+      - name: Real old/new high-DPI screenshot comparison
+        env:
+          HD_BASELINE_URL: https://texturemaptools.com
+        run: node scripts/hd-preview-browser.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
-          name: original-tool-examples-candidate
+          name: hd-preview-candidate
           path: |
-            dist/tool-examples/
+            test-results/hd-preview/
             maintenance-results/rights-inventory.json
           retention-days: 14
