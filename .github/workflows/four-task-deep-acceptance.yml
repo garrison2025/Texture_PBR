@@ -1,9 +1,6 @@
 name: One-time cross-browser full bundle and physical source probe
 on:
   workflow_dispatch:
-  push:
-    branches: [release/v23-four-task-deep-acceptance-20261204]
-    paths: ['.github/workflows/four-task-deep-acceptance.yml','scripts/full-bundle-cross-browser.mjs','scripts/strathclyde-photo-source-probe.py']
 permissions:
   contents: read
 jobs:

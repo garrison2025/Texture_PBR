@@ -1,0 +1,26 @@
+name: One-time licensed planar capture source retry
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/v23-four-task-deep-acceptance-20261204]
+    paths: ['.github/workflows/strathclyde-source-retry.yml']
+permissions:
+  contents: read
+jobs:
+  photo-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/photo-venv"
+          "$RUNNER_TEMP/photo-venv/bin/pip" install --only-binary=:all: --disable-pip-version-check numpy==2.2.6 scipy==1.15.3
+          "$RUNNER_TEMP/photo-venv/bin/python" scripts/strathclyde-photo-source-probe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strathclyde-source-retry
+          path: strathclyde-photo-source-results/report.json
+          retention-days: 14
