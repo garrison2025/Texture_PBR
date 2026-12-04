@@ -44,6 +44,14 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
     const fineVessel=anisotropicNoise(X,v,seed+223,Math.max(20,f*(variant===5?5:4)),variant===5?13:7);
     const longPore=Math.max(0,1-fineVessel*2.8)**2;
     pigment=(variant===1?.25:variant===3?.17:variant===4?.24:.14)*(band-.5)+(variant===4?.19:.12)*(fineVessel-.5)-(variant===4?.15:.065)*longPore;
+    if(variant===1){
+     const broad=anisotropicNoise(u,v,seed+301,3,2)-.5,local=anisotropicNoise(u,v,seed+303,5,3)-.5,bow=anisotropicNoise(u,v,seed+305,2,4)-.5;
+     const x=u+.11*broad+.055*local+.045*bow,phase=f*x+2.6*(anisotropicNoise(x,v,seed+307,Math.max(3,Math.round(f*.45)),2)-.5)+.43*(anisotropicNoise(x,v,seed+309,f,3)-.5);
+     const dist=Math.abs(fract(phase+.5)-.5),band=Math.exp(-((dist/(.055+.07*anisotropicNoise(x,v,seed+311,Math.max(4,Math.round(f*.6)),3)))**2));
+     const growth=anisotropicNoise(x,v,seed+313,Math.max(5,f),3),micro=anisotropicNoise(x,v,seed+317,f*7,7),vessel=anisotropicNoise(x,v,seed+319,f*13,9),pore=Math.max(0,1-2.6*vessel)**2;
+     const face=.47+.32*(growth-.5)+.22*(micro-.5)-(.19+.17*broad)*band-.16*pore+.12*local;
+     pigment=.55*pigment+.70*(face-.47);z=clamp(z+.055*(face-.47));
+    }
     z=clamp(z+.16*pigment);
    }
    col=col.map(c=>c*((variant===1?.59:variant===2?.63:.72)+(variant===1?.69:variant===2?.60:.42)*grain+tint+.18*(n-.5)+pigment)*(.35+.65*seam)*(1-.64*eye-.20*radialSplit));

@@ -1,4 +1,4 @@
-import {mod,hash,noise,anisotropicNoise} from './engine.mjs';
+import {mod,hash,noise,anisotropicNoise,fbm} from './engine.mjs';
 // Orthogonal herringbone: diagonal bands of L horizontal and L vertical unit cells.
 // The repeat grid is an integer multiple of 2L on both axes. Coordinates describe
 // the true rectangular board; this is a normalized pattern, not physical layout sizing.
@@ -197,21 +197,14 @@ export function pileField(u,v,seed,n,shag=false){
 // A flowing, bifurcating mineral vein field; not a closed Voronoi polygon network.
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
- const q=Math.max(1,Math.round(freq/6)),tau=2*Math.PI;
- const x=u+.14/q*(noise(u,v,seed+12,3*q)-.5)+.036/q*(noise(u,v,seed+33,9*q)-.5);
- const y=v+.10/q*(noise(u,v,seed+23,4*q)-.5);
- // Wrapped integer shear creates open flowing bands. Independent secondary
- // bands merge into the trunk; variable width and taper avoid closed cell loops.
- const warp=anisotropicNoise(x,y,seed+47,4*q,5*q);
- const phase=q*(2*x+y)+.38*(warp-.5)+.12*(noise(x,y,seed+53,11*q)-.5);
- const dist=Math.abs(mod(phase+.5,1)-.5),width=.015+.037*noise(u,v,seed+73,7*q);
- const trunk=Math.exp(-((dist/width)**2)),halo=Math.exp(-((dist/(width*3.1))**2));
- const fork=.035+.28*noise(u,v,seed+83,4*q);
- const branchDist=Math.abs(mod(phase+fork+.5,1)-.5);
- const gate=Math.max(0,1-dist/.39)*Math.max(0,Math.min(1,(noise(u,v,seed+79,5*q)-.33)*3));
- const branch=Math.exp(-((branchDist/(width*.53))**2))*gate;
- const fine=Math.exp(-((Math.abs(mod(phase*2+.16*Math.sin(tau*y*q)+.5,1)-.5)/.014)**2))*halo;
- return {vein:Math.min(1,(.50+.29*noise(u,v,seed+85,3*q))*trunk+.24*halo+.38*branch+.07*fine),cloud:.58*noise(u,v,seed+101,4*q)+.42*noise(x,y,seed+103,9*q)};
+ const q=Math.max(1,Math.round(freq/6)),clamp=x=>Math.max(0,Math.min(1,x)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+ const x=u+.28/q*(noise(u,v,seed+12,3*q)-.5)+.07/q*(noise(u,v,seed+33,10*q)-.5),y=v+.24/q*(noise(u,v,seed+23,3*q)-.5)+.08/q*(noise(u,v,seed+35,11*q)-.5);
+ const p=.64*noise(x,y,seed+47,3*q)+.24*noise(x,y,seed+53,7*q)+.12*noise(x,y,seed+55,19*q),d=Math.abs(p-.50),width=.009+.013*noise(u,v,seed+73,7*q);
+ const fade=smooth(.33,.65,fbm(u,v,seed+79,3*q)),trunk=Math.exp(-((d/width)**2))*fade,halo=Math.exp(-((d/(width*4))**2))*(.35+.65*fade);
+ const p2=.66*anisotropicNoise(x,y,seed+83,5*q,3*q)+.34*noise(x,y,seed+87,12*q),d2=Math.abs(p2-.51);
+ const branch=Math.exp(-((d2/.012)**2))*smooth(.22,.72,halo)*.65;
+ const cloud=.58*fbm(x,y,seed+101,5*q)+.42*fbm(x,y,seed+103,13*q);
+ return {vein:clamp(.65*trunk+.37*halo+.32*branch),cloud};
 }
 // Dense, overlapping compact-support long-pile tufts. Each clump has
 // directional, curved combed fibres; no bright single-pixel scribbles.

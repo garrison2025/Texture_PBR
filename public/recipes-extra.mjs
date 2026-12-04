@@ -42,7 +42,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  }else if(k===3){const pore=Math.pow(1-fine,5);z=.58-.28*pore+.17*n;shade=.8+.31*n-.16*pore;r=.78}
  else if(k===5){
   const field=marbleVeins(u,v,seed,freq),mask=field.vein;
-  z=.56+.009*(grain-.5)-.010*mask;c=base.map((b,j)=>b*(1-.70*mask)+[97,105,111][j]*.70*mask);shade=.91+.18*field.cloud+.022*(grain-.5);r=.22+.10*mask;
+  z=.56+.009*(grain-.5)-.010*mask;c=base.map((b,j)=>b*(1-.70*mask)+[97,105,111][j]*.70*mask);shade=.86+.25*field.cloud+.035*(grain-.5);r=.22+.10*mask;
  }
  o=Math.min(o,.64+.36*z);break}
  case 'metal': {
@@ -52,7 +52,7 @@ export function additionalMaterial(category,w,h,seed=42,k=0,scale=1,options={}){
  if(k===2){const dent=warpedCell(u,v,seed,freq*2,.55);z=.73-.43*Math.exp(-7*dent.distance**2)+.035*fine;r=.38+.2*dent.tone;shade=.85+.22*dent.tone}
  if(k===3){z=.55+.016*(scratch-.5)+.006*grain;r=.095+.035*fine}
  if(k===4){z=.52+.10*(scratch-.5)+.10*(cross-.5);shade=.92+.12*(scratch+cross)/2;r=.27+.12*cross}
- if(k===5){const corrosion=.29*noise(u,v,seed+181,Math.max(3,freq))+.44*noise(u,v,seed+183,freq*3)+.27*noise(u,v,seed+191,freq*9),patina=smooth(.40,.60,corrosion),rim=smooth(.29,.46,corrosion)*(1-patina),micro=noise(u,v,seed+193,density);z=.51+.11*patina+.045*(micro-.5)+.035*rim;m=1-patina;r=.30+.48*patina+.08*rim;c=[149-65*patina-18*rim,107+20*patina-14*rim,80+21*patina-12*rim].map(v=>v*(.86+.21*micro))}
+ if(k===5){const X=u+.065*(noise(u,v,seed+171,4)-.5),Y=v+.062*(noise(u,v,seed+173,5)-.5),corrosion=.32*noise(X,Y,seed+181,Math.max(3,freq))+.34*noise(X,Y,seed+183,freq*3)+.23*noise(X,Y,seed+191,freq*7)+.11*noise(X,Y,seed+199,freq*17),micro=noise(u,v,seed+193,density),mottle=fbm(X,Y,seed+203,11),patina=smooth(.40,.60,corrosion),deep=smooth(.30,.49,corrosion)*(1-patina),grainTone=smooth(.28,.72,mottle),cu=[167,110,79],black=[57,49,39],oxidized=[72+30*grainTone,103+30*grainTone,89+23*grainTone];z=.49+.12*patina+.06*(micro-.5)+.045*deep;m=1-patina;r=.28+.48*patina+.10*deep;c=cu.map((v,i)=>((v*(1-.60*deep)+black[i]*.60*deep)*(1-patina)+oxidized[i]*patina)*(.88+.23*micro))}
  if(k===6){const pit=Math.pow(1-grain,5);z=.44+.25*fine-.24*pit;r=.59+.23*pit;shade=.9+.18*fine-.14*pit}
  if(k===7){const tread=treadField(u,v,seed,freq*2);z=.31+.55*tread+.025*fine;r=.48-.12*tread;shade=.88+.18*tread;o=.75+.25*tread}
  break}
