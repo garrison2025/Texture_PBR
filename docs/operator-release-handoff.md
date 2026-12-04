@@ -74,3 +74,8 @@ The operator has explicitly approved lawful independent reference substitution a
 ## Android/iOS physical-device waiver — 2026-12-04
 
 Operator explicitly waived Android and iOS actual device acceptance; see docs/mobile-device-waiver-20261204.md. The release checker accepts this limited waiver only with current fingerprint and verified archived hosted bundle evidence; raw physicalMobile remains NOT_RUN. Desktop real GPU performance is P1 unverified and not waived, native engine imports remain advisory. Main PR102 online and full regression pass: run 47287239989. All remaining SEO, domain, contact, production isolation, rollback and account controls remain unresolved. No publication/indexing approval.
+
+
+## Domain deferred; independent tool intent review — 2026-12-04
+
+The operator deferred formal domain acquisition. Keep preview noindex, ad-free; do not configure invented contact or publish aliases. Seven U-class independent task intents now PASS under §7.6, based on current public reference task descriptions and actual existing local regression; indexable=false until visible original route-specific output example and final publication review. See reports/domain-independent-seo-readiness-20261204.json. US SERP 108 remain NOT_RUN; no fabricated ranks, volumes, KD or CPC. Account-level protection and quota verification remain separate blockers, no new maintenance schedule.
