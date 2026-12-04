@@ -49,7 +49,7 @@ export async function verifyDistributionRights(){
  const {sources,grantInputs,fingerprint,problems,ledger}=await sourceRightsInventory();
  const pm=await read('dist/material-previews/manifest.json'),gm=await read('dist/guide-examples/manifest.json');
  assert.equal(Object.keys(pm).length,84);assert.equal(Object.keys(gm.records).length,8);
- const tm=await read('dist/tool-examples/manifest.json');assert.equal(Object.keys(tm.routes).length,7);assert.equal(Object.keys(tm.records).length,22);
+ const tm=await read('dist/tool-examples/manifest.json');assert.equal(Object.keys(tm.routes).length,28);assert.equal(Object.keys(tm.records).length,52);
  const expectedImages=[];
  for(const [id,r] of Object.entries(pm)){
   assert.equal(r.recipeId,id);assert.equal(r.license,'Original procedural sample; not scanned');assert.equal(r.source,'Original project-generated sample');

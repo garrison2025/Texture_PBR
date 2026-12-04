@@ -35,4 +35,5 @@ jobs:
             maintenance-results/rights-inventory.json
             test-results/domain-binding.json
             test-results/competitor-polish/
+            dist/tool-examples/
           retention-days: 14
