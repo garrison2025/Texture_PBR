@@ -19,9 +19,10 @@
       "runs": [
         46849281846,
         47218229854,
-        47227149916
+        47227149916,
+        47256873222
       ],
-      "limitation": "Known synthetic truth and licensed research photos; self-captured near-planar set absent."
+      "limitation": "Same-input balanced research photo recheck completed, 2 objects × 3 runs each product, 12 output PNG hashes verified; known non-cardinal calibration vs fixed defaults, self-made near-planar capture still absent."
     },
     {
       "task": "photo-seam",
