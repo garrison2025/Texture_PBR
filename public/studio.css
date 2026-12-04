@@ -250,3 +250,12 @@
 .atlas-order-option{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:12px}
 .coverage-study canvas{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px}
 @media(max-width:799px){.studio .toolbar button,.studio .maplist button,.studio .viewbar button{min-height:44px}.studio .panel-head{margin-bottom:12px}.studio .control{margin-bottom:12px}}
+
+/* Atlas options need separate wrap-safe touch rows at narrow widths. */
+@media(max-width:799px){
+ .studio .inspector label:has(> :is(#rotateAtlas,#potAtlas,#atlasTrim,#atlasDedup,#atlasInputOrder)){
+  display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:44px;
+  margin:2px 0;padding:5px 0;line-height:1.35;
+ }
+ .studio .inspector :is(#rotateAtlas,#potAtlas,#atlasTrim,#atlasDedup,#atlasInputOrder){flex:0 0 auto;margin:0}
+}
