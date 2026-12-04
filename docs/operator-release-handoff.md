@@ -25,3 +25,7 @@ Main-only manual `Validate preview` dispatch now includes monthly status reporti
 
 ## Latest preview and maintenance evidence — 2026-12-04
 Verified preview commit 5bf6dee6409de487c99bddd457948d329ef0826d (run 47264332276, deployment a05893f8-bdb1-480c-89f8-fc4e7b4f6273); previous 7ea6b57. See reports/preview-rollback-registry-20261204.json. Rights inventory 15808340410 APPROVED. Monthly branch rehearsal 47263667815 passed 84 recipes / 50 features and actual issue lifecycle #92. History now derived from actual successful main monthly-report jobs rather than expired artifacts; skipped/invalid timings excluded and per-job rounded minutes estimated, not account billing. One-time workflow registers verified preview tag and dispatches existing main monthly audit; actual results separate. No production domain/paired rollback, US SERP, physical device/capture, or branch-protection admin claim. Actual product uses static ESM JavaScript instead of original Astro/TS; no production dependencies. This is a documented implementation deviation, not an assumption of equivalence to type checking.
+
+
+## UI grant renewal (2026-12-04)
+Operator expressly renewed original output grant for b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03; see docs/output-rights-ui-renewal-20261204.md. Prior approved fingerprint remains historical. Preapproval technical inventory artifact 15809511669 verified; fresh CI after ledger update required. No unrelated release gate relaxed.
