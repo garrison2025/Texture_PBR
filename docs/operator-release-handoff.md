@@ -56,3 +56,11 @@ Operator expressly renewed original output grant for b34ba8b68755db496524f079273
 
 ## Browser-runner reliability correction
 The previous main audit browser job downloaded Ubuntu 26.04 apt packages until its 12-minute timeout (144817842773). Actual failure notice [#95](https://github.com/garrison2025/Texture_PBR/issues/95) remains open. The candidate pins browser-smoke to Ubuntu 24.04, installs the lock-pinned Chromium, performs a real launch/navigation probe and runs a bounded system-dependency install only if the probe fails; all browser, accessibility, feature and isolation tests remain mandatory. Candidate success and a future actual healthy main report are separate. No new schedule, runtime dependency or payment.
+
+
+## Stop redundant acceptance work — 2026-12-04
+
+The frozen V2.3 §10.3 explicitly permits written alternative evidence for unavailable named references, without skipping our own quality gates. See the ten `scopeDecision20261204` rows in [competitor matrix](../reports/competitor-final-task-matrix-20261204.json). Treat the already verified engineering subcontracts as completed within their exact scope; do not rerun unchanged comparisons solely to add evidence. Original named benchmark states and overall gate remain unchanged. Missing real capture and unequal-workload evidence are not passed by this decision.
+
+Minimum genuine external inputs: (1) original four-photo controlled capture plus calibration, and five self-made seam images under §10.3; (2) actual desktop/Android/iOS with browser/device/GPU metadata, output and performance observations under §5.6; (3) if native engine verified claims are desired, properly licensed Unity/Unreal editor runs (already P1 advisory, not a blocker). BrowserStack/TestingBot free programs require actual authorized access and eligibility; no paid account or credentials requested. Existing Chromium-only standalone quick diagnostic is downloadable from [run 47285851307](https://github.com/garrison2025/Texture_PBR/actions/runs/47285851307/artifacts/15817762179); WebKit local file I/O is unsupported in this diagnostic, use real website on Safari instead. This is not a substitute for full device/website acceptance. No new runtime route, cron, paid API, or source rights changes. Do not lower publication gates or imply official compatibility.
+

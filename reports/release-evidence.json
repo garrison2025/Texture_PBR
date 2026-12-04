@@ -1239,11 +1239,10 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "0c192b516ca775bca17fcc8125626d7c85aa781f",
-      "run": 47278029880,
-      "onlineCheckJob": 144856462613,
+      "commit": "13b0c54638457510056951042932b44e00c22cae",
+      "run": 47284191582,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "Merged PR99; all main validate, material-quality, browser-smoke and online-preview success; no production certification."
+      "scope": "PR100 merged; actual main validate/material-quality/browser-smoke/online-preview succeeded, preview only."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1703,11 +1702,11 @@
       "onlineJob": 144826914423
     },
     "previousVerifiedPreviewDeployment": {
-      "commit": "0c984feb278ee73b442a64757c13362a85cd7a06",
-      "run": 47277221531,
-      "onlineCheckJob": 144853801881,
+      "commit": "0c192b516ca775bca17fcc8125626d7c85aa781f",
+      "run": 47278029880,
+      "onlineCheckJob": 144856462613,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "Merged PR 98 exact main online check and validate/browser/material jobs success; preview not production. Duplicate run 47277393072 cancelled; successful run is independently identified."
+      "scope": "Merged PR99; all main validate, material-quality, browser-smoke and online-preview success; no production certification."
     },
     "mainMonthlyDispatch20261204": {
       "state": "CANCELLED_ATTENTION_REQUIRED",
@@ -1817,6 +1816,19 @@
         47278560060
       ],
       "scope": "University CC BY 4.0 source specifically lists near-planar cube-face sample; Figshare item unrelated video and collection no cube archive; exact university ZIP HTTP 403. No downloaded capture or calibration verified; no reconstruction claim."
+    },
+    "scopeSpecificClosure20261204": {
+      "report": "reports/competitor-final-task-matrix-20261204.json",
+      "state": "ENGINEERING_SUBCONTRACT_DECISIONS_RECORDED_ORIGINAL_GATE_UNCHANGED",
+      "scope": "Ten task-specific decisions; original named reference and full production states retained. No new evidence fabricated. Physical and native-editor requirements not considered fulfilled."
+    },
+    "offlineDeviceDiagnostic20261204": {
+      "state": "CHROMIUM_QUICK_PASS_WEBKIT_FILE_ORIGIN_UNSUPPORTED",
+      "commit": "0a87745631f16185f1e9b337cd94ab2f51a67143",
+      "run": 47285851307,
+      "artifact": 15817762179,
+      "artifactZipSHA256": "8dfc09ed161840c59359742f534af578121fca78ccb4a667f2ef2c652137595f",
+      "scope": "Downloaded ZIP independently checked; actual Chromium quick 3 normal and 2 packed bundle tests, no HTTP requests, JSON saved; WebKit failed with file-origin I/O, not website regression. Full offline mode and physical devices NOT_RUN. Diagnostic branch remains separate, not production."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
