@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {requirePreviewRevision} from './preview-revision.mjs';
 const release=JSON.parse(await fs.readFile('reports/release-evidence.json','utf8'));
 const configuredApex=release.productionDomain?new URL(release.productionDomain):null;
+const publicIndex=release.evidence?.adFreePublicIndex20261204?.state==='APPROVED';
 const expectedCommit=process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const base=new URL('https://texture-pbr.pages.dev/');
 const catalog=JSON.parse(await fs.readFile('src/catalog.json','utf8'));
@@ -27,7 +28,8 @@ for(let attempt=0;;attempt++){
   if(configuredApex)await requirePreviewRevision(await request('/build-revision.json',configuredApex),expectedCommit);
   await Promise.all(assets.map(async name=>{const remote=await request('/'+name);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),name+' version mismatch')}));
   if(configuredApex)await Promise.all(assets.map(async name=>{const remote=await request('/'+name,configuredApex);assert.equal(hash(Buffer.from(await remote.arrayBuffer())),expected.get(name),'Apex '+name+' version mismatch')}));
-  await Promise.all(['/sitemap.xml','/ads.txt','/__release-check-missing-route__/'].map(verifyMissing));
+  await Promise.all([...(publicIndex?[]:['/sitemap.xml']),'/ads.txt','/__release-check-missing-route__/'].map(verifyMissing));
+  if(publicIndex){const mode=await (await request('/publication-mode.json',configuredApex)).json();assert.equal(mode.mode,'AD_FREE_PUBLIC_INDEX');assert.equal(mode.ads,false);assert.equal(mode.isolatedProduction,false)}
   for(const name of assets)console.log('Asset matches repository:',name);
   break;
  }catch(e){if(Date.now()>=deadline)throw e;console.log('Deployment not yet consistent:',e.message);await new Promise(r=>setTimeout(r,Math.min(15000,Math.max(0,deadline-Date.now()))))}
@@ -36,11 +38,11 @@ const seo=JSON.parse(await fs.readFile('src/seo-decisions.json','utf8'));
 const allPaths=[...new Set([...seo.auxiliaryPaths.map(r=>r.path),...catalog.routes.map(r=>r.path)])];
 for(const path of allPaths){
  const r=await request(path),body=await r.text();assert.match(r.headers.get('content-type')||'',/text\/html/);
- assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.match(body,/name="robots" content="noindex,follow"/);
+ assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);const row=[...seo.productRoutes,...seo.auxiliaryPaths].find(x=>x.path===path);assert.match(body,publicIndex&&row.indexable?/name="robots" content="index,follow"/:/name="robots" content="noindex,follow"/);
  if(catalog.routes.some(r=>r.path===path))assert.ok(body.includes('data-route="'+path+'"')&&body.includes('id="editor"'),path+' route mismatch');
  assert.match(r.headers.get('content-security-policy')||'',/connect-src 'self'/);console.log('HTTP 200, preview headers:',path)
 }
-const robots=await request('/robots.txt');assert.match(await robots.text(),/Disallow: \//);
+const robots=await request('/robots.txt');assert.match(await robots.text(),publicIndex?/Allow: \//:/Disallow: \//);
 const gm=await (await request('/guide-examples/manifest.json')).json();
 assert.equal(Object.keys(gm.records).length,8);
 for(const r of Object.values(gm.records)){
@@ -72,10 +74,11 @@ console.log('Live preview: '+allPaths.length+' HTML paths, all public source ass
 
 if(configuredApex){
  const home=await request('/',configuredApex),html=await home.text();
- assert.match(home.headers.get('x-robots-tag')||'',/noindex/i);
+ if(publicIndex)assert.doesNotMatch(home.headers.get('x-robots-tag')||'',/noindex/i);else assert.match(home.headers.get('x-robots-tag')||'',/noindex/i);
  assert.ok(html.includes('rel="canonical" href="'+configuredApex.origin+'/"')&&html.includes('Texture Map Tools')&&html.includes('id="hero-spin"'));
  const contact=await request('/contact/',configuredApex);assert.ok((await contact.text()).includes('contact@texturemaptools.com'));
- for(const route of allPaths){const response=await request(route,configuredApex);assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const h=await response.text();assert.ok(h.includes('rel="canonical" href="'+configuredApex.origin+route+'"'),route+' apex canonical mismatch')}
- assert.match(await (await request('/robots.txt',configuredApex)).text(),/Disallow: \//);
+ for(const route of allPaths){const response=await request(route,configuredApex);const row=[...seo.productRoutes,...seo.auxiliaryPaths].find(x=>x.path===route);if(publicIndex)assert.doesNotMatch(response.headers.get('x-robots-tag')||'',/noindex/i);else assert.match(response.headers.get('x-robots-tag')||'',/noindex/i);const h=await response.text();assert.match(h,publicIndex&&row.indexable?/name="robots" content="index,follow"/:/name="robots" content="noindex,follow"/);assert.ok(h.includes('rel="canonical" href="'+configuredApex.origin+route+'"'),route+' apex canonical mismatch')}
+ assert.match(await (await request('/robots.txt',configuredApex)).text(),publicIndex?/Allow: \//:/Disallow: \//);
+ if(publicIndex){const sitemap=await (await request('/sitemap.xml',configuredApex)).text(),expected=[...seo.productRoutes,...seo.auxiliaryPaths].filter(x=>x.indexable).map(x=>configuredApex.origin+x.path);assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort(),expected.sort());assert.match(sitemap,/<image:image>/);console.log('Ad-free apex index eligibility and sitemap verified; actual Google indexing not certified.')}
  console.log('Configured apex HTTPS: matching revision/assets, 52 canonical HTML paths, brand, motion control, supplied contact and noindex safety verified. Mail receipt, isolated workspace and production index not certified.');
 }

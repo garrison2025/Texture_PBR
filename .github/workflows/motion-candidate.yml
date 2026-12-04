@@ -19,6 +19,9 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx --no-install playwright install chromium
       - run: node scripts/motion-browser.mjs
+      - run: node scripts/competitor-polish-browser.mjs
+      - run: CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+      - run: node scripts/check-adfree-index.mjs
       - name: Observe public domain binding (not a publication gate)
         run: node scripts/domain-binding-probe.mjs
       - run: |
@@ -31,4 +34,5 @@ jobs:
             test-results/motion/
             maintenance-results/rights-inventory.json
             test-results/domain-binding.json
+            test-results/competitor-polish/
           retention-days: 14

@@ -5,7 +5,7 @@ const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 // The approved snapshot covers the delivered grant, its production rewrite,
 // source/dependency notices and provenance assertions, not only runtime files.
-export const grantInputPaths=Object.freeze(['scripts/guide-examples.mjs','scripts/tool-examples.mjs','scripts/preview-png.mjs','src/catalog.json','docs/output-license-approval.md','scripts/build.mjs','scripts/build-production.mjs','scripts/build-isolated.mjs','src/page-content.json','THIRD_PARTY_NOTICES.md','package.json','package-lock.json']);
+export const grantInputPaths=Object.freeze(['scripts/guide-examples.mjs','scripts/tool-examples.mjs','scripts/preview-png.mjs','src/catalog.json','docs/output-license-approval.md','scripts/build.mjs','scripts/adfree-index.mjs','scripts/build-production.mjs','scripts/build-isolated.mjs','src/page-content.json','THIRD_PARTY_NOTICES.md','package.json','package-lock.json']);
 function canonical(v){
  if(Array.isArray(v))return v.map(canonical);
  if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));

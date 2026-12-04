@@ -104,3 +104,8 @@ See docs/motion-domain-release-approval-20261204.md. Operator approved merge/lau
 ## Automatic homepage sphere rotation — 2026-12-04
 
 Operator requested merge/launch. See docs/auto-hero-rotation-approval-20261204.md. Candidate actual browser motion tests passed in run 47298070545 after fixing resume. New presentation snapshot 0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d; previous approved acceptance scopes retained. Prior apex/preview main verified, current main deployment still requires actual check. No change to formal publication gate.
+
+
+## Competitor-informed closeout and ad-free indexing — 2026-12-04
+
+See docs/competitor-polish-release-approval-20261204.md. Candidate browser and static index validation passed. Same-origin fallback expressly allowed by V2.3 §6.1, public indexing authorized while advertising disabled; existing full isolated production gates still required. Source snapshot e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c. Actual www/studio DNS absent and contact receipt unverified. Keep remaining UI/content work distinct; do not claim every recommendation finished.

@@ -70,6 +70,10 @@ jobs:
           node scripts/check-isolation.mjs
       - name: Verify safe production candidate without a formal domain
         run: node scripts/check-release-candidate.mjs
+      - name: Verify actual Cloudflare main ad-free publication mode
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+          node scripts/check-adfree-index.mjs
   browser-smoke:
     # Pin the established runner; ubuntu-latest changed to 26.04 and a full apt install timed out.
     runs-on: ubuntu-24.04
@@ -108,6 +112,7 @@ jobs:
       - run: node scripts/browser-smoke.mjs
       - run: node scripts/ui-accessibility-browser.mjs
       - run: node scripts/motion-browser.mjs
+      - run: node scripts/competitor-polish-browser.mjs
       - name: Monthly representative contracts for all 50 features (no screenshots)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/feature-contract-browser.mjs --monthly

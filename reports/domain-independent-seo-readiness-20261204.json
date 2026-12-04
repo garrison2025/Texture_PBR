@@ -240,7 +240,7 @@
         "limitation": "No guarantee of physical material mixing. Need visible original input/output pair.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -249,7 +249,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
@@ -270,7 +270,7 @@
         "limitation": "Not a general model converter, DDS or AI upscaler.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -279,7 +279,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
@@ -340,7 +340,7 @@
         "limitation": "Not a shader certification; use non-color settings.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -349,7 +349,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
@@ -378,7 +378,7 @@
         "limitation": "Separate from atlas optimization and AI sprite creation; do not claim every engine importer.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -387,7 +387,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
@@ -408,7 +408,7 @@
         "limitation": "Disk encoding is not GPU BC/ASTC compression.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -417,7 +417,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
@@ -438,7 +438,7 @@
         "limitation": "No measured driver allocation; numeric example instead of input/output images.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -447,7 +447,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }
@@ -476,7 +476,7 @@
         "limitation": "Not physical renderer equivalence or 3D model import.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d",
+        "sourceFingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -485,7 +485,7 @@
           "state": "VERIFIED_OPERATOR_APPROVED_STATIC_EXAMPLE",
           "run": 47289514165,
           "manifest": "/tool-examples/manifest.json",
-          "fingerprint": "0f0c2145dcb1a2278d8fd2f8565a81696200e0da1fea7402bed6d4519dcd636d"
+          "fingerprint": "e1fd2cdfd3196d8eff08044ea819803f564bd91a127b506b6535d9a186a95b6c"
         },
         "indexEligibility": "VERIFIED_VISIBLE_EXAMPLES"
       }

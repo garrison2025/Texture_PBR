@@ -181,3 +181,22 @@
  .hero-visual,.hero-notes>span,.studio:has(#cancel:not(:disabled)) .statusbar:has(#status)::before{animation:none!important;transform:none!important;opacity:1}
  button:active,.primary:active,.secondary:active,.toolcard:hover,.materialcard:hover{transform:none!important}
 }
+
+/* Competitor-informed local studio polish. View transforms never change export data. */
+.hero-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-controls label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.hero-controls select{min-height:44px;padding:6px;font-size:12px}
+#hero-surface,#surface-current{cursor:grab;touch-action:pan-y}
+#hero-surface:active,#surface-current:active{cursor:grabbing}
+.canvas-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border)}
+.canvas-tools button{min-height:44px;padding:6px 11px;font-size:12px}
+.canvasarea{overflow:hidden}
+.canvasarea.is-zoomed{cursor:grab;touch-action:none}
+.canvasarea.is-zoomed:active{cursor:grabbing}
+.studio-grid .viewport.canvas-expanded{position:fixed;inset:12px;z-index:90;width:auto;max-width:none;background:var(--panel);border:1px solid var(--accent);border-radius:12px;overflow:auto;box-shadow:0 0 0 100vmax #0009}
+.viewport.canvas-expanded .canvasarea{min-height:clamp(280px,67vh,900px)}
+.viewport.canvas-expanded .canvasarea canvas{max-height:65vh;width:auto;max-width:100%}
+.material-search{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.material-search input{min-height:44px;max-width:100%;width:min(100%,320px)}
+.materialcard[hidden]{display:none!important}
+@media(max-width:800px){.canvas-tools{padding:6px}.canvas-tools button{flex:1;white-space:normal}.hero-controls{width:100%}.hero-controls label{flex:1}.hero-controls select{min-width:0;width:100%}}
