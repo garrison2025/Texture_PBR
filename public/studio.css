@@ -224,3 +224,6 @@
 #maplist .workflow-next button[aria-pressed=true]{border-color:var(--accent);background:var(--raised)}
 .slot-row small{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:800px){#recipe-library,#pbr-tuning,#relief-details{padding:10px}#maplist .workflow-next button{min-height:60px}.hero .actions{flex-wrap:wrap}}
+
+/* HD render backing dimensions must not change layout geometry. */
+.hero-visual canvas{height:auto;aspect-ratio:13 / 8;image-rendering:auto}.renderbox canvas{height:auto;aspect-ratio:1;image-rendering:auto}#hero-surface-fallback{cursor:grab;touch-action:pan-y}.hero-controls{gap:8px 12px}.hero-controls label{min-width:0}#hero-render-status{font-variant-numeric:tabular-nums;letter-spacing:.15px}
