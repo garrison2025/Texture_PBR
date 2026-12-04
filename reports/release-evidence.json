@@ -1865,6 +1865,21 @@
       "report": "reports/domain-independent-seo-readiness-20261204.json",
       "referenceRun": 47287993536,
       "scope": "Seven U intents based on public functional pages and current source regression; no numerical keyword metrics or SERP ranks. No public index permission; 33 remaining product task reviews still pending, 108 US SERP rows pending."
+    },
+    "originalWorkedExamplesCandidate20261204": {
+      "state": "PASS_TECHNICAL_CANDIDATE_OWNER_APPROVAL_PENDING",
+      "run": 47289514165,
+      "job": 144894251920,
+      "commit": "6da4f62489705a1ec43176af561f602d4dbc701b",
+      "artifact": 15819872498,
+      "artifactZipSHA256": "28efed662e54263dd4cdc9a190d6e0dda62e48cfd6d9cbef7138dbee05f918dc",
+      "candidateFingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1",
+      "routeCount": 7,
+      "newOriginalPNGs": 22,
+      "totalGeneratedPNGs": 366,
+      "distributionImageFiles": 367,
+      "archiveIndependentReview": "All 22 archived PNGs independently decoded, actual size and bit depth verified, all SHA256 exact.",
+      "scope": "No published or production approval. Current rights fingerprint remains old; explicit operator renewal needed. Existing runtime public files unchanged. Existing competitor and mobile waiver evidence tied to old rights snapshot must be explicitly re-bound to new snapshot after rights approval, without claiming new tests."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

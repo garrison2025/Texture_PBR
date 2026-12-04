@@ -58,8 +58,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Free Normal Map Generator – Image to Normal Map Online",
       "plannedPrimaryKeyword": "normal map generator",
       "plannedSecondaryKeywords": [
@@ -85,8 +85,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Normal Map Converter – OpenGL, DirectX & Channel Repair",
       "plannedPrimaryKeyword": "normal map converter",
       "plannedSecondaryKeywords": [],
@@ -116,8 +116,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Bump Map Generator – Create Grayscale Bump Textures",
       "plannedPrimaryKeyword": "bump map generator",
       "plannedSecondaryKeywords": [
@@ -154,8 +154,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Height Map Generator from Images – 16-bit PNG",
       "plannedPrimaryKeyword": "image to height map",
       "plannedSecondaryKeywords": [
@@ -180,8 +180,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Displacement Map Generator – Height & Normal Map Conversion",
       "plannedPrimaryKeyword": "displacement map generator",
       "plannedSecondaryKeywords": [
@@ -207,8 +207,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Roughness Map Generator – Roughness, Smoothness & Gloss",
       "plannedPrimaryKeyword": "roughness map generator",
       "plannedSecondaryKeywords": [
@@ -233,8 +233,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Metallic Map Generator – Edit Metalness Masks",
       "plannedPrimaryKeyword": "metalness map generator",
       "plannedSecondaryKeywords": [],
@@ -257,8 +257,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Specular Map Generator – Edit Specular Color & Intensity",
       "plannedPrimaryKeyword": "specular map generator",
       "plannedSecondaryKeywords": [
@@ -282,8 +282,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Ambient Occlusion Map Generator – Approximate AO from Height",
       "plannedPrimaryKeyword": "ambient occlusion",
       "plannedSecondaryKeywords": [],
@@ -304,8 +304,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Emission Map Generator – Create Emissive Texture Masks",
       "plannedPrimaryKeyword": "emission map generator",
       "plannedSecondaryKeywords": [],
@@ -330,8 +330,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Albedo Map Generator – Reduce Lighting in Color Textures",
       "plannedPrimaryKeyword": "albedo map",
       "plannedSecondaryKeywords": [
@@ -394,8 +394,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Wood Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "wood texture",
       "plannedSecondaryKeywords": [
@@ -436,8 +436,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Brick Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "brick texture",
       "plannedSecondaryKeywords": [
@@ -477,8 +477,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Stone Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "stone texture",
       "plannedSecondaryKeywords": [
@@ -534,8 +534,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Metal Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "metal texture",
       "plannedSecondaryKeywords": [
@@ -572,8 +572,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Concrete Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "concrete texture seamless",
       "plannedSecondaryKeywords": [
@@ -613,8 +613,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Fabric Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "fabric texture seamless",
       "plannedSecondaryKeywords": [
@@ -647,8 +647,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Grass Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "grass texture",
       "plannedSecondaryKeywords": [
@@ -683,8 +683,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Carpet Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "carpet texture",
       "plannedSecondaryKeywords": [
@@ -711,8 +711,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Leather Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "leather texture",
       "plannedSecondaryKeywords": [
@@ -748,8 +748,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Tile Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "tile floor texture",
       "plannedSecondaryKeywords": [
@@ -776,8 +776,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Asphalt Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "asphalt texture",
       "plannedSecondaryKeywords": [
@@ -801,8 +801,8 @@
       ],
       "evidenceGrade": "M",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Plastic Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "recycled plastic texture",
       "plannedSecondaryKeywords": [],
@@ -839,8 +839,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Seamless Texture Generator – Make Tileable Textures Online",
       "plannedPrimaryKeyword": "seamless texture generator",
       "plannedSecondaryKeywords": [
@@ -875,8 +875,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Image Tiler – Tile and Repeat Textures Online",
       "plannedPrimaryKeyword": "texture tiler",
       "plannedSecondaryKeywords": [
@@ -903,8 +903,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Seamless Texture Checker – Inspect Tile Edges & Repeats",
       "plannedPrimaryKeyword": "seamless texture checker",
       "plannedSecondaryKeywords": [
@@ -928,7 +928,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "Texture Blender – Mix Textures with Masks & Layers",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -948,7 +948,13 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     },
     {
@@ -964,7 +970,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "Batch Texture Converter – Resize, Convert & Export ZIP",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -984,7 +990,13 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     },
     {
@@ -1006,8 +1018,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Noise Texture Generator – Perlin, Simplex & Fractal Noise",
       "plannedPrimaryKeyword": "noise texture generator",
       "plannedSecondaryKeywords": [
@@ -1032,8 +1044,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Voronoi Generator – Tileable Cells & Distance Fields",
       "plannedPrimaryKeyword": "voronoi tessellation generator",
       "plannedSecondaryKeywords": [],
@@ -1060,8 +1072,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Camouflage Pattern Generator – Custom Tileable Camo",
       "plannedPrimaryKeyword": "camouflage pattern generator",
       "plannedSecondaryKeywords": [
@@ -1092,8 +1104,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Pattern Generator – Repeating Grids & Checkerboards",
       "plannedPrimaryKeyword": "image pattern generator",
       "plannedSecondaryKeywords": [],
@@ -1126,8 +1138,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Procedural Texture Generator – Create Editable Textures",
       "plannedPrimaryKeyword": "texture generator",
       "plannedSecondaryKeywords": [
@@ -1150,7 +1162,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "PBR Channel Packer – ORM, RMA & Custom RGBA",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1170,7 +1182,13 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     },
     {
@@ -1187,8 +1205,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Texture Atlas Packer – Pack Images with UV Metadata",
       "plannedPrimaryKeyword": "texture atlases",
       "plannedSecondaryKeywords": [
@@ -1210,7 +1228,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "Sprite Sheet Maker – Arrange Frames & Export Metadata",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1230,7 +1248,13 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     },
     {
@@ -1245,7 +1269,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "Texture Compressor – Compare PNG, JPEG & WebP File Sizes",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1265,7 +1289,13 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     },
     {
@@ -1280,7 +1310,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "Texture Memory Calculator – GPU Formats & Mipmaps",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1300,7 +1330,13 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     },
     {
@@ -1320,8 +1356,8 @@
       ],
       "evidenceGrade": "A/B_PENDING",
       "intentReview": "HOLD",
-      "indexable": null,
-      "reason": "Final US SERP / independent content and product acceptance pending",
+      "indexable": false,
+      "reason": "Conservative explicit noindex decision until real US SERP task evidence and route content quality pass; original candidate keyword mapping retained, not a verified negative search result.",
       "fallbackTitle": "Free PBR Texture Generator – Create Material Maps Online",
       "plannedPrimaryKeyword": "pbr texture generator",
       "plannedSecondaryKeywords": [
@@ -1345,7 +1381,7 @@
       "evidenceGrade": "U",
       "intentReview": "PASS",
       "indexable": false,
-      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "reason": "Independent task intent PASS, original worked example candidate verified; public index eligibility on HOLD pending distribution approval, exact new snapshot and final publication decision.",
       "fallbackTitle": "3D Material Preview – View PBR Maps with Lighting & UVs",
       "plannedPrimaryKeyword": null,
       "plannedSecondaryKeywords": [],
@@ -1365,70 +1401,76 @@
         "searchVolume": null,
         "kd": null,
         "cpc": null,
-        "serpRank": null
+        "serpRank": null,
+        "exampleCandidate": {
+          "state": "VERIFIED_CANDIDATE_NOT_APPROVED_FOR_DISTRIBUTION",
+          "run": 47289514165,
+          "manifest": "/tool-examples/manifest.json",
+          "fingerprint": "2dc0a12e759c0bd149f136568f1139c89ad3f7ab7eee034b20edd7a2082d66a1"
+        }
       }
     }
   ],
   "auxiliaryPaths": [
     {
       "path": "/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/tools/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/textures/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/guides/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/guides/normal-maps/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/guides/seamless-textures/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/guides/pbr-maps/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/about/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/privacy/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/terms/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/licenses/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     },
     {
       "path": "/contact/",
-      "indexable": null,
-      "reason": "Review pending"
+      "indexable": false,
+      "reason": "Formal domain and publication deferred; keep preview noindex. Review supporting page eligibility at authorized production release."
     }
   ]
 }

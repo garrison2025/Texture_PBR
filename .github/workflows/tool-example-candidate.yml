@@ -1,8 +1,5 @@
 name: One-time original tool example candidate
 on:
-  push:
-    branches: [release/v23-original-tool-examples-20261204]
-    paths: ['scripts/tool-examples.mjs','scripts/build.mjs','scripts/asset-rights.mjs','.github/workflows/tool-example-candidate.yml']
   workflow_dispatch:
 permissions:
   contents: read
