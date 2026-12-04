@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "state": "ARCHIVES_VERIFIED_PENDING_FORMAL_RUN_SIGNOFF",
+  "state": "VERIFIED_FINAL_ARCHIVES",
   "sourceRun": 47239752539,
   "sourceCommit": "f142b77d1a996e8555fb297d0050b082a5a12c59",
   "checkedAt": "2026-12-04",
@@ -38,8 +38,8 @@
     },
     {
       "category": "wood",
-      "artifact": 15791412924,
-      "zipSHA256": "f69ca3419b5257416f8651be878956c4d60be63eff5115becd7ed5504de6c207",
+      "artifact": 15792545721,
+      "zipSHA256": "940e54b528770093f81d7f8e61c21a587ed02eefc703d325e159c3651cc06754",
       "numericalCount": 48,
       "fourKMapReports": 6
     },
@@ -102,7 +102,6 @@
   ],
   "independentRun": 47242628564,
   "limitations": [
-    "The archived payload reports exist, but original wood job was marked cancelled after successfully uploading. Current retry and independent run must finish successfully.",
-    "This is not a release sign-off; no existing gate is weakened."
+    "Numerical and appearance gates passed for current source; separate competitor, physical-device, rights and production gates remain unchanged."
   ]
 }
