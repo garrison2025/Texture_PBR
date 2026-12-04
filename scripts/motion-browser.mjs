@@ -12,11 +12,10 @@ try{
   const p=await browser.newPage({viewport:{width:1440,height:960},reducedMotion});
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));
   await p.goto('http://127.0.0.1:4173/');
-  const spin=p.locator('#hero-spin'),canvas=p.locator('#hero-surface');
+  const spin=p.locator('#hero-spin'),canvas=p.locator('#hero-surface:visible, #hero-surface-fallback:visible');
   await spin.waitFor();await p.waitForFunction(()=>!document.querySelector('#hero-spin').disabled);
   const img=()=>canvas.evaluate(c=>{
-   const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
-   let h=2166136261;for(let i=0;i<a.length;i+=17)h=Math.imul(h^a[i],16777619);return String(h>>>0);
+   const a=c.toDataURL();let h=2166136261;for(let i=0;i<a.length;i+=17)h=Math.imul(h^a.charCodeAt(i),16777619);return String(h>>>0);
   });
   const changes=async(old,stage)=>{
    for(let i=0;i<30;i++){await p.waitForTimeout(200);const value=await img();if(value!==old)return value}
