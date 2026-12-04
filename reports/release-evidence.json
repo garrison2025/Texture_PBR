@@ -1405,8 +1405,264 @@
       "mainCommit": "b3c035f5fce2091a137d1eae3a2b471e759020ff"
     },
     "finalQualityDiagnostics20261204": {
-      "state": "CONFIGURED_NOT_RUN",
-      "scope": "New one-time GEGL seam comparison, broken seam heatmap, AO and six-map ZIP actual browser diagnostics. No bound runtime/terms/rights-ledger files changed."
+      "state": "OBSERVED_CI_AND_SUPPLEMENTAL",
+      "aoZip": {
+        "state": "OBSERVED_CI",
+        "run": 47260626745,
+        "job": 144798894699,
+        "artifact": 15806835870,
+        "commit": "834f09343a87de5a20ab9ab590007b9db5438a59",
+        "archiveSHA256": "503f53b530f48f11384a5d00429ef68c9dddfefcaeb16aa43993bde07c23d741",
+        "cpu": "Intel Xeon 6975P-C",
+        "logicalCores": 4,
+        "ramBytes": 16464269312,
+        "browser": "159.0.8154.6",
+        "rows": [
+          {
+            "profile": "desktop-ci",
+            "case": "2K-AO",
+            "readyMs": [
+              1423.970285,
+              1418.560941,
+              1414.154125
+            ],
+            "totalMs": [
+              1729.398499,
+              1705.194449,
+              1699.852846
+            ]
+          },
+          {
+            "profile": "mobile-emulated-ci",
+            "case": "2K-AO",
+            "readyMs": [
+              1440.291697,
+              1412.99235,
+              1408.448941
+            ],
+            "totalMs": [
+              1744.152013,
+              1701.489953,
+              1701.702614
+            ]
+          },
+          {
+            "profile": "desktop-ci",
+            "case": "4K-six-map-ZIP",
+            "elapsedMs": [
+              24929.534949,
+              24719.173231,
+              24791.291988
+            ]
+          }
+        ],
+        "ao": {
+          "inputSHA256": "eed2491440f969f78ac5914fe13ed63b42d02927c8e97a39c61e411935366948",
+          "outputSHA256": "5d4444a80266c8187559f440610ac952a9cd58d81e44139b2f5fc9d2e396b3af",
+          "bytes": 683715,
+          "min": 250,
+          "max": 255,
+          "repeatStable": true
+        },
+        "zip": {
+          "bytes": 36173215,
+          "sha256": "9f06ee5fffe6cde26739bdc75e113777c45dcf5cd48cdecf1d88a7aa4c50496b",
+          "repeatStable": true,
+          "entries": 7,
+          "heightLevels": 44370,
+          "maps": [
+            {
+              "key": "base",
+              "bytes": 2535970,
+              "bitDepth": 8,
+              "sha256": "ede2c60169bf157c32988df10f02107ef44e9e8de4b1d6c5ea6ed48cbfafebf5",
+              "width": 4096,
+              "height": 4096,
+              "payloadVerified": true
+            },
+            {
+              "key": "height",
+              "bytes": 26267324,
+              "bitDepth": 16,
+              "sha256": "25485e8ba0816f09738ae89ce5c135f997a3881b53b8e7c2f410d454217a9dc2",
+              "width": 4096,
+              "height": 4096,
+              "payloadVerified": true
+            },
+            {
+              "key": "normal",
+              "bytes": 6303484,
+              "bitDepth": 8,
+              "sha256": "74637410f645bdfbb3606565a65ca07ab51891a06c93a11709630366a2e9e018",
+              "width": 4096,
+              "height": 4096,
+              "payloadVerified": true
+            },
+            {
+              "key": "roughness",
+              "bytes": 969943,
+              "bitDepth": 8,
+              "sha256": "adee97fe5e3a3f24da74c6fdb11c770765410890029e50e584bab3a122723da8",
+              "width": 4096,
+              "height": 4096,
+              "payloadVerified": true
+            },
+            {
+              "key": "metallic",
+              "bytes": 16426,
+              "bitDepth": 8,
+              "sha256": "c8851ec0e98177977f9d1d251b3e777e3d1c6d405ac30a5acaeb52bdca84a932",
+              "width": 4096,
+              "height": 4096,
+              "payloadVerified": true
+            },
+            {
+              "key": "ao",
+              "bytes": 77467,
+              "bitDepth": 8,
+              "sha256": "527fe4d2e0fbc9b1602467a09b83df15e7ffcd7793c746667544556a2eeb314f",
+              "width": 4096,
+              "height": 4096,
+              "payloadVerified": true
+            }
+          ]
+        },
+        "scope": "Actual CI downloads decoded and checked by workflow; archived report only, not raw AO/ZIP downloads. Single brick recipe and synthetic AO fixture, no physical mobile certification or universal latency guarantee."
+      },
+      "seam": {
+        "state": "OBSERVED_SUPPLEMENTAL",
+        "run": 47260626745,
+        "job": 144798894988,
+        "artifact": 15806505934,
+        "commit": "834f09343a87de5a20ab9ab590007b9db5438a59",
+        "archiveSHA256": "609e41fdcaec4345077723cff84cf1e0f5804d3752e63903fb5375e93e634b62",
+        "reference": "GEGL tile-seamless 0.4.48 (independent executable)",
+        "inputCount": 5,
+        "referenceRepeats": 3,
+        "localWorkflowRepeats": 3,
+        "archivedPNGDigestsVerified": 45,
+        "allRepeatedMapsStable": true,
+        "broken": {
+          "width": 127,
+          "height": 83,
+          "horizontalFlagged": 83,
+          "verticalFlagged": 127,
+          "tile": [
+            381,
+            166
+          ],
+          "exactPixels": true
+        },
+        "rows": [
+          {
+            "category": "grass",
+            "band": 0.08,
+            "default": {
+              "gradient": 0.0028814500991011837,
+              "wrap": 0.017143614202437735,
+              "residual": 0.0619475162440757
+            },
+            "selected": {
+              "gradient": 0.001796684193540823,
+              "wrap": 0.01700229641406112,
+              "residual": 0.055090646928355434,
+              "centerRGBChange": 0,
+              "alphaMismatch": 0
+            },
+            "reference": {
+              "gradient": 0.041322069290723414,
+              "wrap": 0.05685096861567449,
+              "residual": 0.13810960904257913
+            }
+          },
+          {
+            "category": "stone",
+            "band": 0.08,
+            "default": {
+              "gradient": 0.0017901239838960408,
+              "wrap": 0.009138550315020902,
+              "residual": 0.04479102790301755
+            },
+            "selected": {
+              "gradient": 0.001077880396263771,
+              "wrap": 0.009091444385562033,
+              "residual": 0.040566455098027004,
+              "centerRGBChange": 0,
+              "alphaMismatch": 0
+            },
+            "reference": {
+              "gradient": 0.026964318558900857,
+              "wrap": 0.03678678678678678,
+              "residual": 0.10221914333927096
+            }
+          },
+          {
+            "category": "fabric",
+            "band": 0.15,
+            "default": {
+              "gradient": 0.003151503026709948,
+              "wrap": 0.026026026026026026,
+              "residual": 0.1618792465344688
+            },
+            "selected": {
+              "gradient": 0.003151503026709948,
+              "wrap": 0.026026026026026026,
+              "residual": 0.1618792465344688,
+              "centerRGBChange": 0,
+              "alphaMismatch": 0
+            },
+            "reference": {
+              "gradient": 0.07093707850822459,
+              "wrap": 0.08249131484425602,
+              "residual": 0.20751774978719706
+            }
+          },
+          {
+            "category": "brick",
+            "band": 0.08,
+            "default": {
+              "gradient": 0.0011600185583451356,
+              "wrap": 0.009170935641523877,
+              "residual": 0.01644584923538598
+            },
+            "selected": {
+              "gradient": 0.0007604150444040802,
+              "wrap": 0.00890596478831773,
+              "residual": 0.014774914362665141,
+              "centerRGBChange": 0,
+              "alphaMismatch": 0
+            },
+            "reference": {
+              "gradient": 0.016192684742755068,
+              "wrap": 0.02203085438379556,
+              "residual": 0.04915319250614453
+            }
+          },
+          {
+            "category": "wood",
+            "band": 0.08,
+            "default": {
+              "gradient": 0.0011150187731784472,
+              "wrap": 0.008437849614320201,
+              "residual": 0.017463499653726827
+            },
+            "selected": {
+              "gradient": 0.0006980930527786486,
+              "wrap": 0.00815521403756698,
+              "residual": 0.015432327380511458,
+              "centerRGBChange": 0,
+              "alphaMismatch": 0
+            },
+            "reference": {
+              "gradient": 0.01578970624492651,
+              "wrap": 0.05197256079609021,
+              "residual": 0.11589120506696156
+            }
+          }
+        ],
+        "scope": "Five pinned CC0 photo-derived crops, not own raw photos; 8 existing edge-balance band settings per crop; selection on same sample, not independently validated universal default. Overlap methods crop; coordinate comparison unavailable for those. GEGL supplements IMGonline, does not replace restricted named competitors. No product source changed."
+      },
+      "scope": "Actual completed diagnostic run. No change to approved production code or grant. All mandatory external gates remain unchanged."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",

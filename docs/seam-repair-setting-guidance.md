@@ -1,0 +1,3 @@
+# Existing seam repair settings — sample-based guidance
+
+Use Edge balance when preserving original coordinates and center structure matters. Start with a narrow 8% repair band on a textured opaque crop, compare 3×3 repeats and the edge heatmap, and widen only if the visible join remains unacceptable. For fabric the tested sample performed better at the existing 15% band. These observations are not universal presets. Graph cut / structure modes may crop; review dimensions and alignment before export. Preserve alpha and use aligned workflows for PBR layers. Five tested CC0 crops and GEGL reference outputs are documented in reports/final-quality-diagnostics-20261204.json. No new UI default or algorithm; approved source remains unchanged.
