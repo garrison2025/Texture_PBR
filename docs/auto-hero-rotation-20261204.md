@@ -2,3 +2,5 @@ Operator requested the homepage sphere move automatically. Implement visible-onl
 First candidate run 47297214610 failed at resume pixel-change assertion. Recheck actual current viewport on restart, draw a nonzero step immediately, and test both resume and subsequent frame changes with bounded polling. Retest required.
 
 Second candidate run 47297666407 still failed resume. Use bounded timer scheduling with explicit stop/restart and actual sampled RGBA pixel hashes rather than repeatedly serializing large PNG strings; verify resume plus subsequent frames, with diagnostics on any failure. Retest required.
+
+Final candidate run 47298070545 PASS; operator requested merge/launch; renewal recorded in docs/auto-hero-rotation-approval-20261204.md. Candidate workflow restored to manual only. Existing standard browser regression includes motion test. No extra cron.
