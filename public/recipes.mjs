@@ -1,12 +1,12 @@
 // Independent periodic material structures. Original procedural approximations.
 // Each wood/brick recipe changes geometric or surface structure, not just its seed.
-import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar} from './engine.mjs';
+import {rgb,mod,hash,noise,fbm,clamp,normalMap,scalar,anisotropicNoise} from './engine.mjs';
 import {additionalMaterial} from './recipes-extra.mjs';
 import {exactLayout,normalizedPattern,normalizedPatternSample} from './geometry.mjs';
 import {herringboneCell,woodFiber,endGrainField,knotField} from './material-shapes.mjs';
 const fract=x=>mod(x,1),pi=Math.PI;
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
-const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[188,151,105],[214,183,137],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
+const colors=[[176,124,75],[93,58,35],[165,112,62],[199,156,94],[193,166,126],[216,191,158],[119,111,95],[158,108,65],[174,128,76],[159,102,58],[165,118,78],[151,99,58]];
 function plank(u,v,n,m,style){let x=u*n,y=v*m,row=Math.floor(y),xx=fract(x+(style===1?row%2*.5:0)),yy=fract(y);return {x:xx,y:yy,edge:Math.min(xx,1-xx,yy,1-yy),index:Math.floor(x+(style===1?row%2*.5:0))+row*n}}
 function weave(u,v,n){let i=Math.floor(u*n),j=Math.floor(v*n),x=fract(u*n),y=fract(v*n),rot=(i+j)%2;return {x:rot?y:x,y:rot?x:y,edge:Math.min(x,1-x,y,1-y),index:i+j*n,rot}}
 export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,options={}){
@@ -35,7 +35,18 @@ export function structuredMaterial(category,w,h,seed=42,variant=0,scale=1,option
    let saw=variant===11?.15*Math.sin(2*pi*v*72):0;
    z=clamp(.48+(variant===1||variant===2?.32:.24)*grain+.16*(n-.5)-.22*pores-.3*crack-.24*eye-.22*radialSplit+saw);col=colors[variant]||colors[0];
    let seam=smooth(gap*.5,gap*1.4,edge);z*=.22+.78*seam;oc=.45+.55*seam;r=clamp(.53+.23*(1-grain)+.1*crack);
-   const tint=(hash(mod(index,Math.max(1,count*rows*16)),1,seed)-.5)*.16;col=col.map(c=>c*((variant===1?.59:variant===2?.63:.72)+(variant===1?.69:variant===2?.60:.42)*grain+tint+.18*(n-.5))*(.35+.65*seam)*(1-.64*eye-.20*radialSplit));
+   const tint=(hash(mod(index,Math.max(1,count*rows*16)),1,seed)-.5)*.16;
+   let pigment=0;
+   if([1,3,4,5].includes(variant)){
+    const bend=.018*(noise(u,v,seed+203,4)-.5)+.008*(noise(u,v,seed+207,9)-.5);
+    const X=u+bend+(variant===3?knotField(u,v,seed).bend:0);
+    const band=anisotropicNoise(X,v,seed+211,Math.max(5,Math.round(f*.78)),3);
+    const fineVessel=anisotropicNoise(X,v,seed+223,Math.max(20,f*(variant===5?5:4)),variant===5?13:7);
+    const longPore=Math.max(0,1-fineVessel*2.8)**2;
+    pigment=(variant===1?.25:variant===3?.17:variant===4?.24:.14)*(band-.5)+(variant===4?.19:.12)*(fineVessel-.5)-(variant===4?.15:.065)*longPore;
+    z=clamp(z+.16*pigment);
+   }
+   col=col.map(c=>c*((variant===1?.59:variant===2?.63:.72)+(variant===1?.69:variant===2?.60:.42)*grain+tint+.18*(n-.5)+pigment)*(.35+.65*seam)*(1-.64*eye-.20*radialSplit));
   }else{
    let row=Math.floor(v*rows),X=u*count,Y=v*rows,rot=0;let mode=variant;
    if(mode===0||mode===2)X+=row%2*.5;

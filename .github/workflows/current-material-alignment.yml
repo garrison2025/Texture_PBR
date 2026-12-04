@@ -8,7 +8,7 @@ on:
         type: string
   push:
     branches: [release/organic-material-refinement-20261204]
-    paths: ['scripts/current-material-alignment.mjs','.github/workflows/current-material-alignment.yml']
+    paths: ['scripts/full-material-audit.mjs','public/recipes*.mjs','public/material-shapes.mjs','public/geometry.mjs','public/highres.mjs']
 permissions:
   contents: read
   actions: read
@@ -32,7 +32,11 @@ jobs:
           set -euo pipefail
           run="$REQUESTED_RUN"
           if [[ -z "$run" ]]; then
-            run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow material-acceptance.yml --branch "$GITHUB_REF_NAME" --event push --limit 1 --json databaseId --jq '.[0].databaseId')"
+            for attempt in $(seq 1 12); do
+              run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow material-acceptance.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+              [[ "$run" =~ ^[0-9]+$ ]] && break
+              sleep 10
+            done
           fi
           [[ "$run" =~ ^[0-9]+$ ]]
           gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30

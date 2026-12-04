@@ -64,7 +64,7 @@ export function bladeField(u,v,seed,cells=36,variant=0){
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
  const ix=i+dx,iy=j+dy,a=mod(ix,cells),b=mod(iy,cells),cx=ix+.12+.76*hash(a,b,seed),cy=iy+.12+.76*hash(a,b,seed+11),theta=hash(a,b,seed+27)*Math.PI*2,co=Math.cos(theta),si=Math.sin(theta),X=(x-cx)*co+(y-cy)*si,Y=-(x-cx)*si+(y-cy)*co;
  const organic=variant===1||variant===3||variant===4;
- const length=organic?.38+1.25*hash(a,b,seed+37)**1.6:(variant===0?.48:variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(organic?.12:variant===5?.105:variant===0?.19:.15)*(organic?.50+1.05*hash(a,b,seed+41):.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
+ const length=variant===1||variant===4?.68+1.03*hash(a,b,seed+37)**1.15:organic?.38+1.25*hash(a,b,seed+37)**1.6:(variant===0?.48:variant===5?.86:.64)+(variant===0?.55:.64)*hash(a,b,seed+37),halfWidth=(variant===1||variant===4?.20:organic?.12:variant===5?.105:variant===0?.19:.15)*(organic?.50+1.05*hash(a,b,seed+41):.65+.7*hash(a,b,seed+41)),t=Y/length+.5;
  if(t<0||t>1)continue;const bend=(organic?1.35:variant===5?.88:.36)*(t-.5)**2*(hash(a,b,seed+59)-.5),width=halfWidth*(.28+.72*Math.sin(Math.PI*t)),cross=Math.abs(X-bend)/width,z=Math.max(0,1-cross)*(variant===5?1-.16*Math.min(1,cross*2):1)*Math.sin(Math.PI*t)**.35;
  if(z>best){best=z;tone=hash(a,b,seed+67)}
  }return {blade:best,tone};
@@ -151,14 +151,14 @@ export function endGrainField(u,v,seed,frequency=18){
  return {grain:Math.max(0,Math.min(1,grain)),split,ringRadius:radius,ringPhase:phase};
 }
 export function knotField(u,v,seed){
- const n=4,m=3,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
+ const n=3,m=3,x=u*n,y=v*m,ix=Math.floor(x),iy=Math.floor(y);let eye=0,bend=0;
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
- const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.60)continue;
+ const a=mod(ix+i,n),b=mod(iy+j,m);if(hash(a,b,seed+7)<.48)continue;
  const dx=x-ix-i-.13-.74*hash(a,b,seed+23),dy=y-iy-j-.13-.74*hash(a,b,seed+31),angle=(hash(a,b,seed+45)-.5)*.85,co=Math.cos(angle),si=Math.sin(angle);
- const X=dx*co+dy*si,Y=dy*co-dx*si,r=X*X+Y*Y*(.30+.48*hash(a,b,seed+57)),size=.08+.17*hash(a,b,seed+59)**2,t=Math.sqrt(r)/size;
+ const X=dx*co+dy*si,Y=dy*co-dx*si,r=X*X+Y*Y*(.30+.48*hash(a,b,seed+57)),size=.065+.20*hash(a,b,seed+59)**2,t=Math.sqrt(r)/size;
  const support=Math.max(0,1-(dx*dx+dy*dy)/.72),core=Math.max(0,1-t*t),rim=Math.exp(-(((t-1.12)/.24)**2))*support;
  const rings=(.5+.5*Math.cos(2*Math.PI*(t*2.1+.18*noise(u,v,seed+101,17))))*Math.exp(-t*t*.75)*support;
- eye=Math.max(eye,(.45+.50*hash(a,b,seed+61))*(.72*core+.15*rim+.13*rings));bend+=(dx/n)*support**3*(.65+.7*hash(a,b,seed+41));
+ eye=Math.max(eye,(.45+.50*hash(a,b,seed+61))*(.72*core+.15*rim+.13*rings));bend+=(dx/n)*support**4*(.48+.45*hash(a,b,seed+41));
  }return {eye,bend};
 }
 // Tileable stockinette/Rib cross-section. Each stitch has converging legs and
@@ -198,20 +198,20 @@ export function pileField(u,v,seed,n,shag=false){
 // Integer-period phases keep the texture tileable; narrow vein widths vary along the flow.
 export function marbleVeins(u,v,seed,freq){
  const q=Math.max(1,Math.round(freq/6)),tau=2*Math.PI;
- const x=u+.30/q*(noise(u,v,seed+12,3*q)-.5)+.09/q*(noise(u,v,seed+33,9*q)-.5);
- const y=v+.27/q*(noise(u,v,seed+23,4*q)-.5);
+ const x=u+.14/q*(noise(u,v,seed+12,3*q)-.5)+.036/q*(noise(u,v,seed+33,9*q)-.5);
+ const y=v+.10/q*(noise(u,v,seed+23,4*q)-.5);
  // Wrapped integer shear creates open flowing bands. Independent secondary
  // bands merge into the trunk; variable width and taper avoid closed cell loops.
  const warp=anisotropicNoise(x,y,seed+47,4*q,5*q);
- const phase=q*(2*x+y)+1.35*(warp-.5)+.32*(noise(x,y,seed+53,11*q)-.5);
- const dist=Math.abs(mod(phase+.5,1)-.5),width=.027+.04*noise(u,v,seed+73,7*q);
+ const phase=q*(2*x+y)+.38*(warp-.5)+.12*(noise(x,y,seed+53,11*q)-.5);
+ const dist=Math.abs(mod(phase+.5,1)-.5),width=.015+.037*noise(u,v,seed+73,7*q);
  const trunk=Math.exp(-((dist/width)**2)),halo=Math.exp(-((dist/(width*3.1))**2));
- const fork=.10+.28*noise(u,v,seed+83,4*q);
+ const fork=.035+.28*noise(u,v,seed+83,4*q);
  const branchDist=Math.abs(mod(phase+fork+.5,1)-.5);
  const gate=Math.max(0,1-dist/.39)*Math.max(0,Math.min(1,(noise(u,v,seed+79,5*q)-.33)*3));
  const branch=Math.exp(-((branchDist/(width*.53))**2))*gate;
  const fine=Math.exp(-((Math.abs(mod(phase*2+.16*Math.sin(tau*y*q)+.5,1)-.5)/.014)**2))*halo;
- return {vein:Math.min(1,.58*trunk+.22*halo+.30*branch+.12*fine),cloud:.58*noise(u,v,seed+101,4*q)+.42*noise(x,y,seed+103,9*q)};
+ return {vein:Math.min(1,(.50+.29*noise(u,v,seed+85,3*q))*trunk+.24*halo+.38*branch+.07*fine),cloud:.58*noise(u,v,seed+101,4*q)+.42*noise(x,y,seed+103,9*q)};
 }
 // Dense, overlapping compact-support long-pile tufts. Each clump has
 // directional, curved combed fibres; no bright single-pixel scribbles.
@@ -220,9 +220,9 @@ export function shagTuftField(u,v,seed,n){
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
   const a=mod(ix+i,n),b=mod(iy+j,n),dx=x-ix-i-.23-.54*hash(a,b,seed),dy=y-iy-j-.23-.54*hash(a,b,seed+9);
   const angle=hash(a,b,seed+23)*Math.PI*2,co=Math.cos(angle),si=Math.sin(angle),X=dx*co+dy*si,Y=-dx*si+dy*co;
-  const long=.62+.40*hash(a,b,seed+31),wide=.15+.17*hash(a,b,seed+39),curve=Y-(.12+.15*hash(a,b,seed+63))*Math.sin((2.4+1.4*hash(a,b,seed+65))*X+angle),d=(X/long)**2+(curve/wide)**2;
+  const long=.68+.38*hash(a,b,seed+31),wide=.31+.20*hash(a,b,seed+39),curve=Y-(.12+.15*hash(a,b,seed+63))*Math.sin((2.4+1.4*hash(a,b,seed+65))*X+angle),d=(X/long)**2+(curve/wide)**2;
   if(d>=1)continue;
-  const envelope=(1-d)**1.15,fringe=.5+.5*Math.cos(2*Math.PI*(curve*(12+5*hash(a,b,seed+47))+.16*Math.sin(X*5+angle)));
+  const envelope=(1-d)**.72,fringe=.5+.5*Math.cos(2*Math.PI*(curve*(12+5*hash(a,b,seed+47))+.16*Math.sin(X*5+angle)));
   const strength=.65+.35*hash(a,b,seed+59);
   height=Math.max(height,envelope*strength*(.77+.23*fringe));tone+=envelope*hash(a,b,seed+51);fiber+=envelope*fringe;weight+=envelope;
  }
