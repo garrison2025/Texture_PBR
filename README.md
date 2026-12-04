@@ -1,5 +1,9 @@
 # Texture Studio — development preview
 
+## Current main audit evidence — 2026-12-04
+
+PR #96 merged at 375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40; all four main push jobs passed [47270542413](https://github.com/garrison2025/Texture_PBR/actions/runs/47270542413), including online source revision and 52 HTML paths. Preview tag `preview-v2.3-20261204-r2` was verified by 47270866635; no Cloudflare production rollback implied. Actual main monthly retry [47270888317](https://github.com/garrison2025/Texture_PBR/actions/runs/47270888317): validate, browser-smoke (50 features), material 512px (84 recipes), dependency audit, online all PASS. Report artifact 15810378937; budget WITHIN_RUN_TARGET; main UNPROTECTED; report intentionally failed and [existing issue updated](https://github.com/garrison2025/Texture_PBR/issues/95#issuecomment-7401981897). Account-wide quotas, protection rules and next scheduled run remain unverified. This supersedes earlier cancelled-run status. No gate relaxed.
+
 ## Current status — 2026-12-04 (supersedes historical development notes)
 
 Baseline verified main: `9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6`, [Validate preview #598](https://github.com/garrison2025/Texture_PBR/actions/runs/47269075942): validate, browser-smoke (including accessibility and local cross-origin isolation), material-quality and online-preview succeeded. The online job verified all 52 HTML paths, source assets, 8 guide PNGs and 84 material manifest records. Production is **not approved**; the public preview remains ad-free and noindex.

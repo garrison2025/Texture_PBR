@@ -56,3 +56,7 @@ This is a review worklist, **not final SERP approval**. 108 frozen rows are stil
 - GEO: factual visible answers, reproducible examples, limitations, valid visible structured data, crawl eligibility only after approved final deployment. No guaranteed citations or index claims.
 
 Existing plan counts: {"DIRECT_TASK_CANDIDATE":14,"MIXED_TASK_CONDITIONAL":7,"MATERIAL_ACQUISITION_CONDITIONAL":12,"INDEPENDENT_TOOL_NO_VERIFIED_VOLUME":7}. Use the existing reviewed SERP importer and release checks; do not overwrite frozen evidence or invent rankings.
+
+## Incremental evidence staging (one-time local use)
+
+Use `node scripts/stage-reviewed-serp.mjs batch.json - staged-01.json`, then `node scripts/stage-reviewed-serp.mjs next-batch.json staged-01.json staged-02.json`. Each batch is actual reviewed records following the existing schema; all rows require 10–20 ordered US organic results. The output file must be new, so earlier evidence is preserved. Duplicate keywords, frozen metric changes and invalid records are rejected. The final 108-record staging file may be dry-run through the existing `import-reviewed-serp.mjs` after independent evidence review. The authoritative baseline and release gate are unchanged until genuine complete evidence is approved. This does not acquire results or authorize indexing.
