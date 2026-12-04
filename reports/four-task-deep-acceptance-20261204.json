@@ -1,0 +1,1064 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-04",
+  "initialBundle": {
+    "run": 47278404344,
+    "jobs": [
+      144857704434,
+      144857704448
+    ],
+    "state": "FAIL_TEST_SCRIPT_COMPACT_MENU_NOT_EXPANDED",
+    "artifacts": [
+      15814476988,
+      15814431175
+    ],
+    "resolution": "Expand .workspace-actions summary then click Advanced; actual corrected workflow passed"
+  },
+  "bundle": {
+    "firefox": {
+      "run": 47278961454,
+      "job": 144859562083,
+      "artifact": 15815131963,
+      "artifactZipSHA256": "112c4bd46c5dd8a2d24fabdaedf3e49fbd10c40551025c05c0006b74b650e9d8",
+      "source": "Actual job JSON stdout; artifact ZIP digest from GitHub metadata, raw bundles not archived",
+      "report": {
+        "schema": 1,
+        "commit": "f10bb8a72066df67d5e3b7ea2f972f1bea0a2561",
+        "engine": "firefox",
+        "scope": "Actual hosted browser, 4 GiB/2 CPU container, 390x844 viewport; not physical mobile/GPU. Full 4K PNG/ZIP payload verification; sampled elapsed time, not performance certification.",
+        "cases": [
+          {
+            "target": "unity-hdrp",
+            "runs": [
+              {
+                "elapsedMs": 18060.551634,
+                "bytes": 38925262,
+                "sha256": "f521b6a1f1fee20339a6eefa013e19a8a529920ba1498615f258f4101c1f8aef",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3120912,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1217404421,
+                    "payloadVerified": true,
+                    "sha256": "34737acae71b75c40208e1f9b8a042a8887819b8ca0787497215d37d532fff4d"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 26272904,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 3194741134,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "6b8d0cb912553e4890b4567cde9513557794f6eba24a6a55623094b9ed769090"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 6619585,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1185698403,
+                    "payloadVerified": true,
+                    "sha256": "049dad1684eebb884634ed8498c75af3ea8b89ed872c1e7e8aec3df017f58912"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 901737,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1309184053,
+                    "payloadVerified": true,
+                    "sha256": "845292aa5c98278e6059f7c6cf027943b2f5c0750b8868ddb964b24c7d4f720f"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16427,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1596036269,
+                    "payloadVerified": true,
+                    "sha256": "6f5e1def08c6dee393841af32ad82b3b58302c45ae8ce9cecae802709dbff5cd"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 95847,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2375289919,
+                    "payloadVerified": true,
+                    "sha256": "698867e9818f9d51e1556bd081ce2394da7637d90a0c83fce9c7f49f4e73556c"
+                  },
+                  {
+                    "key": "mask",
+                    "bytes": 1894074,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2086939489,
+                    "payloadVerified": true,
+                    "sha256": "1c85c72d1446b578bfc5073760e886d203182d90f6db10c6164c319fd318f5bd"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 17989.918181,
+                "bytes": 38925262,
+                "sha256": "f521b6a1f1fee20339a6eefa013e19a8a529920ba1498615f258f4101c1f8aef",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3120912,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1217404421,
+                    "payloadVerified": true,
+                    "sha256": "34737acae71b75c40208e1f9b8a042a8887819b8ca0787497215d37d532fff4d"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 26272904,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 3194741134,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "6b8d0cb912553e4890b4567cde9513557794f6eba24a6a55623094b9ed769090"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 6619585,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1185698403,
+                    "payloadVerified": true,
+                    "sha256": "049dad1684eebb884634ed8498c75af3ea8b89ed872c1e7e8aec3df017f58912"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 901737,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1309184053,
+                    "payloadVerified": true,
+                    "sha256": "845292aa5c98278e6059f7c6cf027943b2f5c0750b8868ddb964b24c7d4f720f"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16427,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1596036269,
+                    "payloadVerified": true,
+                    "sha256": "6f5e1def08c6dee393841af32ad82b3b58302c45ae8ce9cecae802709dbff5cd"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 95847,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2375289919,
+                    "payloadVerified": true,
+                    "sha256": "698867e9818f9d51e1556bd081ce2394da7637d90a0c83fce9c7f49f4e73556c"
+                  },
+                  {
+                    "key": "mask",
+                    "bytes": 1894074,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2086939489,
+                    "payloadVerified": true,
+                    "sha256": "1c85c72d1446b578bfc5073760e886d203182d90f6db10c6164c319fd318f5bd"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 19475.813953999997,
+                "bytes": 38925262,
+                "sha256": "f521b6a1f1fee20339a6eefa013e19a8a529920ba1498615f258f4101c1f8aef",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3120912,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1217404421,
+                    "payloadVerified": true,
+                    "sha256": "34737acae71b75c40208e1f9b8a042a8887819b8ca0787497215d37d532fff4d"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 26272904,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 3194741134,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "6b8d0cb912553e4890b4567cde9513557794f6eba24a6a55623094b9ed769090"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 6619585,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1185698403,
+                    "payloadVerified": true,
+                    "sha256": "049dad1684eebb884634ed8498c75af3ea8b89ed872c1e7e8aec3df017f58912"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 901737,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1309184053,
+                    "payloadVerified": true,
+                    "sha256": "845292aa5c98278e6059f7c6cf027943b2f5c0750b8868ddb964b24c7d4f720f"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16427,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1596036269,
+                    "payloadVerified": true,
+                    "sha256": "6f5e1def08c6dee393841af32ad82b3b58302c45ae8ce9cecae802709dbff5cd"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 95847,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2375289919,
+                    "payloadVerified": true,
+                    "sha256": "698867e9818f9d51e1556bd081ce2394da7637d90a0c83fce9c7f49f4e73556c"
+                  },
+                  {
+                    "key": "mask",
+                    "bytes": 1894074,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2086939489,
+                    "payloadVerified": true,
+                    "sha256": "1c85c72d1446b578bfc5073760e886d203182d90f6db10c6164c319fd318f5bd"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              }
+            ],
+            "repeatStable": true,
+            "medianMs": 18060.551634
+          },
+          {
+            "target": "unreal",
+            "runs": [
+              {
+                "elapsedMs": 17880.732649000005,
+                "bytes": 38907786,
+                "sha256": "249625c0ba47f3f400f30555fb72b193b647d5c1e3a0285d5fb9992cc2ec477e",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3120912,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1217404421,
+                    "payloadVerified": true,
+                    "sha256": "34737acae71b75c40208e1f9b8a042a8887819b8ca0787497215d37d532fff4d"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 26272904,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 3194741134,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "6b8d0cb912553e4890b4567cde9513557794f6eba24a6a55623094b9ed769090"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 6619251,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3192601064,
+                    "payloadVerified": true,
+                    "sha256": "7844733a8e4383e67928bbf5f03255cb4d75abef9e00b452ec541cec309cb1a5"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 901737,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1309184053,
+                    "payloadVerified": true,
+                    "sha256": "845292aa5c98278e6059f7c6cf027943b2f5c0750b8868ddb964b24c7d4f720f"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16427,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1596036269,
+                    "payloadVerified": true,
+                    "sha256": "6f5e1def08c6dee393841af32ad82b3b58302c45ae8ce9cecae802709dbff5cd"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 95847,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2375289919,
+                    "payloadVerified": true,
+                    "sha256": "698867e9818f9d51e1556bd081ce2394da7637d90a0c83fce9c7f49f4e73556c"
+                  },
+                  {
+                    "key": "orm",
+                    "bytes": 1876880,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3430434326,
+                    "payloadVerified": true,
+                    "sha256": "c6dd3a25fa192d7a0ae089a9354fd748bc83daea1ee8de3f9757cfd163d8c212"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 19432.774701000002,
+                "bytes": 38907786,
+                "sha256": "249625c0ba47f3f400f30555fb72b193b647d5c1e3a0285d5fb9992cc2ec477e",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3120912,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1217404421,
+                    "payloadVerified": true,
+                    "sha256": "34737acae71b75c40208e1f9b8a042a8887819b8ca0787497215d37d532fff4d"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 26272904,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 3194741134,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "6b8d0cb912553e4890b4567cde9513557794f6eba24a6a55623094b9ed769090"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 6619251,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3192601064,
+                    "payloadVerified": true,
+                    "sha256": "7844733a8e4383e67928bbf5f03255cb4d75abef9e00b452ec541cec309cb1a5"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 901737,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1309184053,
+                    "payloadVerified": true,
+                    "sha256": "845292aa5c98278e6059f7c6cf027943b2f5c0750b8868ddb964b24c7d4f720f"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16427,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1596036269,
+                    "payloadVerified": true,
+                    "sha256": "6f5e1def08c6dee393841af32ad82b3b58302c45ae8ce9cecae802709dbff5cd"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 95847,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2375289919,
+                    "payloadVerified": true,
+                    "sha256": "698867e9818f9d51e1556bd081ce2394da7637d90a0c83fce9c7f49f4e73556c"
+                  },
+                  {
+                    "key": "orm",
+                    "bytes": 1876880,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3430434326,
+                    "payloadVerified": true,
+                    "sha256": "c6dd3a25fa192d7a0ae089a9354fd748bc83daea1ee8de3f9757cfd163d8c212"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 18093.420507000003,
+                "bytes": 38907786,
+                "sha256": "249625c0ba47f3f400f30555fb72b193b647d5c1e3a0285d5fb9992cc2ec477e",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3120912,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 1217404421,
+                    "payloadVerified": true,
+                    "sha256": "34737acae71b75c40208e1f9b8a042a8887819b8ca0787497215d37d532fff4d"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 26272904,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 3194741134,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "6b8d0cb912553e4890b4567cde9513557794f6eba24a6a55623094b9ed769090"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 6619251,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3192601064,
+                    "payloadVerified": true,
+                    "sha256": "7844733a8e4383e67928bbf5f03255cb4d75abef9e00b452ec541cec309cb1a5"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 901737,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1309184053,
+                    "payloadVerified": true,
+                    "sha256": "845292aa5c98278e6059f7c6cf027943b2f5c0750b8868ddb964b24c7d4f720f"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16427,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 1596036269,
+                    "payloadVerified": true,
+                    "sha256": "6f5e1def08c6dee393841af32ad82b3b58302c45ae8ce9cecae802709dbff5cd"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 95847,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2375289919,
+                    "payloadVerified": true,
+                    "sha256": "698867e9818f9d51e1556bd081ce2394da7637d90a0c83fce9c7f49f4e73556c"
+                  },
+                  {
+                    "key": "orm",
+                    "bytes": 1876880,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3430434326,
+                    "payloadVerified": true,
+                    "sha256": "c6dd3a25fa192d7a0ae089a9354fd748bc83daea1ee8de3f9757cfd163d8c212"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              }
+            ],
+            "repeatStable": true,
+            "medianMs": 18093.420507000003
+          }
+        ],
+        "state": "PASS_HOSTED_FULL_BUNDLE_NOT_PHYSICAL_DEVICE",
+        "version": "159.0",
+        "renderer": "CPU GGX fallback · WebGL2 unavailable · diagnostic lighting, not measured material",
+        "after": {
+          "workers": 0,
+          "urls": 0
+        }
+      }
+    },
+    "webkit": {
+      "run": 47278961454,
+      "job": 144859562462,
+      "artifact": 15814193838,
+      "artifactZipSHA256": "7b94f6109bf0850de601fa53b217784d351cc53354c87329a4b7fdf988d5a00f",
+      "source": "Actual job JSON stdout; artifact ZIP digest from GitHub metadata, raw bundles not archived",
+      "report": {
+        "schema": 1,
+        "commit": "f10bb8a72066df67d5e3b7ea2f972f1bea0a2561",
+        "engine": "webkit",
+        "scope": "Actual hosted browser, 4 GiB/2 CPU container, 390x844 viewport; not physical mobile/GPU. Full 4K PNG/ZIP payload verification; sampled elapsed time, not performance certification.",
+        "cases": [
+          {
+            "target": "unity-hdrp",
+            "runs": [
+              {
+                "elapsedMs": 20491.875874999998,
+                "bytes": 39445819,
+                "sha256": "c34afce0cba907f8cd66a42a2309fef3679959709a5cf9ed41228016d3738a6a",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3374412,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2949475954,
+                    "payloadVerified": true,
+                    "sha256": "6263c255328f8c6e96b6a6a5460536af329f33ea804e107847b5d1a41142f672"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 25806028,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 1662182764,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "0e6413b8c2a6a5ec4c2eaeca1e95a2feac0096ccd41e1ffba74d9b248e77b7eb"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 7024999,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 960626054,
+                    "payloadVerified": true,
+                    "sha256": "1e9aa311cf41c3d7d77bdd8cfe63e158c351d1bbabb3ab46a853f661f8551d92"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 1194462,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 36372362,
+                    "payloadVerified": true,
+                    "sha256": "31f1c523ce8f555c74554062d05681deda1fe4789d4bb5cd8b86d484d58e446e"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16426,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 3860906404,
+                    "payloadVerified": true,
+                    "sha256": "073281da4c64bb8b9eae34ce5c1a24deda493cd6e3b0e15cd8f1fbc4382c3359"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 77641,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2103472281,
+                    "payloadVerified": true,
+                    "sha256": "1b85fb1ef4fed4f484599accd4ed765112066179c18e3aa1a1e91bac1f90a50e"
+                  },
+                  {
+                    "key": "mask",
+                    "bytes": 1948074,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3047681295,
+                    "payloadVerified": true,
+                    "sha256": "10ad98d3f42aa5a597bd8acf0d6259a493a9f1c23e7dd711cc5edc8e6d0aab98"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 20230.904705999998,
+                "bytes": 39445819,
+                "sha256": "c34afce0cba907f8cd66a42a2309fef3679959709a5cf9ed41228016d3738a6a",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3374412,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2949475954,
+                    "payloadVerified": true,
+                    "sha256": "6263c255328f8c6e96b6a6a5460536af329f33ea804e107847b5d1a41142f672"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 25806028,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 1662182764,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "0e6413b8c2a6a5ec4c2eaeca1e95a2feac0096ccd41e1ffba74d9b248e77b7eb"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 7024999,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 960626054,
+                    "payloadVerified": true,
+                    "sha256": "1e9aa311cf41c3d7d77bdd8cfe63e158c351d1bbabb3ab46a853f661f8551d92"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 1194462,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 36372362,
+                    "payloadVerified": true,
+                    "sha256": "31f1c523ce8f555c74554062d05681deda1fe4789d4bb5cd8b86d484d58e446e"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16426,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 3860906404,
+                    "payloadVerified": true,
+                    "sha256": "073281da4c64bb8b9eae34ce5c1a24deda493cd6e3b0e15cd8f1fbc4382c3359"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 77641,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2103472281,
+                    "payloadVerified": true,
+                    "sha256": "1b85fb1ef4fed4f484599accd4ed765112066179c18e3aa1a1e91bac1f90a50e"
+                  },
+                  {
+                    "key": "mask",
+                    "bytes": 1948074,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3047681295,
+                    "payloadVerified": true,
+                    "sha256": "10ad98d3f42aa5a597bd8acf0d6259a493a9f1c23e7dd711cc5edc8e6d0aab98"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 20021.841636999998,
+                "bytes": 39445819,
+                "sha256": "c34afce0cba907f8cd66a42a2309fef3679959709a5cf9ed41228016d3738a6a",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3374412,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2949475954,
+                    "payloadVerified": true,
+                    "sha256": "6263c255328f8c6e96b6a6a5460536af329f33ea804e107847b5d1a41142f672"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 25806028,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 1662182764,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "0e6413b8c2a6a5ec4c2eaeca1e95a2feac0096ccd41e1ffba74d9b248e77b7eb"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 7024999,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 960626054,
+                    "payloadVerified": true,
+                    "sha256": "1e9aa311cf41c3d7d77bdd8cfe63e158c351d1bbabb3ab46a853f661f8551d92"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 1194462,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 36372362,
+                    "payloadVerified": true,
+                    "sha256": "31f1c523ce8f555c74554062d05681deda1fe4789d4bb5cd8b86d484d58e446e"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16426,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 3860906404,
+                    "payloadVerified": true,
+                    "sha256": "073281da4c64bb8b9eae34ce5c1a24deda493cd6e3b0e15cd8f1fbc4382c3359"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 77641,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2103472281,
+                    "payloadVerified": true,
+                    "sha256": "1b85fb1ef4fed4f484599accd4ed765112066179c18e3aa1a1e91bac1f90a50e"
+                  },
+                  {
+                    "key": "mask",
+                    "bytes": 1948074,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 3047681295,
+                    "payloadVerified": true,
+                    "sha256": "10ad98d3f42aa5a597bd8acf0d6259a493a9f1c23e7dd711cc5edc8e6d0aab98"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              }
+            ],
+            "repeatStable": true,
+            "medianMs": 20230.904705999998
+          },
+          {
+            "target": "unreal",
+            "runs": [
+              {
+                "elapsedMs": 20086.018320999996,
+                "bytes": 39444552,
+                "sha256": "e6a81a1af5de4a6966df0715aa491573540088a92868e48d4a5a14f5691ce54a",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3374412,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2949475954,
+                    "payloadVerified": true,
+                    "sha256": "6263c255328f8c6e96b6a6a5460536af329f33ea804e107847b5d1a41142f672"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 25806028,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 1662182764,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "0e6413b8c2a6a5ec4c2eaeca1e95a2feac0096ccd41e1ffba74d9b248e77b7eb"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 7020368,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 964642358,
+                    "payloadVerified": true,
+                    "sha256": "6fc40175045a503957ef650c47b69622b083deeabd0bbf0898a03947018f3261"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 1194462,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 36372362,
+                    "payloadVerified": true,
+                    "sha256": "31f1c523ce8f555c74554062d05681deda1fe4789d4bb5cd8b86d484d58e446e"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16426,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 3860906404,
+                    "payloadVerified": true,
+                    "sha256": "073281da4c64bb8b9eae34ce5c1a24deda493cd6e3b0e15cd8f1fbc4382c3359"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 77641,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2103472281,
+                    "payloadVerified": true,
+                    "sha256": "1b85fb1ef4fed4f484599accd4ed765112066179c18e3aa1a1e91bac1f90a50e"
+                  },
+                  {
+                    "key": "orm",
+                    "bytes": 1951386,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2416590346,
+                    "payloadVerified": true,
+                    "sha256": "d5d4a64fcc27113133c5792bd7c31f221b32a06df9841e41def7aa2b623956c2"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 20167.481645000007,
+                "bytes": 39444552,
+                "sha256": "e6a81a1af5de4a6966df0715aa491573540088a92868e48d4a5a14f5691ce54a",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3374412,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2949475954,
+                    "payloadVerified": true,
+                    "sha256": "6263c255328f8c6e96b6a6a5460536af329f33ea804e107847b5d1a41142f672"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 25806028,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 1662182764,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "0e6413b8c2a6a5ec4c2eaeca1e95a2feac0096ccd41e1ffba74d9b248e77b7eb"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 7020368,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 964642358,
+                    "payloadVerified": true,
+                    "sha256": "6fc40175045a503957ef650c47b69622b083deeabd0bbf0898a03947018f3261"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 1194462,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 36372362,
+                    "payloadVerified": true,
+                    "sha256": "31f1c523ce8f555c74554062d05681deda1fe4789d4bb5cd8b86d484d58e446e"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16426,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 3860906404,
+                    "payloadVerified": true,
+                    "sha256": "073281da4c64bb8b9eae34ce5c1a24deda493cd6e3b0e15cd8f1fbc4382c3359"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 77641,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2103472281,
+                    "payloadVerified": true,
+                    "sha256": "1b85fb1ef4fed4f484599accd4ed765112066179c18e3aa1a1e91bac1f90a50e"
+                  },
+                  {
+                    "key": "orm",
+                    "bytes": 1951386,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2416590346,
+                    "payloadVerified": true,
+                    "sha256": "d5d4a64fcc27113133c5792bd7c31f221b32a06df9841e41def7aa2b623956c2"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              },
+              {
+                "elapsedMs": 20212.551966,
+                "bytes": 39444552,
+                "sha256": "e6a81a1af5de4a6966df0715aa491573540088a92868e48d4a5a14f5691ce54a",
+                "maps": [
+                  {
+                    "key": "base",
+                    "bytes": 3374412,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2949475954,
+                    "payloadVerified": true,
+                    "sha256": "6263c255328f8c6e96b6a6a5460536af329f33ea804e107847b5d1a41142f672"
+                  },
+                  {
+                    "key": "height",
+                    "bytes": 25806028,
+                    "bitDepth": 16,
+                    "decodedBytes": 33558528,
+                    "pngCRC": 1662182764,
+                    "uniqueHeightLevels": 44370,
+                    "payloadVerified": true,
+                    "sha256": "0e6413b8c2a6a5ec4c2eaeca1e95a2feac0096ccd41e1ffba74d9b248e77b7eb"
+                  },
+                  {
+                    "key": "normal",
+                    "bytes": 7020368,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 964642358,
+                    "payloadVerified": true,
+                    "sha256": "6fc40175045a503957ef650c47b69622b083deeabd0bbf0898a03947018f3261"
+                  },
+                  {
+                    "key": "roughness",
+                    "bytes": 1194462,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 36372362,
+                    "payloadVerified": true,
+                    "sha256": "31f1c523ce8f555c74554062d05681deda1fe4789d4bb5cd8b86d484d58e446e"
+                  },
+                  {
+                    "key": "metallic",
+                    "bytes": 16426,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 3860906404,
+                    "payloadVerified": true,
+                    "sha256": "073281da4c64bb8b9eae34ce5c1a24deda493cd6e3b0e15cd8f1fbc4382c3359"
+                  },
+                  {
+                    "key": "ao",
+                    "bytes": 77641,
+                    "bitDepth": 8,
+                    "decodedBytes": 16781312,
+                    "pngCRC": 2103472281,
+                    "payloadVerified": true,
+                    "sha256": "1b85fb1ef4fed4f484599accd4ed765112066179c18e3aa1a1e91bac1f90a50e"
+                  },
+                  {
+                    "key": "orm",
+                    "bytes": 1951386,
+                    "bitDepth": 8,
+                    "decodedBytes": 67112960,
+                    "pngCRC": 2416590346,
+                    "payloadVerified": true,
+                    "sha256": "d5d4a64fcc27113133c5792bd7c31f221b32a06df9841e41def7aa2b623956c2"
+                  }
+                ],
+                "resources": {
+                  "workers": 0,
+                  "urls": 1
+                }
+              }
+            ],
+            "repeatStable": true,
+            "medianMs": 20167.481645000007
+          }
+        ],
+        "state": "PASS_HOSTED_FULL_BUNDLE_NOT_PHYSICAL_DEVICE",
+        "version": "27.2",
+        "renderer": "WebGL2 · GGX diagnostic preview · diagnostic lighting, not measured material",
+        "after": {
+          "workers": 0,
+          "urls": 0
+        }
+      }
+    }
+  },
+  "sourceProbes": [
+    {
+      "run": 47278404344,
+      "job": 144857704202,
+      "report": {
+        "schema": 1,
+        "commit": "a169d0682105e6474d6b7900c7a2eac38076f087",
+        "source": "https://doi.org/10.15129/44b337ab-9fd9-4983-9079-a0dcfaae1d84",
+        "license": "CC BY 4.0 (University repository listing)",
+        "scope": "Source discovery only; no product reconstruction or physical self-capture claim",
+        "state": "BLOCKED_SOURCE_OR_METADATA",
+        "metadata": {
+          "title": "Ellipsoid_in_motion.avi",
+          "doi": "10.6084/m9.figshare.12907310.v1",
+          "license": {
+            "value": 1,
+            "name": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          "files": [
+            {
+              "id": 24552332,
+              "name": "Ellipsoid_in_motion.avi",
+              "size": 217279610,
+              "downloadUrl": null,
+              "computed_md5": "2550a27f5f10c8c43dfc1e5ce131b828"
+            }
+          ]
+        },
+        "error": "Expected exact cube-face archive in source metadata"
+      }
+    },
+    {
+      "run": 47278560060,
+      "job": 144858229925,
+      "report": {
+        "schema": 1,
+        "commit": "4453f30241d7e0329f2960e9652712d6c9542d1c",
+        "source": "https://doi.org/10.15129/44b337ab-9fd9-4983-9079-a0dcfaae1d84",
+        "license": "CC BY 4.0 (University repository listing)",
+        "scope": "Source discovery only; no product reconstruction or physical self-capture claim",
+        "state": "BLOCKED_SOURCE_OR_METADATA",
+        "collectionItems": [
+          {
+            "id": 13298588,
+            "title": "Supplementary document for Synchronization-Free Top-Down Illumination Photometric Stereo Imaging Using Light-Emitting Diodes and a Mobile Device - 4962329.pdf",
+            "doi": "10.6084/m9.figshare.13298588.v3"
+          },
+          {
+            "id": 12907328,
+            "title": "Surface_normal_components_and_albedo.avi",
+            "doi": "10.6084/m9.figshare.12907328.v1"
+          },
+          {
+            "id": 12907343,
+            "title": "3D_reconstruction_Ellipsoid.avi",
+            "doi": "10.6084/m9.figshare.12907343.v1"
+          },
+          {
+            "id": 12907310,
+            "title": "Ellipsoid_in_motion.avi",
+            "doi": "10.6084/m9.figshare.12907310.v1"
+          }
+        ],
+        "candidateCount": 0,
+        "universityArchiveURLs": [
+          "https://pureportal.strath.ac.uk/files/99603605/Out_of_plane_configuration_cube_face.zip"
+        ],
+        "error": "HTTP Error 403: Forbidden"
+      }
+    }
+  ],
+  "gateChanges": []
+}
