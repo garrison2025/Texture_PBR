@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-04",
+  "scope": "Domain-independent task intent assessment; public task pages are not US Google/Bing ranking evidence. No publication or indexing permission.",
+  "sourceCommit": "65b26f94ddb2ab622750be9e6d25675791ad5247",
+  "referenceRun": 47287993536,
+  "baseline": {
+    "keywords": 364,
+    "highValue": 108,
+    "byIntent": {
+      "A": 11,
+      "B": 29,
+      "M": 68
+    },
+    "validatedUSRows": 0,
+    "remaining": 108
+  },
+  "routes": [
+    {
+      "path": "/normal-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "normal map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/normal-map-converter/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "normal map converter",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/bump-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "bump map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/height-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "image to height map",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/displacement-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "displacement map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/roughness-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "roughness map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/metallic-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "metalness map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/specular-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "specular map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/ao-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "ambient occlusion",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/emission-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "emission map generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/albedo-map-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "albedo map",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/wood/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "wood texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/brick/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "brick texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/stone/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "stone texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/metal/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "metal texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/concrete/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "concrete texture seamless",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/fabric/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "fabric texture seamless",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/grass/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "grass texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/carpet/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "carpet texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/leather/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "leather texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/tile/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "tile floor texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/asphalt/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "asphalt texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/textures/plastic/",
+      "grade": "M",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "recycled plastic texture",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/seamless-texture-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "seamless texture generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/texture-tiler/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "texture tiler",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/seamless-texture-checker/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "seamless texture checker",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/texture-blender/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://texturize.app/tools/mixer",
+        "observedTask": "Blend local textures with a compositing operation; no general collage or unrelated material downloads.",
+        "localEvidence": "Aligned image blending, masks, linear source-over and color correction; current browser smoke exercises correction mode.",
+        "limitation": "No guarantee of physical material mixing. Need visible original input/output pair.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    },
+    {
+      "path": "/batch-texture-converter/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://geometry-labs.com/tools/textures/texture-resizer",
+        "observedTask": "Resize textures in batches and preserve appropriate data semantics.",
+        "localEvidence": "Actual 128×128 16-bit PNG output, rejected lossy conversion and mixed successful/failed ZIP entries in current smoke.",
+        "limitation": "Not a general model converter, DDS or AI upscaler.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    },
+    {
+      "path": "/noise-texture-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "noise texture generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/voronoi-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "voronoi tessellation generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/camouflage-pattern-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "camouflage pattern generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/pattern-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "image pattern generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/texture-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "texture generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/pbr-channel-packer/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://channelpacker.com/",
+        "observedTask": "Pack scalar material masks into channels; export channel data for a target workflow.",
+        "localEvidence": "Current smoke exact RGBA split/repack, including alpha-zero bytes. Custom channels and ORM/RMA UI.",
+        "limitation": "Not a shader certification; use non-color settings.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    },
+    {
+      "path": "/texture-atlas-packer/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "texture atlases",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/sprite-sheet-maker/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://spritelab.dev/tools/sprite-sheet-maker",
+        "observedTask": "Arrange existing image frames and export frame metadata.",
+        "localEvidence": "Current smoke loads frames, changes frame order, tests animation play/pause, grid and loop; current runtime sheet export.",
+        "limitation": "Separate from atlas optimization and AI sprite creation; do not claim every engine importer.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    },
+    {
+      "path": "/texture-compressor/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://www.pavelzosim.com/online-tools/image-compressor/",
+        "observedTask": "Compare local PNG/JPEG/WebP encoded size and quality for texture images.",
+        "localEvidence": "Current smoke verifies actual JPEG/WebP magic bytes, lossy data gate and explicit alpha matte report.",
+        "limitation": "Disk encoding is not GPU BC/ASTC compression.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    },
+    {
+      "path": "/texture-memory-calculator/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://www.renderhub.com/3d-toolbox/texture-memory-calculator",
+        "observedTask": "Estimate GPU texture byte storage from size, format and mip chain.",
+        "localEvidence": "Current smoke observes 4 MiB default; existing numerical tests cover pixel and block formats/mips.",
+        "limitation": "No measured driver allocation; numeric example instead of input/output images.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    },
+    {
+      "path": "/pbr-texture-generator/",
+      "grade": "A/B_PENDING",
+      "taskIntent": "HOLD",
+      "indexable": null,
+      "primaryCandidate": "pbr texture generator",
+      "reason": "Final US SERP / independent content and product acceptance pending"
+    },
+    {
+      "path": "/3d-material-preview/",
+      "grade": "U",
+      "taskIntent": "PASS",
+      "indexable": false,
+      "primaryCandidate": null,
+      "reason": "Independent task intent verified against current public task page and actual local regression; HOLD public index eligibility until visible reproducible example and final publication review. No search volume or ranking evidence claimed.",
+      "evidence": {
+        "state": "PASS_TASK_INTENT_ONLY",
+        "checkedAt": "2026-12-04",
+        "reference": "https://assethoard.com/tools/pbr-texture-previewer",
+        "observedTask": "Review material maps together under diagnostic lighting.",
+        "localEvidence": "Current smoke validates reference A/B, unmodified map exports, snapshot PNG, WebGL loss and restoration.",
+        "limitation": "Not physical renderer equivalence or 3D model import.",
+        "run": 47287993536,
+        "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
+        "sourceFingerprint": "b34ba8b68755db496524f079273934196506346ef3f45eefc35ed3c9b8f73a03",
+        "searchVolume": null,
+        "kd": null,
+        "cpc": null,
+        "serpRank": null
+      }
+    }
+  ],
+  "remaining": {
+    "serp": "Actual ordered US 10–20 results per query unavailable; no public discovery promoted to ranked evidence.",
+    "visibleExamples": "Seven U tools have static workflow instructions and live examples, but require visible reproducible route-specific static example or numeric example review before index approval. Rights-bound build/content source changes require source fingerprint reapproval.",
+    "domain": "Deferred at operator request; preview must remain noindex and ad-free.",
+    "administration": "Main protection and account-wide quota require account-level authorization; prior report observed UNPROTECTED and UNVERIFIED. No policy bypass."
+  }
+}

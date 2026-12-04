@@ -1859,6 +1859,12 @@
       "desktopGPUWaived": false,
       "hostedReferenceRun": 47278961454,
       "scope": "Only Android and iOS actual physical-device acceptance no longer blocks publication for this approved source snapshot. Actual device state remains NOT_RUN. Desktop physical GPU/browser performance remains P1 unverified. No new public compatibility claim, no 8K unlock, no reduction of functional/resource/error checks."
+    },
+    "domainIndependentSEOReview20261204": {
+      "state": "SEVEN_INDEPENDENT_TASK_INTENTS_ACCEPTED_INDEX_HOLD",
+      "report": "reports/domain-independent-seo-readiness-20261204.json",
+      "referenceRun": 47287993536,
+      "scope": "Seven U intents based on public functional pages and current source regression; no numerical keyword metrics or SERP ranks. No public index permission; 33 remaining product task reviews still pending, 108 US SERP rows pending."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
