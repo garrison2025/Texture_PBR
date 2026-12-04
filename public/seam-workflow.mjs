@@ -58,10 +58,30 @@ export function repairCandidates(img,p={},images=[]){
  return {out:maps[selected],extra:{maps,candidateErrors,score:seamSampleScore(maps[selected]),originalScore:seamSampleScore(img),offset,alignedMethod}};
 }
 
+// White mask pixels retain original samples. This is a constrained, same-coordinate
+// post-repair protection operation, not an unconstrained graph-cut mask.
+export function protectedPatch(img,mask,p={}){
+ if(!mask||mask.width!==img.width||mask.height!==img.height||mask.heightField)throw Error('Protection requires a same-size 8-bit grayscale mask as the second image');
+ if(img.width*img.height>4194304)throw Error('Protected patch is limited to 4 MP');
+ const result=patchBothPlanned(img,Math.min(.12,p.blend??.15)).out;
+ let protectedPixels=0;
+ for(let j=0;j<img.width*img.height;j++){
+  const i=j*4,t=mask.data[i]/255*mask.data[i+3]/255;
+  if(t===1)protectedPixels++;
+  for(let k=0;k<4;k++)result.data[i+k]=Math.round(result.data[i+k]*(1-t)+img.data[i+k]*t);
+  if(result.heightField)result.heightField[j]=result.heightField[j]*(1-t)+img.heightField[j]*t;
+ }
+ return {out:result,extra:{maps:{patch:result},score:seamSampleScore(result),originalScore:seamSampleScore(img),protection:{protectedPixels,total:img.width*img.height}}};
+}
 export function repairWorkflow(img,p={},images=[]){
  const started=performance.now(),limit=Number(p.seamPreviewLimit??512),manual=(v,size)=>{const n=Number(v??0);if(!Number.isInteger(n)||Math.abs(n)>size)throw Error('Manual offset must be a whole pixel within the cropped dimension');return n};
  if(![128,256,512,0].includes(limit))throw Error('Invalid seam candidate size');
  validateInputs(img,images,p);
+ if(p.seamProtect){
+  if(images.length!==1)throw Error('Import exactly two files: texture first, grayscale protection mask second');
+  if(p.repairMode!=='patch'||p.autoOffset||p.seamOffsetX||p.seamOffsetY||p.cropLeft||p.cropRight||p.cropTop||p.cropBottom||p.equalize||p.alignedNormal)throw Error('Protected patch requires Local patch, no crop, offsets, lighting equalization or aligned normal');
+  return protectedPatch(img,images[0],p);
+ }
  for(const [i,im] of images.entries())if(im.width!==img.width||im.height!==img.height)throw Error('Aligned map '+(i+1)+' must match original image dimensions');
  if(img.heightField&&p.equalize>0)throw Error('Lighting equalization cannot preserve a 16-bit scalar height field');
  const {w,h}=cropBounds(img,p),needsCrop=w!==img.width||h!==img.height;
