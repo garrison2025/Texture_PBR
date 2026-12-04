@@ -16,7 +16,7 @@ await fs.mkdir(root,{recursive:true});
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const decode=p=>{const raw=execFileSync(process.env.PYTHON||'python3',['-c','from PIL import Image; import sys,struct; im=Image.open(sys.argv[1]); im.load(); im=im.convert("RGBA"); sys.stdout.buffer.write(struct.pack("<II",*im.size)+im.tobytes())',p],{maxBuffer:8*1024*1024});return {width:raw.readUInt32LE(0),height:raw.readUInt32LE(4),data:new Uint8ClampedArray(raw.subarray(8))}};
 const hashImage=im=>sha(encodePNG(im));
-const report={schema:1,commit:process.env.GITHUB_SHA||null,reference:{name:'Materialize CLI (independent MIT reimplementation, not original Windows Materialize)',source:'https://github.com/maikramer/Materialize-CLI',commit:pin,license:'MIT'},state:'NOT_RUN',scope:'Three repetitions each on three original procedural base-color images, independent actual reference executable. Default algorithms/parameters and output channels differ; supplementary evidence only. No original Materialize or Vextrude PASS implied.',cases:[]};
+const report={schema:1,commit:process.env.GITHUB_SHA||null,reference:{name:'Materialize CLI (independent MIT reimplementation, not original Windows Materialize)',source:'https://github.com/maikramer/Materialize-CLI',commit:pin,license:'MIT'},state:'NOT_RUN',environment:'Mesa CPU Vulkan adapter requested; not real GPU',scope:'Three repetitions each on three original procedural base-color images, independent actual reference executable. Default algorithms/parameters and output channels differ; supplementary evidence only. No original Materialize or Vextrude PASS implied.',cases:[]};
 const w=257,h=263;
 try{
  for(const category of ['brick','stone','metal']){
@@ -39,7 +39,7 @@ try{
    const normal=hashImage(maps.normal);project.lock('normal',true);project.recalculate(5);assert.equal(hashImage(project.images().normal),normal);
    project.lock('normal',false);project.recalculate(3);assert.equal(hashImage(project.images().normal),normal);project.assertComplete();
    row.ours.push({rep,elapsedMs:elapsed,files,zipSHA256:sha(zb),lockAndRestore:true});
-   const t=performance.now();execFileSync(binary,[source,'-o',ref,'--format','png'],{timeout:120000,stdio:'pipe',env:{PATH:process.env.PATH,HOME:process.env.HOME,XDG_RUNTIME_DIR:process.env.XDG_RUNTIME_DIR||'/tmp',WGPU_BACKEND:'vulkan'}});const refElapsed=performance.now()-t;
+   const t=performance.now();execFileSync(binary,[source,'-o',ref,'--format','png'],{timeout:120000,stdio:'pipe',env:{PATH:process.env.PATH,HOME:process.env.HOME,XDG_RUNTIME_DIR:process.env.XDG_RUNTIME_DIR||'/tmp',WGPU_BACKEND:'vulkan',VK_ICD_FILENAMES:process.env.VK_ICD_FILENAMES||'',LIBGL_ALWAYS_SOFTWARE:'1'}});const refElapsed=performance.now()-t;
    const refMaps={base:input},out=[];
    for(const key of ['height','normal','metallic','smoothness','edge','ao']){
     const p=path.join(ref,'input_'+key+'.png'),bytes=await fs.readFile(p),d=decode(p);assert.deepEqual([d.width,d.height],[w,h]);

@@ -17,6 +17,21 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Verify or install temporary Mesa CPU Vulkan adapter
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          if ! compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json' >/dev/null || ! ldconfig -p | grep 'libvulkan.so.1' >/dev/null; then
+            # Use the official HTTPS mirror only, rather than runner's intermittent Azure mirror.
+            printf 'deb https://archive.ubuntu.com/ubuntu noble main universe\ndeb https://archive.ubuntu.com/ubuntu noble-updates main universe\ndeb https://security.ubuntu.com/ubuntu noble-security main universe\n' > "$RUNNER_TEMP/mesa-sources.list"
+            opts=(-o "Dir::Etc::sourcelist=$RUNNER_TEMP/mesa-sources.list" -o Dir::Etc::sourceparts=- -o Acquire::Retries=1 -o Acquire::https::Timeout=20)
+            sudo apt-get "${opts[@]}" update
+            sudo apt-get "${opts[@]}" install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers
+          fi
+          icd="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name 'lvp_icd*.json' -print -quit)"
+          test -n "$icd"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+          echo "Reference runs on Mesa software Vulkan, not a real GPU."
       - name: Isolated test-only reference source and license
         run: |
           set -euo pipefail
