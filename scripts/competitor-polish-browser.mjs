@@ -10,6 +10,23 @@ try{for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)brea
  await p.locator('#zoom-in').click();assert.equal(await p.locator('#zoom-reset').textContent(),'125%');await p.locator('#canvas-expand').click();assert.equal(await p.locator('#canvas-expand').getAttribute('aria-pressed'),'true');await p.keyboard.press('Escape');assert.equal(await p.locator('#canvas-expand').getAttribute('aria-pressed'),'false');assert.equal(await canvas.evaluate(c=>c.toDataURL()),before);
  await p.screenshot({path:dir+'/editor.png'});
  await p.locator('.workflow-next summary').click();await p.locator('#handoff-next').selectOption('/texture-tiler/');await p.locator('#handoff-open').click();await p.waitForURL('**/texture-tiler/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();await p.locator('.workflow-next summary').click();await p.locator('#workflow-load').click();await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();assert.ok((await p.locator('#export-summary').textContent()).includes('px'));
+ await p.goto('http://127.0.0.1:4173/normal-map-converter/');await p.locator('#maplist').filter({hasText:'Normal output: DirectX'}).waitFor();
+ const dxSurface=await p.locator('#sphere').evaluate(c=>c.toDataURL());
+ await p.locator('#flip').uncheck();await p.locator('#maplist').filter({hasText:'Normal output: OpenGL'}).waitFor();
+ assert.equal(await p.locator('#sphere').evaluate(c=>c.toDataURL()),dxSurface,'GL/DX equivalent normals must render identically');
+ await p.goto('http://127.0.0.1:4173/pbr-texture-generator/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ await p.getByRole('button',{name:'Lock normal',exact:true}).click();
+ const prior=await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL());
+ await p.evaluate(()=>{document.querySelector('#generate').click();document.querySelector('#cancel').click()});
+ await p.locator('#status').filter({hasText:'Cancelled'}).waitFor();assert.equal(await p.locator('#canvasarea canvas').first().evaluate(c=>c.toDataURL()),prior);
+ assert.ok(await p.getByRole('button',{name:'Unlock normal',exact:true}).isVisible());
+ await p.getByRole('button',{name:'Recalculate height',exact:true}).click();await p.locator('#status').filter({hasText:'Recalculated height'}).waitFor();
+ assert.ok(await p.locator('.slot-row').filter({hasText:'normal'}).filter({hasText:'stale'}).count()>0);
+ await p.goto('http://127.0.0.1:4173/height-map-generator/');await p.locator('#status').filter({hasText:'Preview ready'}).waitFor();
+ await p.locator('#relief-details summary').click();await p.locator('#relief-mesh').waitFor();
+ await p.locator('#reliefStrength').fill('0');const flat=await p.locator('#relief-mesh').evaluate(c=>c.toDataURL());
+ await p.locator('#reliefStrength').fill('0.6');assert.notEqual(await p.locator('#relief-mesh').evaluate(c=>c.toDataURL()),flat,'Height displacement changes projected vertex geometry');
+ await p.screenshot({path:dir+'/relief.png'});
  await p.goto('http://127.0.0.1:4173/texture-atlas-packer/');await p.locator('.atlas-stats progress').waitFor();assert.ok(Number(await p.locator('.atlas-stats progress').getAttribute('value'))>0);assert.match(await p.locator('.atlas-stats').textContent(),/RGBA8 storage:/);await p.screenshot({path:dir+'/atlas.png'});await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:dir+'/mobile.png',fullPage:true});assert.deepEqual(errors,[]);
- await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, mobile overflow. Not native hardware performance.'},null,2));
+ await fs.writeFile(dir+'/report.json',JSON.stringify({state:'PASS_HOSTED',scope:'Hero material switching, search, canvas zoom/expand/Escape, unchanged output pixels, explicit local handoff between tools, actual atlas utilization and storage stats, GL/DX equivalent lighting, PBR cancellation and locked map staleness, height relief strength and mobile overflow. Not native hardware performance.'},null,2));
 }finally{await browser?.close();server.kill()}
