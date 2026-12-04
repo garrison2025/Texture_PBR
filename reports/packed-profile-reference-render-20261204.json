@@ -1,0 +1,345 @@
+{
+  "run": 47277406080,
+  "job": 144854402862,
+  "artifact": 15813153597,
+  "artifactZIPSHA256": "a6846f29ca9e30c555dd9bb575a0d13c6711f40605d2ae67a8e42da9ac1b0955",
+  "independentArchiveReview": {
+    "zipDigestMatched": true,
+    "uniquePNGs": 26,
+    "correctRenderComparisonsVerified": 16,
+    "negativeControlsVerified": 6,
+    "maxCorrectRenderChannelDifference": 1,
+    "allRecordedPNGHashesAndPixelMetricsRecomputed": true,
+    "visualContactSheetInspected": true,
+    "scope": "Representative two materials/two lights only; not native engine or physical GPU"
+  },
+  "report": {
+    "schema": 1,
+    "commit": "0f4e5177642aa5cf9df2f88f5f4de39cba960f47",
+    "blender": "4.5.17 LTS",
+    "scope": "Actual Blender Cycles CPU rendering of representative original Unity/Unreal output textures, using documented unpacking and a common Principled BSDF. AO multiplied into base solely for this diagnostic. No native engine, physical GPU, or shader-equivalence claim.",
+    "cases": [
+      {
+        "category": "brick",
+        "light": "A",
+        "target": "unity-standard",
+        "directSHA256": "b5cbcf642b52e40b7552dde60f86058937f4000001d56f7a2ed253c03e75232a",
+        "packedSHA256": "b830da4b57d96ac09bd3096f9a63ba8d91227075209972f9fb12e2209efb9f0c",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "A",
+        "target": "unity-urp",
+        "directSHA256": "b5cbcf642b52e40b7552dde60f86058937f4000001d56f7a2ed253c03e75232a",
+        "packedSHA256": "307ad1616780c8fff897c9d45cd4bc926efe209de5c35671de9b5f239391bf0c",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "A",
+        "target": "unity-hdrp",
+        "directSHA256": "b5cbcf642b52e40b7552dde60f86058937f4000001d56f7a2ed253c03e75232a",
+        "packedSHA256": "f1fca7d06a3f3c552c8e967dd85b9fa44a5b28a840ccbb0c652715acdaab929a",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "A",
+        "target": "unreal",
+        "directSHA256": "b5cbcf642b52e40b7552dde60f86058937f4000001d56f7a2ed253c03e75232a",
+        "packedSHA256": "f1fca7d06a3f3c552c8e967dd85b9fa44a5b28a840ccbb0c652715acdaab929a",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "B",
+        "target": "unity-standard",
+        "directSHA256": "84d8c72c477a5555db3bf98c6bde510babfd83f6a256e0768ee0b9d4e6ee4228",
+        "packedSHA256": "41c843f4935e58296c384098f38bee550016b5097e89b8b465a8e21ee795a466",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "B",
+        "target": "unity-urp",
+        "directSHA256": "84d8c72c477a5555db3bf98c6bde510babfd83f6a256e0768ee0b9d4e6ee4228",
+        "packedSHA256": "a3fa11f574c8026414b970f2a3592c147da43586b78cbbfde5b24590b98b2b9f",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "B",
+        "target": "unity-hdrp",
+        "directSHA256": "84d8c72c477a5555db3bf98c6bde510babfd83f6a256e0768ee0b9d4e6ee4228",
+        "packedSHA256": "41c843f4935e58296c384098f38bee550016b5097e89b8b465a8e21ee795a466",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "brick",
+        "light": "B",
+        "target": "unreal",
+        "directSHA256": "84d8c72c477a5555db3bf98c6bde510babfd83f6a256e0768ee0b9d4e6ee4228",
+        "packedSHA256": "41c843f4935e58296c384098f38bee550016b5097e89b8b465a8e21ee795a466",
+        "metric": {
+          "maxLSB": 1,
+          "meanLSB": 0.000020345052083333332,
+          "p95LSB": 0,
+          "changedPixels": 1,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "A",
+        "target": "unity-standard",
+        "directSHA256": "e34826b2124200de9d24d29c41a71bd732901a428bb5d783f2094d77b68f53d9",
+        "packedSHA256": "e34826b2124200de9d24d29c41a71bd732901a428bb5d783f2094d77b68f53d9",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "A",
+        "target": "unity-urp",
+        "directSHA256": "e34826b2124200de9d24d29c41a71bd732901a428bb5d783f2094d77b68f53d9",
+        "packedSHA256": "e34826b2124200de9d24d29c41a71bd732901a428bb5d783f2094d77b68f53d9",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "A",
+        "target": "unity-hdrp",
+        "directSHA256": "e34826b2124200de9d24d29c41a71bd732901a428bb5d783f2094d77b68f53d9",
+        "packedSHA256": "66d2b7e8820935354934326d623772e60906f11d3a3ae44ac4bb92751d3d6c43",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "A",
+        "target": "unreal",
+        "directSHA256": "e34826b2124200de9d24d29c41a71bd732901a428bb5d783f2094d77b68f53d9",
+        "packedSHA256": "66d2b7e8820935354934326d623772e60906f11d3a3ae44ac4bb92751d3d6c43",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "B",
+        "target": "unity-standard",
+        "directSHA256": "09764bb42805d859cb1c466c7e727da460ac93f2533e795ccd3f510e08355d6a",
+        "packedSHA256": "96adf54526df95a6bcf12e5c931b762b5a6d2cdce144736bf89469b298cd38c3",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "B",
+        "target": "unity-urp",
+        "directSHA256": "09764bb42805d859cb1c466c7e727da460ac93f2533e795ccd3f510e08355d6a",
+        "packedSHA256": "43369e592fc53863657bf900fdca208cda1c8a8feaddfde4615c036b447886f6",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "B",
+        "target": "unity-hdrp",
+        "directSHA256": "09764bb42805d859cb1c466c7e727da460ac93f2533e795ccd3f510e08355d6a",
+        "packedSHA256": "a73f2903276d9c8d10e5947459c0c2d1a47e9fae90e704838f493852ede3ae15",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      },
+      {
+        "category": "metal",
+        "light": "B",
+        "target": "unreal",
+        "directSHA256": "09764bb42805d859cb1c466c7e727da460ac93f2533e795ccd3f510e08355d6a",
+        "packedSHA256": "a73f2903276d9c8d10e5947459c0c2d1a47e9fae90e704838f493852ede3ae15",
+        "metric": {
+          "maxLSB": 0,
+          "meanLSB": 0,
+          "p95LSB": 0,
+          "changedPixels": 0,
+          "alphaMismatch": 0
+        },
+        "pass": true
+      }
+    ],
+    "controls": [
+      {
+        "category": "brick",
+        "control": "wrong-roughness",
+        "metric": {
+          "maxLSB": 146,
+          "meanLSB": 4.3526611328125,
+          "p95LSB": 17,
+          "changedPixels": 6256,
+          "alphaMismatch": 0
+        },
+        "sha256": "24dd318060a9d565771969b423cd80d381e17cc4224067b8f7b5627c23f7c211",
+        "observedDifference": true
+      },
+      {
+        "category": "brick",
+        "control": "normal-off",
+        "metric": {
+          "maxLSB": 42,
+          "meanLSB": 1.0442301432291667,
+          "p95LSB": 6,
+          "changedPixels": 5425,
+          "alphaMismatch": 0
+        },
+        "sha256": "4ff3bdce653a7421e21c8122acac9d865bf603d73c589a5fb591c4b49d45c006",
+        "observedDifference": true
+      },
+      {
+        "category": "brick",
+        "control": "wrong-normal-convention",
+        "metric": {
+          "maxLSB": 62,
+          "meanLSB": 1.42816162109375,
+          "p95LSB": 9,
+          "changedPixels": 5347,
+          "alphaMismatch": 0
+        },
+        "sha256": "93ef35d0a06063991afe93185993b4ee72f5c6a3ce66c19b568f1919b28e7b3d",
+        "observedDifference": true
+      },
+      {
+        "category": "metal",
+        "control": "wrong-roughness",
+        "metric": {
+          "maxLSB": 141,
+          "meanLSB": 13.721150716145834,
+          "p95LSB": 94,
+          "changedPixels": 6247,
+          "alphaMismatch": 0
+        },
+        "sha256": "8119dee4ac8dde3bc57e014b38a21fef773f39b1e80be5a2c7e2c522864f6db4",
+        "observedDifference": true
+      },
+      {
+        "category": "metal",
+        "control": "normal-off",
+        "metric": {
+          "maxLSB": 75,
+          "meanLSB": 0.83404541015625,
+          "p95LSB": 4,
+          "changedPixels": 5003,
+          "alphaMismatch": 0
+        },
+        "sha256": "db3738c7b8d0ff96fbd4c79fe7cdc7841a8b00107592046bb4fb69f1ba60017e",
+        "observedDifference": true
+      },
+      {
+        "category": "metal",
+        "control": "wrong-normal-convention",
+        "metric": {
+          "maxLSB": 101,
+          "meanLSB": 1.1810709635416667,
+          "p95LSB": 6,
+          "changedPixels": 5257,
+          "alphaMismatch": 0
+        },
+        "sha256": "5d1e9b369978ea39800779aa309b3636995bd1077770df9b77346b5c5912b3b4",
+        "observedDifference": true
+      }
+    ],
+    "state": "PASS_REFERENCE_RENDER"
+  }
+}

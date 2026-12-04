@@ -1239,13 +1239,11 @@
       "scope": "Actual CI desktop and mobile viewport normal tool measurements. Mobile emulation is same runner hardware. 4K is one normal map, not all-map ZIP. AO and PBR ZIP timing, real-device memory and field Core Web Vitals not certified."
     },
     "currentPreviewDeployment": {
-      "commit": "375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40",
-      "run": 47270542413,
-      "onlineCheckJob": 144831821978,
+      "commit": "0c984feb278ee73b442a64757c13362a85cd7a06",
+      "run": 47277221531,
+      "onlineCheckJob": 144853801881,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "tag": "preview-v2.3-20261204-r2",
-      "tagRegistrationRun": 47270866635,
-      "scope": "Verified previous main preview snapshot, 52 HTML paths and source assets; no deployment ID independently verified; not production."
+      "scope": "Merged PR 98 exact main online check and validate/browser/material jobs success; preview not production. Duplicate run 47277393072 cancelled; successful run is independently identified."
     },
     "finalOperatorPrerequisites20261204": {
       "state": "BLOCKED_EXTERNAL_PREREQUISITES",
@@ -1705,11 +1703,13 @@
       "onlineJob": 144826914423
     },
     "previousVerifiedPreviewDeployment": {
-      "commit": "9ee20e0b81ff9ed2239afe484bad6e76dd75c5a6",
-      "run": 47269075942,
-      "onlineCheckJob": 144826914423,
+      "commit": "375ebc0c7dba3ab2e5332e49813c0b70ef0e8b40",
+      "run": 47270542413,
+      "onlineCheckJob": 144831821978,
       "state": "PASS_ONLINE_REVISION_AND_ASSETS",
-      "scope": "Actual online-preview job logs: 52 HTML paths, all public source assets, 8 guide PNG payloads, 84 material manifest records and index safety. No Cloudflare deployment ID independently verified for this commit. Not production or browser certification."
+      "tag": "preview-v2.3-20261204-r2",
+      "tagRegistrationRun": 47270866635,
+      "scope": "Verified previous main preview snapshot, 52 HTML paths and source assets; no deployment ID independently verified; not production."
     },
     "mainMonthlyDispatch20261204": {
       "state": "CANCELLED_ATTENTION_REQUIRED",
@@ -1785,6 +1785,24 @@
       "engine": "8 bundles x 3 actual Blender image imports; native Unity/Unreal NOT_RUN",
       "browser": "Firefox/WebKit 512/2048/4096, three each, repeat-stable actual downloads; Firefox CPU fallback; 4 GiB/2 CPU Linux container, physicalMobile NOT_RUN",
       "gateChanges": []
+    },
+    "packedProfileRender20261204": {
+      "state": "PASS_SUPPLEMENTAL_REFERENCE_RENDER",
+      "report": "reports/packed-profile-reference-render-20261204.json",
+      "run": 47277406080,
+      "job": 144854402862,
+      "artifact": 15813153597,
+      "commit": "0f4e5177642aa5cf9df2f88f5f4de39cba960f47",
+      "scope": "Actual Blender Cycles CPU renders; 2 materials x 2 lights x 4 targets; 16 correct comparisons max 1 LSB, P95=0; six negative controls detected. Actual native editors NOT_RUN."
+    },
+    "legalAlternativeArtifactIndependentReview20261204": {
+      "state": "PASS_ARCHIVE_REVIEW",
+      "artifacts": [
+        15812486877,
+        15811318904,
+        15811804989
+      ],
+      "scope": "Downloaded ZIP SHA-256 values match recorded metadata; 24/24 four-light matched-model rows, zero LSB and mask/confidence mismatches; verified 4 pairs of archived Blender mask PNG hashes and zero mismatches in report. Research-photo raw derived PNGs not distributed."
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
