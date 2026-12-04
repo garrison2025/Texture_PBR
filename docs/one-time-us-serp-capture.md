@@ -1,0 +1,7 @@
+# One-time US organic SERP capture
+
+The frozen V2.3 roster remains 108 high-value queries. Accepted US ranked evidence remains zero; no ordinary web discovery is promoted. SerpApi documents a Free plan (250 searches/month, https://serpapi.com/pricing), explicit Google Light country/device parameters (https://serpapi.com/google-light-api), and quota endpoint (https://serpapi.com/account-api).
+
+Optional one-time local command: `node scripts/capture-us-serp.mjs ../private-serp-evidence desktop 25`. Set SERPAPI_API_KEY locally from an authorized Free account. Never paste a key in chat or commit it. The command checks actual zero-price plan and hourly/monthly quota before search calls, caps requests at 50 per invocation, skips already captured files, stops without retry on HTTP/metadata errors and preserves incomplete pages separately. It saves only necessary ranking fields and provider IDs outside the repository. No credentials, raw account payload or snippets are saved. Actual provider access has not been tested without authorization; unit tests use synthetic data only.
+
+Independently review page type and user task before using existing stage-reviewed-serp.mjs and import-reviewed-serp.mjs. Captured rows are CAPTURED_UNREVIEWED, not accepted evidence. Provider position and page offsets retained. No scheduled job, runtime dependency, new route or paid subscription. Never exceed verified free quota or enable paid overage.
