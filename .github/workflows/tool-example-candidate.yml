@@ -21,7 +21,8 @@ jobs:
       - run: node --input-type=module -e "import {verifyToolExamples} from './scripts/tool-examples.mjs';await verifyToolExamples();import {verifyDistributionRights} from './scripts/asset-rights.mjs';await verifyDistributionRights();"
       - run: |
           node -e 'const r=require("./maintenance-results/rights-inventory.json"); console.log("CANDIDATE_RIGHTS "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,generatedImages:r.generatedImages,distributionFiles:r.distributionFiles,problems:r.problems}));if(r.ownerApproval!=="BLOCKED")throw Error("New fingerprint must require operator approval")'
-      - run: node --test test/material-accuracy-regression.test.mjs
+      - name: Verify exact selected color and data repair plans
+        run: node --test test/material-accuracy-regression.test.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx --no-install playwright install chromium
       - run: node scripts/hd-preview-browser.mjs
