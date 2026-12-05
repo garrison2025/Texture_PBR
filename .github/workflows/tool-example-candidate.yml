@@ -1,6 +1,9 @@
 name: One-time original tool example candidate
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/four-direct-task-index]
+    paths: ['.github/workflows/tool-example-candidate.yml']
 permissions:
   contents: read
 jobs:
@@ -15,6 +18,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm run build
+      - run: node scripts/verify-keyword-baseline.mjs
+      - run: node scripts/audit-route-seo.mjs
       - run: node --input-type=module -e "import {verifyToolExamples} from './scripts/tool-examples.mjs';await verifyToolExamples();import {verifyDistributionRights} from './scripts/asset-rights.mjs';await verifyDistributionRights();"
       - run: |
           node -e 'const r=require("./maintenance-results/rights-inventory.json"); console.log("CANDIDATE_RIGHTS "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,generatedImages:r.generatedImages,distributionFiles:r.distributionFiles,problems:r.problems}));if(r.ownerApproval!=="BLOCKED")throw Error("New fingerprint must require operator approval")'
@@ -22,6 +27,6 @@ jobs:
         with:
           name: original-tool-examples-candidate
           path: |
-            dist/tool-examples/
+            seo-results/route-audit.json
             maintenance-results/rights-inventory.json
           retention-days: 14
