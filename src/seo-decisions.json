@@ -78,7 +78,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -110,7 +110,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -158,7 +158,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -205,7 +205,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -242,7 +242,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -282,7 +282,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -313,7 +313,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -351,7 +351,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -369,9 +369,9 @@
         "ambient occlusion"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Direct unmeasured task match: Height-image neighborhood AO approximation; original grayscale wave diagnostic and export; not geometry baking. Historical broad keyword intent remains unverified.",
       "fallbackTitle": "Ambient Occlusion Map Generator – Approximate AO from Height",
       "plannedPrimaryKeyword": "ambient occlusion",
       "plannedSecondaryKeywords": [],
@@ -379,13 +379,42 @@
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
       "planningReason": "Height-based AO approximation, not a geometry baking or general educational tool.",
       "finalReview": {
-        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
-        "decision": "KEEP_NOINDEX",
-        "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
-        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
-        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        "contentEvidence": "Height-image neighborhood AO approximation; original grayscale wave diagnostic and export; not geometry baking. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "supplementaryTaskReview": {
+        "state": "PASS_DIRECT_TASK_ONLY",
+        "target": "height map to ambient occlusion",
+        "references": [
+          "https://polyscann.com/studio/height-to-ao",
+          "https://vextrude.com/normal_map"
+        ],
+        "localEvidence": "Height-image neighborhood AO approximation; original grayscale wave diagnostic and export; not geometry baking.",
+        "checkedAt": "2026-12-05",
+        "approvalEvidence": "docs/four-direct-task-index-20261205.md",
+        "actualUSRankVerified": false,
+        "searchVolume": null,
+        "kd": null,
+        "cpcUSD": null,
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3"
+      },
+      "previousHeldReview20261204": {
+        "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO.",
+        "intentReview": "HOLD",
+        "finalReview": {
+          "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+          "decision": "KEEP_NOINDEX",
+          "reviewedAt": "2026-12-04",
+          "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+          "actualUSRankVerified": false,
+          "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+          "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        }
       }
     },
     {
@@ -413,7 +442,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -452,7 +481,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -528,7 +557,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -582,7 +611,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -635,7 +664,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -704,7 +733,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -752,7 +781,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -806,7 +835,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -850,7 +879,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -898,7 +927,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -937,7 +966,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -987,7 +1016,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1025,7 +1054,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1056,7 +1085,7 @@
         "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1111,7 +1140,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1157,7 +1186,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1196,7 +1225,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1231,7 +1260,7 @@
         "limitation": "No guarantee of physical material mixing. Need visible original input/output pair.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1248,7 +1277,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1283,7 +1312,7 @@
         "limitation": "Not a general model converter, DDS or AI upscaler.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1300,7 +1329,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1344,7 +1373,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1362,9 +1391,9 @@
         "voronoi tessellation generator"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Direct unmeasured task match: Seeded periodic raster cellular fields; original F1 example and PNG output; not vector tessellation. Historical broad keyword intent remains unverified.",
       "fallbackTitle": "Voronoi Generator – Tileable Cells & Distance Fields",
       "plannedPrimaryKeyword": "voronoi tessellation generator",
       "plannedSecondaryKeywords": [],
@@ -1372,13 +1401,42 @@
       "plannedIntent": "DIRECT_TASK_CANDIDATE",
       "planningReason": "Candidate task and existing tool scope match; final desktop/mobile US review and output-quality gate remain required.",
       "finalReview": {
-        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
-        "decision": "KEEP_NOINDEX",
-        "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
-        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
-        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        "contentEvidence": "Seeded periodic raster cellular fields; original F1 example and PNG output; not vector tessellation. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "supplementaryTaskReview": {
+        "state": "PASS_DIRECT_TASK_ONLY",
+        "target": "tileable Voronoi noise texture",
+        "references": [
+          "https://www.arlierichardsvfx.com/tools/noise-texture",
+          "https://geometry-labs.com/tools/textures/noise-generator"
+        ],
+        "localEvidence": "Seeded periodic raster cellular fields; original F1 example and PNG output; not vector tessellation.",
+        "checkedAt": "2026-12-05",
+        "approvalEvidence": "docs/four-direct-task-index-20261205.md",
+        "actualUSRankVerified": false,
+        "searchVolume": null,
+        "kd": null,
+        "cpcUSD": null,
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3"
+      },
+      "previousHeldReview20261204": {
+        "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation.",
+        "intentReview": "HOLD",
+        "finalReview": {
+          "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+          "decision": "KEEP_NOINDEX",
+          "reviewedAt": "2026-12-04",
+          "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+          "actualUSRankVerified": false,
+          "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+          "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        }
       }
     },
     {
@@ -1420,7 +1478,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1444,9 +1502,9 @@
         "tiled pattern generator"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Direct unmeasured task match: Editable raster checker/grid, repeating preview and original checker PNG example; no SVG claim. Historical broad keyword intent remains unverified.",
       "fallbackTitle": "Pattern Generator – Repeating Grids & Checkerboards",
       "plannedPrimaryKeyword": "image pattern generator",
       "plannedSecondaryKeywords": [],
@@ -1462,13 +1520,42 @@
         }
       ],
       "finalReview": {
-        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
-        "decision": "KEEP_NOINDEX",
-        "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
-        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
-        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        "contentEvidence": "Editable raster checker/grid, repeating preview and original checker PNG example; no SVG claim. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "supplementaryTaskReview": {
+        "state": "PASS_DIRECT_TASK_ONLY",
+        "target": "checkerboard texture generator",
+        "references": [
+          "https://pixelfy.online/image-utilities/pattern-texture-generator/",
+          "https://checkpattern.com/pattern-generator/checkerboard/"
+        ],
+        "localEvidence": "Editable raster checker/grid, repeating preview and original checker PNG example; no SVG claim.",
+        "checkedAt": "2026-12-05",
+        "approvalEvidence": "docs/four-direct-task-index-20261205.md",
+        "actualUSRankVerified": false,
+        "searchVolume": null,
+        "kd": null,
+        "cpcUSD": null,
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3"
+      },
+      "previousHeldReview20261204": {
+        "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator.",
+        "intentReview": "HOLD",
+        "finalReview": {
+          "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+          "decision": "KEEP_NOINDEX",
+          "reviewedAt": "2026-12-04",
+          "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+          "actualUSRankVerified": false,
+          "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+          "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        }
       }
     },
     {
@@ -1504,7 +1591,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1539,7 +1626,7 @@
         "limitation": "Not a shader certification; use non-color settings.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1556,7 +1643,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1575,9 +1662,9 @@
         "texture atlases"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Direct unmeasured task match: Local sprite atlas, frame coordinates, padding and extrusion; original three-sprite fixture and ZIP export. Historical broad keyword intent remains unverified.",
       "fallbackTitle": "Texture Atlas Packer – Pack Images with UV Metadata",
       "plannedPrimaryKeyword": "texture atlases",
       "plannedSecondaryKeywords": [
@@ -1587,13 +1674,42 @@
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
       "planningReason": "Packing local images and exporting UV metadata; distinguish informational intent.",
       "finalReview": {
-        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
-        "decision": "KEEP_NOINDEX",
-        "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
-        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
-        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        "contentEvidence": "Local sprite atlas, frame coordinates, padding and extrusion; original three-sprite fixture and ZIP export. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "supplementaryTaskReview": {
+        "state": "PASS_DIRECT_TASK_ONLY",
+        "target": "texture atlas packer",
+        "references": [
+          "https://www.freminet.fr/enzo/tools/texture-atlas-packer/",
+          "https://assethoard.com/tools/texture-atlas-packer"
+        ],
+        "localEvidence": "Local sprite atlas, frame coordinates, padding and extrusion; original three-sprite fixture and ZIP export.",
+        "checkedAt": "2026-12-05",
+        "approvalEvidence": "docs/four-direct-task-index-20261205.md",
+        "actualUSRankVerified": false,
+        "searchVolume": null,
+        "kd": null,
+        "cpcUSD": null,
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3"
+      },
+      "previousHeldReview20261204": {
+        "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent.",
+        "intentReview": "HOLD",
+        "finalReview": {
+          "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+          "decision": "KEEP_NOINDEX",
+          "reviewedAt": "2026-12-04",
+          "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+          "actualUSRankVerified": false,
+          "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+          "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        }
       }
     },
     {
@@ -1624,7 +1740,7 @@
         "limitation": "Separate from atlas optimization and AI sprite creation; do not claim every engine importer.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1641,7 +1757,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1675,7 +1791,7 @@
         "limitation": "Disk encoding is not GPU BC/ASTC compression.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1692,7 +1808,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1726,7 +1842,7 @@
         "limitation": "No measured driver allocation; numeric example instead of input/output images.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1743,7 +1859,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1784,7 +1900,7 @@
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1818,7 +1934,7 @@
         "limitation": "Not physical renderer equivalence or 3D model import.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -1835,7 +1951,7 @@
         "method": "INDEPENDENT_TASK_AND_WORKED_EXAMPLE",
         "decision": "INDEX_ON_APPROVED_PRODUCTION",
         "reviewedAt": "2026-12-04",
-        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
         "contentEvidence": "Static verified worked example, original outputs; run 47289514165.",
         "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
@@ -1907,7 +2023,7 @@
   "finalRouteDecisions": {
     "state": "COMPLETE_CANDIDATE_POLICY",
     "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-    "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+    "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
     "actualUSRankVerified": false,
     "checkedAt": "2026-12-04"
   }

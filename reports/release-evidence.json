@@ -1835,7 +1835,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+      "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1850,7 +1850,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+      "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
       "platforms": [
         "Android",
         "iOS"
@@ -1906,7 +1906,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+      "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1920,12 +1920,17 @@
     "finalRoutePolicy20261204": {
       "state": "COMPLETE_CANDIDATE_DECISIONS",
       "report": "reports/final-route-decisions-20261204.json",
-      "indexable": 34,
-      "noindex": 6,
+      "indexable": 38,
+      "noindex": 2,
       "auxIndexable": 9,
       "auxNoindex": 3,
       "actualUSRankVerified": false,
-      "productionIndexApproved": false
+      "productionIndexApproved": false,
+      "previousCounts": {
+        "indexable": 34,
+        "noindex": 6
+      },
+      "supplementaryApprovalEvidence": "docs/four-direct-task-index-20261205.md"
     },
     "motionDomainRelease20261204": {
       "state": "PASS_TECHNICAL_CANDIDATE_OPERATOR_APPROVED",
@@ -1974,11 +1979,11 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以，按照你说的来",
       "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
-      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+      "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
       "domain": "https://texturemaptools.com",
       "ads": false,
       "isolatedProduction": false,
-      "scope": "Operator approved opening indexing in prior audit. V2.3 §6.1 no-ad fallback: only Cloudflare main build, canonical apex, exact reviewed eligibility, noindex non-apex headers, ad-free same-origin. Does not waive actual isolated advertising production or rollback/mail receipt. Actual Cloudflare header/sitemap verification pending."
+      "scope": "Operator approved opening indexing in prior audit. V2.3 §6.1 no-ad fallback: only Cloudflare main build, canonical apex, exact reviewed eligibility, noindex non-apex headers, ad-free same-origin. Does not waive actual isolated advertising production or rollback/mail receipt. Actual Cloudflare header/sitemap verification pending. Four direct-task pages authorized for eligibility on 2026-12-05; supplemental evidence docs/four-direct-task-index-20261205.md. No change to ads or isolation certification."
     },
     "competitorPolish20261204": {
       "state": "PASS_TECHNICAL_CANDIDATE_OPERATOR_APPROVED",
@@ -2151,6 +2156,20 @@
       "actualKeywordMetrics": "UNAVAILABLE",
       "actualIndexing": "UNVERIFIED",
       "indexPolicy": "UNCHANGED_34_PRODUCTS_9_AUXILIARY"
+    },
+    "fourDirectTaskIndex20261205": {
+      "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+      "previousFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+      "candidateCommit": "b1aba648961a778eea10fbf81b388cd78db6b66a",
+      "candidateRun": 47457378308,
+      "approvalEvidence": "docs/four-direct-task-index-20261205.md",
+      "scope": "Four unmeasured direct-task pages added to ad-free eligibility, existing grant unchanged",
+      "technicalStatic": "PASS_40_ROUTES",
+      "keywordBaseline": "UNCHANGED_364",
+      "indexableProducts": 38,
+      "indexableAuxiliary": 9,
+      "actualUSRankVerified": false,
+      "actualIndexing": "UNVERIFIED"
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
