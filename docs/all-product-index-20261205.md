@@ -1,0 +1,11 @@
+# All product routes — scoped ad-free indexing, 2026-12-05
+
+Operator explicitly approved the recommendation to open the final two product pages (“可以”). This changes index eligibility only, not the existing conditional commercial-output grant or production isolation certification. Retain the exact 364 historical keywords, 39 supplementary unmeasured phrases, 108 historical SERP states, 50 features, 40 routes, 84 recipes, zero runtime dependencies and the existing monthly maintenance schedule.
+
+Actual public content reviewed on 2026-12-05:
+- /albedo-map-generator/: original reproducible brick color fixture, radius/strength, de-lighting and comparison; explicitly states that single-image correction cannot recover measured reflectance or restore all shadows/clipped highlights. Public competitor https://normalmapai.com/albedo-map-generator provides the corresponding texture de-lighting task. Other previously recorded reference https://tvashtastudio.com/tools/pbr-map-generator.
+- /textures/plastic/: four editable original procedural presets, sample PNG downloads and aligned map export. Explicitly not scans or evidence of recycled material. Public competitor https://normalmap.ai/procedural-texture/plastic-bubble-wrap/ provides the corresponding editable procedural plastic workflow.
+
+Both pages were read at the canonical live site. Local functionality and truthful scope justify eligibility; competitor pages do not establish traffic, current US ranking or reliable volume, KD or CPC. Preserve previous held broad-term assessments, all supplementary metrics null and historical primaryKeyword null for these two pages. Continue scoped direct-task policy under the existing ad-free canonical apex build. Forty product routes and nine auxiliary routes eligible = 49 sitemap URLs. Three auxiliary policy/contact pages remain noindex; Pages preview HTTP noindex remains. All 168 original flat/sphere preview images become eligible via their category pages. No new routes, external assets, APIs or ads.
+
+One-time static candidate 47458602378 at 1424ae00c77ac258b8ea46665c14d71aae02843a. Full CI and live deployment verification are independently required. Search ingestion, production isolation, DNS, receipt and rollback not certified.
