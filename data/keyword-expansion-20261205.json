@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "checkedAt": "2026-12-05",
-  "scope": "Supplementary unmeasured task candidates; original 364-row measured baseline unchanged. 11 direct-task routes eligible under scoped ad-free policy, two held. No US ranking or traffic claim.",
+  "scope": "Supplementary unmeasured task candidates; original 364-row measured baseline unchanged. All 13 direct-task routes eligible under scoped ad-free policy. No US ranking or traffic claim.",
   "records": [
     {
       "path": "/texture-blender/",
@@ -216,7 +216,7 @@
       "cpcUSD": null,
       "actualUSRank": null,
       "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
-      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+      "decision": "OPEN_DIRECT_TASK_UNMEASURED"
     },
     {
       "path": "/textures/plastic/",
@@ -239,7 +239,7 @@
       "cpcUSD": null,
       "actualUSRank": null,
       "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
-      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+      "decision": "OPEN_DIRECT_TASK_UNMEASURED"
     },
     {
       "path": "/voronoi-generator/",
