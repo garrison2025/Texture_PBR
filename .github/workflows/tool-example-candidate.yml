@@ -19,7 +19,8 @@ jobs:
           node-version: '22'
       - run: npm run build
       - run: node scripts/verify-keyword-baseline.mjs
-      - run: node scripts/audit-route-seo.mjs
+      - name: Verify supplementary task metadata and held-route policy
+        run: node scripts/audit-route-seo.mjs
       - run: node --input-type=module -e "import {verifyToolExamples} from './scripts/tool-examples.mjs';await verifyToolExamples();import {verifyDistributionRights} from './scripts/asset-rights.mjs';await verifyDistributionRights();"
       - run: |
           node -e 'const r=require("./maintenance-results/rights-inventory.json"); console.log("CANDIDATE_RIGHTS "+JSON.stringify({fingerprint:r.fingerprint,technicalInventory:r.technicalInventory,ownerApproval:r.ownerApproval,generatedImages:r.generatedImages,distributionFiles:r.distributionFiles,problems:r.problems}));if(r.ownerApproval!=="BLOCKED")throw Error("New fingerprint must require operator approval")'
