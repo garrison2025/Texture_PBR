@@ -464,9 +464,9 @@
         "albedo image"
       ],
       "evidenceGrade": "A/B_PENDING",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Direct unmeasured task match: Original brick color worked example; local radius and strength adjustments for broad illumination reduction. No claim of measured reflectance or shadow recovery. Historical broad keyword intent remains unverified.",
       "fallbackTitle": "Albedo Map Generator – Reduce Lighting in Color Textures",
       "plannedPrimaryKeyword": "albedo map",
       "plannedSecondaryKeywords": [
@@ -478,13 +478,41 @@
       "plannedIntent": "MIXED_TASK_CONDITIONAL",
       "planningReason": "Photo de-lighting task; distinguish definitions and renderer tutorials.",
       "finalReview": {
-        "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
-        "decision": "KEEP_NOINDEX",
-        "reviewedAt": "2026-12-04",
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
         "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
-        "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
-        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        "contentEvidence": "Original brick color worked example; local radius and strength adjustments for broad illumination reduction. No claim of measured reflectance or shadow recovery.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "previousHeldReview20261204": {
+        "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo.",
+        "intentReview": "HOLD",
+        "finalReview": {
+          "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
+          "decision": "KEEP_NOINDEX",
+          "reviewedAt": "2026-12-04",
+          "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+          "actualUSRankVerified": false,
+          "contentEvidence": "Unique title/H1/description, three workflow steps, runnable editor and related guides; existing functional regression and diagnostic examples. Not a claim of route-specific static before/after pictures for every page.",
+          "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        }
+      },
+      "supplementaryTaskReview": {
+        "state": "PASS_DIRECT_TASK_ONLY",
+        "target": "texture de-lighting",
+        "references": [
+          "https://normalmapai.com/albedo-map-generator",
+          "https://tvashtastudio.com/tools/pbr-map-generator"
+        ],
+        "localEvidence": "Original brick color worked example; local radius and strength adjustments for broad illumination reduction. No claim of measured reflectance or shadow recovery.",
+        "checkedAt": "2026-12-05",
+        "approvalEvidence": "docs/all-product-index-20261205.md",
+        "actualUSRankVerified": false,
+        "searchVolume": null,
+        "kd": null,
+        "cpcUSD": null
       }
     },
     {
@@ -1072,9 +1100,9 @@
         "recycled plastic texture"
       ],
       "evidenceGrade": "M",
-      "intentReview": "HOLD",
-      "indexable": false,
-      "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture.",
+      "intentReview": "PASS",
+      "indexable": true,
+      "reason": "Direct unmeasured task match: Four original editable plastic recipes, visible sample PNGs, tiled preview and aligned six-map export. Not scanned plastic or evidence of recycled content. Historical broad keyword intent remains unverified.",
       "fallbackTitle": "Plastic Texture Generator – Editable Procedural Textures",
       "plannedPrimaryKeyword": "recycled plastic texture",
       "plannedSecondaryKeywords": [],
@@ -1082,13 +1110,40 @@
       "plannedIntent": "MATERIAL_ACQUISITION_CONDITIONAL",
       "planningReason": "Provide genuinely editable procedural previews, accurate license, local six-map output and size; withhold acquisition-targeting title until product quality and search intent pass.",
       "finalReview": {
-        "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
-        "decision": "KEEP_NOINDEX",
-        "reviewedAt": "2026-12-04",
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
         "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
         "actualUSRankVerified": false,
-        "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
-        "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        "contentEvidence": "Four original editable plastic recipes, visible sample PNGs, tiled preview and aligned six-map export. Not scanned plastic or evidence of recycled content.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "previousHeldReview20261204": {
+        "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture.",
+        "intentReview": "HOLD",
+        "finalReview": {
+          "method": "HISTORICAL_MATERIAL_TASK_AND_ORIGINAL_DOWNLOADS",
+          "decision": "KEEP_NOINDEX",
+          "reviewedAt": "2026-12-04",
+          "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+          "actualUSRankVerified": false,
+          "contentEvidence": "Original gallery, local editable recipes, visible PNGs, source and usage rights, verified material quality.",
+          "scope": "Eligibility policy decision, not current indexing, ranking or guaranteed traffic."
+        }
+      },
+      "supplementaryTaskReview": {
+        "state": "PASS_DIRECT_TASK_ONLY",
+        "target": "procedural plastic texture generator",
+        "references": [
+          "https://normalmap.ai/procedural-texture/plastic-bubble-wrap/"
+        ],
+        "localEvidence": "Four original editable plastic recipes, visible sample PNGs, tiled preview and aligned six-map export. Not scanned plastic or evidence of recycled content.",
+        "checkedAt": "2026-12-05",
+        "approvalEvidence": "docs/all-product-index-20261205.md",
+        "actualUSRankVerified": false,
+        "searchVolume": null,
+        "kd": null,
+        "cpcUSD": null
       }
     },
     {
