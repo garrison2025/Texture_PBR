@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 export const auditInputs=Object.freeze([
+  "public/advanced.mjs",
   "public/codecs.mjs",
   "public/engine.mjs",
   "public/geometry.mjs",
