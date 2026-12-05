@@ -237,3 +237,6 @@
  .hero-visual .hero-controls select{width:100%;min-width:0;max-width:100%;font-size:12px}
  .hero-visual .hero-spin{width:100%;min-width:0;align-self:end;white-space:normal;overflow-wrap:normal;letter-spacing:0}
 }
+
+/* Keep static content below the initial desktop editor viewport while the module loads. */
+@media(min-width:801px){#editor:has(>.loading){min-height:900px}#editor>.loading{min-height:inherit;display:flex;align-items:flex-start;justify-content:center;padding-top:48px}}

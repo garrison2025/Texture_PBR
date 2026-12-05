@@ -31,7 +31,8 @@ if(id==='project-recalculate'){
   else if(t.slot==='roughness'){image=roughnessMaps(field,{strength:bounded('strength',.1,2,1),roughMode:t.mode==='constant'?'manual':'roughness',threshold:bounded('threshold',0,1,.5),invert:!!t.invert}).roughness}
   else if(t.slot==='metallic'){image=metallicMap(base,{metalMode:['dielectric','metal','constant','threshold'].includes(t.mode)?t.mode:'dielectric',threshold:bounded('threshold',0,1,.5)})}
   else image=scalar(ambient(a,w,h,radius,strength),w,h,field.data);
-  model.replace(t.slot,image,'manual');
+  const deps=t.slot==='height'&&model.slots.height?{...model.slots.height.inputs}:t.slot==='height'?{base:model.slots.base.revision}:['normal','ao'].includes(t.slot)||t.slot==='roughness'&&t.mode!=='constant'?{[model.slots.height?'height':'base']:model.slots.height?.revision||model.slots.base.revision}:t.slot==='metallic'&&t.mode==='threshold'?{base:model.slots.base.revision}:{};
+  model.replace(t.slot,image,'manual',deps);
  }
  for(const [index,slot] of targets.entries()){
   if(tune)tuneMap(tune);else model.recalculate(params.strength,[slot]);

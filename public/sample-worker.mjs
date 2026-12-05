@@ -1,0 +1,3 @@
+import {structuredMaterial,structuredMaps} from './recipes.mjs';
+const categories=['wood','brick','stone','metal','concrete','fabric','grass','carpet','leather','tile','asphalt','plastic'];
+self.onmessage=({data:{job,category,size}})=>{try{if(!categories.includes(category)||![512,768,1024].includes(size))throw Error('Invalid sample request');const maps=structuredMaps(structuredMaterial(category,size,size,42,0,1,{}),3);const transfers=new Set();for(const im of Object.values(maps))for(const k of ['data','heightField','roughnessField','metallicField','aoField'])if(im[k])transfers.add(im[k].buffer);self.postMessage({job,maps},[...transfers])}catch(e){self.postMessage({job,error:String(e.message||e)})}};
