@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "checkedAt": "2026-12-05",
-  "scope": "Supplementary search-intent candidates, not additions to the original 364-row measured baseline. Public web discovery does not establish traffic, US-specific rank, demand or keyword metrics. Existing publication eligibility unchanged.",
+  "scope": "Supplementary unmeasured task candidates; original 364-row measured baseline unchanged. 11 direct-task routes eligible under scoped ad-free policy, two held. No US ranking or traffic claim.",
   "records": [
     {
       "path": "/texture-blender/",
@@ -192,7 +192,7 @@
       "cpcUSD": null,
       "actualUSRank": null,
       "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
-      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+      "decision": "OPEN_DIRECT_TASK_UNMEASURED"
     },
     {
       "path": "/albedo-map-generator/",
@@ -263,7 +263,7 @@
       "cpcUSD": null,
       "actualUSRank": null,
       "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
-      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+      "decision": "OPEN_DIRECT_TASK_UNMEASURED"
     },
     {
       "path": "/pattern-generator/",
@@ -278,8 +278,8 @@
       "heading": "Create a repeatable raster grid",
       "body": "Set the cell count or spacing and the colors, then check the edges before export. Use the tiled preview to inspect continuity. This is a raster texture tool, not a general image pattern designer or SVG illustration generator.",
       "references": [
-        "https://geometry-labs.com/tools/textures/checker-pattern",
-        "https://pixelfy.online/image-utilities/pattern-texture-generator/"
+        "https://pixelfy.online/image-utilities/pattern-texture-generator/",
+        "https://checkpattern.com/pattern-generator/checkerboard/"
       ],
       "related": "/seamless-texture-checker/",
       "searchVolume": null,
@@ -287,7 +287,7 @@
       "cpcUSD": null,
       "actualUSRank": null,
       "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
-      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+      "decision": "OPEN_DIRECT_TASK_UNMEASURED"
     },
     {
       "path": "/texture-atlas-packer/",
@@ -302,8 +302,8 @@
       "heading": "Pack irregular sprite rectangles instead of a fixed animation grid",
       "body": "Choose page size, padding and extrusion, then inspect the packed rectangles and coordinates. Check the target loader's trim, rotation and UV conventions. Use the sprite sheet maker for regular animation frames.",
       "references": [
-        "https://assethoard.com/tools/texture-atlas-packer",
-        "https://www.freminet.fr/enzo/tools/texture-atlas-packer/"
+        "https://www.freminet.fr/enzo/tools/texture-atlas-packer/",
+        "https://assethoard.com/tools/texture-atlas-packer"
       ],
       "related": "/sprite-sheet-maker/",
       "searchVolume": null,
@@ -311,7 +311,7 @@
       "cpcUSD": null,
       "actualUSRank": null,
       "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
-      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+      "decision": "OPEN_DIRECT_TASK_UNMEASURED"
     }
   ]
 }
