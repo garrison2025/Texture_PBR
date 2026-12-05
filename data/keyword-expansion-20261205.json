@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-05",
+  "scope": "Supplementary search-intent candidates, not additions to the original 364-row measured baseline. Public web discovery does not establish traffic, US-specific rank, demand or keyword metrics. Existing publication eligibility unchanged.",
+  "records": [
+    {
+      "path": "/texture-blender/",
+      "primary": "texture mixer online",
+      "secondary": [
+        "blend two textures",
+        "texture blending with masks"
+      ],
+      "title": "Texture Mixer Online – Blend Textures with Masks",
+      "h1": "Texture Mixer Online",
+      "description": "Blend two or more local texture images with masks, opacity and color adjustments. Preview the composited result and export the texture in your browser.",
+      "heading": "Blend two textures without mixing unrelated map types",
+      "body": "Start with matching image dimensions and add another texture as a layer. Use the mask and opacity controls to limit where the layer appears. Color compositing is not a physically based material blend; keep scalar data maps separate.",
+      "references": [
+        "https://texturize.app/tools/mixer"
+      ],
+      "related": "/pbr-texture-generator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/batch-texture-converter/",
+      "primary": "batch texture converter",
+      "secondary": [
+        "batch texture resizer",
+        "convert texture images"
+      ],
+      "title": "Batch Texture Converter – Resize Images & Export ZIP",
+      "h1": "Batch Texture Converter and Resizer",
+      "description": "Resize and convert local texture images in a batch, choose output settings and download the results as a ZIP. Preserve data-map precision when supported.",
+      "heading": "Resize a texture set before engine import",
+      "body": "Choose a shared size and export format for the input queue. Keep aspect ratio when required and use lossless settings for normal or scalar maps. This tool converts image files, not 3D models or GPU-compressed DDS/KTX2 formats.",
+      "references": [
+        "https://www.fukesmedia.com/tool/img-convert",
+        "https://geometry-labs.com/tools/textures/image-resizer"
+      ],
+      "related": "/texture-memory-calculator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/pbr-channel-packer/",
+      "primary": "texture channel packer",
+      "secondary": [
+        "ORM texture packer",
+        "RGBA channel splitter"
+      ],
+      "title": "PBR Texture Channel Packer – ORM, RMA & RGBA",
+      "h1": "PBR Texture Channel Packer",
+      "description": "Pack ambient occlusion, roughness and metallic maps into ORM or RMA channels, customize RGBA assignments or split channels into separate PNG maps locally.",
+      "heading": "Pack an ORM texture for a material workflow",
+      "body": "For glTF-style ORM, use red for occlusion, green for roughness and blue for metallic. Import the packed map as non-color data where appropriate. A lossless channel pack does not guarantee that later engine compression preserves exact values.",
+      "references": [
+        "https://channelpacker.com/",
+        "https://www.pavelzosim.com/online-tools/pbr-channel-packer/index.html"
+      ],
+      "related": "/pbr-texture-generator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/sprite-sheet-maker/",
+      "primary": "sprite sheet maker",
+      "secondary": [
+        "images to sprite sheet",
+        "sprite sheet grid generator"
+      ],
+      "title": "Sprite Sheet Maker – Images to Grid & JSON",
+      "h1": "Sprite Sheet Maker",
+      "description": "Arrange existing sprite images in a regular frame grid, review their animation order and export a sprite sheet with coordinate metadata. No artwork generation or upload required.",
+      "heading": "Create a regular animation frame sheet",
+      "body": "Import the prepared frames, set their order and grid settings, and preview the loop. Use the accompanying coordinates to locate frames. For irregular rectangles or tighter multi-page packing, use the separate texture atlas tool.",
+      "references": [
+        "https://spritecanvas.com/sprite-sheet-maker/",
+        "https://geratools.com/sprite-sheet-maker"
+      ],
+      "related": "/texture-atlas-packer/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/texture-compressor/",
+      "primary": "texture image compressor",
+      "secondary": [
+        "compress texture images",
+        "PNG JPEG WebP texture compression"
+      ],
+      "title": "Texture Image Compressor – Compare PNG, JPEG & WebP",
+      "h1": "Texture Image Compressor",
+      "description": "Compare encoded PNG, JPEG and WebP texture image sizes and quality locally. Inspect the result and preserve lossless data maps where required.",
+      "heading": "File compression is not GPU texture compression",
+      "body": "Use lossy encoding only when color changes are acceptable. Keep normal, height and packed masks lossless when their values matter. Smaller file size does not directly imply lower GPU memory; use the memory calculator to estimate storage.",
+      "references": [
+        "https://www.pavelzosim.com/online-tools/image-compressor/",
+        "https://any3d.cc/en-US/tools/texture-image-compression"
+      ],
+      "related": "/texture-memory-calculator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/texture-memory-calculator/",
+      "primary": "texture memory calculator",
+      "secondary": [
+        "GPU texture memory calculator",
+        "texture mipmap memory calculator"
+      ],
+      "title": "Texture Memory Calculator – GPU VRAM & Mipmap Size",
+      "h1": "Texture Memory Calculator",
+      "description": "Estimate texture memory from dimensions, GPU format, layers and mipmap levels, including block-compressed formats. Compare byte sizes without uploading an image.",
+      "heading": "Estimate GPU texture storage before choosing a resolution",
+      "body": "For one uncompressed 1024 by 1024 RGBA8 image without mipmaps, the payload is 4,194,304 bytes (4 MiB). Enable mipmaps to include the full level chain. Actual engine allocation can also include padding and driver overhead.",
+      "references": [
+        "https://www.renderhub.com/3d-toolbox/texture-memory-calculator",
+        "https://sneznyj.com/tools/texture-memory/"
+      ],
+      "related": "/texture-compressor/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/3d-material-preview/",
+      "primary": "PBR texture previewer",
+      "secondary": [
+        "online PBR material viewer",
+        "3D texture preview"
+      ],
+      "title": "PBR Texture Previewer – Online 3D Material Viewer",
+      "h1": "PBR Texture Previewer",
+      "description": "Inspect local PBR texture maps on a sphere, plane, cube or cylinder with diagnostic lighting, UV repeat, channel inspection and A/B comparison.",
+      "heading": "Preview a PBR material before engine import",
+      "body": "Load the material maps with matching dimensions, check normal orientation and inspect roughness or metallic channels separately. Compare two previews under shared lighting. This diagnostic viewer is not a native engine renderer or a model-import service.",
+      "references": [
+        "https://assethoard.com/tools/pbr-texture-previewer",
+        "https://3dskillup.art/tools/pbr-material-previewer/"
+      ],
+      "related": "/pbr-texture-generator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_INDEXABLE_TASK_TARGET"
+    },
+    {
+      "path": "/ao-map-generator/",
+      "primary": "height map to ambient occlusion",
+      "secondary": [
+        "height to AO map",
+        "height based AO generator"
+      ],
+      "title": "Height Map to Ambient Occlusion – Local AO Generator",
+      "h1": "Height Map to Ambient Occlusion",
+      "description": "Estimate an ambient occlusion map from a height image using local neighborhood settings. Preview and export the scalar result without geometry baking.",
+      "heading": "Generate a height-based cavity estimate",
+      "body": "Use a height map with meaningful relative relief. Adjust radius and strength to emphasize recesses. This approximation has no scene mesh, ray tracing or surrounding geometry, so it cannot replace a baked AO map in every workflow.",
+      "references": [
+        "https://polyscann.com/studio/height-to-ao",
+        "https://vextrude.com/normal_map"
+      ],
+      "related": "/height-map-generator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+    },
+    {
+      "path": "/albedo-map-generator/",
+      "primary": "texture de-lighting",
+      "secondary": [
+        "albedo map generator from photo",
+        "remove baked lighting from texture"
+      ],
+      "title": "Texture De-lighting – Albedo Map Generator from Photos",
+      "h1": "Texture De-lighting and Albedo Map Generator",
+      "description": "Reduce broad lighting variations in a local color texture and inspect the corrected result. Adjust the de-lighting and color settings before exporting.",
+      "heading": "Reduce baked lighting rather than claiming measured albedo",
+      "body": "Start from an evenly exposed source if possible. Compare the corrected texture against the original; avoid removing actual pigment variation as if it were a shadow. A single photo cannot unambiguously separate reflectance from illumination.",
+      "references": [
+        "https://normalmapai.com/albedo-map-generator",
+        "https://tvashtastudio.com/tools/pbr-map-generator"
+      ],
+      "related": "/texture-blender/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+    },
+    {
+      "path": "/textures/plastic/",
+      "primary": "procedural plastic texture generator",
+      "secondary": [
+        "procedural plastic material",
+        "plastic PBR texture"
+      ],
+      "title": "Plastic Texture Generator – Editable Procedural Textures",
+      "h1": "Procedural Plastic Texture Generator",
+      "description": "Choose an original procedural plastic material, adjust the recipe and export aligned material maps in your browser. These textures are generated, not scanned or recycled-material claims.",
+      "heading": "Generate a synthetic plastic surface",
+      "body": "Choose an editable surface recipe, tune the available color, grain and material parameters, and inspect the tiled output. Do not treat the generated pattern as evidence of physical recycled content or measured material properties.",
+      "references": [
+        "https://normalmap.ai/procedural-texture/plastic-bubble-wrap/"
+      ],
+      "related": "/3d-material-preview/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+    },
+    {
+      "path": "/voronoi-generator/",
+      "primary": "tileable Voronoi noise texture",
+      "secondary": [
+        "Voronoi texture generator",
+        "cellular noise texture"
+      ],
+      "title": "Tileable Voronoi Noise Texture Generator – Raster Maps",
+      "h1": "Tileable Voronoi Noise Texture Generator",
+      "description": "Generate repeatable raster cellular textures using seed, frequency, distance metric and cell functions. Inspect the repeating pattern and export the result.",
+      "heading": "Create a cellular texture rather than a vector tessellation",
+      "body": "Select a distance metric and cell function, adjust the seed and frequency, and check the tile boundaries. The raster noise output is intended for texture masks and patterns, not arbitrary polygon diagrams or geometric mesh construction.",
+      "references": [
+        "https://www.arlierichardsvfx.com/tools/noise-texture",
+        "https://geometry-labs.com/tools/textures/noise-generator"
+      ],
+      "related": "/noise-texture-generator/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+    },
+    {
+      "path": "/pattern-generator/",
+      "primary": "checkerboard texture generator",
+      "secondary": [
+        "repeating grid texture generator",
+        "raster checker pattern"
+      ],
+      "title": "Checkerboard Texture Generator – Repeating Grid PNG",
+      "h1": "Checkerboard and Grid Texture Generator",
+      "description": "Create a repeating raster checkerboard or grid with configurable colors, spacing and rotation. Inspect the tiled result and download a PNG texture.",
+      "heading": "Create a repeatable raster grid",
+      "body": "Set the cell count or spacing and the colors, then check the edges before export. Use the tiled preview to inspect continuity. This is a raster texture tool, not a general image pattern designer or SVG illustration generator.",
+      "references": [
+        "https://geometry-labs.com/tools/textures/checker-pattern",
+        "https://pixelfy.online/image-utilities/pattern-texture-generator/"
+      ],
+      "related": "/seamless-texture-checker/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+    },
+    {
+      "path": "/texture-atlas-packer/",
+      "primary": "texture atlas packer",
+      "secondary": [
+        "online texture atlas generator",
+        "pack sprite images into atlas"
+      ],
+      "title": "Texture Atlas Packer – Pack Images with JSON UVs",
+      "h1": "Texture Atlas Packer",
+      "description": "Pack local images into one or more texture atlas pages with padding, extrusion and coordinate metadata. Inspect utilization and export the packed assets.",
+      "heading": "Pack irregular sprite rectangles instead of a fixed animation grid",
+      "body": "Choose page size, padding and extrusion, then inspect the packed rectangles and coordinates. Check the target loader's trim, rotation and UV conventions. Use the sprite sheet maker for regular animation frames.",
+      "references": [
+        "https://assethoard.com/tools/texture-atlas-packer",
+        "https://www.freminet.fr/enzo/tools/texture-atlas-packer/"
+      ],
+      "related": "/sprite-sheet-maker/",
+      "searchVolume": null,
+      "kd": null,
+      "cpcUSD": null,
+      "actualUSRank": null,
+      "source": "PUBLIC_COMPETITOR_TASK_DISCOVERY",
+      "decision": "KEEP_NOINDEX_PENDING_METRICS"
+    }
+  ]
+}

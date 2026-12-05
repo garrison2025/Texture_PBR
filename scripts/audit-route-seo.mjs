@@ -5,7 +5,7 @@ const read=async path=>JSON.parse(await fs.readFile(path,'utf8'));
 const catalog=await read('src/catalog.json'),seo=await read('src/seo-decisions.json'),serp=await read('data/serp-review.json');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const strip=s=>s.replace(/<[^>]*>/g,'').trim();
-const records=[];
+const records=[],supplemental=await read('data/keyword-expansion-20261205.json');
 for(const r of catalog.routes){
  const html=await fs.readFile('dist'+r.path+'index.html','utf8'),decision=seo.productRoutes.find(x=>x.path===r.path);
  const capture=(rx,label)=>{const matches=[...html.matchAll(rx)];assert.equal(matches.length,1,r.path+' requires one '+label);const value=strip(matches[0][1]);assert.ok(value.length>0);return value};
@@ -27,6 +27,7 @@ for(const r of catalog.routes){
  const candidate=serp.filter(s=>s.route===r.path);
  records.push({path:r.path,featureIds:r.ids,title,h1,description,steps,staticImages:img.length,ogImage:og,ogImageAlt:ogAlt,htmlSHA256:hash(html),staticTechnicalState:'PASS',highValueKeywords:candidate.length,verifiedDeviceSERP:candidate.filter(s=>['PASS','HOLD','EXCLUDED'].includes(s.state)&&s.device&&s.checkedAt&&s.organicResults.length>=10).length,indexable:decision.indexable,intentReview:decision.intentReview,actualIndexEligibility:'NOT_CERTIFIED'});
 }
+assert.equal(supplemental.records.length,13);for(const target of supplemental.records){const row=records.find(x=>x.path===target.path),html=await fs.readFile('dist'+target.path+'index.html','utf8');assert.ok(row&&row.title.includes(target.title.replaceAll('&','&amp;'))&&row.h1===target.h1&&html.includes('id="specific-task"')&&html.includes('href="'+target.related+'"'),target.path+' missing task intent content');assert.ok(['searchVolume','kd','cpcUSD','actualUSRank'].every(k=>target[k]===null));assert.equal(row.indexable,target.decision==='KEEP_INDEXABLE_TASK_TARGET');}
 assert.equal(records.length,40);for(const field of ['title','h1','description'])assert.equal(new Set(records.map(x=>x[field])).size,40,'Duplicate '+field);
 const byRoute=Object.fromEntries(records.map(r=>[r.path,r.ogImage]));
 for(const [route,expected] of [['/normal-map-generator/','/tool-examples/'],['/height-map-generator/','/tool-examples/height-wave.png'],['/pbr-texture-generator/','/tool-examples/pbr-example-normal.png']])assert.ok(byRoute[route].includes(expected),route+' missing relevant social preview');

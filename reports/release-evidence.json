@@ -1835,7 +1835,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/competitor-alternative-approval-20261204.md",
-      "sourceFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
       "report": "reports/competitor-final-task-matrix-20261204.json",
       "originalNamedComparisonComplete": false,
       "ownCaptureRequired": false,
@@ -1850,7 +1850,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "Android 和 iOS 真机测试算了，这个算通过了，还有其他什么问题吗",
       "approvalEvidence": "docs/mobile-device-waiver-20261204.md",
-      "sourceFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
       "platforms": [
         "Android",
         "iOS"
@@ -1906,7 +1906,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以",
       "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
-      "sourceFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
       "fullUS108SERPRequired": false,
       "actualUSRankVerified": false,
       "desktopGPURequired": false,
@@ -1974,7 +1974,7 @@
       "approvedAt": "2026-12-04",
       "operatorReply": "可以，按照你说的来",
       "approvalEvidence": "docs/competitor-polish-release-approval-20261204.md",
-      "sourceFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
       "domain": "https://texturemaptools.com",
       "ads": false,
       "isolatedProduction": false,
@@ -2032,7 +2032,7 @@
       "externalConfiguration": "UNVERIFIED"
     },
     "hdPreviewUpgrade20261205": {
-      "sourceFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
       "previousFingerprint": "be3a24db8bfa3e95882daeb4a8642e230799cbbe87ae9855e4aef3ec36fd78df",
       "candidateCommit": "9752b4cfde6e77042cd1ed2ac749f406d00781bf",
       "browserRun": 47448791976,
@@ -2126,7 +2126,7 @@
       ]
     },
     "accuracyPerformance20261205": {
-      "sourceFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
       "previousFingerprint": "8d520026a7f5076a915f2ab7f7994c5cb0139d9bdf9e6efe4af848c9e8d32110",
       "candidateCommit": "181a2bc5651050c9f64fabc1438b39d8f061f402",
       "candidateRun": 47452628750,
@@ -2137,6 +2137,20 @@
       "hdBrowser": "PASS_39_SURFACES_12_CATEGORIES",
       "labCLS": "ZERO_IN_SIX_RUNS",
       "externalConfiguration": "UNVERIFIED"
+    },
+    "supplementaryKeywordCoverage20261205": {
+      "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+      "previousFingerprint": "8a0d62193b344fca70fb37168ee5df65e47efafe6b47aee5404c758389fc1827",
+      "candidateCommit": "6aa0d8139d4e046f470bebf9f733251ace658cdd",
+      "candidateRun": 47455244404,
+      "candidateArtifact": 15904850230,
+      "approvalEvidence": "docs/keyword-intent-coverage-20261205.md",
+      "supplementaryData": "data/keyword-expansion-20261205.json",
+      "staticSEO": "PASS_40_ROUTES_13_TASKS",
+      "baseline": "UNCHANGED_364",
+      "actualKeywordMetrics": "UNAVAILABLE",
+      "actualIndexing": "UNVERIFIED",
+      "indexPolicy": "UNCHANGED_34_PRODUCTS_9_AUXILIARY"
     }
   },
   "visualFile": "reports/visual-review-final-20261204.json",
