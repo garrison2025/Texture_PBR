@@ -19,6 +19,10 @@ test('operator approved practical closeout and 40 actual task decisions, not rea
  assert.ok(classifyReleaseStates({...r.states,US108SERP:'FAIL'},{mobileWaiverApproved:true,practicalCloseoutApproved:true}).problems.includes('US108SERP: FAIL'));
  assert.ok(after.problems.includes('productionHttpsIsolation: BLOCKED'));
  assert.ok(after.problems.includes('productionRollback: BLOCKED'));
+ assert.equal(seo.productRoutes.filter(x=>x.indexable).length,38);
+ const opened=seo.productRoutes.filter(x=>x.supplementaryTaskReview);
+ assert.deepEqual(opened.map(x=>x.path).sort(),['/ao-map-generator/','/pattern-generator/','/texture-atlas-packer/','/voronoi-generator/']);
+ for(const field of ['target','sourceFingerprint','approvalEvidence','references']){const invalid=structuredClone(seo);invalid.productRoutes.find(x=>x.supplementaryTaskReview).supplementaryTaskReview[field]=null;assert.ok(finalRouteProblems(invalid,c,k,report,fp).length);}
  const bad=structuredClone(seo);bad.productRoutes[0].primaryKeyword='fabricated';assert.ok(finalRouteProblems(bad,c,k,report,fp).length);
  const held=structuredClone(seo);held.productRoutes.find(x=>!x.indexable).indexable=true;assert.ok(finalRouteProblems(held,c,k,report,fp).length);
  const unknown=structuredClone(r);unknown.evidence.operatorPracticalCloseout20261204.actualUSRankVerified=true;assert.equal(practicalCloseoutApproved(unknown,fp,true),false);
