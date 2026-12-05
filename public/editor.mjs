@@ -93,36 +93,41 @@ const surfaceSettings=()=>({quality:$('#previewQuality')?.value||'auto',rotation
 const boundedCache=new WeakMap();
 function boundedSurfaceMaps(m,clone=false){const entries=[];for(const k of ['base','normal','roughness','metallic','ao','height']){if(!m[k])continue;let v=boundedCache.get(m[k]);if(!v){v=displayImage(m[k],1024);boundedCache.set(m[k],v)}entries.push([k,clone?{width:v.width,height:v.height,data:new Uint8ClampedArray(v.data)}:v])}return Object.fromEntries(entries)}
 function clearReference(){referenceMaps=null;if($('#sphere-a')){clearMaterial($('#sphere-a'));$('#surface-reference').hidden=true;$('#surface-current').classList.remove('surface-current-b');$('#ab-status').textContent='Capture a material, then edit the current B material. Both use the same lighting and camera settings.';$('#clear-a').disabled=true;$('#snapshot-ab').disabled=true}}
-function drawReliefMesh(image){
+function drawReliefMesh(image,maps={}){
  const canvas=$('#relief-mesh');if(!canvas||!$('#relief-details').open)return;
- const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ const rect=canvas.getBoundingClientRect(),width=Math.max(280,Math.min(640,Math.round(rect.width*Math.min(devicePixelRatio,2))));if(canvas.width!==width){canvas.width=width;canvas.height=Math.round(width*230/280)}const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
  ctx.fillStyle='#151922';ctx.fillRect(0,0,W,H);
  if(!image){ctx.fillStyle='#cbd5e1';ctx.font='12px sans-serif';ctx.fillText('Generate or import a height map first',12,28);return}
  const n=Number($('#reliefSegments').value),strength=val('reliefStrength',.35),mid=val('reliefMidpoint',.5),side=check('reliefSide'),vertices=[];
  const sample=(u,v)=>{const x=Math.min(image.width-1,Math.round(u*(image.width-1))),y=Math.min(image.height-1,Math.round(v*(image.height-1))),i=y*image.width+x;return image.heightField?image.heightField[i]:image.data[i*4]/255};
  for(let y=0;y<=n;y++)for(let x=0;x<=n;x++){
   const u=x/n,v=y/n,h=(sample(u,v)-mid)*strength;
-  vertices.push({x:W*.5+(u-v)*W*.39,y:H*.47+(u+v-1)*H*(side?.12:.23)-h*H*.62,h});
+  vertices.push({u,v,x:W*.5+(u-v)*W*.39,y:H*.47+(u+v-1)*H*(side?.12:.23)-h*H*.62,h});
  }
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const a=vertices[y*(n+1)+x],b=vertices[y*(n+1)+x+1],c=vertices[(y+1)*(n+1)+x+1],d=vertices[(y+1)*(n+1)+x];
   for(const tri of [[a,b,c],[a,c,d]]){
    const [p,q,r]=tri,tone=Math.max(36,Math.min(200,115+(p.h-q.h)*n*85+(p.h-r.h)*n*65));
    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.lineTo(r.x,r.y);ctx.closePath();
-   ctx.fillStyle='rgb('+Math.round(tone*.8)+','+Math.round(tone)+','+Math.round(Math.min(255,tone*1.18))+')';ctx.fill();ctx.strokeStyle='rgba(8,12,22,.26)';ctx.lineWidth=.35;ctx.stroke();
+   const u=(p.u+q.u+r.u)/3,v=(p.v+q.v+r.v)/3;
+   const read=(im,c,fallback)=>im?im.data[(Math.min(im.height-1,Math.round(v*(im.height-1)))*im.width+Math.min(im.width-1,Math.round(u*(im.width-1))))*4+c]/255:fallback;
+   const base=maps.base,ao=read(maps.ao,0,1),rough=read(maps.roughness,0,.6),metal=read(maps.metallic,0,0),normalY=read(maps.normal,1,.5)*2-1;
+   const shade=Math.max(.18,Math.min(1.5,(tone/115+normalY*.15)*(.5+.5*ao))),highlight=(1-rough)*(.04+.2*metal)*Math.max(0,shade-.7);
+   const rgb=[0,1,2].map(c=>Math.round(Math.min(1,read(base,c,[.38,.48,.58][c])*shade+highlight)*255));
+   ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fill();ctx.strokeStyle='rgba(8,12,22,.15)';ctx.lineWidth=.35;ctx.stroke();
   }
  }
  ctx.fillStyle='#dce5f1';ctx.font='11px sans-serif';ctx.fillText(n+' × '+n+' cells · '+(n+1)**2+' vertices',9,H-10);
 }
 if(['06','07','08','49','50'].includes(id)){
  const details=document.createElement('details');details.id='relief-details';details.className='workflow-next';
- details.innerHTML='<summary>Height relief mesh</summary><canvas id="relief-mesh" width="280" height="230" style="width:100%;height:auto;display:block" role="img" aria-label="Displaced height field mesh"></canvas>'+slider('reliefStrength','Displacement',0,.8,.02,.35)+slider('reliefMidpoint','Midpoint',0,1,.05,.5)+selectField('reliefSegments','Mesh subdivisions',[['24','24 × 24'],['48','48 × 48'],['64','64 × 64']])+'<label><input id="reliefSide" type="checkbox"> Low-angle silhouette</label><p class="help">Local triangulated height relief preview, not a physically measured or PBR-displaced mesh. Height exports are unchanged.</p>';
+ details.innerHTML='<summary>Height relief mesh</summary><canvas id="relief-mesh" width="280" height="230" style="width:100%;height:auto;display:block" role="img" aria-label="Displaced height field mesh"></canvas>'+slider('reliefStrength','Displacement',0,.8,.02,.35)+slider('reliefMidpoint','Midpoint',0,1,.05,.5)+selectField('reliefSegments','Mesh subdivisions',[['24','24 × 24'],['48','48 × 48'],['64','64 × 64']])+'<label><input id="reliefSide" type="checkbox"> Low-angle silhouette</label><p class="help">Local displaced triangle mesh with approximate base color, normal, roughness, metallic and AO shading. Diagnostic plane, not a full physically based mesh renderer or measured surface. Height exports are unchanged.</p>';
  $('#renderer-info').before(details);
- const redraw=()=>{updateLabels();if(out)drawReliefMesh(surfaceMaps().height)};
+ const redraw=()=>{updateLabels();if(out){const m=surfaceMaps();drawReliefMesh(m.height,m)}};
  details.addEventListener('toggle',redraw);details.addEventListener('input',redraw);
 }
 function renderSurface(){if(!out)return;const m=surfaceMaps(),settings=surfaceSettings();
- drawReliefMesh(m.height);
+ drawReliefMesh(m.height,m);
  const result=renderMaterial($('#sphere'),referenceMaps||id==='27'&&extra.seamFull?boundedSurfaceMaps(m):m,{...settings,comparison:!!referenceMaps,onStatus:msg=>{$('#renderer-info').textContent=msg+' · diagnostic lighting, not measured material'}});
  $('#renderer-info').textContent=result+' · diagnostic lighting, not measured material';
  if(referenceMaps){$('#surface-reference').hidden=false;$('#sphere-a').style.display='';const ref=renderMaterial($('#sphere-a'),referenceMaps,{...settings,comparison:true,onStatus:msg=>{$('#ab-status').textContent='A is frozen at capture; both views share current lighting. A: '+msg}});$('#ab-status').textContent='A is frozen at capture; both views share current lighting and ≤1024px diagnostic maps. A: '+ref;$('#surface-reference').hidden=false;$('#surface-current').classList.add('surface-current-b')}
