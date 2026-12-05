@@ -83,10 +83,24 @@
     {
       "path": "/ao-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "ambient occlusion",
-      "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO."
+      "reason": "Direct unmeasured task match: Height-image neighborhood AO approximation; original grayscale wave diagnostic and export; not geometry baking. Historical broad keyword intent remains unverified.",
+      "previousHeldDecision": {
+        "taskIntent": "HOLD",
+        "indexable": false,
+        "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO."
+      },
+      "supplementaryTaskReview": {
+        "target": "height map to ambient occlusion",
+        "references": [
+          "https://polyscann.com/studio/height-to-ao",
+          "https://vextrude.com/normal_map"
+        ],
+        "scope": "Task match only",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "path": "/emission-map-generator/",
@@ -295,10 +309,24 @@
     {
       "path": "/voronoi-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "voronoi tessellation generator",
-      "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation."
+      "reason": "Direct unmeasured task match: Seeded periodic raster cellular fields; original F1 example and PNG output; not vector tessellation. Historical broad keyword intent remains unverified.",
+      "previousHeldDecision": {
+        "taskIntent": "HOLD",
+        "indexable": false,
+        "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation."
+      },
+      "supplementaryTaskReview": {
+        "target": "tileable Voronoi noise texture",
+        "references": [
+          "https://www.arlierichardsvfx.com/tools/noise-texture",
+          "https://geometry-labs.com/tools/textures/noise-generator"
+        ],
+        "scope": "Task match only",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "path": "/camouflage-pattern-generator/",
@@ -311,10 +339,24 @@
     {
       "path": "/pattern-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "image pattern generator",
-      "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator."
+      "reason": "Direct unmeasured task match: Editable raster checker/grid, repeating preview and original checker PNG example; no SVG claim. Historical broad keyword intent remains unverified.",
+      "previousHeldDecision": {
+        "taskIntent": "HOLD",
+        "indexable": false,
+        "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator."
+      },
+      "supplementaryTaskReview": {
+        "target": "checkerboard texture generator",
+        "references": [
+          "https://pixelfy.online/image-utilities/pattern-texture-generator/",
+          "https://checkpattern.com/pattern-generator/checkerboard/"
+        ],
+        "scope": "Task match only",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "path": "/texture-generator/",
@@ -357,10 +399,24 @@
     {
       "path": "/texture-atlas-packer/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "texture atlases",
-      "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent."
+      "reason": "Direct unmeasured task match: Local sprite atlas, frame coordinates, padding and extrusion; original three-sprite fixture and ZIP export. Historical broad keyword intent remains unverified.",
+      "previousHeldDecision": {
+        "taskIntent": "HOLD",
+        "indexable": false,
+        "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent."
+      },
+      "supplementaryTaskReview": {
+        "target": "texture atlas packer",
+        "references": [
+          "https://www.freminet.fr/enzo/tools/texture-atlas-packer/",
+          "https://assethoard.com/tools/texture-atlas-packer"
+        ],
+        "scope": "Task match only",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "path": "/sprite-sheet-maker/",
