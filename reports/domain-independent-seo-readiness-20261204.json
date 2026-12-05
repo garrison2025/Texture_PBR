@@ -113,10 +113,24 @@
     {
       "path": "/albedo-map-generator/",
       "grade": "A/B_PENDING",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "albedo map",
-      "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo."
+      "reason": "Direct unmeasured task match: Original brick color worked example; local radius and strength adjustments for broad illumination reduction. No claim of measured reflectance or shadow recovery. Historical broad keyword intent remains unverified.",
+      "previousHeldDecision": {
+        "taskIntent": "HOLD",
+        "indexable": false,
+        "reason": "The baseline terms describe maps and textures broadly, not necessarily single-photo de-lighting. Avoid implying physically recovered albedo."
+      },
+      "supplementaryTaskReview": {
+        "target": "texture de-lighting",
+        "references": [
+          "https://normalmapai.com/albedo-map-generator",
+          "https://tvashtastudio.com/tools/pbr-map-generator"
+        ],
+        "scope": "Task match only",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "path": "/textures/wood/",
@@ -209,10 +223,23 @@
     {
       "path": "/textures/plastic/",
       "grade": "M",
-      "taskIntent": "HOLD",
-      "indexable": false,
+      "taskIntent": "PASS",
+      "indexable": true,
       "primaryCandidate": "recycled plastic texture",
-      "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture."
+      "reason": "Direct unmeasured task match: Four original editable plastic recipes, visible sample PNGs, tiled preview and aligned six-map export. Not scanned plastic or evidence of recycled content. Historical broad keyword intent remains unverified.",
+      "previousHeldDecision": {
+        "taskIntent": "HOLD",
+        "indexable": false,
+        "reason": "The only mapped term is recycled plastic texture; a procedural plastic category does not substantiate actual recycled material or a scanned texture."
+      },
+      "supplementaryTaskReview": {
+        "target": "procedural plastic texture generator",
+        "references": [
+          "https://normalmap.ai/procedural-texture/plastic-bubble-wrap/"
+        ],
+        "scope": "Task match only",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "path": "/seamless-texture-generator/",
@@ -254,7 +281,7 @@
         "limitation": "No guarantee of physical material mixing. Need visible original input/output pair.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -284,7 +311,7 @@
         "limitation": "Not a general model converter, DDS or AI upscaler.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -382,7 +409,7 @@
         "limitation": "Not a shader certification; use non-color settings.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -434,7 +461,7 @@
         "limitation": "Separate from atlas optimization and AI sprite creation; do not claim every engine importer.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -464,7 +491,7 @@
         "limitation": "Disk encoding is not GPU BC/ASTC compression.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -494,7 +521,7 @@
         "limitation": "No measured driver allocation; numeric example instead of input/output images.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
@@ -532,7 +559,7 @@
         "limitation": "Not physical renderer equivalence or 3D model import.",
         "run": 47287993536,
         "sourceCommit": "1e80298b447cfff65b05a6aa11f4a92d55b5998b",
-        "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
+        "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
         "searchVolume": null,
         "kd": null,
         "cpc": null,
