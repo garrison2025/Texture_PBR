@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "algorithmFingerprint": "0c359f5e9b4066b6d166dd2410e4f4e49206b9c218c2f1e54abc41a6e938a020",
-  "sourceRun": 47239752539,
+  "sourceRun": 47451453963,
   "records": [
     {
       "id": "wood-01",
@@ -2294,5 +2294,12 @@
       "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Plastic013A.png",
       "sha256": "cfa24f9d866b747ccb1fa81efba37029a638e1ed77e8241b790fdeed7695b6dd"
     }
-  ]
+  ],
+  "revalidatedUnchangedImages": {
+    "previousSourceRun": 47239752539,
+    "currentSourceRun": 47451453963,
+    "imageDigest": "0235ea2119fc9cb4d65a46d9fe867d7444536f0511bea4b5cdd8be50b72abced",
+    "verifiedImageCount": 168,
+    "method": "Independently recomputed SHA-256 from all 12 new artifacts and confirmed exact prior image digest; original review and date unchanged."
+  }
 }
