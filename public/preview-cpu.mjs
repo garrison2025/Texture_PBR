@@ -20,7 +20,7 @@ export function shadeDiagnostic(maps,w=192,h=192,settings={}){
   if(settings.solo>0){const raw=[0,1,2].map(c=>get('base',u,v,c,.6)),s=settings.solo===1?raw:settings.solo===2?[(nx+1)/2,(ny+1)/2,(nz+1)/2]:Array(3).fill(settings.solo===3?get('roughness',u,v,0,.6):settings.solo===4?metal:settings.solo===5?get('ao',u,v,0,1):get('height',u,v,0,.5));const bg=20+9*Math.max(0,1-Math.sqrt(rr)*.5);out.data.set([...s.map((v,c)=>Math.round(v*255*coverage+(bg+[0,2,7][c])*(1-coverage))),255],i);continue}
   let env=0;
   if(settings.environment){const R=[2*n[0]*n[2],2*n[1]*n[2],2*n[2]*n[2]-1],power=48+(2-48)*r;
-   if(settings.environment===1)env=Math.max(0,1-Math.abs(R[0]-.38))**power*Math.max(0,.7+.3*R[1])+.65*Math.max(0,1-Math.abs(R[0]+.58))**power;
+   if(settings.environment===1)env=Math.max(0,1-Math.abs(R[0]-.38))**power*Math.max(0,.7+.3*R[1])+.65*Math.max(0,1-Math.abs(R[0]+.58))**power+.12*Math.max(0,R[1]);
    else if(settings.environment===2)env=.18+.85*Math.max(0,R[1])+.5*Math.max(0,dot(R,unit(.4,.8,.3)))**power;
    else env=1.6*Math.max(0,1-Math.abs(R[0]-.15))**(power*1.5)*Math.max(0,1-Math.abs(R[1])*.45);
   }
