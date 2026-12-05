@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-05",
   "approvalEvidence": "docs/final-practical-closeout-approval-20261204.md",
   "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
   "sourceCommit": "4b8fc342d88b2df3a2342bb332c7b9dec8730a6d",
-  "scope": "Final domain-independent eligibility decisions, not live indexing approval. Historical 364 keyword inventory and 108 US review statuses unchanged.",
+  "scope": "Current eligibility policy; four direct-task pages added by scoped operator instruction. Historical baseline and 108 review statuses unchanged. No actual index certification.",
   "counts": {
-    "indexable": 34,
-    "noindex": 6,
+    "indexable": 38,
+    "noindex": 2,
     "auxIndexable": 9,
     "auxNoindex": 3
   },
@@ -158,11 +158,20 @@
     },
     {
       "path": "/ao-map-generator/",
-      "indexable": false,
+      "indexable": true,
       "primaryKeyword": null,
       "secondaryKeywords": [],
-      "reason": "The sole baseline term ambient occlusion is broad and often refers to geometry baking or explanation; the tool only estimates local height-based AO.",
+      "reason": "Direct unmeasured task match: Height-image neighborhood AO approximation; original grayscale wave diagnostic and export; not geometry baking. Historical broad keyword intent remains unverified.",
       "review": {
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Height-image neighborhood AO approximation; original grayscale wave diagnostic and export; not geometry baking. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "previousReview": {
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
@@ -534,11 +543,20 @@
     },
     {
       "path": "/voronoi-generator/",
-      "indexable": false,
+      "indexable": true,
       "primaryKeyword": null,
       "secondaryKeywords": [],
-      "reason": "Voronoi tessellation generator may refer to mathematical diagram construction; this tool generates tileable cell textures, not arbitrary geometric tessellation.",
+      "reason": "Direct unmeasured task match: Seeded periodic raster cellular fields; original F1 example and PNG output; not vector tessellation. Historical broad keyword intent remains unverified.",
       "review": {
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Seeded periodic raster cellular fields; original F1 example and PNG output; not vector tessellation. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "previousReview": {
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
@@ -570,11 +588,20 @@
     },
     {
       "path": "/pattern-generator/",
-      "indexable": false,
+      "indexable": true,
       "primaryKeyword": null,
       "secondaryKeywords": [],
-      "reason": "Generic image/tile/hex pattern queries can imply graphic design or SVG; the tool is a repeating grid/checkerboard generator.",
+      "reason": "Direct unmeasured task match: Editable raster checker/grid, repeating preview and original checker PNG example; no SVG claim. Historical broad keyword intent remains unverified.",
       "review": {
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Editable raster checker/grid, repeating preview and original checker PNG example; no SVG claim. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "previousReview": {
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
@@ -620,11 +647,20 @@
     },
     {
       "path": "/texture-atlas-packer/",
-      "indexable": false,
+      "indexable": true,
       "primaryKeyword": null,
       "secondaryKeywords": [],
-      "reason": "Texture atlases and atlasing textures are broad informational terms; keep the functional packer accessible without declaring these as verified acquisition intent.",
+      "reason": "Direct unmeasured task match: Local sprite atlas, frame coordinates, padding and extrusion; original three-sprite fixture and ZIP export. Historical broad keyword intent remains unverified.",
       "review": {
+        "method": "SCOPED_DIRECT_TASK_REVIEW",
+        "decision": "OPEN_DIRECT_TASK_UNMEASURED",
+        "reviewedAt": "2026-12-05",
+        "sourceFingerprint": "384785d4b37706e309473f163fec67dff258375e90309dfe14d46f36a1619bd4",
+        "actualUSRankVerified": false,
+        "contentEvidence": "Local sprite atlas, frame coordinates, padding and extrusion; original three-sprite fixture and ZIP export. Live page includes original deterministic worked example and specific instructions.",
+        "scope": "Ad-free index eligibility only; no measured search demand, rank or indexing certification."
+      },
+      "previousReview": {
         "method": "HISTORICAL_TASK_AND_FUNCTIONAL_PAGE",
         "decision": "KEEP_NOINDEX",
         "reviewedAt": "2026-12-04",
@@ -778,5 +814,6 @@
       "indexable": false,
       "reason": "Contact remains unconfigured until formal domain; noindex."
     }
-  ]
+  ],
+  "supplementaryApprovalEvidence": "docs/four-direct-task-index-20261205.md"
 }
