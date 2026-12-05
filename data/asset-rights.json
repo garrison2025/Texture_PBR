@@ -196,6 +196,12 @@
       "externalDistribution": "Repository source, no third-party attribution claim"
     },
     {
+      "path": "sample-worker.mjs",
+      "origin": "Repository runtime JavaScript — original procedural sample worker",
+      "rights": "OWNER_CONFIRMATION_REQUIRED",
+      "externalDistribution": "Repository source, no third-party attribution claim"
+    },
+    {
       "path": "scalar-controls.mjs",
       "origin": "Repository runtime JavaScript",
       "rights": "OWNER_CONFIRMATION_REQUIRED",
