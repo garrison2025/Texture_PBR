@@ -351,8 +351,8 @@
     "reviewer": "Texture & PBR authorized project operator (self-identified in direct user confirmation)",
     "checkedAt": "2026-12-05",
     "scope": "source, mark, generated assets and commercial output grant",
-    "sourceFingerprint": "84fff3007e56973e6bf4db59308f239b2b1347c16c9d6219725f45e1ce3aa2e3",
-    "approvalEvidence": "docs/four-direct-task-index-20261205.md — scope limited to four direct-task pages and unchanged existing conditional output rights; technical candidate 47457378308."
+    "sourceFingerprint": "4768538933535c7a4dca6e7a71bd61fa7dd396b3bd3ffe10012e0cde62043b10",
+    "approvalEvidence": "docs/all-product-index-20261205.md — explicit index eligibility approval; existing conditional output grant unchanged; technical candidate 47458602378."
   },
   "outputPolicy": {
     "status": "SCOPED_PERMISSION_IMPLEMENTED",
