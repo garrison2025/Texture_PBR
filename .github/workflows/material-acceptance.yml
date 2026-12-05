@@ -2,8 +2,8 @@ name: One-time material acceptance
 on:
   workflow_dispatch:
   push:
-    branches: [build/release-audit, release/wood-grass-visual-20261203, release/remaining-material-refinement-20261203, release/material-structure-scale-20261203, release/material-controls-and-grain-20261203, release/endgrain-radial-structure-20261204, release/organic-material-refinement-20261204]
-    paths: ['scripts/full-material-audit.mjs', 'public/recipes*.mjs', 'public/material-shapes.mjs', 'public/geometry.mjs', 'public/highres.mjs']
+    branches: [fix/material-accuracy-performance, build/release-audit, release/wood-grass-visual-20261203, release/remaining-material-refinement-20261203, release/material-structure-scale-20261203, release/material-controls-and-grain-20261203, release/endgrain-radial-structure-20261204, release/organic-material-refinement-20261204]
+    paths: ['.github/workflows/material-acceptance.yml', 'scripts/full-material-audit.mjs', 'public/recipes*.mjs', 'public/material-shapes.mjs', 'public/geometry.mjs', 'public/highres.mjs']
 permissions:
   contents: read
 jobs:
