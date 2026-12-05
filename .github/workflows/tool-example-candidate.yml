@@ -26,7 +26,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx --no-install playwright install chromium
       - run: node scripts/hd-preview-browser.mjs
-      - run: node scripts/web-vitals-lab.mjs
+      - name: Verify post-fix layout and interaction metrics
+        run: node scripts/web-vitals-lab.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
